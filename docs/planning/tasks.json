@@ -1,0 +1,869 @@
+[
+  {
+    "id": "T00a",
+    "title": "Scaffold, toolchain and repository (foundation)",
+    "wave": 0,
+    "dependsOn": [],
+    "ownedPaths": [
+      "package.json",
+      "package-lock.json",
+      ".npmrc",
+      ".nvmrc",
+      ".gitignore",
+      ".editorconfig",
+      ".prettierrc.json",
+      "eslint.config.mjs",
+      "electron.vite.config.mts",
+      "vitest.config.mts",
+      "playwright.config.ts",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "tsconfig.web.json",
+      "tsconfig.core.json",
+      "tsconfig.test.json",
+      "README.md",
+      "docs/dev/DEPENDENCIES.md",
+      "steam/app-ids.json",
+      "scripts/lib/aliases.mjs",
+      "scripts/lib/build-iso.mjs",
+      "scripts/lib/gates.mjs",
+      "scripts/lib/electron-env.mjs",
+      "scripts/lib/selftest-parse.mjs",
+      "scripts/check-scope.mjs",
+      "scripts/test-dir.mjs",
+      "scripts/build-check.mjs",
+      "scripts/selftest.mjs",
+      "scripts/clean.mjs",
+      "scripts/shot.mjs",
+      "scripts/run-tz.mjs",
+      "scripts/test-e2e.mjs",
+      "scripts/pack.mjs",
+      "scripts/make-placeholder-icon.mjs",
+      "scripts/lib/load-ts.mjs",
+      "scripts/gen-assets.mjs",
+      "scripts/steam-export.mjs",
+      "scripts/steam-smoke.mjs",
+      "scripts/check-i18n.mjs",
+      "scripts/check-bundle.mjs",
+      "scripts/pack-verify.mjs",
+      "scripts/seed-save.mjs",
+      "scripts/gen-store-art.mjs",
+      "scripts/export-copy.mjs",
+      "src/main/index.ts",
+      "src/main/selftest.ts",
+      "src/preload/index.ts",
+      "src/renderer/index.html",
+      "src/renderer/src/main.tsx",
+      "src/renderer/src/App.tsx",
+      "src/shared/buildInfo.ts",
+      "tests/setup-renderer.ts",
+      "tests/global-setup.ts",
+      "tests/smoke.test.ts"
+    ],
+    "description": "Create the repository foundation that every later task relies on. Run `git init -b main`. Write `package.json` with exactly the PLAN 3.1 pins, `allowScripts`, `engines`, `main: ./out/main/index.js` and NO `type` field (a module-type package makes electron-vite emit `preload/index.mjs`, which a sandboxed preload cannot load). Scripts follow PLAN 11.1: no inline `VAR=value` anywhere (anything that needs env is a `node scripts/<name>.mjs` launcher that sets `env` in child_process and deletes `ELECTRON_RUN_AS_NODE` and `VSCODE_*` from it, see `scripts/lib/electron-env.mjs`). Every script file named in `package.json` exists at its final path; the ones you do not implement are stubs that print \"not implemented yet\" and exit 0 (their owners are in the PLAN 12 table), so `package.json` never changes again. Run `npm install` once, then `node node_modules/electron/install.js`. Checklist (frozen after this task and wave 1; later waves cannot repair these): 1. Aliases: `scripts/lib/aliases.mjs` is the only alias source (@shared src/shared, @core src/core, @main src/main, @renderer src/renderer/src); electron.vite.config.mts and vitest.config.mts import it (T00b load-ts will too) and the tsconfig `paths` mirror it; a test in tests/smoke.test.ts compares the two. 2. tsconfigs have no references between them (the root is solution-style: `files: []` and references in the order core, node, web, test, used by `tsc -b` and typed ESLint). core = src/core + src/shared (lib ES2023, `types: []`, tests and `*.perf.test.ts` excluded); node = src/main, src/preload, src/shared, src/core and the config .mts files; web = src/renderer/src + src/shared + src/core (DOM, vite/client); test = tests/**, e2e/**, playwright.config.ts, vitest.config.mts and every `*.test.ts(x)` and `*.perf.test.ts`. All composite and noEmit as in research-4 4.3. 3. vitest.config.mts: projects `node` (environment node; include tests/**/*.test.ts and src/{shared,core,main,preload}/**/*.test.ts; exclude *.perf.test.ts), `renderer` (jsdom; src/renderer/**/*.test.{ts,tsx}; setup tests/setup-renderer.ts) and `perf` (node; **/*.perf.test.ts). Every project gets `define` for `__EDITION__`, `__RELEASE__`, `__STEAM_APP_ID__`, `__APP_VERSION__`, `globalSetup` tests/global-setup.ts (`process.env.TZ ??= \"UTC\"`), coverage provider v8 (reportsDirectory comes from the CLI) and `cacheDir` `.cache/vitest/<IWBAM_TASK or x>`. The PLAN 10 gate table is also encoded as coverage thresholds for the global `test:coverage` run. 4. tests/setup-renderer.ts: RTL cleanup, jest-dom, and polyfills for matchMedia, ResizeObserver, IntersectionObserver, scrollIntoView, HTMLCanvasElement.getContext (2D stub) and crypto.randomUUID. 5. ESLint 10 flat config, typed (projectService): PLAN 4.1 purity rules (src/core and src/shared may not import electron, node:* or react, nor call Date.now(), argument-less `new Date()` or Math.random()); import boundaries (core and shared import neither main nor renderer, renderer never imports main, main never imports renderer); src/renderer may not import electron or node:*; react-hooks; max-lines 450 (skip blanks and comments) for non-test files under src; `scripts/**/*.mjs` and root configs use untyped rules (disableTypeChecked); ignore out, .out, dist, dist-steam, .coverage, .shots, .pw, .cache, node_modules. 6. CSP is a `<meta http-equiv=\"Content-Security-Policy\">` tag carrying the PLAN 4.6 policy in src/renderer/index.html; a small Vite transformIndexHtml plugin in electron.vite.config.mts adds the dev-server origin (http and ws) for `serve` only. tests/smoke.test.ts asserts the policy text. 7. Minimal secure app: BrowserWindow 1280x800 (min 960x640) with contextIsolation, sandbox, no nodeIntegration and a CJS preload exposing `window.iwbam.ping()` over IPC; the page shows `<h1>I Wanna Be A Master</h1>` and sets `<html data-ready=\"1\">` after first render and fonts ready. Before `ready`, main reads `IWBAM_USER_DATA` (sets BOTH `userData` and `sessionData`), `IWBAM_START_HASH` (passed to `loadFile` as the hash) and `IWBAM_SELFTEST=1`. 8. Selftest schema: with `IWBAM_SELFTEST=1` main prints one line per check, `SELFTEST {\"name\":...,\"ok\":true|false,...extra}`, then a last line `SELFTEST {\"name\":\"done\",\"ok\":true}`, and `app.exit(0)` only if every line is ok (else 1). Checks: versions; fsync of a temp file; `steamworks.js:load` (ok when the module loads); `steamworks.js:init` calls `init(480)` in try/catch and reports `initialized` plus `graceful:true` (ok is true when init either worked or failed without throwing). `scripts/lib/selftest-parse.mjs` parses output and asserts these rules. 9. `scripts/lib/build-iso.mjs` runs `electron-vite build --outDir .out/<IWBAM_TASK or x>-<pid>` (electron-vite 5 supports --outDir for all three targets), writes `package.json` `{name, version, main: \"main/index.js\"}` into it and returns the directory; it stays inside the repo so `require(\"steamworks.js\")` resolves. `scripts/build-check.mjs` (npm `build:check`) builds that way, checks main/index.js, preload/index.js and renderer/index.html exist and deletes the directory. `scripts/selftest.mjs` (npm `selftest`) builds that way, runs `electron <dir>` with a scrubbed env, parses the lines and deletes the directory; the 5 s budget counts the Electron run only. `playwright.config.ts`: testDir ./e2e, timeout 60 s, one worker, list reporter, `outputDir` = `process.env.PW_OUTPUT_DIR ?? \".pw/default\"`. 10. `scripts/check-scope.mjs` (npm `check:scope -- <path>...`) runs `tsc --noEmit --composite false --incremental false --pretty false -p tsconfig.<core|node|web|test>.json` as four parallel processes (this writes no .tsbuildinfo), keeps the diagnostics whose file path starts with one of the given paths (diagnostics without a path always count), prints `FOREIGN (ignored): n`, then runs `eslint --no-cache --no-error-on-unmatched-pattern --max-warnings 0 <paths>`; it exits 1 only for owned diagnostics. `scripts/test-dir.mjs` (npm `test:dir -- <dir-or-file>...`) runs vitest (`--project node --project renderer`) once per argument with coverage restricted to it, `--coverage.reportsDirectory=.coverage/<IWBAM_TASK or x>` and the thresholds from `scripts/lib/gates.mjs` (the PLAN 10 gate table, longest prefix wins; tests/ and scripts/ have none); it exits non-zero if any run failed. `scripts/clean.mjs` removes out, .out, dist, dist-steam, .coverage, .shots, .pw, .cache and test-results. 11. `.gitignore` (node_modules, out, .out, dist, dist-steam, .coverage, .shots, .pw, .cache, test-results, playwright-report, *.tsbuildinfo, .DS_Store); `steam/app-ids.json` `{\"dev\":480,\"full\":0,\"demo\":0}`; `src/shared/buildInfo.ts` declares and exports the four build constants with typed accessors; `docs/dev/DEPENDENCIES.md`; README with the conventions of PLAN 12.0. No `timeout` command exists on macOS. When every acceptance item passes, make the initial commit (`git add -A`, message \"Scaffold\").",
+    "acceptanceCriteria": [
+      "`npm ci && npm run typecheck && npm run lint && npm test && npm run build:check && npm run selftest` exit 0; with Steam closed the selftest reports `steamworks.js:load` ok and `steamworks.js:init` graceful, and the Electron run takes under 5 s",
+      "temporary dummy tests placed in src/core, src/shared, src/main, src/preload and src/renderer are all discovered by `npm test` (delete them afterwards); tests run with TZ UTC by default, and `TZ=Asia/Kolkata npm test -- tests/smoke.test.ts` observes offset -330",
+      "tests/smoke.test.ts passes: alias parity (aliases.mjs vs tsconfig paths), package.json has no `type` field and no inline `VAR=` script, the CSP text is in index.html, and every script file named in package.json exists",
+      "`npm run check:scope -- src/main` exits 0 while a scratch file with a type error exists under src/renderer and exits 1 when the error is under src/main (delete the scratch files); a scratch `src/core/x.ts` that imports `electron` or calls `Date.now()` fails `npm run lint` (delete it)",
+      "`git log` shows the initial commit and `git status` is clean",
+      "Standing rules (PLAN 12.0, single-task wave): npm run typecheck, npm run lint and npm test exit 0 and the PLAN 10 coverage gate holds for what you touched. Nothing outside ownedPaths was edited; temp directories, .out and dist that you created are deleted."
+    ]
+  },
+  {
+    "id": "T00b",
+    "title": "Dev tooling and packaging check",
+    "wave": 1,
+    "dependsOn": [
+      "T00a"
+    ],
+    "ownedPaths": [
+      "scripts/shot.mjs",
+      "scripts/run-tz.mjs",
+      "scripts/test-e2e.mjs",
+      "scripts/pack.mjs",
+      "scripts/make-placeholder-icon.mjs",
+      "scripts/lib/load-ts.mjs",
+      "electron-builder.yml",
+      "build/icon.png",
+      "build/entitlements.mac.plist",
+      "e2e/boot.spec.ts",
+      "e2e/support/launch.ts",
+      "tests/tz/**",
+      "tests/scripts/**"
+    ],
+    "description": "Implement the tooling that agents use to look at and test the app, replacing the T00a stubs. All launchers build into a private `.out/` directory through `scripts/lib/build-iso.mjs` and delete it afterwards. You share wave 1 with T01a: you alone use `out/` and `dist/`; do not run repo-wide typecheck or lint (T01a is mid-edit). - `scripts/shot.mjs` (npm `shot -- <route[?query]> <name> [--size WxH] [--lang en|zh-CN] [--theme light|dark]`): the hash format is `#/<route>[?query]`. It builds isolated, launches Electron through Playwright `_electron` with env `IWBAM_USER_DATA=<fresh tmp dir>`, `IWBAM_STEAM=mock`, `IWBAM_START_HASH=#/<route>`, waits for `html[data-ready]` (10 s), writes `.shots/<IWBAM_TASK or x>/<name>.png` (default 1280x800), prints the path, removes the tmp dir and the build. `demo=1` in the query is interpreted by the renderer (PLAN 4.7), not by this script. - `scripts/run-tz.mjs` (npm `test:tz -- [paths]`): runs the node project of vitest once per TZ in UTC, Asia/Kolkata, America/Los_Angeles, Pacific/Auckland through the child env; default paths `src/core/time src/core/plan src/core/progress tests/tz`; `--passWithNoTests`; no coverage. - `scripts/lib/load-ts.mjs`: `loadTs(entry)` via Vite `createServer` + `ssrLoadModule` using `aliases.mjs`; it closes the server so node exits. - `scripts/test-e2e.mjs` (npm `test:e2e -- [args]`): builds isolated, sets `IWBAM_APP_DIR=<dir>` and `PW_OUTPUT_DIR=.pw/<IWBAM_TASK or x>`, runs `playwright test`, deletes the build. `e2e/support/launch.ts` launches `_electron` with `args: [IWBAM_APP_DIR]`, a temp `IWBAM_USER_DATA` and `IWBAM_STEAM=mock`. `e2e/boot.spec.ts`: title text, `window.iwbam.ping()` is \"pong\", and `eval(\"1\")` in the page is blocked by the CSP. - `scripts/pack.mjs` (npm `pack:mac`, `pack:mac:universal`, `pack:win`, `dist:mac`, `dist:win`): builds `out/` then runs electron-builder `dir` targets with `-c electron-builder.yml`; the `dist:*` forms pass `--release`, which sets `IWBAM_RELEASE=1` for the build. `electron-builder.yml` from research-4 4.6 with PER-PLATFORM languages (`mac.electronLanguages: [en, zh_CN]` because macOS folders are named zh_CN.lproj, `win.electronLanguages: [en-US, zh-CN]`), `identity: null`, entitlements from research-4 4.7 plus PLAN 11.3. `scripts/make-placeholder-icon.mjs` writes a 1024x1024 `build/icon.png` (any generated art, for example with @resvg/resvg-js). - `tests/tz/tz.test.ts` proves the TZ mechanism (offsets of fixed dates under each TZ); `tests/scripts/load-ts.test.ts` loads a small fixture that uses an alias.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T00b npm run shot -- home smoke` writes `.shots/T00b/smoke.png` (read it: the heading is visible) and leaves no `.out/*` or temp directory behind; `--size 1920x1080` is honoured",
+      "`npm run test:tz` passes under all four TZ values; `npm run test:e2e` passes boot.spec.ts and leaves no `.out/*`",
+      "`npm run pack:mac` and `npm run pack:win` succeed; the packaged mac selftest exits 0 from cwd `/` (`cd / && IWBAM_SELFTEST=1 \"<dist>/mac-arm64/I Wanna Be A Master.app/Contents/MacOS/I Wanna Be A Master\"`); the Windows folder holds `steamworks.js/dist/win64` `.node` and `steam_api64.dll` unpacked; `Resources/zh_CN.lproj` exists in the mac app and `locales/zh-CN.pak` and `en-US.pak` in the Windows folder; then `rm -rf dist out`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T00b. Judge only your own paths: IWBAM_TASK=T00b npm run check:scope -- <your paths> and IWBAM_TASK=T00b npm run test:dir -- <your paths>. You alone own out/ and dist/ in this wave, so you may run build and pack scripts; do not run repo-wide format, clean or lint --fix, and never use eslint --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T01a",
+    "title": "Shared contracts: types, schemas, IPC, test helpers",
+    "wave": 1,
+    "dependsOn": [
+      "T00a"
+    ],
+    "ownedPaths": [
+      "src/shared/types.ts",
+      "src/shared/constants.ts",
+      "src/shared/result.ts",
+      "src/shared/schema.ts",
+      "src/shared/contract.ts",
+      "src/shared/ipc.ts",
+      "src/shared/steam.ts",
+      "src/shared/ids.ts",
+      "src/shared/edition.ts",
+      "src/shared/testing.ts",
+      "src/shared/locales/*/errors.json",
+      "src/shared/contract.test.ts",
+      "docs/dev/contract-log/T01a.md"
+    ],
+    "description": "Transcribe PLAN 5.9 (the contract skeleton) verbatim into src/shared, then add what the skeleton leaves to you. Do not rename, drop or re-type a skeleton symbol: ten tasks code against it in parallel; later edits are additive and logged. Files: `types.ts` (PLAN 5.1 entities including `GoalNode.origin`, `Session.flags.reassign` and `PlanBlock`, `DocState`, `Ctx` with `tzOffsetMin`, `StatName`, `MetricName` = the 20 metric names of 5.5 and `Metrics`, and the template types `Template {id, title: {en, \"zh-CN\"}, nodes: {key, parentKey, title: {en, \"zh-CN\"}, targetMin}[]}`); `constants.ts` (every named number, `LIMITS[edition]`, `RULES` exactly as in 5.9 and the constants derived from it: `REST_TOKENS_ENABLED`, `REST_TOKEN_EVERY`, `REST_TOKEN_CAP`, `STEAM_STREAK_MAX_DAYS`, `STEAM_ACHIEVEMENT_CAP`, `MANUAL_CREDIT_WINDOW_H`, `MANUAL_MAX_H`, `PRACTICE_DAY_SEC`, `DAY_CAP_SEC`, `DEFAULT_DAILY_TARGET_MIN` 30, the Steam cadence constants of 7.3, the plan constants `PLAN_MAX_MIN` 720, `PLAN_NOTE_MAX` 200, `PLAN_PAST_DAYS` 1, `PLAN_MAX_PER_DAY` 24, `PLAN_MAX_LIVE` 3000, `PLAN_MAX_REPEAT` 100, `PLAN_MAX_WEEKS` 26, `PLAN_KEPT_MIN_BLOCKS` 2 and `PLAN_KEPT_MIN_PLANNED_MIN` 30); `result.ts` (`Result`, `ErrorCode` of 4.5 including PLAN_LIMIT and PLAN_PAST, and the shared `Logger {debug, info, warn, error}` with signature `(message: string, data?: unknown) => void`); `schema.ts` (zod 4: integers only, the bounds of 5.1, `parseSaveFile`, `CommandSchema` covering every Command of 5.9, the six `plan.*` commands included (ISO weekdays 1-7, weeks 1-26, 1-100 ids); a command outside the union is rejected; the `PlanBlock` bounds of 5.1); `contract.ts` (Command, DocPatch, DomainEvent, Applied, ChangeSummary, Snapshot, AppNotice, TimerView, CommittedSegment, DispatchReply); `ipc.ts` (channel and event maps, `IwbamApi`, `ApiTransport`); `steam.ts` (`SteamAdapter`, `SteamStatus`, `LedgerPort`); `ids.ts`; `edition.ts`; en and zh-CN `errors.json` for every ErrorCode. `testing.ts` (test-only helpers all domain tasks share): `makeCtx({now, tz})` with deterministic ids (`id-1`, `id-2`, ...), a manually advanced clock and an injectable tz-offset provider; `emptyDocState`; builders `node()`, `session()`, `benchmark()`, `planBlock()`; `at(\"2026-03-01T10:00\", tzMin)` returning EpochMs. Log every deviation from the skeleton in `docs/dev/contract-log/T01a.md`. You share wave 1 with T00b (tooling): use only `check:scope` and `test:dir`. The orchestrator reads your diff against 5.9 before wave 2 starts.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T01a npm run test:dir -- src/shared`: every Command has a schema and a parsing sample and a command outside the union is rejected; float, negative, zero and over-long (non-baseline above 43,200 s) `durationSec`, pre-2000 `startedAt` and over-long strings are rejected; a save file with one bad session or one bad plan block (plannedMin 0 or 721, startMin 1440, a malformed day) is rejected whole; every ErrorCode has en and zh-CN text; `RULES` (it has no `hoursScope`; `steamAchievementCap` is 100) and the derived constants agree (`STEAM_ACHIEVEMENT_CAP` included); `makeCtx` is deterministic and its tz provider works",
+      "a type-level test file (`contract.test.ts`) proves every symbol of PLAN 5.9 exists with the stated shape",
+      "`npm run check:scope -- src/shared docs/dev/contract-log` exits 0",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T01a. Judge only your own paths: IWBAM_TASK=T01a npm run check:scope -- <your paths> and IWBAM_TASK=T01a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T01b",
+    "title": "Data tables: achievements, stats, ranks, templates",
+    "wave": 2,
+    "dependsOn": [
+      "T00a",
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/shared/achievements.ts",
+      "src/shared/achievementData.ts",
+      "src/shared/stats.ts",
+      "src/shared/ranks.ts",
+      "src/shared/templates/**",
+      "src/shared/tables.test.ts"
+    ],
+    "description": "Data tables on top of the T01a contract (PLAN 7.4, 7.5, 2.7): `achievements.ts` exports `getDefinitions(rules = RULES)` and `achievementData.ts` holds the bilingual name tables. By default there are 111 definitions in the order HOURS (12), TOTAL_HOURS (12), STREAK (65), DAYS (3), PLAN (2), the other 17; each has key, family, `n`, bilingual name and description, tier, glyph, metric, threshold, optional stat binding, `hidden`, `enabledWhen` and `onSteam` (true except for the STREAK rungs above `rules.steamStreakMaxDays`, 1000 by default, so 18 are in-game only). Build the streak ladder from one rung list (1..10, 15..100 step 5, 150..1000 step 50, 365, 1500..10000 step 500) and the PLAN 7.4 tables: 19 rungs have their own names, the other 46 are named `{N}-Day Chain` / `连续 {N} 天`; tiers are exactly those of the 7.4 tables, with TOTAL_HOURS one tier below HOURS (minimum T1). Descriptions are built from `rules` and plural-correct (N = 1 reads \"1 hour\"; thousands separators; STREAK_1 reads \"Complete a practice day\"; the Rest Token sentence only with tokens enabled and N above `rules.restTokens.every`, and no Rest Token wording when tokens are disabled; minutes follow `rules.practiceDaySec`; PLAN_DAY_KEPT follows `PLAN_KEPT_MIN_BLOCKS` and `PLAN_KEPT_MIN_PLANNED_MIN`). `stats.ts` exports `statsFor(rules)` (the 5 stats: STAT_PEAK_MASTERY_MIN binds HOURS_*, STAT_TOTAL_MIN binds TOTAL_HOURS_*, STAT_BEST_STREAK_DAYS binds only `onSteam` STREAK rungs) and the unlock-value helpers. `ranks.ts` has the 12 ranks (PLAN 2.7 names and thresholds; sigil index = rank index). `templates/*.ts` are the six templates (research-2 3.6, bilingual `Template` objects from T01a; every node is an instruction for `instantiateTemplate`, which sets `origin: \"template\"`; top-level children sum to 600,000 min; the AI template has Math 60,000 min and Computer Science 90,000 min, each with four sub-goals, and one depth-3 minute leaf \"Linear algebra > Chapter 3 exercises, 90 min\"). Import only from the T01a files. You share wave 2 with seven other tasks: use `check:scope` and `test:dir` on your own paths.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T01b npm run test:dir -- src/shared`: with the default `RULES` there are 111 unique keys matching `^[A-Z0-9_]{3,40}$` (12 HOURS, 12 TOTAL_HOURS, 65 STREAK, 3 DAYS, 2 PLAN, 17 others), 93 `onSteam` (a test asserts that the count for the real `RULES` never exceeds `RULES.steamAchievementCap`, 100; here 7 to spare) and 18 in-game only (exactly the STREAK rungs above 1000), 5 hidden, no STREAK_14, the streak rungs equal the PLAN 7.4 list (LAD-01), every name unique and under 30 and every description under 120 characters in both languages (checked at N=1 and at the largest N, STREAK_1 and STREAK_2 included), every tier equal to the PLAN 7.4 tables (TOTAL_HOURS one below HOURS), stat unlock values consistent, 12 ranks with the 2.7 names and thresholds",
+      "one test per RULES variant: restTokens disabled gives 110 definitions (92 on Steam) without REST_WELL and no Rest Token wording; `steamStreakMaxDays` 10000 makes all 111 `onSteam`, which exceeds a cap of 100 (lifting the cap needs `steamAchievementCap` raised as well; 200 fits); credit-window and `practiceDaySec` variants change only descriptions; `statsFor` lists 5 stats, STAT_TOTAL_MIN binds exactly the TOTAL_HOURS rungs and STAT_BEST_STREAK_DAYS only `onSteam` STREAK rungs",
+      "templates: top-level children sum to 600000 min (child <= parent, depth <= 3) and the AI template matches the numbers in the description; `npm run check:scope -- src/shared` exits 0",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T01b. Judge only your own paths: IWBAM_TASK=T01b npm run check:scope -- <your paths> and IWBAM_TASK=T01b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T02",
+    "title": "Renderer foundation: design system, i18n, router, shell",
+    "wave": 2,
+    "dependsOn": [
+      "T00a",
+      "T00b",
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/app/**",
+      "src/renderer/src/ui/**",
+      "src/renderer/src/styles/**",
+      "src/renderer/src/features/*/index.tsx",
+      "src/renderer/src/features/timer/TimerBar.tsx",
+      "src/renderer/src/features/celebrations/CelebrationHost.tsx",
+      "src/renderer/src/main.tsx",
+      "src/renderer/src/App.tsx",
+      "src/renderer/index.html",
+      "src/shared/i18n/**",
+      "src/shared/locales/*/common.json",
+      "src/shared/locales/*/nav.json",
+      "tests/i18n/**",
+      "tests/copy-lint.test.ts",
+      "scripts/check-i18n.mjs",
+      "docs/dev/copy-deck.md"
+    ],
+    "description": "UI foundation (PLAN 8, 9). Build in this order: tokens, primitives, shell and router, i18n and scripts, copy deck. Tokens: CSS variables (paper and ink themes, Okabe-Ito goal colours, `data-reduce-motion`), Tailwind `@theme`, bundled fonts; set `<html data-ready=\"1\">` once the first route has rendered and fonts are loaded. Shell: sidebar (`nav-<route>`, in the order Home, Plan, Masteries, Achievements, Stats, Benchmarks, Log, Settings); header with the placeholders `<TimerBar/>` and `<CelebrationHost/>` plus a `HeaderSlots` host that renders every `features/*/header.tsx` via `import.meta.glob`; `DialogHosts` rendering every `features/*/host.tsx`; toast region. Typed hash router (`#/<route>[?query]`: home, plan, masteries, mastery/:id, benchmarks, achievements, stats, log, settings, honest, about, onboarding, results; the query is parsed and exposed, never part of the route) lazily importing placeholder `features/<name>/index.tsx`; `createRouter({routes})` accepts a route table so your tests never import the real pages. You do NOT build a data layer or a memory transport (T14b). Primitives: Button, Dialog (focus trap, Esc), ConfirmDialog (typed confirm), Toast with Undo, ProgressBar, Ring, HatchedBar, Tabs, Field, DurationField, Select, Switch, EmptyState, Tooltip, LiveAnnouncer, ErrorBoundary, ComboBox (searchable listbox). IME safety: one helper (`isComposing(e)` / `useImeSafeKeys`) makes Enter and Escape handlers ignore events with `e.isComposing` or keyCode 229; Field, DurationField, ComboBox and ConfirmDialog use it; numeric text is NFKC-normalised first. DurationField parses `90`, `1h30`, `1.5h`, `1,000h`, `1.5小时`, `90分钟`, `1小时30分`, shows a live echo (\"= 1,000 min = 16 h 40 min\"), has an h/min unit select that defaults to hours when the parent target is at least 600 min, and hints when a bare number of 500 or more is typed in minutes mode. i18n: `src/renderer/src/app/i18n-glob.ts` loads `src/shared/locales/<lng>/<ns>.json` with `import.meta.glob` (the only place that uses the glob; src/shared stays glob-free and type-checks under `types: []`); `src/shared/i18n` holds the pure `resolveLanguage(pref, steamLang, systemLocale)` (any zh*, including tchinese, zh-TW and zh-HK, gives zh-CN until zh-Hant ships) and `format.ts` (Intl; resources are injected); `common.json`, `nav.json`. `scripts/check-i18n.mjs`: `--ns a,b` filter, missing keys, placeholder mismatch, plural categories compared per language with Intl.PluralRules (zh needs only `_other`). `tests/copy-lint.test.ts`: the PLAN 8.2 ban lists apply to the home, results, celebrations, achievements, onboarding and plan namespaces (the home, results and plan namespaces also ban EN \"missed\" and \"overdue\" and ZH 错过 and 逾期; env `COPY_LINT_NS` narrows the scan), the PLAN 9 glossary is enforced everywhere with forbidden zh variants (自订, 基准线, 盆栽, 诚实页, 时间块, 「」); a sibling namespace that does not exist yet never fails your run. `docs/dev/copy-deck.md`: about 40 EN/ZH strings for the moments that set the voice (title, taglines, onboarding sentence with placeholder examples, empty states, Results line, rank-up, welcome back, at-risk invitation, token earned and used, Honest Page headings, error toast, the empty Today's plan line and the \"Planned\" and \"Not done\" wording) that the UI tasks imitate.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T02 npm run test:dir -- src/renderer/src/app src/renderer/src/ui src/shared/i18n tests/i18n tests/copy-lint.test.ts`: focus trap, typed confirm, DurationField parsing (full-width digits, CJK units, unit select, live echo, the 500 hint), Enter with `isComposing` does not commit in Field, DurationField, ComboBox and ConfirmDialog, router back/forward and `?query` with an injected route table, the sidebar order with `nav-plan`, en/zh-CN formats, `resolveLanguage` cases, locale key, placeholder and plural parity",
+      "`npm run check:i18n -- --ns common,nav` and `IWBAM_TASK=T02 npm run build:check` pass; `IWBAM_TASK=T02 npm run shot -- home shell` logs no CSP errors (read the PNG)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T02. Judge only your own paths: IWBAM_TASK=T02 npm run check:scope -- <your paths> and IWBAM_TASK=T02 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T03",
+    "title": "Tree domain",
+    "wave": 2,
+    "dependsOn": [
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/core/tree/**"
+    ],
+    "description": "Pure functions returning `Result<DocPatch>` with `Ctx` (PLAN 2.2, 5.2): `createMastery` and `createNode` (set `origin: \"user\"`; the root `note` is the why), `updateNode` (clears `fromTemplate`, never changes `origin`; rename, colour and why on roots, never the root target), `moveNode`, `reorderNode`, `archiveNode(id, archived)`, `setDone`, `deleteNode(state, id, \"reassign\" | \"cascade\", ctx)`, `restoreBatch(state, batch, ctx)`, `rollup`, `allocation`, `validateTree`, navigation helpers, `instantiateTemplate(template, lang, ctx)` (nodes get `origin: \"template\"` and `fromTemplate: true`), `canStartTimer(state, nodeId)` (the `TimerGuard` implementation: NODE_DELETED, NODE_ARCHIVED), `fillUnplanned(state, parentId)` (a child target equal to the unplanned remainder, capped by the parent) and `distributeEvenly(state, parentId)` (sibling targets sum to the parent, each at most the parent, remainders spread; property-tested). Reassign-delete stamps each moved session with `flags.reassign = {from: <previous nodeId>, batch: <the shared deletedAt>}`. `restoreBatch` un-tombstones the batch and moves back every session whose marker has that batch and whose `updatedAt` still equals the batch stamp (untouched since), then clears the marker; if the original node is not live the session stays where it is. The shared `deletedAt` is the batch id used by `node.restore`. Plan blocks (PLAN 2.8, 5.10): `deleteNode` also tombstones the live plan blocks of every deleted node with the same `deletedAt` in both modes (a block already tombstoned keeps its own stamp), `restoreBatch` revives the blocks stamped with that batch (exempt from the plan limits of 5.10: a node Undo must always bring its blocks back), and `validateTree` adds \"a live plan block implies a live node\".",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T03 npm run test:dir -- src/core/tree` implements TREE-01..13 (PLAN 10.1: TREE-12 Undo of a reassign-delete returns the hours to the original nodes; TREE-13 plan blocks follow a node delete and its Undo, also onto a day that is now full); fast-check: `validateTree` holds after random operations, reassign-delete never changes an ancestor total, `distributeEvenly` conserves the sum, edits never change `origin`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T03. Judge only your own paths: IWBAM_TASK=T03 npm run check:scope -- <your paths> and IWBAM_TASK=T03 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T04",
+    "title": "Time domain: days, credit, sessions, streaks",
+    "wave": 2,
+    "dependsOn": [
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/core/time/**"
+    ],
+    "description": "PLAN 2.3-2.5, 5.3, 5.4, 5.10. `days.ts`: dayKey, nextBoundary, splitByDay, dayNum, keyOf (research-3 section 4 verbatim) and `wallToEpoch(wall, offsetAtMin)` where `offsetAtMin` is an injected provider and a nonexistent spring-forward time resolves forward. `tz.ts`: `hostTzOffsetMin(at) = -new Date(at).getTimezoneOffset()`, the only host-dependent function; everything else takes an injected offset. `credit.ts`: `creditFor(source, endedAt, enteredAt, rules = RULES)` per 2.5 using `RULES.credit`; `creditedDays(state, {dsh, nowMs, masteryId?, rules})` returns `Map<DayKey, DayInfo>` with the day cap (global, or per mastery for mastery metrics); `splitByDay` is never called for baseline sessions. `sessions.ts`: addManual (with an optional `reserved: {startedAt, endedAt}` interval for the running timer), addBaseline, edit, delete, restore; bounds, overlap, future, 5 s timer floor, 60 s manual minimum, 12 h maximum; a timer commit overlapping an existing session is kept with credit progress and `flags.overlap`. `streaks.ts`: `computeStreak(days, today, rules = RULES)` as 5.4; `rules.restTokens.enabled = false` means cap 0. `plan.ts` (PLAN 5.10, pure): `blockDaySupply` (with the optional `live` segment of a running timer, UI supply only), `allocatePlanDay` (unchecked blocks before checked-off ones, then deepest block first; a logged second counts for one block, so a grant is limited by the block's node and every ancestor; the `creditedOnly` variant ignores check-offs), `planStatus`, `planDayKept` and `planOrderKey`; the day-scoped subtree sums use the same bottom-up accumulation as the T03 `rollup`, written locally because T03 is built in the same wave.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T04 npm run test:dir -- src/core/time` implements DAY-01..05, SES-01..05/07/08, STK-01..14 (STK-04 restated for tokens in PLAN 10.1), TMR-09 (overlap with a reserved running interval; a timer commit overlapping a merged session), a splitByDay conservation property (2000 cases) and a test that `splitByDay` is never called for a baseline session, `wallToEpoch` DST cases with an explicit offset provider, PLN-05..07 (plan supply with a `live` segment, allocation, `met` and `planStatus` of PLAN 5.10, including a checked-off block that never takes time from an open one (on the same node, or an open parent with a checked child: the same minutes are never counted twice), with a property test that allocations never exceed the supply or a block's plan), and one test per `RULES.credit` variant",
+      "`npm run test:tz -- src/core/time` passes under all four TZ values",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T04. Judge only your own paths: IWBAM_TASK=T04 npm run check:scope -- <your paths> and IWBAM_TASK=T04 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T05",
+    "title": "Timer state machine",
+    "wave": 2,
+    "dependsOn": [
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/core/timer/**"
+    ],
+    "description": "Pure `step(state, event, clock, cfg) -> {state, effects}` (PLAN 2.3, 5.8): events start, pause, resume, stop, tick, suspend, powerResume, answerPrompt, recover; effects `CommitSegment` (payload `CommittedSegment` of 5.9), `PersistTimerFile`, `Prompt`, `Notify`; `applyTick` from research-3 section 3; the 2.3 rules (countdown that keeps counting, 5 s floor, forgotten-timer policy, 12 h cap); `recoverFromFile`; `toView` returning the shared `TimerView` (for a running timer `startedAt` and `elapsedSec` are the open segment's, which PLAN 5.10 adds to plan progress); `reservedInterval(state, nowMs): {startedAt: EpochMs} | null`. Also the `Clock {wallNow(); monoNow()}` interface and a test-only `createFakeClock()` in `src/core/timer/testing.ts` used by T12 and T14b. Starting while a timer runs is the service job (commit, then start), not a state-machine event.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T05 npm run test:dir -- src/core/timer` implements TMR-01..07 (state-machine halves), `reservedInterval`, a property test that wall-clock edits never inflate elapsed past monotonic time, and recovery idempotency",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T05. Judge only your own paths: IWBAM_TASK=T05 npm run check:scope -- <your paths> and IWBAM_TASK=T05 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T06",
+    "title": "Sync: merge, repair, migrations, CSV",
+    "wave": 2,
+    "dependsOn": [
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/core/sync/**",
+      "tests/fixtures/saves/**"
+    ],
+    "description": "PLAN 5.7, 6.4, 6.6: `applyEntity` (nodes, sessions, benchmarks and plan blocks), `mergeSaves`, `repair` (orphaned sessions, benchmarks and plan blocks move to the nearest live ancestor), `assertNoLoss` as rewritten in 5.7 (id survival plus value fidelity versus the last-writer-wins version, plan blocks included, no aggregate seconds clause), `MIGRATIONS`/`migrateToLatest` with a frozen `tests/fixtures/saves/save-v1.json` (it carries plan blocks: `planBlocks` is part of schema 1), `stableStringify`, `checksumOf(data, sha256)` (the hash is injected: core has no Node), CSV export and `parseSessionsCsv` (rows must satisfy the 5.1 bounds), `planJsonImport(current, incoming, \"merge\" | \"replace\")`: merge runs the guard, replace and restore do not (the typed confirmation and the pre-destructive backup are the safety net there).",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T06 npm run test:dir -- src/core/sync` implements MRG-01..05 and MRG-07 (fast-check: commutative, associative, idempotent, plan blocks included), IO-01 (pure level), IO-02, IO-03, PER-03/04, CON-01..07 (CON-05: a legitimate shrink passes the guard; CON-06: replace-import bypasses it; CON-07: the guard covers plan blocks), and rejection of out-of-range sessions or plan blocks in a foreign save",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T06. Judge only your own paths: IWBAM_TASK=T06 npm run check:scope -- <your paths> and IWBAM_TASK=T06 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T07a",
+    "title": "Steam adapters and service",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T01b"
+    ],
+    "ownedPaths": [
+      "src/main/steam/**"
+    ],
+    "description": "PLAN 7.1-7.3 and the 5.9 ports. `MockSteamAdapter` (memory or `steam-mock.json`; failure injection: unavailable, flaky, slow, clock skew, unpublished), `RealSteamAdapter(load = () => require(\"steamworks.js\"))` (synchronous; the loader is injected so tests pass a steamworks.js-shaped stub; one guarded `require` with an eslint-disable comment; a null stat read means unknown), `OfflineSteamAdapter`, `createAdapter({mode, isPackaged, release, appId, load?})`, and `SteamService` over `LedgerPort` with injectable timers: init with retries (every 60 s for 10 minutes, then every 5 minutes; repeated init is [unverified] on a real client); reverse reconcile (records added with `origin: \"steam\"`, `steamSyncedAt = now`, no toast); the unlock queue (oldest `unlockedAt` first, ties by key; one unlock per 1.5 s while at most 3 are queued, else one per 10 s; read-back with `isAchievementUnlocked`, which reads the client cache, so `steamSyncedAt` means accepted by the client; retries at 30 s, 5 min, 30 min; after 5 consecutive failures for one key or stat retry only on the 5-minute tick and set a \"not published?\" hint in `SteamStatus.reason`); stat pushes (`max(getStatInt, highWater)` only when `getStatInt` is non-null; `storeStats` right after an unlock, otherwise at most every 5 minutes and at shutdown); the clock check against `serverTimeSec` at launch and every 30 minutes, exposed as the `ClockSkewPort` `{clockSkewed(): boolean}` that T12 consumes; `status(): SteamStatus` and `retry()`. `shutdown()` only stops our own timers. There is no clear or reset method anywhere. Everything above covers `onSteam` definitions only (PLAN 7.4): reverse reconcile and the stat keys come from `getDefinitions(RULES)` filtered by `onSteam`, and `LedgerPort.pending()` is already filtered by the Store, so in-game-only unlocks are never sent and never counted in `pendingUnlocks` until their flag flips (the mock accepts a set of unpublished keys for the test).",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T07a npm run test:dir -- src/main/steam` implements ACH-05/06 and STM-01..07 (PLAN 10.1; one contract suite runs against the mock and a steamworks.js-shaped stub; STM-07 covers the queue, reconcile and counters)",
+      "a test fails if a source file under src/main/steam (the test file itself excluded; the forbidden tokens are built from fragments) contains `resetAll`, `achievement.clear` or `clearAchievement`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T07a. Judge only your own paths: IWBAM_TASK=T07a npm run check:scope -- <your paths> and IWBAM_TASK=T07a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T07b",
+    "title": "Platform utilities: paths, logger, FsPort, atomic writer",
+    "wave": 2,
+    "dependsOn": [
+      "T01a"
+    ],
+    "ownedPaths": [
+      "src/main/platform/**"
+    ],
+    "description": "`paths.ts` (`resolveDirs({platform, appData, env})`: userData `<appData>/IWannaBeAMaster` with a `-dev` suffix when unpackaged, `IWBAM_USER_DATA` override, saves, backups, corrupt, logs, chromium; a helper that refuses the real directory in tests), `logger.ts` (`createLogger` implementing the shared `Logger`; rotating file `logs/app.log`, 3 files of 1 MB, never throws), `fsPort.ts` (`FsPort`: readFile, writeFile, fsyncFile, rename, fsyncDir, unlink, copyFile, stat, readdir, mkdir; `NodeFs`; `MemFs`), `atomic.ts` (`writeFileAtomic(fs, path, bytes, opts)`: temp file, fsync, re-read and compare SHA-256, rename with EPERM/EBUSY/EACCES retries at 50/150/400 ms, fsync the directory except on Windows; `gzipBackup`, `pruneBackups`). MemFs durability model: every file has a volatile layer (what reads see) and a durable layer; `writeFile` changes volatile, `fsyncFile` copies one file volatile to durable, `rename` and `unlink` change the volatile namespace and become durable at `fsyncDir`; `crash()` drops everything volatile; `crashAfter(n)` makes the (n+1)-th mutating call throw `CrashError` and then crashes; `tearNext(bytes)` persists only a prefix of the next write; `failNext(op, \"EPERM\" | \"ENOSPC\" | \"EIO\", times)`; a `platform: \"posix\" | \"win\"` flag controls `fsyncDir`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T07b npm run test:dir -- src/main/platform` implements PER-01 (a kill between temp write and rename keeps the old file; stale temps are cleaned), PER-06 (a rename that throws EPERM is retried 3 times, then surfaced), crash-point enumeration over `writeFileAtomic` (for every n the old or the new file is intact and checksum-valid), backups and pruning, and `resolveDirs` for macOS and Windows layouts including a non-ASCII path with spaces (for example `C:\\Users\\测试 用户\\AppData\\Roaming`) and the real-directory refusal",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T07b. Judge only your own paths: IWBAM_TASK=T07b npm run check:scope -- <your paths> and IWBAM_TASK=T07b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T08",
+    "title": "Feel engine: celebration director, audio, particles",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T01b"
+    ],
+    "ownedPaths": [
+      "src/core/celebration/**",
+      "src/renderer/src/audio/**",
+      "src/renderer/src/feel/**"
+    ],
+    "description": "PLAN 8.2-8.3: pure `planCelebration(events: DomainEvent[], ctx): Beat[]` (tiers from the 7.4 tables, one T3/T4 at a time with a queue of 3, RankUp plus matching HOURS merge, ladder merges: rungs of one ladder unlocked together make one beat for the highest rung and HOURS_N with TOTAL_HOURS_N take the HOURS tier, Digest after more than 3 T1/T2 within 10 s, Quiet and Reduce Motion variants, flash budget of 3 per second). Renderer: `AudioEngine` (WebAudio synth voices, D major pentatonic; mute, volume, mute-when-hidden; injectable fake context) with `createSfx()` cues (start, stop, benchmark, achievement, rankUp, dailyTarget, prompt, error), `ParticleSystem` (canvas, seeded, at most 400 particles), `Confetti`, `useReducedMotion`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T08 npm run test:dir -- src/core/celebration src/renderer/src/audio src/renderer/src/feel` implements DIR-01..09, AUD-01..04 (every cue non-silent, below 0 dBFS, within its length cap) and PRT-01..03",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T08. Judge only your own paths: IWBAM_TASK=T08 npm run check:scope -- <your paths> and IWBAM_TASK=T08 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T09",
+    "title": "Visual kit and asset generator",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T01b",
+      "T02"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/visuals/**",
+      "steam/art/achievements/**",
+      "scripts/gen-assets.mjs",
+      "build/icon.png"
+    ],
+    "description": "PLAN 8.3: pure SVG builders with thin React wrappers: `RankSigil` (12 ranks), `Medal` (tier, glyph family from 7.4 including hourglass and calendar, stroke digits up to five characters), `Flame`, `Bonsai` (`layoutBonsai`: seeded L-system pine, blossoms, gold), `TreeGraph` (`layoutTree` with d3-hierarchy, pan/zoom, click-to-focus, progress rings), `HourMosaic` (canvas via a minimal 2D-context interface, plus a table). Builders take a resolved palette object (the React wrappers read CSS variables), so static rendering with resvg needs no CSS. `scripts/gen-assets.mjs` (loadTs + @resvg/resvg-js): `build/icon.png` (1024) and 256x256 `steam/art/achievements/<API>.png` and `<API>_locked.png` for every definition of `getDefinitions()` (111 by default, in-game-only ones included). `npm run assets -- --gallery` writes `.shots/<IWBAM_TASK or x>/visuals/gallery.png` (bonsai at 1, 10, 100, 1000, 10000 h, sigils, medals). Timing assertions go into `*.perf.test.ts` files (the perf vitest project) with 5x slack; correctness assertions stay in normal tests.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T09 npm run test:dir -- src/renderer/src/visuals` implements BON-01..03 (deterministic, at most 1200 segments, monotonic in hours), valid medal XML (a five-digit rung such as 10000 stays inside the badge) and mosaic draw calls; a `layout.perf.test.ts` states the 500-node layout budget of 50 ms and asserts it at 5x",
+      "`IWBAM_TASK=T09 npm run assets` writes 223 PNGs (the icon and 111 pairs) of the right sizes; `IWBAM_TASK=T09 npm run assets -- --gallery` writes the gallery: read and judge it",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T09. Judge only your own paths: IWBAM_TASK=T09 npm run check:scope -- <your paths> and IWBAM_TASK=T09 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T10",
+    "title": "Progress domain: benchmarks, ranks, metrics, achievements, stats",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T01b",
+      "T03",
+      "T04"
+    ],
+    "ownedPaths": [
+      "src/core/progress/**",
+      "tests/fixtures/timelines/**"
+    ],
+    "description": "PLAN 2.6, 2.7, 5.5, 5.6: `benchmarks.ts` (detect, status, pace, isBeatenForSteam), `ranks.ts` (rankFor, rankProgress, detectRankUp), `metrics.ts` (`computeMetrics(state, now, settings, rules = RULES)`: the 20 metrics of 5.5: `peakMasterySec` feeds the HOURS ladder and `totalCreditedSec`, the sum of the globally day-capped totals, the TOTAL_HOURS ladder; `userSubGoals` by `origin === \"user\"`; `fullyAllocatedMasteries` per the 5.5 rule; `planBlocksCreated` and `planDaysKept` through the T04 plan functions with the `creditedOnly` allocation), `evaluate.ts` (evaluate over `getDefinitions(rules)`, in-game-only ones included, nextHighWater, steamStatsFrom for the 5 stats), `stats.ts` (dayTotals, averages, projection with the next-rank ETA first, the Master ETA hidden above 50 years and what-ifs at 1/2/3/4/6 h per day; 371-day heatmap; node breakdown). Golden fixtures in `tests/fixtures/timelines`: 400 days with skips; an eastward flight plus DST weeks.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T10 npm run test:dir -- src/core/progress` implements BMK-01..03 plus the beaten rule, ACH-01..04, STA-01..03, GLD-01..02; ALL_ACCOUNTED cases (an untouched AI template does not unlock; four user-made 2,500 h children do; four 10,000 h children do not); DIVIDE_CONQUER counts `origin` only; `totalCreditedSec` sums the globally capped days (LAD-02: two masteries of 60 h unlock TOTAL_HOURS_100 but not HOURS_100); LAD-03 (a backfill crossing several streak rungs unlocks all of them); PLN-08 (planBlocksCreated counts tombstones, planDaysKept needs every block met by credited time); a `stats.perf.test.ts` states the 20k-session rebuild budget of 100 ms and asserts it at 5x",
+      "`npm run test:tz -- src/core/progress` passes under all four TZ values",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T10. Judge only your own paths: IWBAM_TASK=T10 npm run check:scope -- <your paths> and IWBAM_TASK=T10 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T11",
+    "title": "Persistence repository",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T06",
+      "T07b"
+    ],
+    "ownedPaths": [
+      "src/main/persistence/**"
+    ],
+    "description": "PLAN 6.1-6.6 on T06 and the T07b `FsPort`/`writeFileAtomic`: `Repository.open(dirs, deviceInfo, logger, ports)` returns `{repo, loaded}`: load order and fallback; foreign-file fold with the 5.7 guard (an unreadable, invalid, out-of-range or newer-schema foreign file is skipped with a warning, never deleted); debounced saves with `flushSync` (time-changing commands use it before replying); compare-before-write; backups and pruning; `preDestructiveBackup()` (used before a cascade delete, replace-import and restore); `device.json` (DevicePrefs) with `updatePrefs`; dialog-free export/import file I/O. Replace-import and restore-backup skip the guard but require the backup first.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T11 npm run test:dir -- src/main/persistence` implements PER-01 (stale temp cleanup at boot), PER-02, PER-05, PER-06 (debounce half), PER-07, MRG-06, IO-01 at file level, CON-06 at file level (restore writes pre-destructive first), a two-device fold (one side holds a plan block), a non-ASCII path with spaces, and crash-point enumeration over open and flush (the old or the new file is intact, no acknowledged second is lost)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T11. Judge only your own paths: IWBAM_TASK=T11 npm run check:scope -- <your paths> and IWBAM_TASK=T11 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T12",
+    "title": "Timer service",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T05",
+      "T07b"
+    ],
+    "ownedPaths": [
+      "src/main/timer/**"
+    ],
+    "description": "`TimerService` executing the T05 effects (PLAN 2.3): 1 Hz tick only while running; 15 s fsynced `timer.json` heartbeat through T07b `writeFileAtomic`; boot recovery; `PowerPort` with an Electron adapter and `powerSaveBlocker`; prompts through an injected `NotificationPort.notify({titleKey, bodyKey, params})` (keys only; the strings are T15b `main.json`) and an exported `TIMER_MESSAGE_KEYS`; title and Dock-badge hooks; `createClock({scale})` honouring `IWBAM_TIME_SCALE` only when unpackaged; ports `commitSegment` (T13a `store.commitTimerSegment`), `ClockSkewPort` `{clockSkewed(): boolean}` and `TimerGuard`. `handle(cmd: TimerCommand, env)` returns `Result<{timer: TimerView; committed: CommittedSegment[]}>`; `timer.start` while running commits the running segment first, then starts the new run, in one reply. `reservedInterval()` feeds the manual-entry overlap check.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T12 npm run test:dir -- src/main/timer` with fake clock and power covers TMR-01, 02, 05, 06, 07 at service level, recovery idempotency, skew flagging, start-while-running, NODE_ARCHIVED through the guard, and the time scale ignored when packaged",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T12. Judge only your own paths: IWBAM_TASK=T12 npm run check:scope -- <your paths> and IWBAM_TASK=T12 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T13a",
+    "title": "Store: command execution and the progress pipeline",
+    "wave": 4,
+    "dependsOn": [
+      "T01a",
+      "T01b",
+      "T03",
+      "T04",
+      "T06",
+      "T10",
+      "T26"
+    ],
+    "ownedPaths": [
+      "src/core/store/**",
+      "src/shared/contract.ts",
+      "src/shared/types.ts",
+      "src/shared/constants.ts",
+      "src/shared/steam.ts",
+      "src/shared/result.ts",
+      "src/shared/ipc.ts",
+      "docs/dev/contract-log/T13a.md"
+    ],
+    "description": "PLAN 4.2, 5.5-5.7, 5.9. `createStore(initial, ctx, rules = RULES)` with `execute(cmd: StoreCommand, env?: {timer?: {startedAt: EpochMs}})` returning `Result<Applied>` for every Store-routed command (the routing table of PLAN 4.4 is itself tested). `Applied.durable` is true for time-changing commands; `Applied.undo` is the inverse command for deletes (`node.restore {batch}`, `session.restore`, `benchmark.restore`, and `plan.restore {ids}` for `plan.delete` and `plan.deleteBatch`) and `plan.deleteBatch` for `plan.createRepeated`; `plan.*` is never durable. Also `commitTimerSegment(seg: CommittedSegment)`, `markSynced`, `mergeIn(foreign)`, `getMetrics` (cached), `subscribe`, `toSaveData`/`fromSaveData`, `reconcileDerived()` at startup (derives unlocks, highWater and rank marks silently) and the pipeline: benchmarks, rank-up with marks, metrics, evaluate over `getDefinitions(RULES)`, nextHighWater, events, ChangeSummary (with its `plan` line: the session's practice day before and after, the UI allocation of PLAN 5.10, null without live blocks); `LedgerPort.pending()` returns only records whose definition is `onSteam`. Baseline sessions (`session.addBaseline`, `mastery.create baselineMin`) raise `rankCelebrated` silently. `env.timer` makes `session.addManual` return OVERLAP against the running interval. You own the final shape of the shared contract files: additive edits only, each logged in `docs/dev/contract-log/T13a.md`; T14a, T14b and T15a code against them.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T13a npm run test:dir -- src/core/store`: every Store-routed command is handled and the routing table is tested; the AI template plus a day-by-day fake clock to 100 h unlocks HOURS_1, 10, 50 and 100 and TOTAL_HOURS_1, 10, 50 and 100 once each, plus the streak rungs it reaches (LAD-03), RankUp fires once per rank crossing, and one mutation crossing several ranks yields exactly one RankUp; baseline hours raise the rank silently; reassign-delete keeps ancestor totals and its `undo` restores them; unlocks survive deletion",
+      "an entry older than 72 h or a clock-skewed session earns nothing for Steam; a manual entry overlapping the running timer gives OVERLAP (TMR-09a); a second device merged in converges and GLD-03 (three-device merge) passes; UST-01 (with the order of `LedgerPort.pending()`; the mock Steam half is T07a's and T23's) and UST-02 (`ChangeSummary.plan` and the ledger; the Results words are asserted by PLN-09, T19b and T23) pass",
+      "plan blocks in the Store: every `plan.*` command is routed, never durable, and `plan.delete`, `plan.deleteBatch` and `plan.createRepeated` carry their `undo`; PLAN_FIRST unlocks on the first block and survives deleting it; PLAN_DAY_KEPT unlocks when two 15-minute blocks are met by timer sessions (UST-02) but not by a check-off (checked on a fresh profile: the ledger is sticky); deleting a node tombstones its blocks and the node's Undo returns them (TREE-13); `ChangeSummary.plan` holds the before and after of the session's day; `LedgerPort.pending()` excludes in-game-only unlocks and a raised `steamStreakMaxDays` includes them (STM-07, store half)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T13a. Judge only your own paths: IWBAM_TASK=T13a npm run check:scope -- <your paths> and IWBAM_TASK=T13a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T13b",
+    "title": "Deterministic demo world",
+    "wave": 4,
+    "dependsOn": [
+      "T01a",
+      "T01b",
+      "T03",
+      "T04"
+    ],
+    "ownedPaths": [
+      "src/core/demo/**"
+    ],
+    "description": "Deterministic `createDemoWorld({lang, now, scale: \"normal\" | \"20k\"})` returning a `DocState` without unlocks (the Store derives them at startup): three masteries (AI, Guitar, Japanese; titles in `lang`), about 400 nodes, 18 months of sessions with a believable weekly rhythm and two gaps, benchmarks in every state, one archived mastery with 10+ hours, and fixed ids (`demo-m1..m3`, nodes `demo-m1-n<k>`) so routes such as `mastery/demo-m1` are stable. The 20k scale is for performance tests. The module registers the sentinel string `iwbam-sentinel:demo-world` on `globalThis.__iwbamSentinels` at import time so `check:bundle` can prove a release build excludes it. Include about 20 plan blocks around `now` (valid `PlanBlock`s on live, non-archived nodes): three for today (08:00, 14:00 and 20:00, 30 minutes each, on leaves that the demo sessions touch today so that `allocatePlanDay` finds one met, one partly done and one open), two for tomorrow, a Monday/Wednesday/Friday batch sharing one `batchId` for the next three weeks, and the past six days with mostly met blocks and one not done.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T13b npm run test:dir -- src/core/demo`: `validateTree` passes for every mastery, equal inputs give identical output, sizes and ids are as described, `lang` switches the titles, the 20k scale has 20,000 sessions, the plan blocks parse against the PlanBlock schema and today's three blocks are one met, one partly done and one open",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T13b. Judge only your own paths: IWBAM_TASK=T13b npm run check:scope -- <your paths> and IWBAM_TASK=T13b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T14a",
+    "title": "View models",
+    "wave": 4,
+    "dependsOn": [
+      "T01a",
+      "T01b",
+      "T03",
+      "T04",
+      "T10",
+      "T26"
+    ],
+    "ownedPaths": [
+      "src/core/views/**",
+      "src/shared/views.ts",
+      "docs/dev/contract-log/T14a.md"
+    ],
+    "description": "Pure builders in `src/core/views` typed by `@shared/views` (you write that file): `homeView`, `headerView` (chain, Rest Token pips, atRisk), `masteryView`, `treeView`, `mosaicView` (one cell per whole credited hour, baseline first, coloured by top-level branch, fractional last cell), `logView`, `statsView`, `achievementsView` (groups for the HOURS, TOTAL_HOURS and STREAK ladders with the earned rungs, the next rung and its progress, and a flat list for the rest; in-game-only entries flagged from `onSteam`), `benchmarksView`, `resultsView` (from `ChangeSummary`, with the plan line), `todayPlanView(state, ctx, live?)`, `planView(state, ctx, {from?, days?, live?})` (default: the past 7 days and the next 14) and `nodePlanView(state, ctx, nodeId)` (the node's next three blocks), whose rows carry `id`, `day`, `path`, `startMin`, `plannedMin`, `allocatedSec`, `met`, `checked`, `status` (T04 `planStatus`: done, inProgress, planned or notDone), `overlaps`, `nodeArchived` and `batchId` from the UI allocation of PLAN 5.10 (`live` is the open segment `{nodeId, startedAt, elapsedSec}` of a running timer, added to the UI supply only and never to the achievement's `creditedOnly` one), `nodePickerView(state, query, recents)` (substring match on the full path such as \"AI > Math > Linear algebra\", five recents first, archived and deleted nodes excluded). Views read RULES-dependent numbers only through T10 functions. `homeView` lists as next achievements the next rung of each ladder plus the closest single achievements, never in-game-only ones.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T14a npm run test:dir -- src/core/views`: fixture states (mosaic cells equal credited plus baseline hours; tree rows sum; achievement ratios and hidden entries; picker ranking, Latin and CJK queries; the header omits tokens when disabled; PLN-09: plan rows in start order with allocation, status and overlaps, a `live` segment moving a bar, the 7 + 14 day window, the node's next blocks, the plan line of the results view; ladder groups with in-game-only flags; the next-achievements list never holds an in-game-only entry)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T14a. Judge only your own paths: IWBAM_TASK=T14a npm run check:scope -- <your paths> and IWBAM_TASK=T14a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T14b",
+    "title": "Renderer data layer, memory transport and test harness",
+    "wave": 5,
+    "dependsOn": [
+      "T01a",
+      "T02",
+      "T05",
+      "T13a",
+      "T13b",
+      "T14a"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/data/**",
+      "src/renderer/src/dev/**",
+      "src/renderer/src/app/providers.tsx",
+      "src/renderer/src/main.tsx",
+      "docs/dev/contract-log/T14b.md"
+    ],
+    "description": "Renderer data layer: `electronTransport()` over `window.iwbam`; a zustand mirror (Maps for nodes, sessions, benchmarks, plan blocks and unlocks; snapshot, patch upserts by id, resync on a version gap); `CoreProvider` in `app/providers.tsx`; hooks (`useDispatch` with `errors.*` toasts and an Undo toast built from `Applied.undo`, `useDerived`, `useTimerView`, `useSteamStatus`, `usePrefs`, `useDomainEvents`, `useNotices`); a UI intent bus (manualEntry, baselineEntry, benchmarkEditor, newMastery, planEditor with `{blockId?, nodeId?, day?}`; `emitIntent`, `useIntent`); a day-rollover timer. `dev/memoryTransport.ts` implements `ApiTransport` over the real Store (T13a) and the T13b demo world, with an in-memory `TimerDriver` built on T05 `step()` and the fake clock (timer.start, pause, resume, stop, answerPrompt, start-while-running, `store.commitTimerSegment`), and stubs for data:*, system:*, `steam.retry` and `prefs.update`; it registers the sentinel `iwbam-sentinel:memory-transport` on `globalThis.__iwbamSentinels` at import time. `data/testing.ts`: `createTestCore({now?, demo?, lang?})` returning `{store, transport, clock, dispatch}`, `renderWithCore(ui, opts)`, `expectNoAxeViolations(container)` (color-contrast off) and fake audio; every UI task imports these from `@renderer/data/testing`. `main.tsx`: `const demo = !__RELEASE__ && /[?&]demo=1/.test(location.hash)`; demo wins over `window.iwbam` and dynamically imports the memory transport (hash query `lang=` and `theme=` seed the demo prefs); otherwise electronTransport when `window.iwbam.invoke` exists; otherwise (not release) an empty memory transport; a release build without the bridge shows an error screen. Because `__RELEASE__` is a literal, the bundler drops the memory-transport branch from release builds.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T14b npm run test:dir -- src/renderer/src/data src/renderer/src/dev`: a stub transport (out-of-order patch resyncs, patches idempotent, plan-block upserts), memory transport timer flows, `renderWithCore` and the axe helper work",
+      "the release bundle holds neither the memory transport nor the demo world: `IWBAM_RELEASE=1 npx electron-vite build --outDir .out/T14b && ! grep -rl \"iwbam-sentinel\" .out/T14b`, and the same build without `IWBAM_RELEASE` into `.out/T14b-dev` does contain it; then `rm -rf .out/T14b .out/T14b-dev`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T14b. Judge only your own paths: IWBAM_TASK=T14b npm run check:scope -- <your paths> and IWBAM_TASK=T14b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T15a",
+    "title": "IPC handlers and preload",
+    "wave": 5,
+    "dependsOn": [
+      "T01a",
+      "T07a",
+      "T07b",
+      "T11",
+      "T12",
+      "T13a"
+    ],
+    "ownedPaths": [
+      "src/main/ipc/**",
+      "src/preload/**"
+    ],
+    "description": "`src/main/ipc`: `registerIpc(deps: IpcDeps)` (the `IpcDeps` interface is yours: store, timer, steam, repo, dialogs, shell, window, logger) and pure per-channel handlers: zod-validated `core:snapshot`; `core:dispatch` routing by the PLAN 4.4 table (Store commands, `plan.*` included and never durable, with `env.timer` taken from `TimerService.reservedInterval()`; `timer.*` to TimerService with every committed segment passed to `store.commitTimerSegment`; `steam.retry` to SteamService; `prefs.update` to the Repository; internal commands such as `unlock.markSynced` rejected; durable results flushed before the reply; `repo.preDestructiveBackup()` before a cascade `node.delete`); `data:export|import|backups|restoreBackup|verify` with native dialogs behind a `DialogPort` (typed confirmation required for replace-import and restore); `system:openPath|openExternal|setZoom` (https allowlist store.steampowered.com and steamcommunity.com); every handler checks that `event.senderFrame` is non-null and from the app origin; imports are limited to 50 MB; broadcasting `core:change`, `timer:view`, `steam:status`, `app:notice` with the payloads of `src/shared/ipc.ts`, which you do not edit (report needed changes). `src/preload/index.ts` implements `IwbamApi` with contextBridge: `invoke`, `on` (returns an unsubscribe function) and `ping`; the output is CJS.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T15a npm run test:dir -- src/main/ipc src/preload`: invalid and internal commands rejected, a null `senderFrame` rejected, durable commands flushed before the reply, a cascade delete writes pre-destructive first (PER-05), start-while-running replies once, routing reaches the right service for each command family (`plan.*` goes to the Store without a flush), the preload exposes exactly `invoke`, `on` and `ping`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T15a. Judge only your own paths: IWBAM_TASK=T15a npm run check:scope -- <your paths> and IWBAM_TASK=T15a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T15b",
+    "title": "Main process boot, window, security and selftest",
+    "wave": 6,
+    "dependsOn": [
+      "T01a",
+      "T07a",
+      "T07b",
+      "T11",
+      "T12",
+      "T13a",
+      "T14b",
+      "T15a"
+    ],
+    "ownedPaths": [
+      "src/main/app/**",
+      "src/main/index.ts",
+      "src/main/selftest.ts",
+      "scripts/steam-smoke.mjs",
+      "e2e/smoke.spec.ts",
+      "e2e/support/**",
+      "src/shared/locales/*/main.json"
+    ],
+    "description": "Boot order: set paths (`userData`, `sessionData`), `adapter.restartIfNeeded` per 7.2, single-instance lock (a second instance focuses the first window: TMR-10), `app.ready`; on Windows `app.setAppUserModelId(\"com.iwannabeamaster.app\")`. Wire Repository, Store (`reconcileDerived` after load and the foreign fold), TimerService (recovery), SteamService (7.2) and `registerIpc`. Window (1280x800, min 960x640, honours `IWBAM_START_HASH`), application menu with macOS edit roles, security of 4.6 (CSP verified, navigation blocked, `window.open` denied, permissions denied, fuses in release builds), zoom, `window-all-closed` quits, quit-with-running-timer dialog (Save and quit / Keep practicing), `uncaughtException` handler, the env flags of 4.7 (`IWBAM_DEMO=1` opens a temp profile from `createDemoWorld`, imported dynamically behind `!__RELEASE__` so release bundles exclude the demo code), window title and Dock badge from the timer view. Main-side strings: `src/main/app/i18n.ts` loads `src/shared/locales/<lng>/main.json` (en and zh-CN) for dialogs and notifications and implements the T12 `NotificationPort`; a test asserts main.json contains every key of `TIMER_MESSAGE_KEYS`. Extend the selftest (Repository, Store, TimerService, mock Steam in a temp dir; lines follow the T00a schema). `scripts/steam-smoke.mjs` per 7.7. `e2e/smoke.spec.ts` (with `e2e/support`): the shell shows and a `core:snapshot` / `core:dispatch` round trip works through the real bridge. You share wave 6 with the UI tasks: builds compile their unfinished work, so if a build error is in a path you do not own, wait 30 s and retry up to 5 times, then continue and report.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T15b npm run selftest` takes under 10 s (Electron run only) with Steam closed and reports core, persist, timer and steam-mock ok; `npm run steam:smoke` prints \"unavailable\" and exits 0",
+      "`IWBAM_TASK=T15b npm run test:dir -- src/main/app`: second instance denied (TMR-10), boot order, navigation blocked, main.json key coverage, the Windows AUMID call; `IWBAM_TASK=T15b npm run test:e2e -- e2e/smoke.spec.ts` shows the shell and a dispatch round trip",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T15b. Judge only your own paths: IWBAM_TASK=T15b npm run check:scope -- <your paths> and IWBAM_TASK=T15b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T16",
+    "title": "Home and onboarding",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T09",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/home/**",
+      "src/renderer/src/features/onboarding/**",
+      "src/shared/locales/*/home.json",
+      "src/shared/locales/*/onboarding.json"
+    ],
+    "description": "Home and onboarding of PLAN 8.1 on `homeView` and `headerView`, tested with `renderWithCore`. Home: chain flame, Rest Token pips (hidden when `RULES.restTokens.enabled` is false), the at-risk hint as an invitation (EN \"Practise 15 minutes today and the flame stays lit\"), daily ring, the Today's plan strip (`today-plan`, on `todayPlanView` with `live` built from `useTimerView()` while a timer runs: today's blocks in start order, each row root carrying `plan-block-<id>`, with node path, planned minutes, a progress bar that moves while the block's timer runs and the view's `status` translated (Done / In progress / Planned / Not done; no rule of its own); Start timer `plan-start-<id>` = `timer.start` on the block's node, disabled with a reason for an archived node; check-off `plan-done-<id>` = `plan.update {done}`; \"Add a block\" `plan-add` emits the `planEditor` intent for today; a quiet invitation when the day has no blocks and a short \"done\" line when all are met; strings under `home.plan.*`), Continue (`timer.start` on `prefs.lastNodeId`, else on the first leaf of the newest mastery), `mastery-card-<id>`, next achievements. `features/home/header.tsx` is the header slot with the ChainBadge (flame plus pips). When no mastery exists and `marks.firstRunDone` is unset, the Home route redirects to onboarding. Onboarding wizard (route, plus the `newMastery` intent via `features/onboarding/host.tsx`): the sentence \"I wanna be a master of ____\" (zh-CN 我想成为____大师) with placeholder examples (Guitar, Japanese, AI / 吉他, 日语, 人工智能) that strips a trailing 大师 or \"master\" from the input; template cards `onboarding-template-<id>` with keyword pre-selection (AI, 人工智能, 机器学习 select the AI template) and a tree preview; a collapsed \"More options\" (colour; prior-experience hours with the caption that prior experience raises rank only; why; daily pace 15/30/60 minutes, default 30); a skippable planting animation of at most 2 s; then dispatch `mastery.create` plus `settings.update` (dailyTargetMin) and `meta.mark firstRunDone`, and show Home with one primary button \"Start your first 15 minutes\" that starts the timer on the template first leaf (the root for Blank). Prior experience is progress-only and fires no ceremony. Strings only through the home and onboarding namespaces; imitate `docs/dev/copy-deck.md`. Build in this order: Home, onboarding steps, first-run flow, polish.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T16 npm run test:dir -- src/renderer/src/features/home src/renderer/src/features/onboarding`: the AI preview shows a 10,000 h root, Math 1,000 h and Computer Science 1,500 h; first run from an empty profile to a running timer takes 6 clicks or fewer; suffix stripping; Enter during IME composition does not submit; prior experience is progress-only with no rank-up ceremony; the Today's plan strip lists today's blocks in start order with progress, checks one off, starts the timer on its node (the bar then follows the running timer) and shows the invitation when empty; zh-CN has no missing keys; axe clean",
+      "`npm run check:i18n -- --ns home,onboarding` passes; review `IWBAM_TASK=T16 npm run shot -- \"home?demo=1\" home-demo` and one onboarding shot",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T16. Judge only your own paths: IWBAM_TASK=T16 npm run check:scope -- <your paths> and IWBAM_TASK=T16 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T17",
+    "title": "Masteries list and mastery workspace",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T09",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/masteries/**",
+      "src/renderer/src/features/mastery/**",
+      "src/shared/locales/*/masteries.json",
+      "src/shared/locales/*/mastery.json"
+    ],
+    "description": "Masteries list and workspace (PLAN 8.1) on `masteryView` and `treeView`: header with the bonsai; tabs Outline, Graph, Mosaic. Outline is an ARIA tree (`node-row-<id>`, `node-add`; collapsed branches are not rendered) with this keyboard map: Up/Down move, Right expands or enters the first child, Left collapses or goes to the parent, Home/End jump, Enter edits the title, Delete opens the delete dialog, Alt+Up/Down reorders. Side panel: title, target (`DurationField` with the unit select; buttons \"Fill unplanned\" and \"Distribute evenly\" from T03), note, colour, done, archive and unarchive, move picker (CYCLE, DEPTH_LIMIT and CROSS_MASTERY messages), delete (reassign is the default; cascade needs the typed title; a 6 s Undo toast dispatches `Applied.undo`, so Undo of a reassign-delete returns the hours to the original nodes), Start timer here, Add manual time and Add benchmark through intents, a Plan section (the node's next three blocks from `nodePlanView` and **Schedule this**, `schedule-this`, which emits the `planEditor` intent with the node; hidden for an archived node), the allocation bar with the hatched Unplanned segment, benchmark flags. A mastery title, colour and why are edited with `node.update` on the root. Graph and Mosaic mount the T09 visual kit with table alternatives. Masteries list: cards, new mastery (intent), archive, delete with the typed title. Namespaces masteries, mastery. You never edit src/renderer/src/ui or styles (T02): build any extra component inside your feature folder and report it.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T17 npm run test:dir -- src/renderer/src/features/masteries src/renderer/src/features/mastery`: add, rename, retarget `1h30`, typing 1000 with the hours unit under the AI root gives 60,000 min, reorder, move, archive, reassign-delete keeps hours and its Undo returns them to the original nodes, cascade needs the typed title, `CHILD_EXCEEDS_PARENT` message, over-allocation badge, fill and distribute, the keyboard map, rename with IME composition, Schedule this emits the intent with the node and the panel lists its next blocks, axe clean",
+      "`npm run check:i18n -- --ns masteries,mastery` passes; review `IWBAM_TASK=T17 npm run shot -- \"mastery/demo-m1?demo=1\" workspace`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T17. Judge only your own paths: IWBAM_TASK=T17 npm run check:scope -- <your paths> and IWBAM_TASK=T17 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T18a",
+    "title": "Timer bar, node picker and prompts",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T08",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/timer/**",
+      "src/shared/locales/*/timer.json"
+    ],
+    "description": "Replace the TimerBar placeholder (PLAN 2.3, 8.1): node picker as a searchable ComboBox over `nodePickerView` (matches the full path, five recents first, Latin and CJK queries), mode (stopwatch or countdown 15/25/45/60/90/custom), Start/Pause/Stop (`timer-start|pause|stop|elapsed`; starting records `prefs.lastNodeId` through `prefs.update`), starting while another timer runs switches (the reply carries the saved segment, shown as a toast), countdown progress, sfx. Dialogs: still practicing (Keep, Stop now, Stop at HH:MM), slept, recovered, goal reached, and \"Add the missing time\" (emits the `manualEntry` intent). Elapsed time is announced through `aria-live` at most once a minute. Namespace timer.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T18a npm run test:dir -- src/renderer/src/features/timer`: start, pause, stop creates a session; start-while-running switches and shows the toast; picker search finds \"linear\" and \"线性\" paths; prompt flows (Keep, Stop now, Stop at); recovered and slept dialogs; axe clean; the ids `timer-start|pause|stop|elapsed` exist",
+      "`npm run check:i18n -- --ns timer` passes",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T18a. Judge only your own paths: IWBAM_TASK=T18a npm run check:scope -- <your paths> and IWBAM_TASK=T18a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T18b",
+    "title": "Log, manual entry and prior experience",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/log/**",
+      "src/shared/locales/*/log.json"
+    ],
+    "description": "Log page (PLAN 8.1): sessions by day with \"counts for Steam\" or \"progress only\" badges and the reason (each badge links to the Honest Page), edit, delete with Undo. `features/log/host.tsx` hosts the dialogs: manual entry for the `manualEntry` intent (`manual-entry-open|save`; local wall time to epoch with T04 `wallToEpoch` and `hostTzOffsetMin`; a progress-only warning when the entry ends more than `RULES.credit.manualWindowH` hours ago, with the hours passed as a parameter; OVERLAP, FUTURE, TOO_SHORT and TOO_LONG localized) and prior experience for the `baselineEntry` intent (caption: it raises rank only). Namespace log.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T18b npm run test:dir -- src/renderer/src/features/log`: manual entry saves a session; OVERLAP, FUTURE, TOO_SHORT and TOO_LONG are localized; the warning text follows RULES; a nonexistent spring-forward time resolves forward (an explicit offset provider, not the host TZ); edit and delete with Undo; baseline entry; axe clean; the ids `manual-entry-open|save` exist",
+      "`npm run check:i18n -- --ns log` passes",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T18b. Judge only your own paths: IWBAM_TASK=T18b npm run check:scope -- <your paths> and IWBAM_TASK=T18b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T19a",
+    "title": "Achievements page",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T09",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/achievements/**",
+      "src/shared/locales/*/achievements.json"
+    ],
+    "description": "Achievements page (PLAN 7.4, 8.1) on `achievementsView`, replacing the T02 placeholder. Families are sections: Hours on a single mastery, Total hours, Streaks, Practice days, Plan, and Discovery for the other 17. The three ladders show the earned rungs as medals, the next rung with its progress and a \"Show all N rungs\" fold, so 65 streak medals never fill the page. Each medal shows its name and description, the earned date or the progress from `highWater` (for hours \"120 of 1,000 credited hours\", for streaks \"best chain 41 of 50 days\"), \"history edited\" when the metric later fell, and `???` for a hidden entry until it is earned. Entries with `onSteam` show the Steam sync state (waiting / sent to Steam / found on Steam); entries with `onSteam` false carry an \"In-game only\" badge with one line (\"Steam allows 100 achievements for a new game. This one is kept here and goes to Steam when the limit is lifted.\") and no sync state. A link to the Honest Page explains the credit rule. Namespace achievements; copy follows the PLAN 8.2 tone and passes `tests/copy-lint.test.ts`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T19a npm run test:dir -- src/renderer/src/features/achievements`: the three ladders render the earned rungs plus the next one and expand to all rungs (65 streak, 12 + 12 hours); an in-game-only entry shows the badge and no sync state while an `onSteam` entry shows waiting / sent / found; a hidden entry shows `???`; progress text for hours and streaks; \"history edited\"; zh-CN has no missing keys; axe clean",
+      "`npm run check:i18n -- --ns achievements` passes and `COPY_LINT_NS=achievements npm test -- tests/copy-lint.test.ts` passes",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T19a. Judge only your own paths: IWBAM_TASK=T19a npm run check:scope -- <your paths> and IWBAM_TASK=T19a npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T19b",
+    "title": "Celebrations and Results screen",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T08",
+      "T09",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/celebrations/**",
+      "src/renderer/src/features/results/**",
+      "src/shared/locales/*/celebrations.json",
+      "src/shared/locales/*/results.json"
+    ],
+    "description": "Replace the CelebrationHost placeholder: domain events via `useDomainEvents`, `planCelebration`, T1 toast (`achievement-toast`), T2 banner, T3 ceremony (`rank-up-dialog`, the root why; a streak ceremony draws the flame, an hours one the sigil), T4 grand, Digest, Reduce Motion and Quiet variants, sfx, skip. Ladder merges come from `planCelebration` (rungs of one ladder unlocked together make one beat for the highest rung). Results screen (`results-screen`) from `resultsView(ChangeSummary)`: minutes added, path bars, daily ring, chain change, a plan line (\"Today's plan: 2 of 3 blocks done\" when the session's day has blocks; another day reads \"Plan for <date>\"), then the queued beats. `prefs.resultsMode` decides when it opens after Stop or a manual entry: \"events\" (default) only when the change produced a beat (rank-up, benchmark, achievement, node completed, daily target, practice day, Rest Token), otherwise a compact toast with the added minutes (and \"Plan: n of m blocks\" when the day has blocks); \"always\"; \"never\". Namespaces celebrations, results. Copy follows the PLAN 8.2 tone and passes `tests/copy-lint.test.ts`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T19b npm run test:dir -- src/renderer/src/features/celebrations src/renderer/src/features/results`: an unlock renders a localized `achievement-toast`; several queue and merge; STREAK_1 to STREAK_5 unlocked together give one toast; Reduce Motion is static; Results shows before and after and the plan line (absent without blocks); the three `resultsMode` values and the compact toast with the plan text; axe clean",
+      "`npm run check:i18n -- --ns celebrations,results` passes and `COPY_LINT_NS=celebrations,results npm test -- tests/copy-lint.test.ts` passes",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T19b. Judge only your own paths: IWBAM_TASK=T19b npm run check:scope -- <your paths> and IWBAM_TASK=T19b npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T20",
+    "title": "Benchmarks and Stats",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T09",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/benchmarks/**",
+      "src/renderer/src/features/stats/**",
+      "src/shared/locales/*/benchmarks.json",
+      "src/shared/locales/*/stats.json"
+    ],
+    "description": "Benchmarks page and editor (PLAN 2.6): list with status, pace and history; the dialog via `features/benchmarks/host.tsx` for the `benchmarkEditor` intent (`benchmark-add`; threshold 1 to the node target; 100/200/300 h chips when they fit; optional date; `BENCHMARK_LIMIT`; Undo of a delete dispatches `Applied.undo`). Each benchmark shows \"Counts for Steam: yes/no\" with the reason (set at least 1 h above your hours at the time, or not), and when it sits on a mastery root with a threshold equal to an HOURS rung it says it also unlocks that achievement, for example The First Percent at 100 h (the HOURS rung list comes from `getDefinitions()`; a TOTAL_HOURS rung is never linked to a benchmark). Past target date is worded gently (\"past target date\", never \"overdue\"). Stats page (PLAN 2.7): 371-day heatmap, 28-day bars (hand-rolled SVG), 7/30-day averages, Road to 10,000 with the next-rank ETA first, what-ifs, the Master ETA hidden above 50 years, the whole projection hidden under 7 practiced days, table alternatives. Namespaces benchmarks, stats.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T20 npm run test:dir -- src/renderer/src/features/benchmarks src/renderer/src/features/stats`: a threshold above the node target is rejected; Enter during IME composition does not save the label; status badges; the Steam yes/no reasons; the HOURS-rung note; heatmap levels from a fixture; projection hidden under 7 practiced days and the Master ETA hidden above 50 years; axe clean",
+      "`npm run check:i18n -- --ns benchmarks,stats` passes; review `IWBAM_TASK=T20 npm run shot -- \"stats?demo=1\" stats`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T20. Judge only your own paths: IWBAM_TASK=T20 npm run check:scope -- <your paths> and IWBAM_TASK=T20 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T21",
+    "title": "Settings, Data, Honest Page and About",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T14a",
+      "T14b"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/settings/**",
+      "src/renderer/src/features/honest/**",
+      "src/renderer/src/features/about/**",
+      "src/shared/locales/*/settings.json",
+      "src/shared/locales/*/honest.json",
+      "src/shared/locales/*/about.json"
+    ],
+    "description": "Settings (PLAN 8.1): General (language, theme, scale via `system:setZoom`, reduce motion, quiet, sound, Results screen mode: when something happened / always / never; all through `prefs.update`), Practice (day start, daily target, prompt hours; `settings.update`), Data (export, import with the typed confirmation for replace, backups and restore, Verify, folders, the Cloud-disabled banner from `SteamStatus.cloud`, the read-only banner), Steam (kind, status, App ID, pending unlocks, reason, Retry; dev controls hidden in release). `features/settings/header.tsx` is the header slot with the SteamDot (`useSteamStatus`). Honest Page (`meta.mark seen:honest` once): the 10,000-hour myth (Ericsson et al. 1993 reported an average; half of the best group had not reached it; ZH cites 格拉德威尔《异类》 and 艾利克森《刻意练习》), how credit works (text generated from `RULES`: timer time, manual window, daily cap, progress-only classes; plan progress counts timer and manual time while the plan achievement counts credited time only), why some achievements are marked in-game only (Valve's cap of 100), privacy, and that Steam hours are not practice hours. About (version, logs, Credits in `features/about/credits.ts`). Namespaces settings, honest, about.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T21 npm run test:dir -- src/renderer/src/features/settings src/renderer/src/features/honest src/renderer/src/features/about`: language switch re-renders in zh-CN; invalid day start rejected; replace-import needs the typed confirmation; the Honest Page marks once, its credit text follows RULES variants and it explains plan progress and the in-game-only mark; the Steam dot and Cloud banner follow `SteamStatus`; axe clean",
+      "`npm run check:i18n -- --ns settings,honest,about` passes",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T21. Judge only your own paths: IWBAM_TASK=T21 npm run check:scope -- <your paths> and IWBAM_TASK=T21 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T22",
+    "title": "Integration, polish, accessibility, performance and review pack",
+    "wave": 7,
+    "dependsOn": [
+      "T15b",
+      "T16",
+      "T17",
+      "T18a",
+      "T18b",
+      "T19a",
+      "T19b",
+      "T20",
+      "T21",
+      "T27"
+    ],
+    "ownedPaths": [
+      "src/**",
+      "tests/a11y/**",
+      "tests/integration/**",
+      "docs/dev/PERF.md",
+      "docs/dev/contract-log/T22.md",
+      "docs/release/REVIEW.md",
+      "docs/release/review/**",
+      "docs/release/zh-CN-review.csv",
+      "scripts/export-copy.mjs"
+    ],
+    "description": "You are alone in wave 7, so repo-wide commands are allowed. Order of work: (1) run the global gates and list every failure; (2) make the parallel UI work cohere: every placeholder replaced, every route rendering against the real main process, ErrorBoundary per route, shortcuts (Space toggles the timer when no input has focus, Cmd/Ctrl+N adds a node, Esc closes dialogs), empty and loading states; fix cross-task mismatches in whichever tree they live, but only with a failing test first, and keep contract edits additive and logged; (3) run axe on Home, Plan, Mastery, Log, Achievements and Settings in both languages and both themes, add contrast tests (4.5:1), review zh-CN layouts with `shot`; (4) run `npm run test:perf` alone and record the 500-node layout, 20k-session rebuild and save, idle CPU and RAM numbers in `docs/dev/PERF.md` against the PLAN 10 budgets; (5) `scripts/export-copy.mjs` (npm `export:copy`) writes `docs/release/zh-CN-review.csv` (key, EN, ZH, where used) covering every namespace (plan included) and all 111 achievements, so the user can proofread the Chinese once; (6) the review pack `docs/release/REVIEW.md`: 13 screenshots in each language from the demo world under `docs/release/review/` (home with the Today's plan strip, plan, mastery outline, graph, mosaic, timer running, results, achievements, benchmarks, stats, settings, honest page, onboarding) and a try-this script of about 10 lines.",
+    "acceptanceCriteria": [
+      "`npm run typecheck && npm run lint && npm test && npm run test:coverage` pass with the PLAN 10 thresholds; `npm run test:perf` passes; `npm run build && npm run selftest` pass",
+      "zero axe violations on the listed screens in both languages and themes; `docs/dev/PERF.md` has measurements against the PLAN 10 budgets",
+      "`npm run export:copy` writes the CSV with one row per key including the 111 achievements; `docs/release/REVIEW.md` and the 26 screenshots exist",
+      "Standing rules (PLAN 12.0, single-task wave): npm run typecheck, npm run lint and npm test exit 0 and the PLAN 10 coverage gate holds for what you touched. Nothing outside ownedPaths was edited; temp directories, .out and dist that you created are deleted."
+    ]
+  },
+  {
+    "id": "T23",
+    "title": "End-to-end tests and selftest scenarios",
+    "wave": 8,
+    "dependsOn": [
+      "T22"
+    ],
+    "ownedPaths": [
+      "e2e/**",
+      "tests/seed/**",
+      "scripts/seed-save.mjs",
+      "src/main/selftest.ts"
+    ],
+    "description": "`scripts/seed-save.mjs` (loadTs + `createDemoWorld` writes a valid SaveFile). The PLAN 10 scenarios in `e2e/*.spec.ts` (Playwright `_electron`, the isolated build from `npm run test:e2e`, temp `IWBAM_USER_DATA`, `IWBAM_STEAM=mock`, `IWBAM_TIME_SCALE=60`): first run from the AI template in 6 clicks or fewer and under 90 s to a running timer; the timer shows Results; a seeded save plus a manual entry unlocks HOURS_100 with the toast; the zh-CN switch; export then merge-import; SIGKILL mid-timer then relaunch shows the recovered notice; a corrupt save falls back to a backup with a notice; typing 线性代数 into a node title via `insertText` stores exactly that title; a plan block for today on a leaf is started from the Today strip, the timer is stopped and the Results screen shows the plan line (that makes nine scenarios). Extend `src/main/selftest.ts` (lines follow the T00a schema): a fake clock to 100 h unlocks HOURS_100 once; the offline Steam queue then sync; kill-and-reload equality; UST-01 and UST-02 headless, including the zh-CN names and the mock Steam adapter receiving the UST-01 unlocks in ledger order; a seeded 1,500-day chain unlocks STREAK_1500, which stays in the ledger and is never sent to the mock Steam adapter. The selftest must not import the demo world or the memory transport (release bundles exclude them); use the templates and `instantiateTemplate`. E2E never touches the real userData directory (assert the temp path).",
+    "acceptanceCriteria": [
+      "`npm run selftest` and `npm run test:e2e` pass on this Mac (a window opens briefly); a failing step prints the screenshot path",
+      "no `.out`, temp directories or `dist/` are left behind; E2E never touches the real userData directory",
+      "Standing rules (PLAN 12.0, single-task wave): npm run typecheck, npm run lint and npm test exit 0 and the PLAN 10 coverage gate holds for what you touched. Nothing outside ownedPaths was edited; temp directories, .out and dist that you created are deleted."
+    ]
+  },
+  {
+    "id": "T24",
+    "title": "Packaging, SteamPipe, CI and release docs",
+    "wave": 9,
+    "dependsOn": [
+      "T22",
+      "T23"
+    ],
+    "ownedPaths": [
+      ".github/**",
+      "steam/*.tmpl",
+      "steam/README.md",
+      "scripts/release/**",
+      "scripts/check-bundle.mjs",
+      "scripts/pack-verify.mjs",
+      "scripts/steam-export.mjs",
+      "electron-builder.yml",
+      "build/entitlements.mac.plist",
+      "README.md",
+      "docs/dev/PACKAGING.md",
+      "docs/dev/CI.md",
+      "docs/release/CHECKLIST.md",
+      "docs/release/STEAMWORKS.md",
+      "docs/release/SIGNING.md",
+      "docs/release/WINDOWS.md"
+    ],
+    "description": "Finalize PLAN 11. In wave 9 you alone use `out/` and `dist/` (T25 uses isolated builds); run repo-wide commands only after T25 has finished or use `check:scope`. `electron-builder.yml` (research-4 4.6 plus per-platform `electronLanguages`, release fuses, notarize env, minimum macOS 13, universal `x64ArchFiles`). `pack-verify.mjs <mac-arm64|mac-universal|win>`: packaged selftest from cwd `/` (also under `arch -x86_64` for universal), the Steam `.node` and library unpacked together, `lipo -archs`, `Resources/zh_CN.lproj` on macOS and `locales/zh-CN.pak` plus `en-US.pak` on Windows. `check-bundle.mjs`: no resetAll / achievement.clear / clearAchievement (tokens built from fragments), no `iwbam-sentinel` string in a release build while a non-release build has them, no `steam_appid.txt` or electron-updater, only steamworks.js external, and with `IWBAM_RELEASE=1` an App ID that is neither 0 nor 480. `steam-export.mjs` writes `dist-steam/achievements.csv` and `.json` (one row per `onSteam` definition of `getDefinitions(RULES)`, 93 by default, English and schinese, hidden flag, stat binding with its target value, icon file names) and the stats sheet (5 stats); it prints the counts (for example \"93 achievements, 18 in-game only, cap 100\"), and when the rows exceed `RULES.steamAchievementCap` it writes nothing and exits non-zero. `--cap <n>` overrides that literal (this is how the refusal is tested); `--streak-max <days>` overrides `RULES.steamStreakMaxDays` and makes the run a rehearsal of the cap lift: it writes only under `dist-steam/rehearsal/`, exits 0 and prints \"REHEARSAL: 111 rows exceed cap 100\" for `--streak-max 10000` (with `--cap 200` as well, 111 rows within the cap). `steam/*.tmpl` VDFs, `scripts/release` (`upload-mac.sh` with steamcmd), GitHub workflows (11.5; npm scripts contain no POSIX-only syntax so the Windows jobs work), developer docs, `docs/release/STEAMWORKS.md` with the PLAN 7.8 procedure for lifting the 100 cap (set `RULES.steamStreakMaxDays` to 10000 and `RULES.steamAchievementCap` to the new limit, the only two code changes; rehearse with `steam:export -- --streak-max 10000 --cap <n>`; enter and publish 18 entries; then ship), and `docs/release/CHECKLIST.md` from PLAN 15 including the Windows smoke tests, the Steam console commands that reset test unlocks (`reset_all_stats <appid>`, `achievement_clear <appid> <API_NAME>`, plus deleting the local save) and the manual Chinese IME check on Windows. Add files under docs/dev and docs/release only where listed; never rewrite another task docs.",
+    "acceptanceCriteria": [
+      "`npm run pack:mac`, `pack:mac:universal` and `pack:win` succeed and `node scripts/pack-verify.mjs <mac-arm64|mac-universal|win>` passes for each; `rm -rf dist` after each build",
+      "the Windows folder holds `steamworks.js/dist/win64` `.node` and `steam_api64.dll` unpacked; `npm run check:bundle` and `npm run steam:export` (93 rows, exit 0) pass; `npm run steam:export -- --cap 92` exits non-zero and writes nothing; `-- --streak-max 10000` prints \"REHEARSAL: 111 rows exceed cap 100\", exits 0 and writes only under `dist-steam/rehearsal/`; workflows parse (`ruby -ryaml -e \"YAML.load_file(ARGV[0])\" <file>`)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T24. Judge only your own paths: IWBAM_TASK=T24 npm run check:scope -- <your paths> and IWBAM_TASK=T24 npm run test:dir -- <your paths>. You alone own out/ and dist/ in this wave, so you may run build and pack scripts; do not run repo-wide format, clean or lint --fix, and never use eslint --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T25",
+    "title": "Optional: store art and store page drafts",
+    "wave": 9,
+    "dependsOn": [
+      "T09",
+      "T22"
+    ],
+    "ownedPaths": [
+      "scripts/gen-store-art.mjs",
+      "steam/art/store/**",
+      "docs/release/store-page.en.md",
+      "docs/release/store-page.zh-CN.md",
+      "docs/release/screenshots.md"
+    ],
+    "description": "Optional task: skip it if the run is short on time or budget. `scripts/gen-store-art.mjs` (npm `store-art`, loadTs + resvg, using the T09 renderers) writes capsule candidates into `steam/art/store/` at the research-1 sizes: header 920x430, small 462x174, main 1232x706, vertical 748x896, library capsule 600x900, library hero 3840x1240 (no text), logo (transparent, 1280 wide); the bonsai is shown at 100, 1,000 and 10,000 h. Take 8 screenshots at 1920x1080 per language from the demo world with `npm run shot -- \"<route>?demo=1&lang=<lng>\" <name> --size 1920x1080` copy them to `steam/art/store/screenshots/` and list them in `docs/release/screenshots.md`. Write `docs/release/store-page.en.md` and `store-page.zh-CN.md`: short description (300 characters or fewer), long description (honest tone, no guarantees, no external links), tags in both languages, FAQ (Steam hours are not practice hours; is 10,000 hours real), system requirements, content-survey answers including the AI-localization disclosure, and three candidate Chinese names with subtitles (for example 《我想成为大师》 / 一万小时 · 技能养成记录). Mention at most the 93 published achievements (the 18 in-game-only streak rungs are not advertised as Steam achievements). Mark every file \"draft: human review required before upload\".",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T25 node scripts/gen-store-art.mjs` writes every capsule at its exact pixel size (checked by reading the PNG headers); 16 screenshots at 1920x1080 exist",
+      "both store-page files contain a short description of at most 300 characters, a long description, tags, FAQ, system requirements, content-survey answers and the three Chinese name candidates",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T25. Judge only your own paths: IWBAM_TASK=T25 npm run check:scope -- <your paths> and IWBAM_TASK=T25 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T26",
+    "title": "Plan domain: block commands, repeats, overlaps",
+    "wave": 3,
+    "dependsOn": [
+      "T01a",
+      "T03",
+      "T04"
+    ],
+    "ownedPaths": [
+      "src/core/plan/**"
+    ],
+    "description": "Pure plan-block commands (PLAN 2.8, 5.10) in `src/core/plan`, each returning `Result<{patch: DocPatch; undo?: StoreCommand}>` with `Ctx` and matching a `plan.*` command of 5.9: `createBlock`, `updateBlock`, `deleteBlock`, `restoreBlocks(ids)`, `createRepeated`, `deleteBatch`. Validation: the node is live and not archived (reuse the T03 `canStartTimer` guard: NODE_DELETED, NODE_ARCHIVED); `today = dayKey(ctx.now(), ctx.tzOffsetMin(ctx.now()), settings.dayStartHour)` (T04) and `day` may not be before today minus `PLAN_PAST_DAYS` (1) on create (`fromDay` for `createRepeated`) or when `plan.update` changes the day (PLAN_PAST); `plannedMin` an integer 1..720, `startMin` an integer 0..1439 or null, note at most 200 characters, `day` a real date (INVALID_INPUT); in an update an absent field is unchanged and `startMin: null` clears the start time; at most 24 live blocks per day and 3,000 in all, also when an update moves a block to a full day (PLAN_LIMIT); an unknown or tombstoned id is INVALID_INPUT; overlapping start times are accepted. `plan.update {done: true}` sets `doneAt` to the stamp once and `done: false` clears it; check-off and note edits are allowed on any live block. Deletes tombstone with one shared `ctx.stamp()`; `undo` is `plan.restore {ids}` for `plan.delete` and `plan.deleteBatch`, and `plan.deleteBatch {batchId, fromDay: first created day}` for `plan.createRepeated`; `restoreBlocks` revives tombstones whose node is live (NODE_DELETED otherwise; an archived node is fine), ignores live ids and applies nothing with PLAN_LIMIT when the revival would put more than 24 live blocks on a day or more than 3,000 in all (the T03 node Undo is exempt). `createRepeated` uses `expandRepeat(fromDay, weekdays, weeks)` (ISO weekdays, Monday = 1; from the Monday of `fromDay`'s week; days before `fromDay` skipped; weeks 1..26; 1..100 results or INVALID_INPUT) and gives every block the same new `batchId`; `deleteBatch` tombstones the batch's live blocks on or after `fromDay` (default today; earlier blocks stay as history) and returns INVALID_INPUT when none match. Helpers: `weekdayOf(day) = ((dayNum + 3) % 7) + 1` from T04 `dayNum`, and `findOverlaps(blocks, dsh)` (PLAN 5.10). Every changed block gets `updatedAt = ctx.stamp()` and `updatedBy = ctx.deviceId`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T26 npm run test:dir -- src/core/plan` implements PLN-01..04 (PLAN 10.1), `expandRepeat` for week starts, a month boundary and the 100-block limit, `findOverlaps` (including a block that crosses midnight inside its practice day), and a fast-check property that random create, move, delete and restore sequences on one state never leave more than 24 live blocks on a day or a live block on a missing node (merges and the node Undo may exceed 24 by design and are outside it)",
+      "`npm run test:tz -- src/core/plan` passes under all four TZ values (day keys come from injected offsets, never the host zone)",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T26. Judge only your own paths: IWBAM_TASK=T26 npm run check:scope -- <your paths> and IWBAM_TASK=T26 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  },
+  {
+    "id": "T27",
+    "title": "Plan page and plan editor",
+    "wave": 6,
+    "dependsOn": [
+      "T02",
+      "T14a",
+      "T14b",
+      "T26"
+    ],
+    "ownedPaths": [
+      "src/renderer/src/features/plan/**",
+      "src/shared/locales/*/plan.json"
+    ],
+    "description": "Plan page and editor (PLAN 2.8, 8.1) on `planView` and `todayPlanView`, replacing the T02 placeholder `features/plan/index.tsx`. Page: the past seven days under \"Earlier\" and the next 14 days, moved a week at a time (Previous week, Next week, Today); a card per day with the date, the day's planned and logged minutes and its blocks in start order (blocks without a start time last), each block root carrying `plan-block-<id>`, with time, node path, planned minutes, a progress bar (`planView` with `live` built from `useTimerView()` while a timer runs) and the view's `status` translated Done / In progress / Planned / Not done (no rule of its own; never \"missed\" or \"overdue\": the plan namespace is copy-linted), an overlap badge, check-off (`plan-done-<id>`, `plan.update {done}`), Start timer (`plan-start-<id>`, today's blocks, `timer.start` on the node, disabled with a reason for an archived node), edit, delete with the 6 s Undo toast dispatching `Applied.undo`, and \"Move to today\" for an unmet past block (`plan.update {day}`). Editor: `features/plan/host.tsx` hosts the dialog for the `planEditor` intent (payload `{blockId?, nodeId?, day?}`; `plan-add`, `plan-editor-save`): node picker (ComboBox over `nodePickerView`), date, optional start time, planned time with `DurationField` (1 to 720 min, live echo), note (200 characters), a live overlap warning from `findOverlaps` (a warning only), and Repeat: weekday chips Monday to Sunday plus a number of weeks (1 to 26) with a live count from `expandRepeat` (\"12 blocks\"), disabled above 100 blocks; a repeated block offers \"This block only\" or, for delete, \"This and the following\" (`plan.deleteBatch {batchId, fromDay}`). Errors use the localized `errors.*` texts (PLAN_PAST, PLAN_LIMIT, NODE_ARCHIVED). Enter and Escape are IME-safe (T02 helper). Namespace plan; copy imitates `docs/dev/copy-deck.md`.",
+    "acceptanceCriteria": [
+      "`IWBAM_TASK=T27 npm run test:dir -- src/renderer/src/features/plan` with `renderWithCore`: the dialog creates a block for today and one for tomorrow; with `fromDay` pinned to a Monday, Monday/Wednesday/Friday for 4 weeks creates 12 blocks that share a `batchId` (a Wednesday start gives 11) and its Undo removes them; a request for more than 100 blocks (Monday to Sunday for 15 weeks) is refused before dispatch with the localized text; overlapping times show a warning and still save; progress bars follow logged time through the memory transport (a running timer on the block's node moves the bar before it stops, a stopped one fills it, a check-off marks it done without changing logged minutes or taking time from an open block); today's untouched block reads \"Planned\", an unmet past block reads \"Not done\" and \"Move to today\" moves it; delete shows Undo; \"This and the following\" keeps past blocks; Enter during IME composition does not save the note; zh-CN has no missing keys; axe clean",
+      "`npm run check:i18n -- --ns plan` passes and `COPY_LINT_NS=plan npm test -- tests/copy-lint.test.ts` passes; review `IWBAM_TASK=T27 npm run shot -- \"plan?demo=1\" plan`",
+      "Standing rules (PLAN 12.0, parallel wave): your id is T27. Judge only your own paths: IWBAM_TASK=T27 npm run check:scope -- <your paths> and IWBAM_TASK=T27 npm run test:dir -- <your paths>. Do not run repo-wide typecheck, lint, format, clean, build or pack scripts, and never use eslint --fix or --cache. Edit nothing outside ownedPaths; report foreign failures and needed config or contract changes in your final message. Delete the temp directories you created."
+    ]
+  }
+]
