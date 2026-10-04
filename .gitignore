@@ -1,0 +1,13 @@
+node_modules
+out
+.out
+dist
+dist-steam
+.coverage
+.shots
+.pw
+.cache
+test-results
+playwright-report
+*.tsbuildinfo
+.DS_Store
