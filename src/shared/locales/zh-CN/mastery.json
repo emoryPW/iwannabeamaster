@@ -108,7 +108,10 @@
   },
   "graph": {
     "label": "目标导图",
-    "node": "{{title}}，{{done}} / {{target}}",
+    "node": "{{title}}，{{done}} / {{target}}（{{percent}}%）",
+    "less": "收起{{title}}下的目标",
+    "reset": "重置视图",
+    "more_other": "展开{{title}}下的另外 {{count}} 个目标",
     "table": "各目标的练习与时间目标"
   },
   "table": {

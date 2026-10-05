@@ -111,7 +111,11 @@
   },
   "graph": {
     "label": "Goal graph",
-    "node": "{{title}}, {{done}} of {{target}}",
+    "node": "{{title}}, {{done}} of {{target}} ({{percent}}%)",
+    "less": "Hide goals under {{title}}",
+    "reset": "Reset view",
+    "more_one": "Show {{count}} more goal under {{title}}",
+    "more_other": "Show {{count}} more goals under {{title}}",
     "table": "Goals with practice and target"
   },
   "table": {

@@ -35,12 +35,21 @@ export function GraphTab({
         label={t('graph.label')}
         focusId={focusId}
         onFocusNode={onFocusNode}
+        height={520}
+        sessionKey={tree.rows.find((r) => r.parentId === null)?.id}
+        resetLabel={t('graph.reset')}
+        toggleLabel={(n, count, expanded) =>
+          expanded
+            ? t('graph.less', { title: n.title })
+            : t('graph.more', { title: n.title, count })
+        }
         describe={(n) => {
           const row = tree.rows.find((r) => r.id === n.id)
           return t('graph.node', {
             title: n.title,
             done: fmt.hours(row?.rolledSec ?? 0),
-            target: fmt.hours((row?.targetMin ?? 0) * 60, 0)
+            target: fmt.hours((row?.targetMin ?? 0) * 60, 0),
+            percent: Math.round(n.progress * 100)
           })
         }}
       />
