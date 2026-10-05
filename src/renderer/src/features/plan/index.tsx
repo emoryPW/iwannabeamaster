@@ -3,8 +3,10 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { addDays } from '@core/plan'
+import { blockDaySupply } from '@core/time'
 import { planView } from '@core/views'
 import { formatDuration } from '@shared/i18n/format'
+import { PLAN_PAST_DAYS } from '@shared/constants'
 import type { Lang } from '@shared/types'
 import type { PlanDayView, PlanRowView } from '@shared/views'
 import { emitIntent, useDerived, useDispatch, useDoc, useReadonly } from '@renderer/data'
@@ -16,10 +18,12 @@ const WEEK = 7
 
 function DayCard({
   day,
+  loggedSec,
   today,
   onDelete
 }: {
   day: PlanDayView
+  loggedSec: number
   today: string
   onDelete: (row: PlanRowView) => void
 }): React.JSX.Element {
@@ -28,6 +32,7 @@ function DayCard({
   const readonly = useReadonly()
   const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
   const label = dayLabel(lang, day.day)
+  const tooOld = day.day < addDays(today, -PLAN_PAST_DAYS)
   const headingId = `plan-day-h-${day.day}`
   return (
     <section
@@ -48,7 +53,7 @@ function DayCard({
           {day.totals.blocks > 0 ? (
             <span className="text-sm text-ink-soft" data-testid={`plan-day-totals-${day.day}`}>
               {t('day.totals', {
-                logged: formatDuration(lang, Math.floor(day.totals.allocatedSec / 60), units),
+                logged: formatDuration(lang, Math.floor(loggedSec / 60), units),
                 planned: formatDuration(lang, Math.round(day.totals.plannedSec / 60), units)
               })}
             </span>
@@ -58,7 +63,7 @@ function DayCard({
             variant="ghost"
             data-testid={`plan-add-${day.day}`}
             aria-label={t('day.add', { date: label })}
-            disabled={readonly}
+            disabled={readonly || tooOld}
             onClick={() => emitIntent('planEditor', { day: day.day })}
           >
             <Plus size={14} aria-hidden="true" />
@@ -91,10 +96,23 @@ export default function PlanPage(): React.JSX.Element {
   const readonly = useReadonly()
   const [weeks, setWeeks] = useState(0)
   const [pending, setPending] = useState<PlanRowView | null>(null)
-  const view = useDerived(
+  const { view, logged } = useDerived(
     'planPage',
-    ({ state, ctx, live, today }) =>
-      planView(state, ctx, { from: addDays(today, -WEEK + weeks * WEEK), live }),
+    ({ state, ctx, live, today }) => {
+      const view = planView(state, ctx, { from: addDays(today, -WEEK + weeks * WEEK), live })
+      const supply = blockDaySupply(state, {
+        dsh: state.settings.dayStartHour,
+        creditedOnly: false,
+        live: live ? { ...live, tzOffsetMin: ctx.tzOffsetMin(live.startedAt) } : null
+      })
+      const logged = new Map<string, number>()
+      for (const d of view.days) {
+        let sum = 0
+        for (const v of supply.get(d.day)?.values() ?? []) sum += v
+        logged.set(d.day, sum)
+      }
+      return { view, logged }
+    },
     { live: true, deps: [weeks] }
   )
   const earlier = view.days.filter((d) => d.isPast)
@@ -131,7 +149,13 @@ export default function PlanPage(): React.JSX.Element {
           {title}
         </h3>
         {days.map((d) => (
-          <DayCard key={d.day} day={d} today={view.today} onDelete={onDelete} />
+          <DayCard
+            key={d.day}
+            day={d}
+            loggedSec={logged.get(d.day) ?? 0}
+            today={view.today}
+            onDelete={onDelete}
+          />
         ))}
       </section>
     )
@@ -171,8 +195,8 @@ export default function PlanPage(): React.JSX.Element {
           <ChevronRight size={14} aria-hidden="true" />
         </Button>
       </nav>
-      {group(t('group.earlier'), earlier, 'plan-earlier')}
       {group(t('group.ahead'), ahead, 'plan-ahead')}
+      {group(t('group.earlier'), earlier, 'plan-earlier')}
       <Dialog
         open={pending !== null}
         onClose={() => setPending(null)}

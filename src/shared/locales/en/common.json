@@ -27,6 +27,7 @@
     "hours_other": "{{count}} hours",
     "unit": "Unit",
     "echo": "= {{minutes}} = {{full}}",
+    "echoShort": "= {{minutes}}",
     "invalid": "Try something like 90, 1h30 or 1.5h.",
     "range": "Pick between {{min}} and {{max}} minutes.",
     "hintBigMinutes": "That's {{full}}. Did you mean hours?"

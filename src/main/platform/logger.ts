@@ -83,8 +83,11 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     try {
       await fs.rename(slot(files - 1), stash)
       stashed = true
-    } catch {
-      /* absent */
+    } catch (e) {
+      if (errorCode(e) !== 'ENOENT') {
+        await fs.rename(tmp, base).catch(() => undefined)
+        return false
+      }
     }
     const shifted: number[] = []
     const rollback = async (): Promise<boolean> => {

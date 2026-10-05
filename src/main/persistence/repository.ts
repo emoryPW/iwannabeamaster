@@ -433,13 +433,15 @@ export class Repository {
           return storage(e)
         }
         const prevDoc = this.doc
-        const sigBefore = this.sig
         this.readonly_ = false
         const r = await this.adopt(planned.value)
-        if (!r.ok && (await this.fileReplaced(sigBefore))) {
+        const landed = r.ok ? null : await this.restoredFile()
+        if (landed !== null) {
           // The rename landed before a later step failed: the restored file is what the next launch loads.
           this.doc = planned.value
           this.pending = null
+          this.clearTimer()
+          this.sig = landed.sig
           this.noteResult(ok(null))
           this.roReason = null
           this.handlers.onReadonlyCleared?.()
@@ -466,14 +468,24 @@ export class Repository {
     return this.adopt(planned.value)
   }
 
-  /** True when the own save file no longer matches `before` (or cannot be checked as unchanged). */
-  private async fileReplaced(before: Sig | null): Promise<boolean> {
+  /**
+   * After a failed write: the own file's sig when it is the file that write produced (or cannot be checked,
+   * which counts as produced), else null. A file changed by anyone else is not the restore.
+   */
+  private async restoredFile(): Promise<{ sig: Sig | null } | null> {
+    const { fs } = this.ports
+    const own = this.paths.own
     try {
-      const now = await sigOf(this.ports.fs, this.paths.own)
-      if (now === null || before === null) return now !== before
-      return now.size !== before.size || now.mtimeMs !== before.mtimeMs
+      const sig = await sigOf(fs, own)
+      if (sig === null) return null
+      const p = await probeFile(fs, own, this.ports.readOptions ?? {})
+      const mine =
+        p.state === 'ok' &&
+        p.data.deviceId === this.prefs.deviceId &&
+        p.data.writeSeq === this.lastSeq
+      return mine ? { sig } : null
     } catch {
-      return false
+      return { sig: null }
     }
   }
 

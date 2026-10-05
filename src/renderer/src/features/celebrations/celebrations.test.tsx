@@ -145,6 +145,30 @@ describe('CEL-03 ceremony', () => {
     expect(screen.queryByTestId('rank-up-dialog')).toBeNull()
   })
 
+  it('caps the ceremony queue at three across separate changes', () => {
+    const core = createTestCore()
+    renderWithCore(<CelebrationHost />, { core })
+    vi.useFakeTimers()
+    for (let i = 0; i < 5; i++) {
+      act(() => emitChange(core, [{ t: 'RankUp', masteryId: `m${i}`, from: 1, to: 2 }]))
+    }
+    let shown = 0
+    while (screen.queryByTestId('rank-up-dialog')) {
+      shown++
+      act(() => void vi.advanceTimersByTime(4000))
+      if (shown > 10) break
+    }
+    expect(shown).toBeLessThanOrEqual(3)
+  })
+
+  it('a daily target for another day names that day', async () => {
+    const core = createTestCore()
+    renderWithCore(<CelebrationHost />, { core })
+    await fire(core, [{ t: 'DailyTargetMet', day: '2001-02-03' }])
+    expect(screen.getByTestId('celebration-host')).toHaveTextContent(/Feb 3, 2001/)
+    expect(screen.getByTestId('celebration-host')).not.toHaveTextContent('Today counts')
+  })
+
   it('the final rank is a T4 grand beat with the gold flag', async () => {
     const core = createTestCore()
     renderWithCore(<CelebrationHost />, { core })

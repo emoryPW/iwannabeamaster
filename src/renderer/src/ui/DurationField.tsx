@@ -75,6 +75,14 @@ export function DurationField({
     parsed !== null && !parsed.explicitUnit && unit === 'min' && parsed.minutes >= BIG_MINUTES_HINT
   const valid = minutes !== null && !outOfRange
 
+  const echoText = (m: number): string => {
+    const short = formatMinutes(lang, m, units)
+    const full = formatDuration(lang, m, units)
+    return short === full
+      ? t('duration.echoShort', { minutes: short })
+      : t('duration.echo', { minutes: short, full })
+  }
+
   const update = (nextText: string, nextUnit: DurationUnit): void => {
     setText(nextText)
     const m = parseDuration(nextText, nextUnit)?.minutes ?? null
@@ -129,12 +137,7 @@ export function DurationField({
         className="text-sm text-ink-soft"
         aria-live="polite"
       >
-        {minutes !== null && !invalid
-          ? t('duration.echo', {
-              minutes: formatMinutes(lang, minutes, units),
-              full: formatDuration(lang, minutes, units)
-            })
-          : ' '}
+        {minutes !== null && !invalid ? echoText(minutes) : ' '}
       </p>
       {bigBare && minutes !== null ? (
         <p data-testid="duration-hint" className="text-sm text-ink">

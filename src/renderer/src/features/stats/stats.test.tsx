@@ -127,3 +127,21 @@ describe('STA-UI-02 road to 10,000', () => {
     await expectNoAxeViolations(container)
   })
 })
+
+describe('STA-UI-03 cleanup', () => {
+  it('lets keyboard users scroll an open table', async () => {
+    const core = await practice([60, 30])
+    mount(core)
+    await userEvent.setup().click(screen.getByTestId('bars-table-toggle'))
+    const region = screen.getByTestId('bars-table').closest('[role="region"]') as HTMLElement
+    expect(region.tabIndex).toBe(0)
+    expect(region.getAttribute('aria-label')).toBeTruthy()
+  })
+
+  it('names the mastery behind the Road when several exist', async () => {
+    const core = await practice([60])
+    await core.dispatch({ t: 'mastery.create', title: 'Go', lang: 'en' })
+    mount(core)
+    expect(screen.getByTestId('stats-road-card').textContent).toContain('Road to 10,000: Piano')
+  })
+})

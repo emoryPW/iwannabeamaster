@@ -112,6 +112,15 @@ describe('ACH-UI-04 progress and history', () => {
         ?.entries.find((e) => e.key === 'DAILY_HOUR')?.edited
     ).toBe(false)
   })
+
+  it('does not flag a Steam-origin unlock whose local metric was never reached', () => {
+    const st = aiWorld({ unlocks: ['HOURS_1'] })
+    st.unlocks.set('HOURS_1', { ...st.unlocks.get('HOURS_1')!, origin: 'steam' })
+    const m = buildAchievementsModel(st, ctx)
+    const e = m.ladders.find((l) => l.family === 'HOURS')?.all.find((x) => x.key === 'HOURS_1')
+    expect(e?.sync).toBe('found')
+    expect(e?.edited).toBe(false)
+  })
 })
 
 describe('ACH-UI-05 page', () => {

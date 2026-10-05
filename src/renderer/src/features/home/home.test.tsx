@@ -206,6 +206,18 @@ describe("HOM-03 Today's plan strip", () => {
 })
 
 describe('HOM-04 zh-CN and axe', () => {
+  it('card and progress-bar labels come from interpolated keys (no glued punctuation)', () => {
+    renderWithCore(<HomePage />, { demo: true })
+    const card = screen.getByTestId('mastery-card-demo-m1')
+    expect(card.getAttribute('aria-label') ?? '').toMatch(/^Open .+: .+, .+ of .+$/)
+    expect(card.getAttribute('aria-label') ?? '').not.toContain('{{')
+    const bars = within(screen.getByTestId('home-achievements')).getAllByRole('progressbar')
+    expect(bars.length).toBeGreaterThan(0)
+    for (const bar of bars) {
+      expect(bar.getAttribute('aria-label') ?? '').toMatch(/^.+: .+ of the way$/)
+    }
+  })
+
   it('renders zh-CN without raw keys', async () => {
     const core = await planCore('zh-CN')
     const { a } = leafIds(core)

@@ -25,6 +25,7 @@
     "hours_other": "{{count}} 小时",
     "unit": "单位",
     "echo": "= {{minutes}} = {{full}}",
+    "echoShort": "= {{minutes}}",
     "invalid": "试试 90、1小时30 或 1.5小时。",
     "range": "请填 {{min}} 到 {{max}} 分钟之间。",
     "hintBigMinutes": "这是 {{full}}。你是想填小时吗？"

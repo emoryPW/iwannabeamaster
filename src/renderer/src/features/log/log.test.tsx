@@ -28,6 +28,7 @@ const rulesOf = (w: number | null): Rules => ({
   ...RULES,
   credit: { manualWindowH: w, manualMaxH: 12 }
 })
+const utc = (): number => 0
 const setField = (testId: string, value: string): void => {
   const el = screen.getByTestId(testId)
   fireEvent.change(el.matches('input') ? el : (el.querySelector('input') as HTMLElement), {
@@ -58,7 +59,7 @@ describe('LOG-02 manual entry', () => {
 
   it('localizes OVERLAP, FUTURE, TOO_SHORT and TOO_LONG', async () => {
     const core = await freshCore()
-    renderWithCore(<ManualDialog open onClose={() => undefined} />, { core })
+    renderWithCore(<ManualDialog open onClose={() => undefined} offsetAt={utc} />, { core })
     const save = screen.getByTestId('manual-entry-save')
     await userEvent.click(save)
     await waitFor(() => expect(sessions(core)).toHaveLength(1))
@@ -92,7 +93,7 @@ describe('LOG-02 manual entry', () => {
   it('shows the zh-CN error text', async () => {
     const core = createTestCore({ lang: 'zh-CN' })
     await core.dispatch({ t: 'mastery.create', title: '钢琴', lang: 'zh-CN' })
-    renderWithCore(<ManualDialog open onClose={() => undefined} />, { core })
+    renderWithCore(<ManualDialog open onClose={() => undefined} offsetAt={utc} />, { core })
     setField('manual-entry-time', '13:00')
     await userEvent.click(screen.getByTestId('manual-entry-save'))
     await waitFor(() => expect(screen.getByTestId('entry-error')).toHaveTextContent('还没到呢'))
@@ -101,7 +102,7 @@ describe('LOG-02 manual entry', () => {
   it('warns by RULES, with the hours as a parameter', async () => {
     const core = await freshCore()
     const view = renderWithCore(
-      <ManualDialog open onClose={() => undefined} rules={rulesOf(24)} />,
+      <ManualDialog open onClose={() => undefined} rules={rulesOf(24)} offsetAt={utc} />,
       {
         core
       }
@@ -112,7 +113,10 @@ describe('LOG-02 manual entry', () => {
       'ended more than 24 hours ago'
     )
     view.unmount()
-    renderWithCore(<ManualDialog open onClose={() => undefined} rules={rulesOf(1)} />, { core })
+    renderWithCore(
+      <ManualDialog open onClose={() => undefined} rules={rulesOf(1)} offsetAt={utc} />,
+      { core }
+    )
     setField('manual-entry-time', '09:00')
     expect(screen.getByTestId('manual-entry-warning')).toHaveTextContent('more than 1 hour ago')
   })
@@ -120,14 +124,17 @@ describe('LOG-02 manual entry', () => {
   it('warns always for a timer-only rule and never when every entry counts', async () => {
     const core = await freshCore()
     const view = renderWithCore(
-      <ManualDialog open onClose={() => undefined} rules={rulesOf(0)} />,
+      <ManualDialog open onClose={() => undefined} rules={rulesOf(0)} offsetAt={utc} />,
       {
         core
       }
     )
     expect(screen.getByTestId('manual-entry-warning')).toHaveTextContent('progress only')
     view.unmount()
-    renderWithCore(<ManualDialog open onClose={() => undefined} rules={rulesOf(null)} />, { core })
+    renderWithCore(
+      <ManualDialog open onClose={() => undefined} rules={rulesOf(null)} offsetAt={utc} />,
+      { core }
+    )
     setField('manual-entry-date', '2026-01-01')
     expect(screen.queryByTestId('manual-entry-warning')).toBeNull()
   })
@@ -233,5 +240,58 @@ describe('LOG-05 accessibility', () => {
     await expectNoAxeViolations(view.container)
     await userEvent.click(screen.getByTestId('manual-entry-open'))
     await expectNoAxeViolations(screen.getByTestId('manual-entry-dialog'))
+  })
+})
+
+describe('LOG cleanup regressions', () => {
+  it('shows the logged time in the session own zone, and the reason as visible text', async () => {
+    const core = await freshCore()
+    const goal = core.store.toSaveData().nodes[1] ?? core.store.toSaveData().nodes[0]
+    // 23:30 on 2026-03-09 in Shanghai (+480) is 15:30Z
+    await core.dispatch({
+      t: 'session.addManual',
+      nodeId: goal.id,
+      startedAt: Date.UTC(2026, 2, 9, 15, 30),
+      durationSec: 1800
+    })
+    const s = core.store.toSaveData().sessions[0]
+    s.tzOffsetMin = 480
+    renderWithCore(<LogPage />, { core })
+    await settle()
+    const row = screen.getByTestId(`log-row-${s.id}`)
+    expect(row).toHaveTextContent('23:30')
+    const badge = screen.getByTestId(`log-badge-${s.id}`)
+    expect(badge.getAttribute('aria-label')).not.toContain('..')
+    expect(row.textContent).toContain(badge.getAttribute('title'))
+    await userEvent.click(screen.getByTestId(`log-edit-${s.id}`))
+    expect(screen.getByTestId<HTMLInputElement>('manual-entry-date').value).toBe('2026-03-09')
+  })
+
+  it('says prior experience was updated, not added, when editing', async () => {
+    const core = await freshCore()
+    const goal = core.store.toSaveData().nodes[1] ?? core.store.toSaveData().nodes[0]
+    await core.dispatch({ t: 'session.addBaseline', nodeId: goal.id, durationSec: 3600 })
+    const s = core.store.toSaveData().sessions[0]
+    // core gives no undo for an edit today; supply one so the toast message is observable
+    const real = core.transport.invoke.bind(core.transport)
+    core.transport.invoke = (async (ch: string, req: { t?: string }) => {
+      const r = (await (real as (c: string, r: unknown) => Promise<unknown>)(ch, req)) as {
+        ok: boolean
+        value: object
+      }
+      if (r.ok && req.t === 'session.update') {
+        return {
+          ...r,
+          value: { ...r.value, applied: { undo: { t: 'session.restore', id: s.id } } }
+        }
+      }
+      return r
+    }) as typeof core.transport.invoke
+    renderWithCore(<LogPage />, { core })
+    await userEvent.click(screen.getByTestId(`log-edit-${s.id}`))
+    setField('baseline-duration', '5')
+    await userEvent.click(screen.getByTestId('baseline-save'))
+    await waitFor(() => expect(sessions(core)[0].durationSec).toBe(5 * 3600))
+    expect(await screen.findByText('Prior experience updated.')).toBeInTheDocument()
   })
 })

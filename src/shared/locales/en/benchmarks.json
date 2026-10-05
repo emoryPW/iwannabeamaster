@@ -30,6 +30,7 @@
     "reason": {
       "counts": "You set it at least 1 h above your hours at the time, and you reached it.",
       "notReached": "You set it at least 1 h above your hours at the time. It counts once you reach it.",
+      "progressOnly": "Only time that counts for Steam is measured here, and that time has not reached it yet.",
       "tooClose": "It was set less than 1 h above your hours at the time, so it only tracks progress."
     }
   },

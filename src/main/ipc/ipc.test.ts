@@ -278,6 +278,66 @@ describe('IPC serialisation and the timer commit port', () => {
     expect([...r.store.state().nodes.values()].map((n) => n.title)).toContain('AI')
   })
 
+  async function restoreRig() {
+    const r = await makeIpcRig()
+    const root = (await r.must({ ...create, baselineMin: 60 })).applied?.patch.nodes?.[0]
+    await r.must({ t: 'node.delete', id: root?.id as string, mode: 'cascade', confirmTitle: 'AI' })
+    const list = (await r.invoke('data:backups')) as { ok: true; value: { name: string }[] }
+    const name = list.value.find((b) => b.name.startsWith('pre-destructive-'))?.name as string
+    r.dialogAnswers.confirm = true
+    return { r, name }
+  }
+
+  it('a timer commit fired during a restore waits for it and Store and disk agree', async () => {
+    const { r, name } = await restoreRig()
+    const node = (await r.must({ ...create, title: 'Mine', baselineMin: 60 })).applied?.patch
+      .nodes?.[0]?.id as string
+    const block = blockWrites(r, 1)
+    // Write 1 is the pre-destructive copy, inside the restore.
+    const res = r.invoke('data:restoreBackup', { name })
+    await block.hit
+    const seg = {
+      segmentId: 'seg-1',
+      runId: 'run-1',
+      nodeId: node,
+      startedAt: Date.parse('2026-03-01T09:00:00Z'),
+      durationSec: 600,
+      tzOffsetMin: 0,
+      flags: {}
+    }
+    let settled = false
+    const commit = r.port(seg, { clockSkewed: false }).then((v) => ((settled = true), v))
+    await new Promise((res) => setTimeout(res, 20))
+    expect(settled).toBe(false)
+    block.release()
+    expect(await res).toMatchObject({ ok: true })
+    const c = await commit
+    const inDisk = (await onDisk(r.fs)).sessions.some((x) => x.nodeId === node)
+    const inStore = [...r.store.state().sessions.values()].some((x) => x.nodeId === node)
+    expect(inStore).toBe(inDisk)
+    if (c.ok) expect(inDisk).toBe(true)
+  })
+
+  it('a dispatch fired during a restore is not lost', async () => {
+    const { r, name } = await restoreRig()
+    const block = blockWrites(r, 1)
+    const res = r.invoke('data:restoreBackup', { name })
+    await block.hit
+    const add = r.dispatch({ t: 'mastery.create', title: 'Mine', lang: 'en', baselineMin: 30 })
+    await new Promise((done) => setTimeout(done, 20))
+    // The dispatch queues behind the restore: the Store has not seen it yet.
+    expect([...r.store.state().nodes.values()].map((n) => n.title)).not.toContain('Mine')
+    block.release()
+    expect(await res).toMatchObject({ ok: true })
+    expect((await add).ok).toBe(true)
+    const titles = (await onDisk(r.fs)).nodes.map((n) => n.title)
+    expect(titles).toContain('AI')
+    expect(titles).toContain('Mine')
+    expect([...r.store.state().nodes.values()].map((n) => n.title)).toEqual(
+      expect.arrayContaining(['AI', 'Mine'])
+    )
+  })
+
   it('createCommitPort flushes the save before resolving and passes a failed write on', async () => {
     const r = await makeIpcRig()
     const node = (await r.must(create)).applied?.patch.nodes?.[0]?.id as string

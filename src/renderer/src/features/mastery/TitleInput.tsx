@@ -56,7 +56,13 @@ export function TitleInput({
         maxLength={maxLength}
         autoComplete="off"
         className={FIELD_CLASS}
-        onChange={(e) => setDraft(e.target.value)}
+        onFocus={() => {
+          cancelled.current = false
+        }}
+        onChange={(e) => {
+          cancelled.current = false
+          setDraft(e.target.value)
+        }}
         onBlur={() => {
           if (cancelled.current) {
             cancelled.current = false

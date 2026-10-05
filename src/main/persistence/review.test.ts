@@ -396,6 +396,135 @@ describe('review fixes', () => {
     expect(repo.getDoc().sessions.map((x) => x.id)).toEqual(['old'])
     expect(repo.isReadonly).toBe(false)
   })
+
+  async function readonlyRepo(fs: MemFs): Promise<Repository> {
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    return repo
+  }
+
+  function eio(code: string): Error {
+    const e = new Error(code) as Error & { code: string }
+    e.code = code
+    return e
+  }
+
+  it('a restore is not reported ok when an external change, not the restore, replaced the file', async () => {
+    const fs = new MemFs()
+    const repo = await readonlyRepo(fs)
+    const before = repo.getDoc()
+    const own = ownPath()
+    let stats = 0
+    const stat = fs.stat.bind(fs)
+    fs.stat = async (p: string) => {
+      // The second stat of the own file after the backup is the one in writeNow: swap in a bad file there.
+      if (p === own && backupDone(fs) && ++stats === 2) fs.seed(own, enc('{not json'))
+      return stat(p)
+    }
+    const rename = fs.rename.bind(fs)
+    fs.rename = async (from: string, to: string) => {
+      if (to === own) throw eio('ENOSPC')
+      return rename(from, to)
+    }
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.code).toBe('STORAGE')
+    expect(repo.isReadonly).toBe(true)
+    expect(repo.getDoc()).toEqual(before)
+  })
+
+  it('a restore whose fsync and follow-up stat both fail after the rename counts as restored', async () => {
+    const fs = new MemFs()
+    const repo = await readonlyRepo(fs)
+    const own = ownPath()
+    let renamed = false
+    const rename = fs.rename.bind(fs)
+    fs.rename = async (from: string, to: string) => {
+      await rename(from, to)
+      if (to === own) renamed = true
+    }
+    const fsync = fs.fsyncDir.bind(fs)
+    fs.fsyncDir = async (p: string) => {
+      if (renamed && p.startsWith(dirs.saves)) throw eio('EIO')
+      return fsync(p)
+    }
+    const stat = fs.stat.bind(fs)
+    fs.stat = async (p: string) => {
+      if (renamed && p === own) throw eio('EACCES')
+      return stat(p)
+    }
+    await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(repo.isReadonly).toBe(false)
+    expect(repo.getDoc().sessions.map((x) => x.id)).toEqual(['old'])
+  })
+
+  it('after a restore with a failed fsync, the next save does not re-merge the restored file', async () => {
+    const fs = new MemFs()
+    const repo = await readonlyRepo(fs)
+    const merged: string[] = []
+    const errors: string[] = []
+    repo.handlers = {
+      onMerged: (d) => merged.push(...d.sessions.map((s) => s.id)),
+      onStorageError: (e) => errors.push(e.code)
+    }
+    let failFsync = true
+    const fsync = fs.fsyncDir.bind(fs)
+    fs.fsyncDir = async (p: string) => {
+      if (failFsync && backupDone(fs) && p.startsWith(dirs.saves)) throw eio('EIO')
+      return fsync(p)
+    }
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(true)
+    failFsync = false
+    const next = repo.getDoc()
+    repo.schedule(next)
+    expect((await repo.flushSync()).ok).toBe(true)
+    expect(merged).toEqual([])
+  })
+
+  it('a failed stat right after a successful rename does not fail the write', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    const { repo } = await open(fs)
+    const errors: string[] = []
+    repo.handlers = { onStorageError: (e) => errors.push(e.code) }
+    const own = ownPath()
+    let renamed = false
+    const rename = fs.rename.bind(fs)
+    fs.rename = async (from: string, to: string) => {
+      await rename(from, to)
+      if (to === own) renamed = true
+    }
+    const stat = fs.stat.bind(fs)
+    fs.stat = async (p: string) => {
+      if (renamed && p === own) {
+        renamed = false
+        throw eio('EACCES')
+      }
+      return stat(p)
+    }
+    const d1 = { ...repo.getDoc(), sessions: [session({ id: 's1', nodeId: 'm1' })] }
+    expect((await repo.flushSync(d1)).ok).toBe(true)
+    expect(errors).toEqual([])
+    const d2 = { ...d1, sessions: [...d1.sessions, session({ id: 's2', nodeId: 'm1' })] }
+    expect((await repo.flushSync(d2)).ok).toBe(true)
+    expect((await onDisk(fs)).sessions.map((x) => x.id)).toEqual(['s1', 's2'])
+  })
 })
 
 function backupDone(fs: MemFs): boolean {

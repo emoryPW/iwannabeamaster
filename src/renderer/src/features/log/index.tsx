@@ -1,13 +1,12 @@
 // Log page (PLAN 8.1): sessions by day, credit badges linking to the Honest Page, edit, delete with Undo.
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { hostTzOffsetMin } from '@core/time'
 import { logView } from '@core/views'
 import { RULES } from '@shared/constants'
 import { formatDate, formatDuration, formatTime } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { LogRowView } from '@shared/views'
-import { emitIntent, useDerived, useDispatch, useReadonly } from '@renderer/data'
+import { emitIntent, useDerived, useDispatch, useDoc, useReadonly } from '@renderer/data'
 import { Button, EmptyState } from '@renderer/ui'
 import { BaselineDialog } from './BaselineDialog'
 import { ManualDialog } from './ManualDialog'
@@ -25,10 +24,13 @@ export default function LogPage(): React.JSX.Element {
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const dispatch = useDispatch()
   const readonly = useReadonly()
+  const doc = useDoc()
   const [limit, setLimit] = useState(PAGE_ROWS)
   const [editing, setEditing] = useState<LogRowView | null>(null)
   const view = useDerived('log', ({ state }) => logView(state, { limit }), { deps: [limit] })
   const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
+  /** The zone the session was logged in; travel never rewrites history (PLAN 2.4). */
+  const offsetOf = (row: LogRowView): number => doc.sessions.get(row.id)?.tzOffsetMin ?? 0
   const dur = (sec: number): string => formatDuration(lang, sec / 60, units)
 
   return (
@@ -87,7 +89,7 @@ export default function LogPage(): React.JSX.Element {
                     <span className="w-14 text-ink-soft">
                       {row.source === 'baseline'
                         ? '—'
-                        : formatTime(lang, row.startedAt, hostTzOffsetMin(row.startedAt))}
+                        : formatTime(lang, row.startedAt, offsetOf(row))}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium">
@@ -100,6 +102,7 @@ export default function LogPage(): React.JSX.Element {
                       </span>
                     </span>
                     <span className="tabular-nums">{dur(row.durationSec)}</span>
+                    <span className="max-w-48 text-sm text-ink-soft">{reasonText}</span>
                     <a
                       href="#/honest"
                       data-testid={`log-badge-${row.id}`}
@@ -151,6 +154,7 @@ export default function LogPage(): React.JSX.Element {
       <ManualDialog
         open={editing !== null && editing.source !== 'baseline'}
         edit={editing ?? undefined}
+        offsetAt={() => (editing ? offsetOf(editing) : 0)}
         onClose={() => setEditing(null)}
       />
       <BaselineDialog

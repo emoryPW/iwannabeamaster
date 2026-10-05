@@ -202,6 +202,25 @@ describe('createLogger', () => {
     // at most the oldest generation (what a successful rotation deletes) is lost
   })
 
+  it('aborts the rotation before any shift when the oldest backup cannot be parked', async () => {
+    class LockedOldest extends MemFs {
+      override rename(from: string, to: string): Promise<void> {
+        if (from === '/logs/app.log.2' || from === '/logs/app.log.rotating')
+          return Promise.reject(new FsError('EBUSY', 'rename', from))
+        return super.rename(from, to)
+      }
+    }
+    const fs = new LockedOldest()
+    fs.seed('/logs/app.log', new Uint8Array(150).fill(65))
+    fs.seed('/logs/app.log.1', new Uint8Array(10).fill(66))
+    fs.seed('/logs/app.log.2', new Uint8Array(10).fill(67))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 3 })
+    log.info('hello')
+    await log.flush()
+    expect(dec(await fs.readFile('/logs/app.log.1'))).toBe('B'.repeat(10))
+    expect(dec(await fs.readFile('/logs/app.log.2'))).toBe('C'.repeat(10))
+  })
+
   it('a failing mid-chain rename restores shifted slots across repeated drains', async () => {
     class LockedOne extends MemFs {
       override rename(from: string, to: string): Promise<void> {

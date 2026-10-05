@@ -137,8 +137,7 @@ export async function wire(d: WireDeps): Promise<WiredApp> {
       i18n,
       refresh: refreshLang,
       show: (title, body) => d.showNotification(title, body),
-      nodeTitle: (id) => store.state().nodes.get(id)?.title ?? null,
-      muted: () => repo.getPrefs().quiet
+      nodeTitle: (id) => store.state().nodes.get(id)?.title ?? null
     }),
     commitSegment: createCommitPort({ store, repo }, gate),
     skew: { clockSkewed: () => steamRef?.clockSkewed() ?? false },

@@ -80,6 +80,25 @@ describe('MST-01 outline editing', () => {
     expect(h.node('Chapter 3 exercises').targetMin).toBe(90)
   })
 
+  it('does not resend a rejected target on later focus-outs and resets the field', async () => {
+    const user = userEvent.setup()
+    const h = await setupWorkspace()
+    await user.click(h.row('Linear algebra'))
+    await user.click(h.row('Linear algebra'))
+    fireEvent.keyDown(h.row('Linear algebra'), { key: 'ArrowRight' })
+    await settle()
+    await user.click(h.row('Chapter 3 exercises'))
+    const field = within(screen.getByTestId('node-target'))
+    await user.clear(field.getByTestId('duration-input'))
+    await user.type(field.getByTestId('duration-input'), '300h{Enter}')
+    await settle()
+    expect(screen.getAllByTestId('toast')).toHaveLength(1)
+    await user.click(screen.getByTestId('node-note'))
+    await user.tab()
+    await settle()
+    expect(screen.getAllByTestId('toast')).toHaveLength(1)
+  })
+
   it('reorders with Alt+Down and Alt+Up and keeps focus', async () => {
     const h = await setupWorkspace()
     const math = h.row('Math')

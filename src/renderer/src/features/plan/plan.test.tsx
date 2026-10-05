@@ -360,3 +360,47 @@ describe('PLN-UI-07 IME, zh-CN, axe', () => {
     await expectNoAxeViolations(document.body)
   })
 })
+
+describe('PLN-UI-08 cleanup of review findings', () => {
+  it('the day card counts all logged time, not the time capped by the plan', async () => {
+    const { core, a } = await world()
+    await addBlock(core, a, TODAY, 60, 540)
+    mount(core)
+    await core.dispatch({ t: 'timer.start', nodeId: a, mode: 'stopwatch' })
+    await settle()
+    await run(core, 90)
+    await settle(() => core.dispatch({ t: 'timer.stop' }))
+    const text = screen.getByTestId(`plan-day-totals-${TODAY}`).textContent ?? ''
+    expect(text).toMatch(/^1 ?h 30/)
+    expect(text).toMatch(/of 1 ?h planned/)
+  })
+
+  it('the per-day add button is off for days Save would refuse', async () => {
+    const { core, a } = await world()
+    mount(core)
+    expect(screen.getByTestId('plan-add-2026-03-03')).toBeDisabled()
+    expect(screen.getByTestId(`plan-add-${YESTERDAY}`)).toBeEnabled()
+    expect(screen.getByTestId(`plan-add-${TODAY}`)).toBeEnabled()
+    expect(a).toBeTruthy()
+  })
+
+  it('warns when a later repeated day overlaps', async () => {
+    const { core, a, b } = await world()
+    await addBlock(core, b, '2026-03-11', 60, 600) // Wednesday
+    mount(core)
+    await openEditor(a, YESTERDAY) // Monday
+    fireEvent.change(screen.getByLabelText('Start time (optional)'), { target: { value: '10:30' } })
+    expect(screen.queryByTestId('plan-overlap-warning')).toBeNull()
+    for (const d of [1, 3, 5]) fireEvent.click(chip(d))
+    expect(screen.getByTestId('plan-overlap-warning')).toBeInTheDocument()
+  })
+
+  it('lists Today and ahead before Earlier', async () => {
+    const { core, a } = await world()
+    await addBlock(core, a, YESTERDAY, 30)
+    mount(core)
+    const ahead = screen.getByTestId('plan-group-plan-ahead')
+    const earlier = screen.getByTestId('plan-group-plan-earlier')
+    expect(ahead.compareDocumentPosition(earlier) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+})

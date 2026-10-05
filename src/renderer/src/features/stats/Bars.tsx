@@ -46,7 +46,12 @@ export function Bars({ bars }: { bars: StatsView['bars'] }): React.JSX.Element {
           )
         })}
       </svg>
-      <TableToggle open={table} onToggle={setTable} testId="bars-table-toggle">
+      <TableToggle
+        open={table}
+        onToggle={setTable}
+        testId="bars-table-toggle"
+        label={t('bars.caption')}
+      >
         <table data-testid="bars-table" className="w-full text-left text-sm">
           <caption className="sr-only">{t('bars.caption')}</caption>
           <thead>

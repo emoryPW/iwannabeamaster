@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { formatDate, formatDuration, formatHours } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { BenchmarkRowView } from '@shared/views'
+import { useCore } from '@renderer/data'
 import { Button, ProgressBar } from '@renderer/ui'
 import { dayLabel } from './dates'
 import { hoursRungFor } from './rung'
@@ -28,6 +29,7 @@ export function BenchmarkRow({
 }: BenchmarkRowProps): React.JSX.Element {
   const { t, i18n } = useTranslation('benchmarks')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
+  const core = useCore()
   const units = { h: t('unit.h'), min: t('unit.min') }
   const rung = hoursRungFor(row.thresholdMin, isRoot)
   const counts = row.steamReason === 'counts'
@@ -62,7 +64,9 @@ export function BenchmarkRow({
       </p>
       {row.status === 'reached' && row.reachedAt !== null ? (
         <p className="text-sm text-ink-soft">
-          {t('row.reachedOn', { date: formatDate(lang, row.reachedAt) })}
+          {t('row.reachedOn', {
+            date: formatDate(lang, row.reachedAt, core.ctx.tzOffsetMin(row.reachedAt))
+          })}
         </p>
       ) : null}
       {row.targetDate !== null ? (
@@ -77,7 +81,13 @@ export function BenchmarkRow({
       ) : null}
       <p data-testid="benchmark-steam" data-counts={counts} className="text-sm">
         <strong>{t(counts ? 'steam.yes' : 'steam.no')}</strong>{' '}
-        <span className="text-ink-soft">{t(`steam.reason.${row.steamReason}`)}</span>
+        <span className="text-ink-soft">
+          {t(
+            row.status === 'reached' && row.steamReason === 'notReached'
+              ? 'steam.reason.progressOnly'
+              : `steam.reason.${row.steamReason}`
+          )}
+        </span>
       </p>
       {rung ? (
         <p data-testid="benchmark-rung" className="text-sm text-ink-soft">

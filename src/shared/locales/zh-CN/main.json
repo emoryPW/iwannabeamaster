@@ -2,23 +2,23 @@
   "timer": {
     "prompt": {
       "title": "还在练习吗？",
-      "body": "「{{node}}」的计时已经运行了一段时间。打开应用继续或停止。"
+      "body": "“{{node}}”的计时已经运行了一段时间。打开应用继续或停止。"
     },
     "chime": {
       "title": "时间到了",
-      "body": "「{{node}}」的倒计时已归零，计时仍在继续。"
+      "body": "“{{node}}”的倒计时已归零，计时仍在继续。"
     },
     "slept": {
       "title": "计时已暂停",
-      "body": "电脑进入了睡眠，「{{node}}」的计时已暂停。"
+      "body": "电脑进入了睡眠，“{{node}}”的计时已暂停。"
     },
     "missingTime": {
       "title": "有一段时间未计入",
-      "body": "「{{node}}」约 {{minutes}} 分钟无法核实，未计入。"
+      "body": "“{{node}}”约 {{minutes}} 分钟无法核实，未计入。"
     },
     "recovered": {
       "title": "计时已恢复",
-      "body": "应用意外关闭，已保存「{{node}}」的 {{minutes}} 分钟。"
+      "body": "应用意外关闭，已保存“{{node}}”的 {{minutes}} 分钟。"
     },
     "clockSkew": {
       "title": "请检查系统时钟",

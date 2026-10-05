@@ -1,8 +1,9 @@
-import { act, fireEvent, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { useIntent } from '@renderer/data'
 import { TEST_NOW, expectNoAxeViolations, settle } from '@renderer/data/testing'
+import { TitleInput } from './TitleInput'
 import { MasteryWorkspace } from './Workspace'
 import { setupWorkspace, type Harness } from './testkit'
 
@@ -285,5 +286,19 @@ describe('MST-06 panel actions and plan', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('First 100 (100 h)', { exact: false })).toBeInTheDocument()
     await expectNoAxeViolations(h.container)
+  })
+})
+
+describe('title Escape without a focus hand-off', () => {
+  it('commits the next edit even though the cancelling Escape never blurred', async () => {
+    const onCommit = vi.fn(() => Promise.resolve(true))
+    render(<TitleInput label="Title" value="Old" onCommit={onCommit} />)
+    const input = screen.getByTestId('node-title')
+    act(() => input.focus())
+    fireEvent.keyDown(input, { key: 'Escape' })
+    fireEvent.change(input, { target: { value: 'New name' } })
+    fireEvent.blur(input)
+    await settle()
+    expect(onCommit).toHaveBeenCalledWith('New name')
   })
 })

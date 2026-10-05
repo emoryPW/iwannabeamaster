@@ -11,7 +11,7 @@ import {
   TEST_NOW,
   type TestCore
 } from '@renderer/data/testing'
-import { emitIntent } from '@renderer/data'
+import { CoreContext, emitIntent, useCore } from '@renderer/data'
 import BenchmarkHost from './host'
 import BenchmarksPage from './index'
 
@@ -226,5 +226,58 @@ describe('BEN-UI-02 list', () => {
     await expectNoAxeViolations(container)
     await settle(() => emitIntent('benchmarkEditor', { nodeId: root }))
     await expectNoAxeViolations(screen.getByTestId('benchmark-editor'))
+  })
+})
+
+describe('BEN-UI-03 cleanup', () => {
+  it('words the reached date in the local time zone', async () => {
+    const { core, root } = await world()
+    await core.dispatch({ t: 'session.addBaseline', nodeId: root, durationSec: 3600 })
+    await core.dispatch({ t: 'benchmark.create', nodeId: root, label: 'Done', thresholdMin: 30 })
+    const Shifted = (): React.JSX.Element => {
+      const base = useCore()
+      const value = { ...base, ctx: { ...base.ctx, tzOffsetMin: () => 14 * 60 } }
+      return (
+        <CoreContext.Provider value={value}>
+          <BenchmarksPage />
+        </CoreContext.Provider>
+      )
+    }
+    renderWithCore(
+      <main>
+        <Shifted />
+      </main>,
+      { core }
+    )
+    const utc = new Date(TEST_NOW).toISOString().slice(0, 10)
+    const local = new Date(TEST_NOW + 14 * HOUR).toISOString().slice(0, 10)
+    const text = rowOf('Done').textContent ?? ''
+    const day = (iso: string): string => String(Number(iso.slice(8)))
+    if (utc !== local) expect(text).toContain(`${day(local)}`)
+    expect(text).toMatch(/Reached on/)
+  })
+
+  it('does not say a reached benchmark counts once reached', async () => {
+    const { core, root } = await world()
+    await core.dispatch({ t: 'session.addBaseline', nodeId: root, durationSec: 3 * 3600 })
+    await core.dispatch({ t: 'benchmark.create', nodeId: root, label: 'Early', thresholdMin: 120 })
+    mount(core)
+    const steam = within(rowOf('Early')).getByTestId('benchmark-steam')
+    expect(within(rowOf('Early')).getByTestId('benchmark-status').textContent).toBe('Reached')
+    expect(steam.textContent).not.toContain('counts once you reach it')
+    expect(steam.textContent).toContain('Only time that counts for Steam')
+  })
+
+  it('does not offer sub-goals of an archived mastery', async () => {
+    const { core, root } = await world()
+    const other = await core.dispatch({ t: 'mastery.create', title: 'Chess', lang: 'en' })
+    expect(other.ok).toBe(true)
+    await core.dispatch({ t: 'node.archive', id: root, archived: true })
+    mount(core)
+    await userEvent.setup().click(screen.getAllByTestId('benchmark-add')[0])
+    const editor = screen.getByTestId('benchmark-editor')
+    await userEvent.setup().click(within(editor).getAllByRole('combobox')[0])
+    expect(screen.queryByText('Scales')).toBeNull()
+    expect(screen.queryByText('Piano')).toBeNull()
   })
 })

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LABEL_MAX } from '@shared/constants'
 import type { Id } from '@shared/types'
+import { isEffectivelyArchived } from '@core/tree/nav'
 import { pathTitles } from '@core/views/common'
 import { useDispatch, useDoc } from '@renderer/data'
 import { Button, ComboBox, Dialog, DurationField, Field } from '@renderer/ui'
@@ -33,7 +34,7 @@ export function BenchmarkEditor({
   const options = useMemo(
     () =>
       [...doc.nodes.values()]
-        .filter((n) => n.deletedAt === null && n.archivedAt === null)
+        .filter((n) => n.deletedAt === null && !isEffectivelyArchived(doc, n.id))
         .map((n) => {
           const path = pathTitles(doc, n.id)
           return { value: n.id, label: n.title, hint: path.join(' > '), key: path.join(' > ') }

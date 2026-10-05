@@ -23,6 +23,7 @@
     "time": "时间"
   },
   "road": {
+    "for": "通往 10,000 小时：{{title}}",
     "title": "通往 10,000 小时",
     "hours": "{{done}} / {{total}}（{{pct}}）。",
     "rank": "当前段位：{{rank}}。",

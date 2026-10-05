@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { TimerView } from '@shared/contract'
 import type { Id } from '@shared/types'
 import { AudioEngine, browserContext } from '@renderer/audio'
-import { useCore, useDispatch, usePrefs, useTimerView } from '@renderer/data'
+import { useCore, useDerived, useDispatch, usePrefs, useTimerView } from '@renderer/data'
 import { Button, ProgressBar, Select, useAnnounce, useToast } from '@renderer/ui'
 import { DurationField } from '@renderer/ui'
 import { clock, COUNTDOWN_PRESETS } from './format'
@@ -69,16 +69,28 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
   const [goalDismissed, setGoalDismissed] = useState<Id | null>(null)
   const active = isActive(timer) ? timer : null
   const live = useLiveElapsed(timer)
-  // A run started elsewhere (Home, Plan, Outline) must show its own node, not an old pick.
   const runId = active?.runId ?? null
-  // The countdown's original length: a paused-and-resumed view reports only what is left.
-  const [original, setOriginal] = useState<{ runId: Id; total: number } | null>(null)
-  if (active && active.targetSec !== null && original?.runId !== active.runId) {
-    setOriginal({ runId: active.runId, total: active.targetSec + active.elapsedSec })
+  // Time already committed (pause, resume) under this run: the open segment's view does not include it.
+  const committed = useDerived(
+    'timer-run-committed',
+    ({ state }) => {
+      let sum = 0
+      if (runId !== null)
+        for (const x of state.sessions.values())
+          if (x.runId === runId && x.deletedAt === null) sum += x.durationSec
+      return sum
+    },
+    { deps: [runId] }
+  )
+  // A pick belongs to the run state it was made in: any run start or end (seen here) drops it.
+  const [seenRun, setSeenRun] = useState<Id | null>(runId)
+  if (seenRun !== runId) {
+    setSeenRun(runId)
+    setPicked(null)
   }
 
   const known = (id: Id | null | undefined): id is Id => !!id && items.some((i) => i.id === id)
-  const picked = pick && pick.runId === runId ? pick.id : null
+  const picked = pick && pick.runId === runId && seenRun === runId ? pick.id : null
   const nodeId = known(picked)
     ? picked
     : known(active?.nodeId)
@@ -144,19 +156,21 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
   }
 
   // Elapsed time is spoken at most once a minute, and only while running.
-  const lastMinute = useRef(0)
-  const elapsed = live
+  const lastMinute = useRef<{ runId: Id | null; minute: number }>({ runId: null, minute: 0 })
+  const elapsed = timer.kind === 'idle' ? 0 : committed + live
   useEffect(() => {
-    if (timer.kind !== 'running') {
-      lastMinute.current = 0
+    if (runId === null) {
+      lastMinute.current = { runId: null, minute: 0 }
       return
     }
+    if (timer.kind !== 'running') return
+    if (lastMinute.current.runId !== runId) lastMinute.current = { runId, minute: 0 }
     const minute = Math.floor(elapsed / 60)
-    if (minute > 0 && minute !== lastMinute.current) {
-      lastMinute.current = minute
+    if (minute > 0 && minute !== lastMinute.current.minute) {
+      lastMinute.current.minute = minute
       announce(t('announce.elapsed', { count: minute }))
     }
-  }, [timer.kind, elapsed, announce, t])
+  }, [timer.kind, runId, elapsed, announce, t])
 
   const promptOpen = timer.kind === 'running' && timer.promptDue
   const goalOpen =
@@ -176,12 +190,14 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
     timer.kind === 'running'
       ? total !== null
         ? Math.abs(total - live)
-        : live
+        : committed + live
       : timer.kind === 'paused' && timer.targetSec !== null
         ? timer.targetSec
-        : 0
-  const whole = Math.max(original?.total ?? total ?? 0, 1)
-  const progress = total !== null ? Math.min(whole - total + live, whole) : 0
+        : timer.kind === 'paused'
+          ? committed
+          : 0
+  const whole = Math.max((total ?? 0) + committed, 1)
+  const progress = total !== null ? Math.min(committed + live, whole) : 0
   const over = total !== null && timer.kind === 'running' && live > total
   const status =
     timer.kind === 'paused'

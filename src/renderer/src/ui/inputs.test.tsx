@@ -91,13 +91,22 @@ describe('UI-DUR-02 DurationField', () => {
     renderWithApp(<DurationHarness parentTargetMin={599} />)
     expect(screen.getByTestId('duration-unit')).toHaveValue('min')
   })
+  it('echoes one form under an hour and two forms from 60 minutes', async () => {
+    const user = userEvent.setup()
+    renderWithApp(<DurationHarness />)
+    await user.type(screen.getByTestId('duration-input'), '30')
+    expect(screen.getByTestId('duration-echo').textContent).toBe('= 30 min')
+    await user.clear(screen.getByTestId('duration-input'))
+    await user.type(screen.getByTestId('duration-input'), '90')
+    expect(screen.getByTestId('duration-echo').textContent).toBe('= 90 min = 1 h 30 min')
+  })
   it('a bare number follows the unit select', async () => {
     const user = userEvent.setup()
     renderWithApp(<DurationHarness parentTargetMin={1000} />)
     await user.type(screen.getByTestId('duration-input'), '2')
     expect(screen.getByTestId('duration-echo').textContent).toBe('= 120 min = 2 h')
     await user.selectOptions(screen.getByTestId('duration-unit'), 'min')
-    expect(screen.getByTestId('duration-echo').textContent).toBe('= 2 min = 2 min')
+    expect(screen.getByTestId('duration-echo').textContent).toBe('= 2 min')
   })
   it('hints when a bare number of 500 or more is typed in minutes mode', async () => {
     const user = userEvent.setup()

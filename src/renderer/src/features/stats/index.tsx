@@ -77,7 +77,14 @@ export default function StatsPage(): React.JSX.Element {
         {stat(t('averages.d7'), view.averages.avg7Sec, 'avg-7')}
         {stat(t('averages.d30'), view.averages.avg30Sec, 'avg-30')}
       </dl>
-      <Card title={t('road.title')} testId="stats-road-card">
+      <Card
+        title={
+          view.masteryId !== null
+            ? t('road.for', { title: doc.nodes.get(view.masteryId)?.title ?? '' })
+            : t('road.title')
+        }
+        testId="stats-road-card"
+      >
         <Road road={view.road} today={view.today} />
       </Card>
       <Card title={t('heatmap.title')}>

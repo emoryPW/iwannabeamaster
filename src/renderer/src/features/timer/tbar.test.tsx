@@ -322,3 +322,47 @@ describe('TBAR-07 accessibility', () => {
     await expectNoAxeViolations(view.container)
   })
 })
+
+describe('TBAR-08 run totals and picks across runs', () => {
+  it('keeps a paused stopwatch total and announces the run total after resume', async () => {
+    const { run } = setup()
+    const user = userEvent.setup()
+    await user.click(screen.getByTestId('timer-start'))
+    await run(5)
+    await user.click(screen.getByTestId('timer-pause'))
+    expect(screen.getByTestId('timer-elapsed')).toHaveTextContent('05:00')
+    await user.click(screen.getByTestId('timer-resume'))
+    await run(1)
+    expect(screen.getByTestId('timer-elapsed')).toHaveTextContent('06:00')
+    expect(screen.getByTestId('live-polite')).toHaveTextContent('6 minutes of practice')
+  })
+
+  it('measures countdown progress against the whole run when the bar mounts mid-run', async () => {
+    const core = createTestCore({ lang: 'en' })
+    await core.dispatch({ t: 'mastery.create', title: 'AI', lang: 'en', templateId: 'ai' })
+    const leaf = [...core.store.state().nodes.values()][0]
+    expect(leaf).toBeDefined()
+    await core.dispatch({ t: 'timer.start', nodeId: leaf.id, mode: 'countdown', targetSec: 1500 })
+    for (let i = 0; i < 10; i++) {
+      core.clock.advance(MIN)
+      await settle(() => core.transport.tick())
+    }
+    mount(core)
+    const bar = screen.getByRole('progressbar', { name: 'Countdown progress' })
+    await waitFor(() => expect(bar).toHaveAttribute('aria-valuemax', '1500'))
+    const now = Number(bar.getAttribute('aria-valuenow'))
+    expect(now).toBeGreaterThanOrEqual(540)
+    expect(now).toBeLessThanOrEqual(660)
+  })
+
+  it('drops a pick made while idle once another run has started and ended', async () => {
+    const { core } = await setupTemplate('en')
+    const user = userEvent.setup()
+    await pick(user, 'linear')
+    const picked = screen.getByTestId<HTMLInputElement>('timer-node').value
+    const other = [...core.store.state().nodes.values()].find((n) => !picked.includes(n.title))
+    await settle(() => core.dispatch({ t: 'timer.start', nodeId: other!.id, mode: 'stopwatch' }))
+    await settle(() => core.dispatch({ t: 'timer.stop' }))
+    expect(screen.getByTestId<HTMLInputElement>('timer-node').value).not.toBe(picked)
+  })
+})

@@ -161,6 +161,28 @@ describe('wire', () => {
     await first.dispose()
   })
 
+  it('still shows timer notifications when quiet mode is on', async () => {
+    const fs = new MemFs()
+    const r = rig(fs)
+    const first = await wire(r.deps)
+    await first.repo.updatePrefs({ quiet: true })
+    await r.invoke('core:dispatch', { t: 'mastery.create', title: 'Piano', lang: 'en' })
+    const id = first.store.toSaveData().nodes[0]?.id ?? ''
+    await r.invoke('core:dispatch', { t: 'timer.start', nodeId: id, mode: 'stopwatch' })
+    for (let i = 0; i < 20; i++) {
+      r.advance(1000)
+      r.tick()
+    }
+    r.advance(10 * 60_000)
+    await first.timer.flush()
+    await first.repo.flushSync(first.store.toSaveData())
+    const r2 = rig(fs, { clock: r.deps.clock })
+    const second = await wire(r2.deps)
+    expect(second.repo.getPrefs().quiet).toBe(true)
+    expect(r2.shown.some(([t]) => t === 'Timer recovered')).toBe(true)
+    await second.dispose()
+  })
+
   it('persists changes made outside a dispatch', async () => {
     const fs = new MemFs()
     const r = rig(fs)

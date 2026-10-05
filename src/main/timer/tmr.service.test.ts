@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { HEARTBEAT_SEC, MAX_SEGMENT_SEC } from '@shared/constants'
-import { err, ok } from '@shared/result'
+import { err, ok, type Result } from '@shared/result'
 import { createHarness, TIMER_PATH } from './testing'
 import { parseTimerFile } from './file'
 import { TIMER_MESSAGE_KEYS, TIMER_MESSAGE_KEY_LIST } from './keys'
@@ -391,6 +391,21 @@ describe('concurrent and failing replies', () => {
     expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
     expect(h.svc.view().kind).toBe('paused')
   })
+  it('refuses resume while a suspend commit started outside handle() is still in flight', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    let settle: (r: Result<void>) => void = () => undefined
+    h.setCommit(() => new Promise((res) => (settle = res)))
+    h.suspend()
+    const p = h.svc.handle({ t: 'timer.resume' })
+    settle(err('STORAGE'))
+    const r = await p
+    expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).toBe('paused')
+    expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n1' })
+  })
+
   it('serializes overlapping starts so a failing stop commit cannot let a later start run', async () => {
     const h = createHarness()
     await h.svc.handle(start)

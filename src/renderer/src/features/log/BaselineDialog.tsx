@@ -45,7 +45,7 @@ function Form({ onClose, nodeId, edit }: Omit<BaselineDialogProps, 'open'>): Rea
             durationSec,
             ...(note.trim() ? { note: note.trim() } : {})
           },
-      { silent: true, undoMessage: t('log:baseline.added') }
+      { silent: true, undoMessage: t(edit ? 'log:baseline.edited' : 'log:baseline.added') }
     )
     setBusy(false)
     if (reply.ok) onClose()

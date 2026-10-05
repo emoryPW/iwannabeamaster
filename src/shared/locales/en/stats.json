@@ -23,6 +23,7 @@
     "time": "Time"
   },
   "road": {
+    "for": "Road to 10,000: {{title}}",
     "title": "Road to 10,000",
     "hours": "{{done}} of {{total}} ({{pct}}).",
     "rank": "Current rank: {{rank}}.",

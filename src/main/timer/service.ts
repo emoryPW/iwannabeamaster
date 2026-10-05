@@ -141,6 +141,8 @@ export class TimerService {
   }
 
   private async handleNow(cmd: TimerCommand, env: TimerEnv): Promise<Result<HandleValue>> {
+    // Commits started outside handle() (power events, the tick) must settle before any guard reads `pending`.
+    await this.queue
     this.cfg = { ...this.cfg, promptAfterSec: env.promptAfterSec ?? this.cfg.promptAfterSec }
     const ctx: CallCtx = { committed: [], failed: false }
     // `run` is synchronous, so the shared slot is never visible to another call.

@@ -60,30 +60,6 @@ export function PlanEditor({ onClose, blockId, nodeId, day }: PlanEditorProps): 
   const dsh = doc.settings.dayStartHour
   const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(date)
 
-  const overlaps = useMemo(() => {
-    if (!dateOk || startMin === null || planned === null) return false
-    const same: PlanBlock[] = [...doc.planBlocks.values()].filter(
-      (b) => b.deletedAt === null && b.day === date && b.id !== blockId
-    )
-    const candidate: PlanBlock = {
-      id: CANDIDATE,
-      createdAt: Number.MAX_SAFE_INTEGER,
-      updatedAt: 0,
-      updatedBy: '',
-      deletedAt: null,
-      nodeId: node ?? '',
-      day: date,
-      startMin,
-      plannedMin: planned,
-      note: '',
-      doneAt: null,
-      batchId: null
-    }
-    return findOverlaps([...same, candidate], dsh).some(
-      (p) => p.a === CANDIDATE || p.b === CANDIDATE
-    )
-  }, [doc.planBlocks, date, dateOk, startMin, planned, blockId, node, dsh])
-
   const weeksN = /^\d+$/.test(weeks.trim()) ? Number(weeks.trim()) : NaN
   const weeksOk = weeksN >= 1 && weeksN <= PLAN_MAX_WEEKS
   const repeating = !existing && weekdays.size > 0
@@ -92,6 +68,50 @@ export function PlanEditor({ onClose, blockId, nodeId, day }: PlanEditorProps): 
       repeating && weeksOk && dateOk ? expandRepeat(date, [...weekdays], weeksN).length : null,
     [repeating, weeksOk, dateOk, date, weekdays, weeksN]
   )
+  const overlapDays = useMemo(() => {
+    if (!dateOk || startMin === null || planned === null) return []
+    const days = repeating && weeksOk ? expandRepeat(date, [...weekdays], weeksN) : [date]
+    const hit: DayKey[] = []
+    for (const day of days.length > 0 ? days : [date]) {
+      const same: PlanBlock[] = [...doc.planBlocks.values()].filter(
+        (b) => b.deletedAt === null && b.day === day && b.id !== blockId
+      )
+      const candidate: PlanBlock = {
+        id: CANDIDATE,
+        createdAt: Number.MAX_SAFE_INTEGER,
+        updatedAt: 0,
+        updatedBy: '',
+        deletedAt: null,
+        nodeId: node ?? '',
+        day,
+        startMin,
+        plannedMin: planned,
+        note: '',
+        doneAt: null,
+        batchId: null
+      }
+      if (
+        findOverlaps([...same, candidate], dsh).some((p) => p.a === CANDIDATE || p.b === CANDIDATE)
+      )
+        hit.push(day)
+    }
+    return hit
+  }, [
+    doc.planBlocks,
+    date,
+    dateOk,
+    startMin,
+    planned,
+    blockId,
+    node,
+    dsh,
+    repeating,
+    weeksOk,
+    weekdays,
+    weeksN
+  ])
+  const overlaps = overlapDays.length > 0
+
   const repeatError =
     repeating && !weeksOk
       ? t('repeat.weeksRange', { max: PLAN_MAX_WEEKS })

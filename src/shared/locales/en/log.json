@@ -25,7 +25,7 @@
   "badge": {
     "counts": "Counts for Steam",
     "progress": "Progress only",
-    "link": "{{badge}}: {{reason}}. How credit works."
+    "link": "{{badge}}: {{reason}} How credit works."
   },
   "reason": {
     "timer": "Timed with the timer.",
@@ -70,6 +70,7 @@
     "save": "Save",
     "cancel": "Cancel",
     "added": "Prior experience added.",
+    "edited": "Prior experience updated.",
     "editTitle": "Edit prior experience"
   }
 }

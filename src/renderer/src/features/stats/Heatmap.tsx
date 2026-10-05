@@ -64,7 +64,12 @@ export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.E
         ))}
         {t('heatmap.more')}
       </div>
-      <TableToggle open={table} onToggle={setTable} testId="heatmap-table-toggle">
+      <TableToggle
+        open={table}
+        onToggle={setTable}
+        testId="heatmap-table-toggle"
+        label={t('heatmap.caption')}
+      >
         <table data-testid="heatmap-table" className="w-full text-left text-sm">
           <caption className="sr-only">{t('heatmap.caption')}</caption>
           <thead>

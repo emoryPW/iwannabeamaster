@@ -36,11 +36,14 @@ function TargetEditor({
   parentTargetMin: number | undefined
   label: string
   saveLabel: string
-  onSave: (minutes: number) => void
+  onSave: (minutes: number) => Promise<boolean>
 }): React.JSX.Element {
   const [target, setTarget] = useState<number | null>(current)
   const commit = (m: number | null): void => {
-    if (m !== null && m !== current) onSave(m)
+    if (m === null || m === current) return
+    void onSave(m).then((ok) => {
+      if (!ok) setTarget(current)
+    })
   }
   return (
     <div
@@ -145,7 +148,7 @@ export function NodePanel({
           parentTargetMin={parent?.targetMin}
           label={t('panel.target')}
           saveLabel={t('panel.setTarget')}
-          onSave={(m) => void update({ targetMin: m })}
+          onSave={async (m) => (await update({ targetMin: m })).ok}
         />
       )}
 

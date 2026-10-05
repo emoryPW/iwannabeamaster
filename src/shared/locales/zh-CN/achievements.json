@@ -2,7 +2,7 @@
   "achievements": {
     "title": "成就",
     "summary": "已获得 {{earned}} / {{total}}。",
-    "honestLink": "学分怎么算，见“实话实说”页面",
+    "honestLink": "哪些练习时间计入成就？见“实话实说”页面",
     "count": "{{earned}} / {{total}}",
     "noneYet": "第一个成就比你想的要近。",
     "showAll": "显示全部 {{count}} 档",

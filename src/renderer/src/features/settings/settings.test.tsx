@@ -195,7 +195,7 @@ describe('SET-03 import', () => {
 })
 
 describe('SET-04 backups, verify, export, folders', () => {
-  it('lists backups, restores after confirming, verifies, exports and opens folders', async () => {
+  it('verifies, exports and opens folders', async () => {
     const view = page(createTestCore())
     const spy = vi.spyOn(view.core.transport, 'invoke')
     spy.mockImplementation((ch) => {
