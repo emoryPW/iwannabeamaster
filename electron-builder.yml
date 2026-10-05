@@ -1,0 +1,33 @@
+appId: com.iwannabeamaster.app
+productName: I Wanna Be A Master
+copyright: Copyright (c) 2026 I Wanna Be A Master
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+asar: true
+# The .node addon and the Valve redistributable must be on the real filesystem, side by side.
+asarUnpack:
+  - node_modules/steamworks.js/dist/**
+npmRebuild: false
+mac:
+  identity: null
+  category: public.app-category.productivity
+  minimumSystemVersion: '13.0'
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  electronLanguages: [en, zh_CN]
+  x64ArchFiles: '**/*.node'
+  files:
+    - '!node_modules/steamworks.js/dist/win64/**'
+    - '!node_modules/steamworks.js/dist/linux64/**'
+win:
+  electronLanguages: [en-US, zh-CN]
+  files:
+    - '!node_modules/steamworks.js/dist/osx/**'
+    - '!node_modules/steamworks.js/dist/linux64/**'

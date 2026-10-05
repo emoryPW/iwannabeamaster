@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "ROOT_TARGET_FIXED": "目标固定为一万小时，只能改名字和颜色。",
+    "CHILD_EXCEEDS_PARENT": "子目标不能比它所属的上级更大。",
+    "TARGET_BELOW_CHILD": "这一项不能比它里面最大的子目标更小。",
+    "DEPTH_LIMIT": "层级已经到最深了，换个扁平点的结构吧。",
+    "CHILD_LIMIT": "这里的子目标已经到上限了。",
+    "NODE_LIMIT": "这个目标下的子目标数量已经到上限了。",
+    "CYCLE": "不能移到它自己里面。",
+    "CROSS_MASTERY": "不能移到另一个目标下面。",
+    "ROOT_IMMOVABLE": "目标本身不能移动。",
+    "NODE_DELETED": "这一项已经被删除了。",
+    "NODE_ARCHIVED": "这一项已归档，先恢复它才能记时间。",
+    "OVERLAP": "这段时间和你已经记录的重叠了。",
+    "FUTURE": "这段时间还没到呢。",
+    "TOO_SHORT": "时间太短，没法保存。",
+    "TOO_LONG": "超过了单条记录能容纳的时长。",
+    "MASTERY_LIMIT": "目标的数量已经到上限了。",
+    "BENCHMARK_LIMIT": "这里的里程碑已经到上限了。",
+    "PLAN_LIMIT": "这样会超过计划块的数量上限。",
+    "PLAN_PAST": "计划最早只能从昨天开始。",
+    "INVALID_INPUT": "填写的内容有点问题。",
+    "READONLY": "应用现在是只读的，恢复一份备份后才能编辑。",
+    "STORAGE": "没能写入磁盘，正在重试。",
+    "EDITION_LIMIT": "试玩版没有这个功能，完整版才有。",
+    "TIMER_STATE": "计时器现在的状态不能这样操作。",
+    "CONFIRM_MISMATCH": "输入的名称对不上。",
+    "IMPORT_INVALID": "这个文件不是有效的存档或导入文件。",
+    "INTERNAL": "出了点内部问题。"
+  }
+}

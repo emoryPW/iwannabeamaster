@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import type { Plugin } from 'vite'
 import { aliases, buildDefines } from './scripts/lib/aliases.mjs'
 
-// `serve` only: the page is served from the dev server, whose origin (http and ws) the CSP must allow.
+// `serve` only ('unsafe-inline' for script-src: @vitejs/plugin-react injects its Fast Refresh preamble as an
+// inline module script; production CSP is untouched): the page is served from the dev server, whose origin (http and ws) the CSP must allow.
 function devCsp(): Plugin {
   return {
     name: 'iwbam-dev-csp',
@@ -14,7 +15,7 @@ function devCsp(): Plugin {
       const http = new URL(base).origin
       const ws = http.replace(/^http/, 'ws')
       return html
-        .replace("script-src 'self'", `script-src 'self' ${http}`)
+        .replace("script-src 'self'", `script-src 'self' 'unsafe-inline' ${http}`)
         .replace("connect-src 'self'", `connect-src 'self' ${http} ${ws}`)
     }
   }

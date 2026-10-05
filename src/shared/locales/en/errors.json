@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "ROOT_TARGET_FIXED": "A mastery always aims at 10,000 hours. You can rename it or change its colour.",
+    "CHILD_EXCEEDS_PARENT": "A goal can't be bigger than the goal it sits under.",
+    "TARGET_BELOW_CHILD": "This goal can't be smaller than the biggest goal inside it.",
+    "DEPTH_LIMIT": "That's as deep as goals go. Try a flatter layout.",
+    "CHILD_LIMIT": "This goal already holds as many sub-goals as it can.",
+    "NODE_LIMIT": "This mastery has reached its limit of goals.",
+    "CYCLE": "A goal can't be moved inside itself.",
+    "CROSS_MASTERY": "Goals can't move to a different mastery.",
+    "ROOT_IMMOVABLE": "A mastery can't be moved.",
+    "NODE_DELETED": "That goal was deleted.",
+    "NODE_ARCHIVED": "That goal is archived. Restore it to log time.",
+    "OVERLAP": "That overlaps time you already logged.",
+    "FUTURE": "That time hasn't happened yet.",
+    "TOO_SHORT": "That's too short to save.",
+    "TOO_LONG": "That's longer than a single entry can be.",
+    "MASTERY_LIMIT": "You've reached the limit of masteries.",
+    "BENCHMARK_LIMIT": "This goal already has as many benchmarks as it can hold.",
+    "PLAN_LIMIT": "That would go over the limit of planned blocks.",
+    "PLAN_PAST": "Plans can start from yesterday, not earlier.",
+    "INVALID_INPUT": "Something in that entry isn't valid.",
+    "READONLY": "The app is read-only right now. Restore a backup to edit.",
+    "STORAGE": "Couldn't save to disk. Retrying.",
+    "EDITION_LIMIT": "The demo doesn't include that. The full game does.",
+    "TIMER_STATE": "The timer isn't in a state where that works.",
+    "CONFIRM_MISMATCH": "The name you typed doesn't match.",
+    "IMPORT_INVALID": "That file isn't a valid save or import.",
+    "INTERNAL": "Something went wrong on our side."
+  }
+}
