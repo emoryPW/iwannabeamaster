@@ -207,14 +207,17 @@ describe("HOM-03 Today's plan strip", () => {
 
 describe('HOM-04 zh-CN and axe', () => {
   it('card and progress-bar labels come from interpolated keys (no glued punctuation)', () => {
-    renderWithCore(<HomePage />, { demo: true })
+    renderWithCore(<HomePage />, { demo: true, lang: 'zh-CN' })
     const card = screen.getByTestId('mastery-card-demo-m1')
-    expect(card.getAttribute('aria-label') ?? '').toMatch(/^Open .+: .+, .+ of .+$/)
-    expect(card.getAttribute('aria-label') ?? '').not.toContain('{{')
+    const cardLabel = card.getAttribute('aria-label') ?? ''
+    expect(cardLabel).toMatch(/^打开.+：.+，.+$/)
+    expect(cardLabel).not.toMatch(/: |, |\{\{/)
     const bars = within(screen.getByTestId('home-achievements')).getAllByRole('progressbar')
     expect(bars.length).toBeGreaterThan(0)
     for (const bar of bars) {
-      expect(bar.getAttribute('aria-label') ?? '').toMatch(/^.+: .+ of the way$/)
+      const label = bar.getAttribute('aria-label') ?? ''
+      expect(label).toMatch(/^.+：已完成 .+$/)
+      expect(label).not.toMatch(/: |, |\{\{/)
     }
   })
 

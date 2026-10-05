@@ -10,6 +10,16 @@ import {
   type LazyExoticComponent,
   type ReactNode
 } from 'react'
+import { useTranslation } from 'react-i18next'
+
+function PageLoading(): React.JSX.Element {
+  const { t } = useTranslation('common')
+  return (
+    <p role="status" data-testid="page-loading" className="text-ink-soft">
+      {t('app.loading')}
+    </p>
+  )
+}
 
 export const ROUTE_PATTERNS = [
   'home',
@@ -149,7 +159,7 @@ export function createRouter({ routes }: { routes: RouteTable }): Router {
     }, [Page])
     if (!Page) return <></>
     return (
-      <Suspense fallback={null} key={match.path}>
+      <Suspense fallback={<PageLoading />} key={match.path}>
         <Page />
         <RouteRendered />
       </Suspense>

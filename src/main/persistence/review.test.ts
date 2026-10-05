@@ -448,6 +448,26 @@ describe('review fixes', () => {
     expect(repo.getDoc()).toEqual(before)
   })
 
+  it('a restore whose write never started is not mistaken for the untouched file on disk', async () => {
+    const fs = new MemFs()
+    const repo = await readonlyRepo(fs)
+    const before = repo.getDoc()
+    const own = ownPath()
+    let stats = 0
+    const stat = fs.stat.bind(fs)
+    fs.stat = async (p: string) => {
+      // The second stat of the own file after the backup is writeNow's first; it fails once, before any write.
+      if (p === own && backupDone(fs) && ++stats === 2) throw eio('EBUSY')
+      return stat(p)
+    }
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.code).toBe('STORAGE')
+    expect(repo.isReadonly).toBe(true)
+    expect(repo.getDoc()).toEqual(before)
+    expect((await onDisk(fs)).sessions.map((x) => x.id)).not.toContain('old')
+  })
+
   it('a restore whose fsync and follow-up stat both fail after the rename counts as restored', async () => {
     const fs = new MemFs()
     const repo = await readonlyRepo(fs)
@@ -490,6 +510,8 @@ describe('review fixes', () => {
     }
     const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
     expect(r.ok).toBe(true)
+    // The restore landed; the failed directory sync must not leave a storage notice behind.
+    expect(errors).toEqual([])
     failFsync = false
     const next = repo.getDoc()
     repo.schedule(next)

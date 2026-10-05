@@ -433,31 +433,31 @@ export class Repository {
           return storage(e)
         }
         const prevDoc = this.doc
+        const seqBefore = this.lastSeq
         this.readonly_ = false
-        const r = await this.adopt(planned.value)
-        const landed = r.ok ? null : await this.restoredFile()
-        if (landed !== null) {
-          // The rename landed before a later step failed: the restored file is what the next launch loads.
-          this.doc = planned.value
-          this.pending = null
-          this.clearTimer()
-          this.sig = landed.sig
-          this.noteResult(ok(null))
-          this.roReason = null
-          this.handlers.onReadonlyCleared?.()
-          return ok(this.doc)
-        }
-        if (!r.ok) {
+        // Written straight through drain, not flushSync: a failure that the restore then outlives
+        // (the rename landed, a later step failed) must not raise a storage notice nobody can dismiss.
+        this.doc = planned.value
+        this.pending = planned.value
+        this.clearTimer()
+        const w = await this.drain()
+        // A rename that landed before a later step failed still counts: that file is what the next launch loads.
+        const landed = w.ok ? null : await this.restoredFile(seqBefore)
+        if (!w.ok && landed === null) {
           // Nothing was written: keep the document the user still sees and drop the unwritten one.
+          this.noteResult(w)
           this.doc = prevDoc
-          this.pending = null
           this.readonly_ = true
           this.clearTimer()
-          return r
+          this.pending = null
+          return w
         }
+        this.pending = null
+        if (landed !== null) this.sig = landed.sig
+        this.noteResult(ok(null))
         this.roReason = null
         this.handlers.onReadonlyCleared?.()
-        return r
+        return ok(this.doc)
       }
     } else {
       const flushed = await this.flushSync()
@@ -469,12 +469,15 @@ export class Repository {
   }
 
   /**
-   * After a failed write: the own file's sig when it is the file that write produced (or cannot be checked,
+   * After a failed restore write: the own file's sig when it is the file that write produced (or cannot be checked,
    * which counts as produced), else null. A file changed by anyone else is not the restore.
    */
-  private async restoredFile(): Promise<{ sig: Sig | null } | null> {
+  private async restoredFile(seqBefore: number): Promise<{ sig: Sig | null } | null> {
     const { fs } = this.ports
     const own = this.paths.own
+    // writeNow bumps lastSeq right before it writes: without a bump this attempt never started a write,
+    // so whatever is on disk (even with a matching writeSeq) is the file the restore was meant to replace.
+    if (this.lastSeq <= seqBefore) return null
     try {
       const sig = await sigOf(fs, own)
       if (sig === null) return null

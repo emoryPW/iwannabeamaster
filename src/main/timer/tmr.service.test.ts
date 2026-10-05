@@ -406,6 +406,39 @@ describe('concurrent and failing replies', () => {
     expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n1' })
   })
 
+  it('a start waits for commits that power events queue behind a slow heartbeat write', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    // Block the heartbeat's atomic write so the queue is busy while the start waits on it.
+    let release: () => void = () => undefined
+    const gate = new Promise<void>((res) => (release = res))
+    const rename = h.fs.rename.bind(h.fs)
+    let blocked = false
+    h.fs.rename = async (from: string, to: string) => {
+      if (!blocked && to === TIMER_PATH) {
+        blocked = true
+        await gate
+      }
+      return rename(from, to)
+    }
+    h.tickN(HEARTBEAT_SEC)
+    await new Promise((done) => setTimeout(done, 5))
+    expect(blocked).toBe(true)
+    const p = h.svc.handle({ ...start, nodeId: 'n2' })
+    await new Promise((done) => setTimeout(done, 5)) // the call is now parked on the queue
+    // A suspend during the wait queues a commit that the start's first await did not cover.
+    let settle: (r: Result<void>) => void = () => undefined
+    h.setCommit(() => new Promise((res) => (settle = res)))
+    h.suspend()
+    release()
+    await new Promise((done) => setTimeout(done, 5))
+    settle(err('STORAGE'))
+    const r = await p
+    expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).not.toBe('running')
+  })
+
   it('serializes overlapping starts so a failing stop commit cannot let a later start run', async () => {
     const h = createHarness()
     await h.svc.handle(start)

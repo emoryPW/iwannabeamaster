@@ -93,6 +93,7 @@ describe('MST-01 outline editing', () => {
     await user.type(field.getByTestId('duration-input'), '300h{Enter}')
     await settle()
     expect(screen.getAllByTestId('toast')).toHaveLength(1)
+    expect(field.getByTestId('duration-input')).toHaveValue('1.5') // 90 min in the default unit (hours)
     await user.click(screen.getByTestId('node-note'))
     await user.tab()
     await settle()

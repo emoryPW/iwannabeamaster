@@ -41,21 +41,6 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
     }
   })
 
-  if (!view || !tree) {
-    return (
-      <section data-testid="page-mastery">
-        <EmptyState
-          title={t('notFound.title')}
-          body={t('notFound.body')}
-          action={<a href="#/masteries">{t('notFound.back')}</a>}
-        />
-      </section>
-    )
-  }
-
-  const focusRow = (rowId: Id): void => {
-    document.querySelector<HTMLElement>(`[data-testid="node-row-${rowId}"]`)?.focus()
-  }
   const created = (newId: Id, parentId: Id): void => {
     setOpen((o) => ({ ...o, [parentId]: true }))
     pendingTitle.current = newId
@@ -70,6 +55,38 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
     })
     const newId = reply.ok ? reply.value.applied?.patch.nodes?.[0]?.id : undefined
     if (newId) created(newId, parentId)
+  }
+  // Cmd/Ctrl+N adds a child under the selected node (PLAN 8.1).
+  const addRef = useRef<() => void>(() => undefined)
+  useEffect(() => {
+    addRef.current = () => void addChild()
+  })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key.toLowerCase() !== 'n' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return
+      if (e.defaultPrevented || e.isComposing) return
+      if (document.querySelector('[aria-modal="true"]')) return
+      e.preventDefault()
+      addRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  if (!view || !tree) {
+    return (
+      <section data-testid="page-mastery">
+        <EmptyState
+          title={t('notFound.title')}
+          body={t('notFound.body')}
+          action={<a href="#/masteries">{t('notFound.back')}</a>}
+        />
+      </section>
+    )
+  }
+
+  const focusRow = (rowId: Id): void => {
+    document.querySelector<HTMLElement>(`[data-testid="node-row-${rowId}"]`)?.focus()
   }
   const reorder = (nodeId: Id, dir: -1 | 1): void => {
     const row = rows.find((r) => r.id === nodeId)

@@ -65,7 +65,10 @@ if (root) {
     mount.render(
       <StrictMode>
         {transport ? (
-          <CoreProvider transport={transport}>
+          <CoreProvider
+            transport={transport}
+            fallback={<div data-testid="core-loading" aria-busy="true" />}
+          >
             <Root />
           </CoreProvider>
         ) : (

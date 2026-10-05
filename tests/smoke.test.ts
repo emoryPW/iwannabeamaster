@@ -3,11 +3,13 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { render, screen, cleanup, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aliasPaths } from '../scripts/lib/aliases.mjs'
 import { gateFor } from '../scripts/lib/gates.mjs'
 import { parseSelftest } from '../scripts/lib/selftest-parse.mjs'
 import { App } from '@renderer/App'
+import { CoreProvider } from '@renderer/app/providers'
+import { createTestCore } from '@renderer/data/testing'
 import { runSelfTest } from '@main/selftest'
 import { getAppVersion, getEdition, getSteamAppId, isRelease } from '@shared/buildInfo'
 
@@ -98,9 +100,21 @@ describe('tooling', () => {
 })
 
 describe('minimal app', () => {
-  afterEach(() => cleanup())
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
   it('renders the heading and marks the document ready', async () => {
-    render(createElement(App))
+    // The node project has no renderer setup file: jsdom lacks matchMedia, which the header's flame reads.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined
+    }))
+    const core = createTestCore()
+    render(createElement(CoreProvider, { transport: core.transport }, createElement(App)))
+    await screen.findByRole('heading', { level: 1 })
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('I Wanna Be A Master')
     await waitFor(() => expect(document.documentElement.dataset.ready).toBe('1'))
   })

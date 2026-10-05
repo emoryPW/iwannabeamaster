@@ -285,21 +285,20 @@ describe('IPC serialisation and the timer commit port', () => {
     const list = (await r.invoke('data:backups')) as { ok: true; value: { name: string }[] }
     const name = list.value.find((b) => b.name.startsWith('pre-destructive-'))?.name as string
     r.dialogAnswers.confirm = true
-    return { r, name }
+    return { r, name, rootId: root?.id as string }
   }
 
   it('a timer commit fired during a restore waits for it and Store and disk agree', async () => {
-    const { r, name } = await restoreRig()
-    const node = (await r.must({ ...create, title: 'Mine', baselineMin: 60 })).applied?.patch
-      .nodes?.[0]?.id as string
+    const { r, name, rootId } = await restoreRig()
     const block = blockWrites(r, 1)
     // Write 1 is the pre-destructive copy, inside the restore.
     const res = r.invoke('data:restoreBackup', { name })
     await block.hit
+    // The root was deleted before the backup was taken; the restore brings it back.
     const seg = {
       segmentId: 'seg-1',
       runId: 'run-1',
-      nodeId: node,
+      nodeId: rootId,
       startedAt: Date.parse('2026-03-01T09:00:00Z'),
       durationSec: 600,
       tzOffsetMin: 0,
@@ -311,14 +310,12 @@ describe('IPC serialisation and the timer commit port', () => {
     expect(settled).toBe(false)
     block.release()
     expect(await res).toMatchObject({ ok: true })
-    const c = await commit
-    const inDisk = (await onDisk(r.fs)).sessions.some((x) => x.nodeId === node)
-    const inStore = [...r.store.state().sessions.values()].some((x) => x.nodeId === node)
-    expect(inStore).toBe(inDisk)
-    if (c.ok) expect(inDisk).toBe(true)
+    expect(await commit).toMatchObject({ ok: true })
+    expect((await onDisk(r.fs)).sessions.some((x) => x.nodeId === rootId)).toBe(true)
+    expect([...r.store.state().sessions.values()].some((x) => x.nodeId === rootId)).toBe(true)
   })
 
-  it('a dispatch fired during a restore is not lost', async () => {
+  it('a dispatch fired during a restore queues behind it and both survive', async () => {
     const { r, name } = await restoreRig()
     const block = blockWrites(r, 1)
     const res = r.invoke('data:restoreBackup', { name })

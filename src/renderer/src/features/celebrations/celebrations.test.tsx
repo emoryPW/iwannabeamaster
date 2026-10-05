@@ -152,13 +152,14 @@ describe('CEL-03 ceremony', () => {
     for (let i = 0; i < 5; i++) {
       act(() => emitChange(core, [{ t: 'RankUp', masteryId: `m${i}`, from: 1, to: 2 }]))
     }
+    expect(screen.getByTestId('rank-up-dialog')).toBeInTheDocument()
     let shown = 0
     while (screen.queryByTestId('rank-up-dialog')) {
       shown++
       act(() => void vi.advanceTimersByTime(4000))
       if (shown > 10) break
     }
-    expect(shown).toBeLessThanOrEqual(3)
+    expect(shown).toBe(3)
   })
 
   it('a daily target for another day names that day', async () => {

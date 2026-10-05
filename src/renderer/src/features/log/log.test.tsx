@@ -247,11 +247,11 @@ describe('LOG cleanup regressions', () => {
   it('shows the logged time in the session own zone, and the reason as visible text', async () => {
     const core = await freshCore()
     const goal = core.store.toSaveData().nodes[1] ?? core.store.toSaveData().nodes[0]
-    // 23:30 on 2026-03-09 in Shanghai (+480) is 15:30Z
+    // 00:30 on 2026-03-10 in Shanghai (+480) is 16:30Z on 03-09: the date differs from the UTC date
     await core.dispatch({
       t: 'session.addManual',
       nodeId: goal.id,
-      startedAt: Date.UTC(2026, 2, 9, 15, 30),
+      startedAt: Date.UTC(2026, 2, 9, 16, 30),
       durationSec: 1800
     })
     const s = core.store.toSaveData().sessions[0]
@@ -259,12 +259,37 @@ describe('LOG cleanup regressions', () => {
     renderWithCore(<LogPage />, { core })
     await settle()
     const row = screen.getByTestId(`log-row-${s.id}`)
-    expect(row).toHaveTextContent('23:30')
+    expect(row).toHaveTextContent('00:30')
     const badge = screen.getByTestId(`log-badge-${s.id}`)
     expect(badge.getAttribute('aria-label')).not.toContain('..')
     expect(row.textContent).toContain(badge.getAttribute('title'))
     await userEvent.click(screen.getByTestId(`log-edit-${s.id}`))
-    expect(screen.getByTestId<HTMLInputElement>('manual-entry-date').value).toBe('2026-03-09')
+    expect(screen.getByTestId<HTMLInputElement>('manual-entry-date').value).toBe('2026-03-10')
+    expect(screen.getByTestId<HTMLInputElement>('manual-entry-time').value).toBe('00:30')
+  })
+
+  it('reads an edited start in the zone core stamps, so the row shows the typed time', async () => {
+    const core = await freshCore()
+    const goal = core.store.toSaveData().nodes[1] ?? core.store.toSaveData().nodes[0]
+    await core.dispatch({
+      t: 'session.addManual',
+      nodeId: goal.id,
+      startedAt: Date.UTC(2026, 2, 9, 16, 30),
+      durationSec: 1800
+    })
+    const s = core.store.toSaveData().sessions[0]
+    s.tzOffsetMin = 480 // stored zone +480, core stamps its own (UTC) on a start edit
+    renderWithCore(<LogPage />, { core })
+    await settle()
+    await userEvent.click(screen.getByTestId(`log-edit-${s.id}`))
+    expect(screen.queryByTestId('manual-entry-zone-note')).toBeNull()
+    setField('manual-entry-time', '00:00')
+    expect(screen.getByTestId('manual-entry-zone-note')).toBeInTheDocument()
+    await userEvent.click(screen.getByTestId('manual-entry-save'))
+    await waitFor(() => expect(sessions(core)[0].tzOffsetMin).toBe(0))
+    await settle()
+    expect(sessions(core)[0].startedAt).toBe(Date.UTC(2026, 2, 10, 0, 0))
+    expect(screen.getByTestId(`log-row-${s.id}`)).toHaveTextContent('00:00')
   })
 
   it('says prior experience was updated, not added, when editing', async () => {

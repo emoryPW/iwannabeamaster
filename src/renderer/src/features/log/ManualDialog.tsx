@@ -55,7 +55,15 @@ function Form({
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  const startedAt = wallToEpoch(`${date}T${time}`, offsetAt)
+  // Core re-stamps an edited start with the current zone, so a changed date or time is read in that zone;
+  // an untouched one keeps the session's own instant.
+  const hostAt = (at: EpochMs): number => core.ctx.tzOffsetMin(at)
+  const startChanged = !!edit && (date !== initial.date || time !== initial.time)
+  const startedAt =
+    edit && !startChanged
+      ? edit.startedAt
+      : wallToEpoch(`${date}T${time}`, edit ? hostAt : offsetAt)
+  const rezoned = startChanged && offsetAt(startedAt) !== hostAt(startedAt)
   const valid = goal !== null && minutes !== null && Number.isFinite(startedAt)
   const hours = !edit && valid ? manualWarning(startedAt + minutes * 60_000, now, rules) : null
 
@@ -154,6 +162,11 @@ function Form({
           testId="manual-entry-duration"
         />
         <Field label={t('log:manual.note')} value={note} onChange={setNote} maxLength={500} />
+        {rezoned ? (
+          <p data-testid="manual-entry-zone-note" className="text-sm text-ink-soft">
+            {t('log:manual.zoneNote')}
+          </p>
+        ) : null}
         {hours !== null ? (
           <p data-testid="manual-entry-warning" className="text-sm text-ink">
             {hours > 0 ? t('log:manual.warnOld', { count: hours }) : t('log:manual.warnTimerOnly')}

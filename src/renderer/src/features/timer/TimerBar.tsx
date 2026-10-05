@@ -23,6 +23,18 @@ export interface TimerBarProps {
 type Active = Extract<TimerView, { kind: 'running' | 'paused' }>
 const isActive = (v: TimerView): v is Active => v.kind !== 'idle'
 
+/** True when the focused element uses Space itself (typing, activating a control). */
+function takesSpace(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  return (
+    /^(input|textarea|select|button|a|summary)$/i.test(target.tagName) ||
+    /^(button|link|tab|checkbox|switch|menuitem|option|combobox|textbox|treeitem|row)$/.test(
+      target.getAttribute('role') ?? ''
+    )
+  )
+}
+
 /**
  * Main pushes a view only on a side effect (about every 15 s while running), so count forward locally:
  * the elapsed seconds of the open segment = the pushed value + whole seconds since the view arrived.
@@ -154,6 +166,28 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
       announce(t('announce.stopped'))
     }
   }
+
+  // Space toggles the timer (PLAN 8.1) unless a field, button, link or dialog has the keyboard.
+  const toggleRef = useRef<() => void>(() => undefined)
+  useEffect(() => {
+    toggleRef.current = () => {
+      if (timer.kind === 'running') void pause()
+      else if (timer.kind === 'paused') void resume()
+      else if (canStart) void start()
+    }
+  })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key !== ' ' || e.defaultPrevented || e.repeat || e.isComposing) return
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (takesSpace(e.target)) return
+      if (document.querySelector('[aria-modal="true"]')) return
+      e.preventDefault()
+      toggleRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   // Elapsed time is spoken at most once a minute, and only while running.
   const lastMinute = useRef<{ runId: Id | null; minute: number }>({ runId: null, minute: 0 })

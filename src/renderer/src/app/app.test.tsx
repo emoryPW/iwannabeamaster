@@ -8,7 +8,8 @@ import { createI18n } from './i18n'
 import { createRouter, ROUTE_PATTERNS } from './router'
 import { defaultRoutes } from './routes'
 import { NAV_ITEMS, Shell } from './Shell'
-import { renderWithApp } from './test-utils'
+import { CoreProvider } from './providers'
+import { createTestCore, renderWithCore } from '@renderer/data/testing'
 
 const stubRoutes = {
   home: () => <p>stub home</p>,
@@ -25,7 +26,7 @@ describe('SHL-01 shell', () => {
   })
 
   it('lists the sidebar in order with nav-plan', async () => {
-    renderWithApp(<Shell router={createRouter({ routes: stubRoutes })} />)
+    renderWithCore(<Shell router={createRouter({ routes: stubRoutes })} />)
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
     const ids = within(nav)
       .getAllByRole('link')
@@ -49,7 +50,7 @@ describe('SHL-01 shell', () => {
   it('shows the header placeholders, header slots, dialog hosts and the toast region', () => {
     const Slot = (): React.JSX.Element => <span>flame</span>
     const Host = (): React.JSX.Element => <span>a host</span>
-    renderWithApp(
+    renderWithCore(
       <Shell
         router={createRouter({ routes: stubRoutes })}
         headerModules={{ '../features/home/header.tsx': { default: Slot } }}
@@ -66,7 +67,7 @@ describe('SHL-01 shell', () => {
 
   it('navigates and highlights the mastery entry on a mastery page; Chinese labels', async () => {
     window.location.hash = '#/mastery/m1'
-    renderWithApp(<Shell router={createRouter({ routes: stubRoutes })} />, 'zh-CN')
+    renderWithCore(<Shell router={createRouter({ routes: stubRoutes })} />, { lang: 'zh-CN' })
     expect(await screen.findByText('stub mastery')).toBeInTheDocument()
     expect(screen.getByTestId('nav-masteries')).toHaveAttribute('aria-current', 'page')
     expect(screen.getByTestId('nav-plan').textContent).toBe('计划')
@@ -79,18 +80,18 @@ describe('SHL-01 shell', () => {
     const { vi } = await import('vitest')
     const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     window.location.hash = '#/plan'
-    renderWithApp(<Shell router={createRouter({ routes: { ...stubRoutes, plan: Bad } })} />)
+    renderWithCore(<Shell router={createRouter({ routes: { ...stubRoutes, plan: Bad } })} />)
     expect(await screen.findByTestId('error-boundary')).toBeInTheDocument()
     window.location.hash = '#/home'
     expect(await screen.findByText('stub home')).toBeInTheDocument()
     spy.mockRestore()
   })
 
-  it('HeaderSlots and DialogHosts glob nothing when no feature has the files yet', () => {
+  it('HeaderSlots and DialogHosts render their containers with no modules', () => {
     render(
       <>
-        <HeaderSlots />
-        <DialogHosts />
+        <HeaderSlots modules={{}} />
+        <DialogHosts modules={{}} />
       </>
     )
     expect(screen.getByTestId('header-slots')).toBeInTheDocument()
@@ -108,7 +109,12 @@ describe('APP-01 app', () => {
   it('renders an injected home route, sets data-ready and applies hash appearance', async () => {
     window.location.hash = '#/home?lang=zh-CN&theme=dark'
     const home = (): React.JSX.Element => <p data-testid="page-home">首页</p>
-    render(<App router={createRouter({ routes: { ...stubRoutes, home } })} />)
+    const core = createTestCore()
+    render(
+      <CoreProvider transport={core.transport}>
+        <App router={createRouter({ routes: { ...stubRoutes, home } })} />
+      </CoreProvider>
+    )
     expect(await screen.findByTestId('page-home')).toHaveTextContent('首页')
     await waitFor(() => expect(document.documentElement.dataset.ready).toBe('1'))
     expect(document.documentElement.lang).toBe('zh-CN')

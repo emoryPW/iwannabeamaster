@@ -59,6 +59,7 @@
     "cancel": "Cancel",
     "added": "Time added.",
     "edited": "Session updated.",
+    "zoneNote": "A changed start time is read in this computer's current time zone.",
     "noGoal": "Pick a goal first."
   },
   "baseline": {
