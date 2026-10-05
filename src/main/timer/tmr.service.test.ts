@@ -297,7 +297,7 @@ describe('concurrent and failing replies', () => {
     expect(ok2.ok).toBe(true)
     expect(views).toEqual(['paused'])
   })
-  it('retries a failed commit instead of losing it when a later run starts', async () => {
+  it('start while running with a failing commit refuses the start and keeps n1 recoverable', async () => {
     const h = createHarness()
     await h.svc.handle(start)
     h.tickN(1800)
@@ -305,6 +305,7 @@ describe('concurrent and failing replies', () => {
     h.setCommit(() => Promise.resolve(up ? ok(undefined) : err('STORAGE')))
     const r = await h.svc.handle({ ...start, nodeId: 'n2' })
     expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).toBe('idle')
     // n1's 30 min segment must still be recoverable from disk.
     expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n1' })
     expect(h.retryLoops).toBe(1)
@@ -315,7 +316,57 @@ describe('concurrent and failing replies', () => {
     expect(h.commits.map((c) => c.seg.nodeId)).toEqual(['n1'])
     expect(h.commits[0]?.seg.durationSec).toBe(1800)
     expect(h.retryLoops).toBe(0)
+    expect(await file(h)).toMatchObject({ kind: 'idle' })
+  })
+
+  it('keeps timer.json when recovery commit answers READONLY', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(HEARTBEAT_SEC + 1)
+    await h.svc.flush()
+    h.setCommit(() => Promise.resolve(err('READONLY')))
+    await h.make().recover()
+    expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n1' })
+  })
+
+  it('drops a segment the store rejects for good instead of retrying forever', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    h.setCommit(() => Promise.resolve(err('NODE_DELETED')))
+    const stopped = await h.svc.handle({ t: 'timer.stop' })
+    expect(stopped.ok && stopped.value.committed).toEqual([])
+    expect(h.retryLoops).toBe(0)
+    const r = await h.svc.handle({ ...start, nodeId: 'n2' })
+    expect(r.ok).toBe(true)
     expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n2' })
+  })
+
+  it('sends the recovered notice once a failed recovery commit lands on retry', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(HEARTBEAT_SEC + 1)
+    await h.svc.flush()
+    let up = false
+    h.setCommit(() => Promise.resolve(up ? ok(undefined) : err('STORAGE')))
+    const relaunch = h.make()
+    await relaunch.recover()
+    expect(h.notices).not.toContain('recovered')
+    up = true
+    h.retryTick()
+    await relaunch.flush()
+    expect(h.notices).toContain('recovered')
+  })
+
+  it('refuses start and resume while a commit is still pending', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    h.setCommit(() => Promise.resolve(err('STORAGE')))
+    await h.svc.handle({ t: 'timer.stop' })
+    const r = await h.svc.handle({ ...start, nodeId: 'n2' })
+    expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).toBe('idle')
   })
 
   it('reports a failed durable write outside handle() to the UI', async () => {
@@ -328,5 +379,16 @@ describe('concurrent and failing replies', () => {
     await h.svc.flush()
     expect(h.notices).toContain('storage')
     expect(views.length).toBeGreaterThan(0)
+  })
+
+  it('refuses resume while a commit is still pending', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    h.setCommit(() => Promise.resolve(err('STORAGE')))
+    await h.svc.handle({ t: 'timer.pause' })
+    const r = await h.svc.handle({ t: 'timer.resume' })
+    expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).toBe('paused')
   })
 })

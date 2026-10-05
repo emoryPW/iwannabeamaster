@@ -12,13 +12,21 @@ const realSleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r
 
 /** The device id carried by the file name when exactly one `save-<id>.json` exists. */
 async function soleSaveId(fs: FsPort, savesDir: string): Promise<Id | null> {
+  return (await saveFiles(fs, savesDir)).sole
+}
+
+/** How many save files exist and, when exactly one does, the id its name carries. */
+async function saveFiles(
+  fs: FsPort,
+  savesDir: string
+): Promise<{ count: number; sole: Id | null }> {
   try {
     const names = (await fs.readdir(savesDir)).filter((n) => SAVE_RE.test(n))
     const only = names.length === 1 ? names[0] : undefined
     const id = only?.slice('save-'.length, -'.json'.length)
-    return isId(id) ? id : null
+    return { count: names.length, sole: isId(id) ? id : null }
   } catch {
-    return null
+    return { count: 0, sole: null }
   }
 }
 
@@ -70,8 +78,18 @@ export async function loadPrefs(
     } catch (e) {
       warn('device.json unparseable; using defaults', e)
     }
-    const sole = savesDir ? await soleSaveId(fs, savesDir) : null
-    if (sole !== null) return stored(fs, path, defaultPrefs(sole, info.deviceName), atomic, warn)
+    // A corrupt file never heals itself and holds nothing to protect, so a sole save file's id is stored again.
+    const files = savesDir ? await saveFiles(fs, savesDir) : { count: 0, sole: null }
+    if (files.sole !== null)
+      return stored(fs, path, defaultPrefs(files.sole, info.deviceName), atomic, warn)
+    // Several save files and no readable identity: any id would be a phantom device.
+    if (files.count > 1) {
+      return {
+        prefs: defaultPrefs(info.deviceId ?? newId(), info.deviceName),
+        volatile: true,
+        ambiguous: true
+      }
+    }
   }
   return stored(fs, path, defaultPrefs(info.deviceId ?? newId(), info.deviceName), atomic, warn)
 }

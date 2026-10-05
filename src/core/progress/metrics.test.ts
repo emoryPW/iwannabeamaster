@@ -63,7 +63,9 @@ describe('hours metrics', () => {
     logHours(wide, 'n1', 10_000 / 60, { firstDay: '2026-01-01T08:00' })
     expect(metrics(wide).peakMasterySec).toBe(600_000)
     const c = evaluate(new Map(), metrics(wide), NOW).map((u) => u.key)
-    expect(c).toEqual(expect.arrayContaining(['HOURS_100', 'TOTAL_HOURS_100', 'SECRET_WRONG_UNITS']))
+    expect(c).toEqual(
+      expect.arrayContaining(['HOURS_100', 'TOTAL_HOURS_100', 'SECRET_WRONG_UNITS'])
+    )
   })
 
   it('totalCreditedSec sums the globally capped days; peak is capped per mastery', () => {
@@ -173,10 +175,7 @@ describe('node metrics', () => {
       expect(tops.every((n) => n.targetMin >= 6000)).toBe(true)
       const mk = (origin: GoalNode['origin']): DocState =>
         world({
-          nodes: [
-            root(),
-            ...tops.map((n) => kid(n.key, n.targetMin, { origin }))
-          ]
+          nodes: [root(), ...tops.map((n) => kid(n.key, n.targetMin, { origin }))]
         })
       expect(metrics(mk('template')).fullyAllocatedMasteries).toBe(0)
       expect(metrics(mk('user')).fullyAllocatedMasteries).toBe(1)
@@ -453,5 +452,20 @@ describe('PLN-08 plan metrics', () => {
     const m = metrics(st)
     expect(m.planDaysKept).toBe(0)
     expect(m.planBlocksCreated).toBe(3)
+  })
+
+  it('PLN-08/ACH-04 future-dated full-credit sessions keep no plan day until now passes their start', () => {
+    const st = world({
+      planBlocks: [
+        planBlock({ id: 'p1', day, plannedMin: 15, startMin: 600 }),
+        planBlock({ id: 'p2', day, plannedMin: 15, startMin: 700 })
+      ]
+    })
+    logged(st, 15, 's1')
+    logged(st, 15, 's2')
+    const early = computeMetrics(st, at('2026-02-28T12:00'), { dayStartHour: 0 })
+    expect(early.totalCreditedSec).toBe(0)
+    expect(early.planDaysKept).toBe(0)
+    expect(computeMetrics(st, at(`${day}T12:00`), { dayStartHour: 0 }).planDaysKept).toBe(1)
   })
 })

@@ -4,16 +4,16 @@ import { PLAN_MAX_PER_DAY } from '@shared/constants'
 import { at, emptyDocState, makeCtx, node, planBlock } from '@shared/testing'
 import type { DocState } from '@shared/types'
 import fc from 'fast-check'
-import { describe, expect, it } from 'vitest'
+import { describe, it } from 'vitest'
 import { applyPatch } from '../tree/patch'
 import { createBlock, deleteBlock, restoreBlocks, updateBlock } from './index'
 
 const days = ['2026-10-04', '2026-10-05', '2026-10-06']
 const op = fc.oneof(
   fc.record({ k: fc.constant('c' as const), day: fc.nat(2), node: fc.nat(2) }),
-  fc.record({ k: fc.constant('m' as const), i: fc.nat(60), day: fc.nat(2) }),
-  fc.record({ k: fc.constant('d' as const), i: fc.nat(60) }),
-  fc.record({ k: fc.constant('r' as const), i: fc.nat(60) }),
+  fc.record({ k: fc.constant('m' as const), i: fc.nat({ max: 10_000 }), day: fc.nat(2) }),
+  fc.record({ k: fc.constant('d' as const), i: fc.nat({ max: 10_000 }) }),
+  fc.record({ k: fc.constant('r' as const), i: fc.nat({ max: 10_000 }) }),
   fc.record({ k: fc.constant('x' as const) })
 )
 
@@ -41,6 +41,18 @@ describe('plan limits (property)', () => {
           const ids = [...s.planBlocks.keys()]
           return ids[i % Math.max(1, ids.length)] ?? 'none'
         }
+        const check = (st: DocState) => {
+          const per = new Map<string, number>()
+          for (const b of st.planBlocks.values()) {
+            if (b.deletedAt !== null) continue
+            per.set(b.day, (per.get(b.day) ?? 0) + 1)
+            const n = st.nodes.get(b.nodeId)
+            if (n === undefined || n.deletedAt !== null)
+              throw new Error(`live block ${b.id} on missing node`)
+          }
+          for (const n of per.values())
+            if (n > PLAN_MAX_PER_DAY) throw new Error(`day holds ${n} live blocks`)
+        }
         for (const o of ops) {
           if (o.k === 'x') {
             const n = s.nodes.get('n0')
@@ -56,6 +68,7 @@ describe('plan limits (property)', () => {
                 planBlocks: blocks
               }
             }
+            check(s)
             continue
           }
           const r =
@@ -68,18 +81,11 @@ describe('plan limits (property)', () => {
                   : restoreBlocks(s, [pick(o.i)], ctx)
           if (r.ok) s = applyPatch(s, r.value.patch)
           else if (r.code === 'PLAN_LIMIT') limitHits++
+          check(s)
         }
         fc.pre(limitHits > 0)
-        const per = new Map<string, number>()
-        for (const b of s.planBlocks.values()) {
-          if (b.deletedAt !== null) continue
-          per.set(b.day, (per.get(b.day) ?? 0) + 1)
-          const n = s.nodes.get(b.nodeId)
-          expect(n !== undefined && n.deletedAt === null).toBe(true)
-        }
-        for (const n of per.values()) expect(n).toBeLessThanOrEqual(PLAN_MAX_PER_DAY)
       }),
       { numRuns: 100 }
     )
-  })
+  }, 30_000)
 })

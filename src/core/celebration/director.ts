@@ -88,12 +88,17 @@ function achievementDrafts(keys: string[]): Draft[] {
   }
   const topRest = rest[0]
   if (topRest) {
-    drafts.push(draftOf(topRest, rest.map((d) => d.key), maxTier.get('TOTAL_HOURS'), [topRest.key]))
+    drafts.push(
+      draftOf(
+        topRest,
+        rest.map((d) => d.key),
+        maxTier.get('TOTAL_HOURS'),
+        [topRest.key]
+      )
+    )
   }
   if (streak) {
-    const keys = (all.get('STREAK') ?? [])
-      .sort((x, y) => (y.n ?? 0) - (x.n ?? 0))
-      .map((d) => d.key)
+    const keys = (all.get('STREAK') ?? []).sort((x, y) => (y.n ?? 0) - (x.n ?? 0)).map((d) => d.key)
     drafts.push(draftOf(streak, keys, maxTier.get('STREAK')))
   }
   return drafts

@@ -63,6 +63,17 @@ interface CallCtx {
   failed: boolean
 }
 
+/** A commit awaiting retry, with the notices its step announces once the commit lands. */
+interface PendingCommit {
+  seg: CommittedSegment
+  info: { clockSkewed: boolean }
+  notifies: (() => void)[]
+}
+
+/** The store's fixed validation answers never succeed on retry; every other code may heal (PLAN 4.5). */
+const isRejectedForGood = (code: string): boolean =>
+  code === 'NODE_DELETED' || code === 'INVALID_INPUT' || code === 'TOO_SHORT'
+
 /** Per-apply flags shared by the queued tasks of one state-machine step. */
 interface Gate {
   failed: boolean
@@ -83,7 +94,7 @@ export class TimerService {
   private releaseBlocker: (() => void) | null = null
   private ctx: CallCtx | null = null
   /** Commits that failed and are retried (PLAN 4.5); while any is pending, timer.json is not overwritten. */
-  private pending: { seg: CommittedSegment; info: { clockSkewed: boolean } }[] = []
+  private pending: PendingCommit[] = []
   private stopRetry: (() => void) | null = null
   private readonly unsubscribe: (() => void)[] = []
 
@@ -122,6 +133,23 @@ export class TimerService {
     this.cfg = { ...this.cfg, promptAfterSec: env.promptAfterSec ?? this.cfg.promptAfterSec }
     const ctx: CallCtx = { committed: [], failed: false }
     // `run` is synchronous, so the shared slot is never visible to another call.
+    let prior: CommittedSegment[] = []
+    if (cmd.t === 'timer.start' && this.state.kind === 'running') {
+      // Two phases: the old run must be safely committed before the new one starts.
+      const v = this.validateStart(cmd)
+      if (!v.ok) return v
+      if (this.pending.length > 0) return err('STORAGE')
+      const stopCtx: CallCtx = { committed: [], failed: false }
+      this.ctx = stopCtx
+      try {
+        this.run({ t: 'timer.stop' })
+      } finally {
+        this.ctx = null
+      }
+      await this.queue
+      if (stopCtx.failed || this.pending.length > 0) return err('STORAGE')
+      prior = stopCtx.committed
+    }
     this.ctx = ctx
     let r: Result<void>
     try {
@@ -132,7 +160,7 @@ export class TimerService {
     if (!r.ok) return r
     await this.queue
     if (ctx.failed) return err('STORAGE')
-    return ok({ timer: this.view(), committed: ctx.committed })
+    return ok({ timer: this.view(), committed: [...prior, ...ctx.committed] })
   }
 
   /** Resolves when every queued timer.json write has finished. */
@@ -151,11 +179,10 @@ export class TimerService {
     const s = this.state
     switch (cmd.t) {
       case 'timer.start': {
-        const g = this.d.guard.canStart(cmd.nodeId)
-        if (!g.ok) return g
-        if (cmd.mode === 'countdown' && !(cmd.targetSec !== undefined && cmd.targetSec > 0)) {
-          return err('INVALID_INPUT', { field: 'targetSec' })
-        }
+        const v = this.validateStart(cmd)
+        if (!v.ok) return v
+        // An uncommitted segment is still waiting: do not build up more unsaved time (PLAN 4.5).
+        if (this.pending.length > 0) return err('STORAGE')
         this.warnIfSkewed()
         if (s.kind === 'running') this.apply({ t: 'stop' })
         const base = { t: 'start' as const, nodeId: cmd.nodeId, mode: cmd.mode }
@@ -175,6 +202,7 @@ export class TimerService {
         if (s.kind !== 'paused') return err('TIMER_STATE')
         const g = this.d.guard.canStart(s.nodeId)
         if (!g.ok) return g
+        if (this.pending.length > 0) return err('STORAGE')
         this.warnIfSkewed()
         this.apply({ t: 'resume', segmentId: this.d.newId() })
         return ok(undefined)
@@ -194,6 +222,15 @@ export class TimerService {
     }
   }
 
+  private validateStart(cmd: Extract<TimerCommand, { t: 'timer.start' }>): Result<void> {
+    const g = this.d.guard.canStart(cmd.nodeId)
+    if (!g.ok) return g
+    if (cmd.mode === 'countdown' && !(cmd.targetSec !== undefined && cmd.targetSec > 0)) {
+      return err('INVALID_INPUT', { field: 'targetSec' })
+    }
+    return ok(undefined)
+  }
+
   private warnIfSkewed(): void {
     if (!this.d.skew.clockSkewed()) return
     this.notice('clockSkew', TIMER_MESSAGE_KEYS.clockSkew, {})
@@ -206,8 +243,9 @@ export class TimerService {
     const gate: Gate = { failed: false }
     let durable = false
     const deferNotify = r.effects.some((e) => e.t === 'CommitSegment')
+    const deferred: (() => void)[] = []
     for (const e of r.effects) {
-      this.execute(e, gate, ctx, deferNotify)
+      this.execute(e, gate, ctx, deferNotify ? deferred : null)
       if (e.t === 'CommitSegment' || e.t === 'PersistTimerFile') durable = true
     }
     this.syncRuntime()
@@ -243,25 +281,38 @@ export class TimerService {
     }
   }
 
-  private execute(e: TimerEffect, gate: Gate, ctx: CallCtx | null, deferNotify: boolean): void {
+  private execute(
+    e: TimerEffect,
+    gate: Gate,
+    ctx: CallCtx | null,
+    deferred: (() => void)[] | null
+  ): void {
     switch (e.t) {
       case 'CommitSegment': {
         const seg = e.segment
-        ctx?.committed.push(seg)
         // Called synchronously; a sync throw becomes a failed result for the queued task.
         const info = { clockSkewed: this.d.skew.clockSkewed() }
         const pending = (async (): Promise<Result<void>> => this.d.commitSegment(seg, info))()
         this.queue = this.queue.then(async () => {
           try {
             const r = await pending
-            if (r.ok) return
+            if (r.ok) {
+              ctx?.committed.push(seg)
+              for (const n of deferred?.splice(0) ?? []) n()
+              return
+            }
             this.d.logger?.error('commitSegment failed', r.code)
+            if (isRejectedForGood(r.code)) {
+              // Retrying can never succeed (deleted node, invalid input): drop the segment.
+              this.d.logger?.error('commitSegment dropped', r.code)
+              return
+            }
           } catch (x) {
             this.d.logger?.error('commitSegment failed', x)
           }
           // Keep the previous timer.json and retry the commit until it lands (PLAN 4.5).
           if (!this.pending.some((p) => p.seg.segmentId === seg.segmentId)) {
-            this.pending.push({ seg, info })
+            this.pending.push({ seg, info, notifies: deferred?.splice(0) ?? [] })
           }
           this.startRetrying()
           gate.failed = true
@@ -276,11 +327,9 @@ export class TimerService {
         this.d.notifications.notify({ ...TIMER_MESSAGE_KEYS.prompt, params: { nodeId: e.nodeId } })
         return
       case 'Notify':
-        if (deferNotify) {
-          // Announce only once the step's commit has succeeded.
-          this.queue = this.queue.then(() => {
-            if (!gate.failed) this.notice(e.kind, TIMER_MESSAGE_KEYS[e.kind], e.params)
-          })
+        if (deferred) {
+          // Announce only once the step's commit has succeeded (possibly after retries).
+          deferred.push(() => this.notice(e.kind, TIMER_MESSAGE_KEYS[e.kind], e.params))
         } else {
           this.notice(e.kind, TIMER_MESSAGE_KEYS[e.kind], e.params)
         }
@@ -317,15 +366,19 @@ export class TimerService {
   /** Retries every pending commit in order; true when none is left. Runs inside the queue. */
   private async drainPending(): Promise<boolean> {
     while (this.pending.length > 0) {
-      const { seg, info } = this.pending[0]
+      const { seg, info, notifies } = this.pending[0]
+      let landed = false
       try {
         const r = await this.d.commitSegment(seg, info)
-        if (!r.ok) return false
+        if (r.ok) landed = true
+        else if (!isRejectedForGood(r.code)) return false
+        else this.d.logger?.error('commitSegment dropped', r.code)
       } catch (x) {
         this.d.logger?.error('commitSegment retry failed', x)
         return false
       }
       this.pending.shift()
+      if (landed) for (const n of notifies) n()
     }
     return true
   }

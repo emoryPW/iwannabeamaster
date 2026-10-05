@@ -220,7 +220,7 @@ describe('TREE-13 plan blocks follow the delete', () => {
   })
 })
 
-describe('TREE-14 restoreBatch re-validates the hard rules', () => {
+describe('TREE-08 / TREE-02 restoreBatch re-validates the hard rules', () => {
   /** m1 > p(100) > c(90); c is reassign-deleted, then the world changes, then Undo. */
   function afterDelete(mode: 'reassign' | 'cascade' = 'reassign') {
     const c = ctx()

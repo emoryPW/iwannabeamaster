@@ -162,4 +162,116 @@ describe('review fixes', () => {
     expect(await fs.readdir(dirs.saves)).not.toContain('save-phantom.json')
     expect(await repo.updatePrefs({ theme: 'dark' })).toMatchObject({ ok: false, code: 'STORAGE' })
   })
+
+  it('open survives a directory that cannot be created', async () => {
+    const fs = new MemFs()
+    fs.failNext('mkdir', 'EACCES')
+    const { repo } = await open(fs)
+    expect(repo).toBeDefined()
+    await repo.close()
+  })
+
+  it('restore after a runtime migration stop replaces the external file', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const readOptions: Record<string, unknown> = { latest: 1 }
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      { ...makePorts(fs, { t: 5 }), readOptions }
+    )
+    expect(repo.isReadonly).toBe(false)
+    readOptions['latest'] = 2
+    readOptions['migrations'] = {
+      1: (d: unknown) => {
+        if (JSON.stringify(d).includes('POISON')) throw new Error('boom')
+        return d
+      }
+    }
+    seedSave(fs, doc('dev-a', { nodes: tree, sessions: [session({ id: 'POISON', nodeId: 'm1' })] }))
+    expect((await repo.flushSync(repo.getDoc())).ok).toBe(false)
+    expect(repo.isReadonly).toBe(true)
+    readOptions['latest'] = 1 // the backup parses again; the external file would merge if it were probed
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r).toMatchObject({ ok: true })
+    expect(repo.isReadonly).toBe(false)
+    expect((await onDisk(fs)).sessions.map((x) => x.id)).toEqual(['old'])
+  })
+
+  const devPath = `${dirs.userData}/device.json`
+  const openNoId = (fs: MemFs, t = 1): ReturnType<typeof Repository.open> =>
+    Repository.open(dirs, { deviceName: 'T' }, testLogger(), {
+      ...makePorts(fs, { t }),
+      newId: () => 'phantom'
+    })
+
+  it('a corrupt device.json with one save file stores the borrowed id, so a later second file is no phantom', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a'))
+    fs.seed(devPath, enc('{{'))
+    const first = await openNoId(fs)
+    expect(first.loaded.readonly).toBe(false)
+    await first.repo.close()
+    const stored = JSON.parse(new TextDecoder().decode(await fs.readFile(devPath))) as {
+      deviceId?: string
+    }
+    expect(stored.deviceId).toBe('dev-a')
+    seedSave(fs, doc('dev-b'))
+    const second = await openNoId(fs, 2)
+    expect(second.loaded.doc.deviceId).toBe('dev-a')
+    expect(await fs.readdir(dirs.saves)).not.toContain('save-phantom.json')
+    await second.repo.close()
+  })
+
+  it('a corrupt device.json with several save files opens read-only and keeps the file', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a'))
+    seedSave(fs, doc('dev-b'))
+    fs.seed(devPath, enc('{{'))
+    const { loaded } = await openNoId(fs)
+    expect(loaded.readonly).toBe(true)
+    expect(await fs.readdir(dirs.saves)).not.toContain('save-phantom.json')
+    expect(new TextDecoder().decode(await fs.readFile(devPath))).toBe('{{')
+  })
+
+  it('open survives a stat failure on the own save file', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a'))
+    fs.failNext('stat', 'EACCES', 20)
+    const { repo } = await open(fs)
+    expect(repo).toBeDefined()
+  })
+
+  it('a failed restore from read-only keeps the document the user sees', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    const before = repo.getDoc()
+    fs.failNext('rename', 'ENOSPC', 50)
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(false)
+    expect(repo.isReadonly).toBe(true)
+    expect(repo.getDoc()).toEqual(before)
+  })
 })

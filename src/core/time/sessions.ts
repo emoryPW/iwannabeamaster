@@ -278,7 +278,9 @@ export function editSession(
   return ok({
     ...edited,
     source: 'manual',
-    credit: ctx.clockSkewed() ? 'progress' : creditFor('manual', end, now, rules, b.value.durationSec),
+    credit: ctx.clockSkewed()
+      ? 'progress'
+      : creditFor('manual', end, now, rules, b.value.durationSec),
     runId: null
   })
 }

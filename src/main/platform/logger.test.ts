@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createLogger } from './logger'
+import { FsError } from './fsPort'
 import { MemFs } from './memFs'
 
 const dec = (b: Uint8Array): string => new TextDecoder().decode(b)
@@ -91,7 +92,11 @@ describe('createLogger', () => {
       await log.flush()
     }
     expect(writes).toBeLessThanOrEqual(1)
-    expect(dec(await fs.readFile('/logs/app.log')).trim().split('\n')).toHaveLength(50)
+    expect(
+      dec(await fs.readFile('/logs/app.log'))
+        .trim()
+        .split('\n')
+    ).toHaveLength(50)
   })
 
   it('caps huge data so every file stays within maxBytes', async () => {
@@ -153,5 +158,37 @@ describe('createLogger', () => {
     expect(text.length).toBeLessThan(300)
     expect(text).toContain('log rotation failed')
     expect(text).toContain('INFO hello')
+  })
+
+  it('keeps backups when only the active file cannot be renamed', async () => {
+    class LockedActive extends MemFs {
+      override rename(from: string, to: string): Promise<void> {
+        if (from === '/logs/app.log') return Promise.reject(new FsError('EPERM', 'rename', from))
+        return super.rename(from, to)
+      }
+    }
+    const fs = new LockedActive()
+    fs.seed('/logs/app.log', new Uint8Array(150).fill(65))
+    fs.seed('/logs/app.log.1', new Uint8Array(10).fill(66))
+    fs.seed('/logs/app.log.2', new Uint8Array(10).fill(67))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 3 })
+    for (let i = 0; i < 3; i++) {
+      log.info('hello')
+      await log.flush()
+    }
+    expect(dec(await fs.readFile('/logs/app.log.1'))).toBe('B'.repeat(10))
+    expect(dec(await fs.readFile('/logs/app.log.2'))).toBe('C'.repeat(10))
+  })
+
+  it('with files=1 and a failing unlink the log is not reported rotated', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 1 })
+    fs.seed('/logs/app.log', new Uint8Array(500).fill(65))
+    fs.failNext('unlink', 'EPERM', 1000)
+    log.info('hello')
+    await log.flush()
+    const text = dec(await fs.readFile('/logs/app.log'))
+    expect(text.length).toBeLessThan(300)
+    expect(text).toContain('log rotation failed')
   })
 })

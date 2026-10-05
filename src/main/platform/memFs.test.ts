@@ -115,6 +115,17 @@ describe('MemFs durability model', () => {
     await fs.unlink('/d/a')
   })
 
+  it('tearNext does not affect an appendFile that creates a file; ENOENT carries the caller op', async () => {
+    const fs = new MemFs()
+    await fs.mkdir('/d')
+    fs.tearNext(2)
+    await fs.appendFile('/d/new', b('hello'))
+    expect(await fs.readFile('/d/new')).toEqual(b('hello'))
+    await fs.writeFile('/d/w', b('hello'))
+    expect(await fs.readFile('/d/w')).toEqual(b('he'))
+    await expect(fs.appendFile('/nodir/x', b('a'))).rejects.toThrow(/appendFile/)
+  })
+
   it('stat, readdir, mkdir and missing paths', async () => {
     const fs = new MemFs()
     await fs.mkdir('/a/b/')

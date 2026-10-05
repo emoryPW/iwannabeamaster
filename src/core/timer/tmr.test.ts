@@ -398,3 +398,58 @@ describe('countdown chime on the crossing event', () => {
     })
   }
 })
+
+describe('countdown chime on run-ending events', () => {
+  const chimes = (t: ReturnType<typeof setup>): number =>
+    t.log.filter((e) => e.t === 'Notify' && e.kind === 'chime').length
+  const cdT = (sec: number): TimerEvent =>
+    ({ ...start(), mode: 'countdown', targetSec: sec }) as TimerEvent
+
+  it('chimes once on the tick that hits the 12 h cap', () => {
+    const t = setup()
+    t.send(cdT(43_200))
+    for (let i = 0; i < 432; i++) {
+      t.clock.advance(100_000)
+      t.send({ t: 'tick' })
+      if (t.state.kind === 'running' && t.state.promptAtMs !== null) {
+        t.send({ t: 'answerPrompt', action: 'keep' })
+      }
+    }
+    expect(t.state.kind).toBe('idle')
+    expect(chimes(t)).toBe(1)
+    expect(t.commits()).toMatchObject([{ durationSec: 43_200, flags: { autoCapped: true } }])
+  })
+
+  it('chimes once when an unanswered prompt stops the run on the crossing tick', () => {
+    const t = setup()
+    t.send(cdT(11_400))
+    t.run(10_800, 100)
+    expect(t.state.kind).toBe('running')
+    t.run(600, 100)
+    expect(t.state.kind).toBe('idle')
+    expect(chimes(t)).toBe(1)
+  })
+
+  it('chimes once when answerPrompt stop crosses zero between ticks', () => {
+    const t = setup()
+    t.send(cdT(10_801))
+    t.run(10_800)
+    t.clock.advance(800)
+    t.send({ t: 'tick' })
+    t.clock.advance(500)
+    t.send({ t: 'answerPrompt', action: 'stop' })
+    expect(t.state.kind).toBe('idle')
+    expect(chimes(t)).toBe(1)
+  })
+
+  it('chimes once when answerPrompt stopAt commits past the target', () => {
+    const t = setup()
+    t.send(cdT(10_801))
+    t.run(10_800)
+    t.clock.advance(800)
+    t.send({ t: 'tick' })
+    t.clock.advance(500)
+    t.send({ t: 'answerPrompt', action: 'stopAt', at: t.clock.wallNow() })
+    expect(chimes(t)).toBe(1)
+  })
+})

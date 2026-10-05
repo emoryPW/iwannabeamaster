@@ -128,10 +128,7 @@ describe('DIR-04 ladder merges', () => {
     const beats = planCelebration(keys.map(ach), ctx)
     expect(beats).toHaveLength(1)
     expect(beats[0]?.keys.slice().sort()).toEqual(keys.slice().sort())
-    const split = planCelebration(
-      ['HOURS_100', 'TOTAL_HOURS_100', 'TOTAL_HOURS_200'].map(ach),
-      ctx
-    )
+    const split = planCelebration(['HOURS_100', 'TOTAL_HOURS_100', 'TOTAL_HOURS_200'].map(ach), ctx)
     expect(split.flatMap((b) => b.keys).sort()).toEqual([
       'HOURS_100',
       'TOTAL_HOURS_100',
@@ -231,7 +228,9 @@ describe('DIR-09 ladders, ranks and singles', () => {
       ['STREAK_1', 'STREAK_2', 'STREAK_3', 'STREAK_4', 'STREAK_5'].map(ach),
       ctx
     )
-    expect(beats.map((b) => b.keys)).toEqual([['STREAK_5', 'STREAK_4', 'STREAK_3', 'STREAK_2', 'STREAK_1']])
+    expect(beats.map((b) => b.keys)).toEqual([
+      ['STREAK_5', 'STREAK_4', 'STREAK_3', 'STREAK_2', 'STREAK_1']
+    ])
   })
   it('a RankUp with HOURS_100 and TOTAL_HOURS_100 gives one beat at the HOURS tier', () => {
     const beats = planCelebration([rank(3, 2), ach('HOURS_100'), ach('TOTAL_HOURS_100')], ctx)

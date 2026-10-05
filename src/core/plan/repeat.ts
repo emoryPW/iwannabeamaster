@@ -1,4 +1,5 @@
 // Plan helpers: weekday, repeat expansion, overlap detection (PLAN 5.10). Pure.
+import { MAX_DAY, MIN_DAY } from '@shared/constants'
 import type { DayKey, Id, PlanBlock } from '@shared/types'
 import { dayNum, keyOf } from '../time/days'
 import { comparePlanBlocks, planOrderKey } from '../time/plan'
@@ -10,7 +11,7 @@ export const weekdayOf = (day: DayKey): number => ((dayNum(day) + 3) % 7) + 1
 export function isRealDay(day: unknown): day is DayKey {
   if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false
   const n = dayNum(day)
-  return Number.isFinite(n) && keyOf(n) === day
+  return Number.isFinite(n) && keyOf(n) === day && day >= MIN_DAY && day <= MAX_DAY
 }
 
 export const addDays = (day: DayKey, n: number): DayKey => keyOf(dayNum(day) + n)

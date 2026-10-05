@@ -28,7 +28,12 @@ describe('medal', () => {
 
   it('MED-02 keeps a five-digit rung inside the badge', () => {
     for (const label of ['1', '10', '100', '1000', '10000', '123456789']) {
-      const d = digitsPath(label, 50, 70, 50, 14)
+      const paths = [
+        ...parse(
+          buildMedal({ tier: 4, glyph: 'clock', label }, PAPER_PALETTE)
+        ).getElementsByTagName('path')
+      ]
+      const d = paths[paths.length - 1]?.getAttribute('d') ?? ''
       const pts = [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(
         (m) => [Number(m[1]), Number(m[2])] as const
       )

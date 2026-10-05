@@ -63,18 +63,40 @@ export function createLogger(opts: LoggerOpts): FileLogger {
 
   /** Returns false when a rename failed for a reason other than the slot being absent (e.g. EPERM/EBUSY on Windows). */
   async function rotate(): Promise<boolean> {
-    const last = slot(files - 1)
-    try {
-      await fs.unlink(last)
-    } catch {
-      /* absent */
-    }
-    for (let i = files - 2; i >= 0; i--) {
+    if (files === 1) {
       try {
-        await fs.rename(slot(i), slot(i + 1))
+        await fs.unlink(base)
       } catch (e) {
         if (errorCode(e) !== 'ENOENT') return false
       }
+      return true
+    }
+    const tmp = `${base}.rotating`
+    try {
+      await fs.rename(base, tmp)
+    } catch (e) {
+      return errorCode(e) === 'ENOENT'
+    }
+    try {
+      await fs.unlink(slot(files - 1))
+    } catch {
+      /* absent */
+    }
+    for (let i = files - 2; i >= 1; i--) {
+      try {
+        await fs.rename(slot(i), slot(i + 1))
+      } catch (e) {
+        if (errorCode(e) !== 'ENOENT') {
+          await fs.rename(tmp, base).catch(() => undefined)
+          return false
+        }
+      }
+    }
+    try {
+      await fs.rename(tmp, slot(1))
+    } catch {
+      await fs.rename(tmp, base).catch(() => undefined)
+      return false
     }
     return true
   }

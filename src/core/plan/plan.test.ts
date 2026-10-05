@@ -291,6 +291,20 @@ describe('PLN-04 plan.createRepeated', () => {
     const undone = must(deleteBatch(applyPatch(s, r.patch), r.undo as never, c))
     expect(undone.patch.planBlocks).toHaveLength(5)
   })
+  it('rejects a repeat that would run past MAX_DAY (2100-12-31)', () => {
+    const r = createRepeated(
+      world(),
+      { nodeId: 'a', fromDay: '2100-12-30', weekdays: [1], weeks: 26, plannedMin: 30 },
+      ctx()
+    )
+    expect(code(r)).toBe('INVALID_INPUT')
+  })
+  it('rejects a fromDay outside MIN_DAY..MAX_DAY', () => {
+    const b = { nodeId: 'a', weekdays: [1 as const], weeks: 1, plannedMin: 30 }
+    expect(code(createRepeated(world(), { ...b, fromDay: '2101-01-04' }, ctx()))).toBe(
+      'INVALID_INPUT'
+    )
+  })
   it('rejects the whole call on bad counts, weekdays or a full day', () => {
     const c = ctx()
     const s = world()

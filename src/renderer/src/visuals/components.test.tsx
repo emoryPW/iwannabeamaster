@@ -67,9 +67,59 @@ describe('visual components', () => {
     const tree = screen.getByRole('tree')
     fireEvent.wheel(tree, { deltaY: -100 })
     fireEvent.pointerDown(tree, { clientX: 0, clientY: 0 })
-    fireEvent.pointerMove(tree, { clientX: 20, clientY: 10 })
+    fireEvent.pointerMove(tree, { clientX: 20, clientY: 10, buttons: 1 })
     fireEvent.pointerUp(tree)
     expect(tree.querySelector('g')?.getAttribute('transform')).toContain('translate(20 10)')
     expect(screen.getAllByTestId('tree-ring')).toHaveLength(2)
+  })
+
+  it('tree graph does not focus a node when a pan ends over it', () => {
+    const onFocus = vi.fn()
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(
+      <TreeGraph
+        nodes={nodes}
+        label="Tree"
+        describe={(n) => `node ${n.title}`}
+        onFocusNode={onFocus}
+      />
+    )
+    const tree = screen.getByRole('tree')
+    const item = screen.getByRole('treeitem', { name: 'node Root' })
+    fireEvent.pointerDown(item, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 50, clientY: 0, buttons: 1 })
+    fireEvent.pointerUp(tree)
+    fireEvent.click(item)
+    expect(onFocus).not.toHaveBeenCalled()
+    fireEvent.pointerDown(item, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerUp(tree)
+    fireEvent.click(item)
+    expect(onFocus).toHaveBeenCalledWith('r')
+    onFocus.mockClear()
+    fireEvent.pointerDown(item, { clientX: 0, clientY: 0, buttons: 1 })
+    for (let x = 2; x <= 50; x += 2) {
+      fireEvent.pointerMove(tree, { clientX: x, clientY: 0, buttons: 1 })
+    }
+    fireEvent.pointerUp(tree)
+    fireEvent.click(item)
+    expect(onFocus).not.toHaveBeenCalled()
+  })
+
+  it('tree graph stops panning on pointercancel and when no button is held', () => {
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(<TreeGraph nodes={nodes} label="Tree" describe={(n) => `node ${n.title}`} />)
+    const tree = screen.getByRole('tree')
+    const tf = (): string => tree.querySelector('g')?.getAttribute('transform') ?? ''
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerCancel(tree)
+    fireEvent.pointerMove(tree, { clientX: 30, clientY: 0, buttons: 1 })
+    expect(tf()).toContain('translate(0 0)')
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.lostPointerCapture(tree)
+    fireEvent.pointerMove(tree, { clientX: 30, clientY: 0, buttons: 1 })
+    expect(tf()).toContain('translate(0 0)')
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 30, clientY: 0, buttons: 0 })
+    expect(tf()).toContain('translate(0 0)')
   })
 })

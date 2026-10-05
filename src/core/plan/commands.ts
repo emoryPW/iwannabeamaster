@@ -1,5 +1,6 @@
 // Plan-block commands (PLAN 2.8, 5.9, 5.10). Pure: each returns a DocPatch and, where defined, its Undo.
 import {
+  MAX_DAY,
   PLAN_MAX_LIVE,
   PLAN_MAX_MIN,
   PLAN_MAX_PER_DAY,
@@ -231,6 +232,7 @@ export function createRepeated(
     return err('PLAN_PAST', { day: input.fromDay })
   const days = expandRepeat(input.fromDay, wds, input.weeks)
   if (days.length < 1 || days.length > PLAN_MAX_REPEAT) return invalid('weeks')
+  if (days[days.length - 1] > MAX_DAY) return invalid('weeks')
   const added = new Map<DayKey, number>()
   for (const d of days) added.set(d, (added.get(d) ?? 0) + 1)
   const lim = limitCheck(state, added)

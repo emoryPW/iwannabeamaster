@@ -30,7 +30,13 @@ export async function loadAll(
 ): Promise<LoadOutcome> {
   const { fs, now } = ports
   const ropts = ports.readOptions ?? {}
-  for (const d of [dirs.userData, dirs.saves, dirs.backups, dirs.corrupt]) await fs.mkdir(d)
+  for (const d of [dirs.userData, dirs.saves, dirs.backups, dirs.corrupt]) {
+    try {
+      await fs.mkdir(d)
+    } catch (e) {
+      log.warn('could not create directory', { dir: d, code: errorCode(e) })
+    }
+  }
   for (const d of [dirs.saves, dirs.backups, dirs.userData]) {
     // A leftover temp file does no harm (no name pattern matches it) and the next boot retries.
     try {

@@ -37,7 +37,9 @@ const real: Factory = ({ running, skewSec }) => {
 // The mock treats every key as published except the injected ones; give the stub the same behaviour.
 const realOpen: Factory = ({ running, skewSec, unpublished, statsLoaded = true }) => {
   // The stub only knows a published list, so publish everything except the unpublished keys.
-  const published = unpublished ? ['A', 'B', 'C'].filter((k) => !unpublished.includes(k)) : undefined
+  const published = unpublished
+    ? ['A', 'B', 'C'].filter((k) => !unpublished.includes(k))
+    : undefined
   const stub = makeSteamworksStub({ running, skewSec, statsLoaded, published, now: () => NOW })
   return { adapter: new RealSteamAdapter(() => stub.mod, 480) }
 }

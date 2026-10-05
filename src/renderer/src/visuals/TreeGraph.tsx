@@ -29,7 +29,15 @@ export function TreeGraph({
   const layout = useMemo(() => layoutTree(nodes), [nodes])
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 })
   const [grabbing, setGrabbing] = useState(false)
-  const drag = useRef<{ px: number; py: number; moved: boolean } | null>(null)
+  const drag = useRef<{ px: number; py: number; sx: number; sy: number; moved: boolean } | null>(
+    null
+  )
+  /** Survives pointerup so the click that follows a pan can be swallowed. */
+  const panned = useRef(false)
+  const endDrag = (): void => {
+    drag.current = null
+    setGrabbing(false)
+  }
   return (
     <svg
       role="tree"
@@ -43,23 +51,36 @@ export function TreeGraph({
         setView((v) => ({ ...v, k }))
       }}
       onPointerDown={(e) => {
-        drag.current = { px: e.clientX, py: e.clientY, moved: false }
+        drag.current = { px: e.clientX, py: e.clientY, sx: e.clientX, sy: e.clientY, moved: false }
+        panned.current = false
         setGrabbing(true)
       }}
       onPointerMove={(e) => {
         const d = drag.current
         if (!d) return
+        if (e.buttons === 0) {
+          endDrag()
+          return
+        }
         const dx = e.clientX - d.px
         const dy = e.clientY - d.py
-        if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true
+        if (!d.moved && Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) > 3) {
+          d.moved = true
+          panned.current = true
+          // Capture only once panning starts so plain clicks still reach the node.
+          try {
+            e.currentTarget.setPointerCapture?.(e.pointerId)
+          } catch {
+            /* pointer already gone */
+          }
+        }
         d.px = e.clientX
         d.py = e.clientY
         setView((v) => ({ ...v, x: v.x + dx, y: v.y + dy }))
       }}
-      onPointerUp={() => {
-        drag.current = null
-        setGrabbing(false)
-      }}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onLostPointerCapture={endDrag}
     >
       <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
         {layout.links.map((l) => (
@@ -78,7 +99,11 @@ export function TreeGraph({
               transform={`translate(${n.x} ${n.y})`}
               style={{ cursor: 'pointer' }}
               onClick={() => {
-                if (!drag.current?.moved) onFocusNode?.(n.id)
+                if (panned.current) {
+                  panned.current = false
+                  return
+                }
+                onFocusNode?.(n.id)
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

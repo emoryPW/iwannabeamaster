@@ -227,7 +227,11 @@ describe('heatmap and breakdown', () => {
       ['a', 100, 0.2, false],
       ['c', 0, 0, false]
     ])
-    expect(nodeBreakdown(st, 'c', rollup(st))).toMatchObject({ rolledSec: 0, ownSec: 0, children: [] })
+    expect(nodeBreakdown(st, 'c', rollup(st))).toMatchObject({
+      rolledSec: 0,
+      ownSec: 0,
+      children: []
+    })
     expect(nodeBreakdown(st, 'nope', rollup(st)).children).toEqual([])
     const empty = nodeBreakdown(world(), 'n1', rollup(world()))
     expect(empty.rolledSec).toBe(0)

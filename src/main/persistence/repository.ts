@@ -89,7 +89,12 @@ export class Repository {
       out.diskTrusted,
       out.loaded
     )
-    repo.sig = await sigOf(ports.fs, out.paths.own)
+    try {
+      repo.sig = await sigOf(ports.fs, out.paths.own)
+    } catch (e) {
+      log.warn('could not stat own save file', e)
+      repo.sig = null
+    }
     if (out.needsWrite) {
       const w = await repo.flushSync(out.loaded.doc)
       if (!w.ok && w.code !== 'READONLY') {
@@ -415,9 +420,19 @@ export class Repository {
         // The copy of the file on disk is safe; the replacement is the recovery.
         const planned = planJsonImport(this.doc, incoming, mode, this.ports.now())
         if (!planned.ok) return planned
+        // The pre-destructive copy saved exactly this file, so the replace may overwrite it without merging.
+        try {
+          this.sig = await sigOf(this.ports.fs, this.paths.own)
+        } catch (e) {
+          return storage(e)
+        }
+        const prevDoc = this.doc
         this.readonly_ = false
         const r = await this.adopt(planned.value)
         if (!r.ok) {
+          // Nothing was written: keep the document the user still sees and drop the unwritten one.
+          this.doc = prevDoc
+          this.pending = null
           this.readonly_ = true
           this.clearTimer()
           return r

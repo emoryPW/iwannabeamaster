@@ -33,7 +33,11 @@ export function Confetti({
     const g = canvas?.getContext('2d') as Draw2D | null | undefined
     if (reduced || !canvas || !g) return undefined
     const system = new ParticleSystem({ seed })
-    system.emit(count, { x: width / 2, y: height, speed: 520, spread: Math.PI / 3,
+    system.emit(count, {
+      x: width / 2,
+      y: height,
+      speed: 520,
+      spread: Math.PI / 3,
       colors: colorKey ? (JSON.parse(colorKey) as string[]) : undefined
     })
     let last: number | null = null

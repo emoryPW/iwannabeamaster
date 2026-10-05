@@ -1928,9 +1928,9 @@
     {
       "id": "dst-spring",
       "nodeId": "n1",
-      "startedAt": 1741509000000,
+      "startedAt": 1741505400000,
       "durationSec": 3600,
-      "tzOffsetMin": -300
+      "tzOffsetMin": -240
     },
     {
       "id": "dst-fall",

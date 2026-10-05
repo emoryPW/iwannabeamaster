@@ -131,7 +131,11 @@ function tick(t: Running, clock: Clock): StepResult {
   if (next === 'gap') {
     return toPaused(t, wall, 'gap', commitEffects(t, t.elapsedMs, { gap: true }), t.elapsedMs)
   }
-  if (next.elapsedMs >= CAP_MS) return toIdle(commitEffects(next, CAP_MS, { autoCapped: true }))
+  if (next.elapsedMs >= CAP_MS)
+    return toIdle([
+      ...commitEffects(next, CAP_MS, { autoCapped: true }),
+      ...chimeIfCrossed(next, next.elapsedMs)
+    ])
   const effects: TimerEffect[] = []
   let s = next
   if (s.promptAtMs !== null && s.elapsedMs - s.promptAtMs >= PROMPT_REPLY_MS) {
@@ -142,7 +146,8 @@ function tick(t: Running, clock: Clock): StepResult {
         t: 'Notify',
         kind: 'missingTime',
         params: { sec: Math.floor((s.elapsedMs - upTo) / 1000), nodeId: s.nodeId }
-      }
+      },
+      ...chimeIfCrossed(s, s.elapsedMs)
     ])
   }
   if (s.promptAtMs === null && s.elapsedMs >= s.nextPromptMs) {
@@ -190,10 +195,12 @@ function answer(
     const kept: Running = { ...s, promptAtMs: null, nextPromptMs: s.elapsedMs + PROMPT_REPEAT_MS }
     return { state: kept, effects: [persist(kept)] }
   }
-  if (ev.action === 'stop') return toIdle(commitEffects(s, s.elapsedMs))
+  if (ev.action === 'stop') {
+    return toIdle([...commitEffects(s, s.elapsedMs), ...chimeIfCrossed(s, s.elapsedMs)])
+  }
   const at = ev.at ?? clock.wallNow()
   const ms = Math.min(s.elapsedMs, Math.max(0, at - s.startedAt))
-  return toIdle(commitEffects(s, ms))
+  return toIdle([...commitEffects(s, ms), ...chimeIfCrossed(s, ms)])
 }
 
 export function step(

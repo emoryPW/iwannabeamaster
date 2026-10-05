@@ -136,8 +136,8 @@ function pivots(state: DocState, perMastery: ReadonlyMap<Id, number>): number {
   return n
 }
 
-function planDaysKept(state: DocState, dsh: number): number {
-  const supply = blockDaySupply(state, { dsh, creditedOnly: true })
+function planDaysKept(state: DocState, now: EpochMs, dsh: number): number {
+  const supply = blockDaySupply(creditedView(state, now), { dsh, creditedOnly: true })
   const days = new Set<DayKey>()
   for (const b of state.planBlocks.values()) if (b.deletedAt === null) days.add(b.day)
   let n = 0
@@ -219,6 +219,6 @@ export function computeMetrics(
     comebacks: comebacks(days, rules.practiceDaySec),
     pivots: pivots(state, perMastery),
     planBlocksCreated: state.planBlocks.size,
-    planDaysKept: planDaysKept(state, dsh)
+    planDaysKept: planDaysKept(state, now, dsh)
   }
 }
