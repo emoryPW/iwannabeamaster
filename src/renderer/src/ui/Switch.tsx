@@ -22,7 +22,7 @@ export function Switch({
       disabled={disabled}
       data-testid={testId}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-line transition-colors disabled:opacity-50 ${checked ? 'bg-jade' : 'bg-paper-sunken'}`}
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-line-strong transition-colors disabled:opacity-50 ${checked ? 'bg-jade' : 'bg-paper-sunken'}`}
     >
       <span
         aria-hidden="true"

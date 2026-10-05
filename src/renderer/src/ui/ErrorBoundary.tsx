@@ -26,7 +26,7 @@ function DefaultFallback({ reset }: { reset: () => void }): React.JSX.Element {
         <a
           href="#/home"
           onClick={reset}
-          className="inline-flex items-center rounded-lg border border-line px-4 py-2"
+          className="inline-flex items-center rounded-lg border border-line-strong px-4 py-2"
         >
           {t('error.boundaryHome')}
         </a>

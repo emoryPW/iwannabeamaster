@@ -18,7 +18,7 @@ export interface FieldProps {
 }
 
 export const FIELD_CLASS =
-  'w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder:text-ink-soft aria-[invalid=true]:border-danger'
+  'w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-ink placeholder:text-ink-soft aria-[invalid=true]:border-danger'
 
 export function Field({
   label,

@@ -86,7 +86,7 @@ export function ConfirmDialog({
                 confirm()
               }
             }}
-            className="w-full rounded-lg border border-line bg-paper px-3 py-2"
+            className="w-full rounded-lg border border-line-strong bg-paper px-3 py-2"
           />
         </div>
       ) : null}

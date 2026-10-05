@@ -173,7 +173,7 @@ export function Outline(props: OutlineProps): React.JSX.Element {
                 />
               ) : null}
               <span className="min-w-0 flex-1 truncate">{row.title}</span>
-              {row.done ? <span className="text-xs text-jade">{t('row.cleared')}</span> : null}
+              {row.done ? <span className="text-xs text-jade-ink">{t('row.cleared')}</span> : null}
               {row.archived ? (
                 <span className="text-xs text-ink-soft">{t('row.archived')}</span>
               ) : null}
@@ -185,7 +185,7 @@ export function Outline(props: OutlineProps): React.JSX.Element {
               {row.benchmarks.map((b) => (
                 <span
                   key={b.id}
-                  className={`text-xs ${b.reached ? 'text-jade' : 'text-ink-soft'}`}
+                  className={`text-xs ${b.reached ? 'text-jade-ink' : 'text-ink-soft'}`}
                   role="img"
                   title={b.label}
                   aria-label={t(b.reached ? 'row.flagReached' : 'row.flag', { label: b.label })}

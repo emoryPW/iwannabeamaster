@@ -7,10 +7,12 @@
   --ink: #1f1b16;
   --ink-soft: #5a5247;
   --line: #d9d0bd;
+  --line-strong: #857a66;
   --vermilion: #c8402b;
   --accent: #b63a26;
   --accent-ink: #fffaf0;
   --jade: #2f7d6b;
+  --jade-ink: #276b5b;
   --gold: #c9a227;
   --focus: #0072b2;
   --danger: #a82f1e;
@@ -43,10 +45,12 @@
   --ink: #ece6d8;
   --ink-soft: #a8a291;
   --line: #333845;
+  --line-strong: #6b7182;
   --vermilion: #e0674f;
   --accent: #e0674f;
   --accent-ink: #15171c;
   --jade: #5fb59f;
+  --jade-ink: #5fb59f;
   --gold: #e0be4a;
   --focus: #6cb6f0;
   --danger: #f08a78;
@@ -64,10 +68,12 @@
     --ink: #ece6d8;
     --ink-soft: #a8a291;
     --line: #333845;
+    --line-strong: #6b7182;
     --vermilion: #e0674f;
     --accent: #e0674f;
     --accent-ink: #15171c;
     --jade: #5fb59f;
+    --jade-ink: #5fb59f;
     --gold: #e0be4a;
     --focus: #6cb6f0;
     --danger: #f08a78;

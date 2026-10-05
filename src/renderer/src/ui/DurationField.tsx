@@ -120,7 +120,7 @@ export function DurationField({
           data-testid="duration-unit"
           aria-label={t('duration.unit')}
           value={unit}
-          className="rounded-lg border border-line bg-paper px-2"
+          className="rounded-lg border border-line-strong bg-paper px-2"
           onChange={(e) => {
             const next: DurationUnit = e.target.value === 'h' ? 'h' : 'min'
             setUnit(next)

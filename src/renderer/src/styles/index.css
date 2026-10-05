@@ -9,10 +9,12 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-vermilion: var(--vermilion);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-jade: var(--jade);
+  --color-jade-ink: var(--jade-ink);
   --color-gold: var(--gold);
   --color-danger: var(--danger);
   --color-goal-1: var(--goal-1);

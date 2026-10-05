@@ -34,7 +34,7 @@ export function Select({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-lg border border-line bg-paper px-3 py-2 text-ink"
+        className="rounded-lg border border-line-strong bg-paper px-3 py-2 text-ink"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

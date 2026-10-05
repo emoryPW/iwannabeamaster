@@ -145,7 +145,7 @@ export function Wizard({ mode, onCreated }: WizardProps): React.JSX.Element {
             placeholder={t('onboarding.sentence.placeholder')}
             maxLength={80}
             autoComplete="off"
-            className="min-w-[10ch] flex-1 border-0 border-b-2 border-line bg-transparent px-1 text-ink placeholder:text-ink-soft focus:border-accent"
+            className="min-w-[10ch] flex-1 border-0 border-b-2 border-line-strong bg-transparent px-1 text-ink placeholder:text-ink-soft focus:border-accent"
           />
           {t('onboarding.sentence.suffix') !== '' ? (
             <span aria-hidden="true">{t('onboarding.sentence.suffix')}</span>
@@ -238,7 +238,7 @@ export function Wizard({ mode, onCreated }: WizardProps): React.JSX.Element {
                     aria-pressed={color === hex}
                     aria-label={t('onboarding.more.colorOption', { n: i + 1 })}
                     onClick={() => setColor(color === hex ? null : hex)}
-                    className={`h-7 w-7 rounded-full border-2 ${color === hex ? 'border-ink' : 'border-line'}`}
+                    className={`h-7 w-7 rounded-full border-2 ${color === hex ? 'border-ink' : 'border-line-strong'}`}
                     style={{ background: hex }}
                   />
                 ))}

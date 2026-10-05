@@ -172,7 +172,7 @@ export function NodePanel({
               aria-label={c === null ? t('panel.colorNone') : t('panel.colorN', { n: i })}
               data-testid={`node-color-${i}`}
               onClick={() => void update({ color: c })}
-              className={`h-6 w-6 rounded-full border-2 ${row.color === c ? 'border-ink' : 'border-line'}`}
+              className={`h-6 w-6 rounded-full border-2 ${row.color === c ? 'border-ink' : 'border-line-strong'}`}
               style={{ background: c ?? 'transparent' }}
             />
           ))}
