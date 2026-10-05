@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "I Wanna Be A Master",
+    "loading": "Loading"
+  },
+  "action": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "done": "Done",
+    "edit": "Edit",
+    "retry": "Try again",
+    "save": "Save",
+    "undo": "Undo"
+  },
+  "unit": {
+    "hours": "h",
+    "minutes": "min"
+  },
+  "duration": {
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "unit": "Unit",
+    "echo": "= {{minutes}} = {{full}}",
+    "invalid": "Try something like 90, 1h30 or 1.5h.",
+    "range": "Pick between {{min}} and {{max}} minutes.",
+    "hintBigMinutes": "That's {{full}}. Did you mean hours?"
+  },
+  "dialog": {
+    "close": "Close dialog",
+    "typeToConfirm": "Type \"{{word}}\" to confirm"
+  },
+  "combobox": {
+    "noResults": "No matches",
+    "clear": "Clear"
+  },
+  "toast": {
+    "region": "Notifications",
+    "dismiss": "Dismiss"
+  },
+  "error": {
+    "boundaryTitle": "Something went wrong on this page.",
+    "boundaryBody": "Your time is safe. Try again, or head back home.",
+    "boundaryHome": "Back to Home"
+  }
+}

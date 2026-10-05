@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-vermilion: var(--vermilion);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-jade: var(--jade);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-goal-1: var(--goal-1);
+  --color-goal-2: var(--goal-2);
+  --color-goal-3: var(--goal-3);
+  --color-goal-4: var(--goal-4);
+  --color-goal-5: var(--goal-5);
+  --color-goal-6: var(--goal-6);
+  --color-goal-7: var(--goal-7);
+  --color-goal-8: var(--goal-8);
+  --font-sans: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-card: 10px;
+}

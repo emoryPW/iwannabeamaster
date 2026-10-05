@@ -1,0 +1,49 @@
+{
+  "app": {
+    "title": "我想成为大师",
+    "loading": "加载中"
+  },
+  "action": {
+    "add": "添加",
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "delete": "删除",
+    "done": "完成",
+    "edit": "编辑",
+    "retry": "再试一次",
+    "save": "保存",
+    "undo": "撤销"
+  },
+  "unit": {
+    "hours": "小时",
+    "minutes": "分钟"
+  },
+  "duration": {
+    "minutes_other": "{{count}} 分钟",
+    "hours_other": "{{count}} 小时",
+    "unit": "单位",
+    "echo": "= {{minutes}} = {{full}}",
+    "invalid": "试试 90、1小时30 或 1.5小时。",
+    "range": "请填 {{min}} 到 {{max}} 分钟之间。",
+    "hintBigMinutes": "这是 {{full}}。你是想填小时吗？"
+  },
+  "dialog": {
+    "close": "关闭对话框",
+    "typeToConfirm": "输入“{{word}}”以确认"
+  },
+  "combobox": {
+    "noResults": "没有匹配项",
+    "clear": "清除"
+  },
+  "toast": {
+    "region": "通知",
+    "dismiss": "关闭"
+  },
+  "error": {
+    "boundaryTitle": "这个页面出了点问题。",
+    "boundaryBody": "你的练习时间是安全的。再试一次，或者回到首页。",
+    "boundaryHome": "回到首页"
+  }
+}

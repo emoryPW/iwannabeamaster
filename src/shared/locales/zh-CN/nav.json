@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "label": "主导航",
+    "home": "首页",
+    "plan": "计划",
+    "masteries": "目标",
+    "mastery": "目标",
+    "achievements": "成就",
+    "stats": "统计",
+    "benchmarks": "里程碑",
+    "log": "练习记录",
+    "settings": "设置",
+    "honest": "实话实说",
+    "about": "关于",
+    "onboarding": "开始一个目标",
+    "results": "本次成果"
+  }
+}

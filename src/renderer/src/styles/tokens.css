@@ -1,0 +1,99 @@
+/* Design tokens (PLAN 8.3): "paper and ink". Light is the default; dark follows the system unless
+   html[data-theme] says otherwise. Goal colours are the Okabe-Ito palette. */
+:root {
+  --paper: #f6f1e7;
+  --paper-raised: #fbf8f1;
+  --paper-sunken: #ece5d6;
+  --ink: #1f1b16;
+  --ink-soft: #5a5247;
+  --line: #d9d0bd;
+  --vermilion: #c8402b;
+  --accent: #b63a26;
+  --accent-ink: #fffaf0;
+  --jade: #2f7d6b;
+  --gold: #c9a227;
+  --focus: #0072b2;
+  --danger: #a82f1e;
+  --shadow: 0 8px 30px rgb(31 27 22 / 0.14);
+  --scrim: rgb(31 27 22 / 0.45);
+
+  /* Okabe-Ito, in the order goals take colours. */
+  --goal-1: #e69f00;
+  --goal-2: #56b4e9;
+  --goal-3: #009e73;
+  --goal-4: #f0e442;
+  --goal-5: #0072b2;
+  --goal-6: #d55e00;
+  --goal-7: #cc79a7;
+  --goal-8: #4a4a4a;
+
+  --font-sans: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius: 10px;
+  --ui-scale: 1;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #15171c;
+  --paper-raised: #1d2027;
+  --paper-sunken: #101217;
+  --ink: #ece6d8;
+  --ink-soft: #a8a291;
+  --line: #333845;
+  --vermilion: #e0674f;
+  --accent: #e0674f;
+  --accent-ink: #15171c;
+  --jade: #5fb59f;
+  --gold: #e0be4a;
+  --focus: #6cb6f0;
+  --danger: #f08a78;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
+  --goal-8: #b8b8b8;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #15171c;
+    --paper-raised: #1d2027;
+    --paper-sunken: #101217;
+    --ink: #ece6d8;
+    --ink-soft: #a8a291;
+    --line: #333845;
+    --vermilion: #e0674f;
+    --accent: #e0674f;
+    --accent-ink: #15171c;
+    --jade: #5fb59f;
+    --gold: #e0be4a;
+    --focus: #6cb6f0;
+    --danger: #f08a78;
+    --shadow: 0 8px 30px rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.6);
+    --goal-8: #b8b8b8;
+    color-scheme: dark;
+  }
+}
+
+/* Reduce motion: the player's setting (data-reduce-motion = on|off) wins over the system hint. */
+:root[data-reduce-motion='on'] *,
+:root[data-reduce-motion='on'] *::before,
+:root[data-reduce-motion='on'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduce-motion='off']) *,
+  :root:not([data-reduce-motion='off']) *::before,
+  :root:not([data-reduce-motion='off']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

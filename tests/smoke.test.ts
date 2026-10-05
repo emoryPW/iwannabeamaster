@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aliasPaths } from '../scripts/lib/aliases.mjs'
 import { gateFor } from '../scripts/lib/gates.mjs'
@@ -102,8 +102,7 @@ describe('minimal app', () => {
   it('renders the heading and marks the document ready', async () => {
     render(createElement(App))
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('I Wanna Be A Master')
-    await Promise.resolve()
-    expect(document.documentElement.dataset.ready).toBe('1')
+    await waitFor(() => expect(document.documentElement.dataset.ready).toBe('1'))
   })
   it('selftest emits a valid SELFTEST stream', async () => {
     const lines: string[] = []

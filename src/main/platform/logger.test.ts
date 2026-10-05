@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest'
+import { createLogger } from './logger'
+import { MemFs } from './memFs'
+
+const dec = (b: Uint8Array): string => new TextDecoder().decode(b)
+
+describe('createLogger', () => {
+  it('writes timestamped lines with data, errors and circular objects', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    log.debug('d')
+    log.info('i', { a: 1 })
+    log.warn('w', new Error('boom'))
+    const c: Record<string, unknown> = {}
+    c.self = c
+    log.error('e', { c, big: 10n })
+    await log.flush()
+    const text = dec(await fs.readFile('/logs/app.log'))
+    const lines = text.trim().split('\n')
+    expect(lines).toHaveLength(4)
+    expect(lines[0]).toBe('1970-01-01T00:00:00.000Z DEBUG d')
+    expect(lines[1]).toContain('INFO i {"a":1}')
+    expect(lines[2]).toContain('"message":"boom"')
+    expect(lines[3]).toContain('[Circular]')
+    expect(lines[3]).toContain('"big":"10"')
+  })
+
+  it('rotates across 3 files and keeps each near 1 MB', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 200, files: 3 })
+    for (let i = 0; i < 40; i++) log.info(`message number ${i}`)
+    await log.flush()
+    const names = await fs.readdir('/logs')
+    expect(names).toEqual(['app.log', 'app.log.1', 'app.log.2'])
+    for (const n of names) expect((await fs.readFile(`/logs/${n}`)).length).toBeLessThanOrEqual(200)
+    expect(dec(await fs.readFile('/logs/app.log'))).toContain('message number 39')
+  })
+
+  it('continues an existing file and truncates huge messages', async () => {
+    const fs = new MemFs()
+    await fs.mkdir('/logs')
+    fs.seed('/logs/app.log', new TextEncoder().encode('previous\n'))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    log.info('x'.repeat(20000))
+    await log.flush()
+    const text = dec(await fs.readFile('/logs/app.log'))
+    expect(text.startsWith('previous\n')).toBe(true)
+    expect(text.length).toBeLessThan(9000)
+  })
+
+  it('never throws when the file system fails or data cannot be serialized', async () => {
+    const fs = new MemFs()
+    fs.failNext('writeFile', 'EIO', 1)
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    const bad = {
+      toJSON: (): never => {
+        throw new Error('no')
+      }
+    }
+    expect(() => {
+      log.info('a', bad)
+      log.error('b')
+    }).not.toThrow()
+    await log.flush()
+    log.info('after')
+    await log.flush()
+    expect(dec(await fs.readFile('/logs/app.log'))).toContain('after')
+  })
+
+  it('swallows a failing now()', async () => {
+    const fs = new MemFs()
+    const log = createLogger({
+      fs,
+      dir: '/logs',
+      now: () => {
+        throw new Error('clock')
+      }
+    })
+    expect(() => log.info('x')).not.toThrow()
+    await log.flush()
+  })
+
+  it('appends only new bytes and never rewrites the file', async () => {
+    const fs = new MemFs()
+    let writes = 0
+    const w = fs.writeFile.bind(fs)
+    fs.writeFile = (p, b): Promise<void> => (writes++, w(p, b))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    for (let i = 0; i < 50; i++) {
+      log.info(`m${i}`)
+      await log.flush()
+    }
+    expect(writes).toBeLessThanOrEqual(1)
+    expect(dec(await fs.readFile('/logs/app.log')).trim().split('\n')).toHaveLength(50)
+  })
+
+  it('caps huge data so every file stays within maxBytes', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    for (let i = 0; i < 300; i++) log.info('big', { blob: 'a'.repeat(100_000) })
+    await log.flush()
+    const names = await fs.readdir('/logs')
+    expect(names.length).toBeLessThanOrEqual(3)
+    for (const n of names) {
+      expect((await fs.readFile(`/logs/${n}`)).length).toBeLessThanOrEqual(1024 * 1024)
+    }
+    expect(dec(await fs.readFile('/logs/app.log'))).toContain('[truncated]')
+  })
+
+  it('does not overwrite an unreadable existing log', async () => {
+    const fs = new MemFs()
+    await fs.mkdir('/logs')
+    fs.seed('/logs/app.log', new TextEncoder().encode('precious\n'))
+    fs.failNext('stat', 'EACCES', 1)
+    const log = createLogger({ fs, dir: '/logs', now: () => 0 })
+    log.info('lost')
+    await log.flush()
+    log.info('kept')
+    await log.flush()
+    const text = dec(await fs.readFile('/logs/app.log'))
+    expect(text.startsWith('precious\n')).toBe(true)
+    expect(text).toContain('kept')
+    expect(text).not.toContain('lost')
+  })
+})

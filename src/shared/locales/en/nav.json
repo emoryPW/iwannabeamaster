@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "plan": "Plan",
+    "masteries": "Masteries",
+    "mastery": "Mastery",
+    "achievements": "Achievements",
+    "stats": "Stats",
+    "benchmarks": "Benchmarks",
+    "log": "Log",
+    "settings": "Settings",
+    "honest": "The honest page",
+    "about": "About",
+    "onboarding": "Start a mastery",
+    "results": "Results"
+  }
+}

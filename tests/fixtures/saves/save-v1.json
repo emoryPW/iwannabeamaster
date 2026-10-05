@@ -1,0 +1,248 @@
+{
+  "format": "iwbam-save",
+  "schemaVersion": 1,
+  "checksum": "99bd7062dd36ac7285f447f471fb6164b6e6b259bdb30acbcd657befec6b7e39",
+  "data": {
+    "deviceId": "dev-a",
+    "writeSeq": 7,
+    "savedAt": 1772333200000,
+    "clock": 1772332200000,
+    "nodes": [
+      {
+        "id": "m1",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "masteryId": "m1",
+        "parentId": null,
+        "title": "Piano",
+        "note": "Play for life",
+        "targetMin": 600000,
+        "sortKey": 1000,
+        "color": null,
+        "archivedAt": null,
+        "doneAt": null,
+        "fromTemplate": false,
+        "origin": "user"
+      },
+      {
+        "id": "n1",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "masteryId": "m1",
+        "parentId": "m1",
+        "title": "Scales",
+        "note": "",
+        "targetMin": 6000,
+        "sortKey": 1000,
+        "color": null,
+        "archivedAt": null,
+        "doneAt": null,
+        "fromTemplate": false,
+        "origin": "user"
+      },
+      {
+        "id": "n2",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "masteryId": "m1",
+        "parentId": "m1",
+        "title": "Sight reading",
+        "note": "",
+        "targetMin": 12000,
+        "sortKey": 2000,
+        "color": "teal",
+        "archivedAt": null,
+        "doneAt": null,
+        "fromTemplate": true,
+        "origin": "template"
+      },
+      {
+        "id": "n3",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772328200000,
+        "updatedBy": "dev-a",
+        "deletedAt": 1772328200000,
+        "masteryId": "m1",
+        "parentId": "m1",
+        "title": "Old goal",
+        "note": "",
+        "targetMin": 600,
+        "sortKey": 3000,
+        "color": null,
+        "archivedAt": null,
+        "doneAt": null,
+        "fromTemplate": false,
+        "origin": "user"
+      }
+    ],
+    "sessions": [
+      {
+        "id": "s1",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n1",
+        "startedAt": 1772326800000,
+        "durationSec": 1800,
+        "tzOffsetMin": 480,
+        "source": "timer",
+        "credit": "full",
+        "note": "",
+        "runId": "run-1",
+        "flags": {}
+      },
+      {
+        "id": "s2",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n1",
+        "startedAt": 1772326800000,
+        "durationSec": 3600,
+        "tzOffsetMin": 480,
+        "source": "manual",
+        "credit": "full",
+        "note": "Evening, \"slow\" tempo",
+        "runId": null,
+        "flags": {}
+      },
+      {
+        "id": "s3",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n2",
+        "startedAt": 1772326800000,
+        "durationSec": 36000000,
+        "tzOffsetMin": 480,
+        "source": "baseline",
+        "credit": "progress",
+        "note": "",
+        "runId": null,
+        "flags": {}
+      },
+      {
+        "id": "s4",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n2",
+        "startedAt": 1772326800000,
+        "durationSec": 900,
+        "tzOffsetMin": 480,
+        "source": "import",
+        "credit": "progress",
+        "note": "",
+        "runId": null,
+        "flags": {
+          "edited": true
+        }
+      },
+      {
+        "id": "s5",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772329200000,
+        "updatedBy": "dev-a",
+        "deletedAt": 1772329200000,
+        "nodeId": "n1",
+        "startedAt": 1772326800000,
+        "durationSec": 600,
+        "tzOffsetMin": 480,
+        "source": "timer",
+        "credit": "full",
+        "note": "",
+        "runId": null,
+        "flags": {
+          "reassign": {
+            "from": "n3",
+            "batch": 1772328200000
+          }
+        }
+      }
+    ],
+    "benchmarks": [
+      {
+        "id": "b1",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n1",
+        "label": "First 100 h",
+        "thresholdMin": 6000,
+        "targetDate": "2027-01-01",
+        "creditedAtCreationSec": 0,
+        "reachedAt": null
+      }
+    ],
+    "planBlocks": [
+      {
+        "id": "p1",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n1",
+        "day": "2026-03-02",
+        "startMin": 540,
+        "plannedMin": 30,
+        "note": "Warm up",
+        "doneAt": null,
+        "batchId": "batch-1"
+      },
+      {
+        "id": "p2",
+        "createdAt": 1772323200000,
+        "updatedAt": 1772323200000,
+        "updatedBy": "dev-a",
+        "deletedAt": null,
+        "nodeId": "n2",
+        "day": "2026-03-03",
+        "startMin": null,
+        "plannedMin": 45,
+        "note": "",
+        "doneAt": 1772325200000,
+        "batchId": null
+      }
+    ],
+    "unlocks": [
+      {
+        "key": "STREAK_1",
+        "unlockedAt": 1772327200000,
+        "metric": "bestStreakDays",
+        "value": 1,
+        "steamSyncedAt": null,
+        "origin": "local"
+      }
+    ],
+    "highWater": {
+      "STAT_TOTAL_MIN": 90
+    },
+    "marks": {
+      "firstRunDone": 1
+    },
+    "settings": {
+      "dayStartHour": 4,
+      "dailyTargetMin": 30,
+      "promptAfterHours": 3,
+      "updatedAt": 1772323200000,
+      "updatedBy": "dev-a"
+    },
+    "devices": {
+      "dev-a": {
+        "name": "Desk",
+        "lastSeenAt": 1772332200000
+      }
+    }
+  }
+}

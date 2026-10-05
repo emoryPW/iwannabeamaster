@@ -1,12 +1,52 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { I18nextProvider } from 'react-i18next'
+import { createI18n } from './app/i18n'
+import { applyAppearance, appearanceFromHash, type Appearance } from './app/appearance'
+import { defaultRouter } from './app/routes'
+import type { Router } from './app/router'
+import { Shell } from './app/Shell'
+import { ErrorBoundary } from './ui/ErrorBoundary'
+import { LiveAnnouncer } from './ui/LiveAnnouncer'
+import { ToastProvider } from './ui/Toast'
 
-export function App(): React.JSX.Element {
+export interface AppProps {
+  router?: Router
+  /** Overrides the hash-derived appearance (the Settings store passes the player's choices). */
+  appearance?: Partial<Appearance>
+}
+
+export function App({ router = defaultRouter, appearance }: AppProps): React.JSX.Element {
+  const [routeRendered, setRouteRendered] = useState(false)
+  const resolved = useMemo<Appearance>(
+    () => ({ ...appearanceFromHash(window.location.hash, navigator.language), ...appearance }),
+    [appearance]
+  )
+  const i18n = useMemo(() => createI18n(resolved.lang), [resolved.lang])
+
+  useEffect(() => applyAppearance(document.documentElement, resolved), [resolved])
+
+  // data-ready: the first route has rendered and fonts are loaded (jsdom has no document.fonts).
   useEffect(() => {
-    // After the first render and once fonts are ready (jsdom has no document.fonts).
+    if (!routeRendered) return
+    let cancelled = false
     const fonts: Promise<unknown> = document.fonts?.ready ?? Promise.resolve()
     void fonts.then(() => {
-      document.documentElement.dataset.ready = '1'
+      if (!cancelled) document.documentElement.dataset.ready = '1'
     })
-  }, [])
-  return <h1>I Wanna Be A Master</h1>
+    return () => {
+      cancelled = true
+    }
+  }, [routeRendered])
+
+  return (
+    <I18nextProvider i18n={i18n}>
+      <ErrorBoundary>
+        <ToastProvider>
+          <LiveAnnouncer>
+            <Shell router={router} onRouteRendered={() => setRouteRendered(true)} />
+          </LiveAnnouncer>
+        </ToastProvider>
+      </ErrorBoundary>
+    </I18nextProvider>
+  )
 }
