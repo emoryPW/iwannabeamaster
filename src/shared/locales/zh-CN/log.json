@@ -1,0 +1,71 @@
+{
+  "title": "练习记录",
+  "intro": "你记下的每一次练习，最新的在最前。",
+  "action": {
+    "addManual": "补记时间",
+    "addBaseline": "已有经验",
+    "more": "显示更早的记录"
+  },
+  "empty": {
+    "title": "还没有练习记录。十分钟就够开个头。",
+    "body": "开始计时，或者补记你已经练过的时间。"
+  },
+  "day": {
+    "total": "当天 {{duration}}"
+  },
+  "row": {
+    "baseline": "已有经验",
+    "nodeDeleted": "（已删除的目标）",
+    "edit": "编辑",
+    "editLabel": "编辑“{{path}}”的这条记录",
+    "delete": "删除",
+    "deleteLabel": "删除“{{path}}”的这条记录",
+    "deleted": "记录已删除。"
+  },
+  "badge": {
+    "counts": "计入成就",
+    "progress": "仅计进度",
+    "link": "{{badge}}：{{reason}}了解计入规则。"
+  },
+  "reason": {
+    "timer": "用计时器记下的。",
+    "manualAll": "手动补记；所有手动补记都计入。",
+    "manualInWindow_other": "在结束后 {{count}} 小时内补记的。",
+    "manualOld_other": "在结束 {{count}} 小时之后才补记的。",
+    "manualTimerOnly": "只有计时器的记录才计入成就。",
+    "manualTooLong_other": "超过了 {{count}} 小时。",
+    "baseline": "已有经验只会提高段位。",
+    "import": "导入的时间不会计入成就。",
+    "clockSkew": "保存时系统时钟看起来不对。",
+    "overlap": "和已记下的时间重叠了。",
+    "other": "只作为进度保留。"
+  },
+  "manual": {
+    "title": "补记时间",
+    "editTitle": "编辑记录",
+    "goal": "目标",
+    "goalPlaceholder": "搜索你的目标",
+    "date": "日期",
+    "start": "开始时间",
+    "duration": "时长",
+    "note": "备注",
+    "warnOld_other": "这段时间在 {{count}} 小时之前就结束了，所以只计进度，不计入成就。",
+    "warnTimerOnly": "手动补记只计进度，不计入成就。",
+    "save": "保存",
+    "cancel": "取消",
+    "added": "已补记。",
+    "edited": "记录已更新。",
+    "noGoal": "先选一个目标。"
+  },
+  "baseline": {
+    "title": "已有经验",
+    "caption": "你已有的练习小时数。只会提高段位，不影响别的。",
+    "goal": "目标",
+    "duration": "数量",
+    "note": "备注",
+    "save": "保存",
+    "cancel": "取消",
+    "added": "已添加已有经验。",
+    "editTitle": "编辑已有经验"
+  }
+}

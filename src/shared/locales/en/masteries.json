@@ -1,0 +1,23 @@
+{
+  "title": "Masteries",
+  "new": "New mastery",
+  "archivedTitle": "Archived",
+  "empty": {
+    "title": "Nothing here yet.",
+    "body": "Pick something you want to be good at."
+  },
+  "card": {
+    "archived": "Archived",
+    "hours": "{{done}} of {{target}} h",
+    "progress": "Progress of {{title}}",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "delete": "Delete"
+  },
+  "delete": {
+    "title": "Delete {{title}}?",
+    "message": "This deletes the mastery with all of its practice. Archive it instead to keep the hours. A backup is kept and Undo works for a few seconds.",
+    "confirm": "Delete mastery",
+    "done": "Deleted {{title}}."
+  }
+}

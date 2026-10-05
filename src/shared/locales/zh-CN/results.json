@@ -1,0 +1,41 @@
+{
+  "title": "本次成果",
+  "line": "不错。离一万小时又近了 {{duration}}。",
+  "progressOnly": "仅计入进度：本次练习不计入 Steam。",
+  "counted": "计入 Steam",
+  "path": {
+    "heading": "时间花在了哪里",
+    "change": "{{before}} 到 {{after}}",
+    "bar": "{{title}}：{{after}} / {{target}}"
+  },
+  "day": {
+    "heading": "今天",
+    "ring": "今天 {{done}} / {{target}}",
+    "headingOther": "{{date}}",
+    "ringOther": "{{date}} {{done}} / {{target}}",
+    "crossed": "达成今日目标。",
+    "headingNeutral": "每日目标",
+    "ringNeutral": "{{done}} / {{target}}"
+  },
+  "chain": {
+    "heading": "连续练习",
+    "gained": "连续练习：第 {{before}} 天到第 {{after}} 天",
+    "same": "连续练习：第 {{after}} 天",
+    "tokens_other": "还有 {{count}} 张休息券"
+  },
+  "rank": {
+    "up": "段位：{{rank}}"
+  },
+  "plan": {
+    "today": "今日计划：已完成 {{done}} / {{total}} 个计划块",
+    "other": "{{date}}的计划：已完成 {{done}} / {{total}} 个计划块"
+  },
+  "moments": {
+    "heading": "值得一提"
+  },
+  "empty": {
+    "title": "暂时没有内容",
+    "body": "下一次练习的结果会出现在这里。"
+  },
+  "home": "回到首页"
+}

@@ -1,0 +1,76 @@
+{
+  "home": {
+    "heading": "Home",
+    "chain": {
+      "label": "Practice chain",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "none": "No chain yet",
+      "best": "Best: {{count}}",
+      "flame_one": "Chain flame, {{count}} day",
+      "flame_other": "Chain flame, {{count}} days",
+      "secured": "Today counts. The flame is lit."
+    },
+    "tokens": {
+      "label": "Rest Tokens",
+      "summary": "{{count}} of {{cap}} Rest Tokens",
+      "pipFull": "Rest Token ready",
+      "pipEmpty": "Rest Token slot, empty"
+    },
+    "atRisk": "Practise {{minutes}} minutes today and the flame stays lit",
+    "ring": {
+      "label": "{{done}} of {{target}} today",
+      "title": "Today",
+      "met": "Daily target met. Anything more is a bonus.",
+      "left": "{{left}} to your daily target"
+    },
+    "continue": {
+      "title": "Continue",
+      "button": "Start timer",
+      "none": "Nothing to continue yet. Pick a mastery below."
+    },
+    "masteries": {
+      "heading": "Your masteries",
+      "hours": "{{done}} of {{target}}",
+      "eta_one": "Next rank in about {{count}} day",
+      "eta_other": "Next rank in about {{count}} days",
+      "etaNone": "Next rank: keep going, the estimate appears soon",
+      "top": "Top rank reached",
+      "open": "Open {{title}}",
+      "cardLabel": "Open {{title}}: {{rank}}, {{hours}}"
+    },
+    "achievements": {
+      "heading": "Next up",
+      "none": "Your first one is closer than it looks.",
+      "progress": "{{pct}} of the way",
+      "barLabel": "{{name}}: {{pct}} of the way"
+    },
+    "first": {
+      "title": "Your bonsai is planted",
+      "body": "Fifteen minutes is enough for a first step.",
+      "start": "Start your first 15 minutes"
+    },
+    "plan": {
+      "heading": "Today's plan",
+      "totals": "{{met}} of {{blocks}} blocks done",
+      "empty": "Nothing planned today. Add a block if it helps.",
+      "allDone": "Today's plan is done. Nice.",
+      "add": "Add a block",
+      "planned": "{{count}} min planned",
+      "start": "Start timer",
+      "startShort": "Start",
+      "archived": "This goal is archived. Restore it to start a timer.",
+      "markDone": "Mark done",
+      "unmarkDone": "Mark not done",
+      "progress": "Progress of {{path}}",
+      "overlap": "Overlaps another block",
+      "noTime": "Any time",
+      "status": {
+        "done": "Done",
+        "inProgress": "In progress",
+        "planned": "Planned",
+        "notDone": "Not done"
+      }
+    }
+  }
+}

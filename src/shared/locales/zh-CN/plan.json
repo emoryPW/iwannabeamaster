@@ -1,0 +1,98 @@
+{
+  "title": "计划",
+  "intro": "选好想练习的时间。计划块只是个温和的安排，不是承诺。",
+  "add": "添加计划块",
+  "nav": {
+    "label": "选择要显示的周",
+    "previous": "上一周",
+    "next": "下一周",
+    "today": "今天"
+  },
+  "group": {
+    "earlier": "更早",
+    "ahead": "今天及以后"
+  },
+  "day": {
+    "today": "今天",
+    "totals": "计划 {{planned}}，已记录 {{logged}}",
+    "empty": "还没有安排。",
+    "add": "在 {{date}} 添加计划块",
+    "list": "{{date}} 的计划块"
+  },
+  "block": {
+    "anyTime": "任意时间",
+    "planned": "计划 {{minutes}}",
+    "progress": "{{path}} 的进度",
+    "overlap": "与另一个计划块重叠",
+    "markDone": "标为已完成",
+    "unmarkDone": "标为未完成",
+    "start": "开始计时",
+    "archived": "这个目标已归档。恢复后才能开始计时。",
+    "edit": "编辑",
+    "editLabel": "编辑 {{path}} 的计划块",
+    "delete": "删除",
+    "deleteLabel": "删除 {{path}} 的计划块",
+    "moveToToday": "移到今天",
+    "moveLabel": "把 {{path}} 的计划块移到今天",
+    "logged": "{{logged}} / {{planned}}"
+  },
+  "status": {
+    "done": "已完成",
+    "inProgress": "进行中",
+    "planned": "已计划",
+    "notDone": "未完成"
+  },
+  "delete": {
+    "title": "删除这个计划块？",
+    "body": "这个计划块属于一个重复系列。",
+    "only": "仅此计划块",
+    "following": "此计划块及之后的",
+    "cancel": "保留"
+  },
+  "toast": {
+    "added": "已添加计划块。",
+    "addedMany_other": "已添加 {{count}} 个计划块。",
+    "saved": "已保存计划块。",
+    "deleted": "已删除计划块。",
+    "deletedMany_other": "已删除 {{count}} 个计划块。",
+    "moved": "已移到今天。"
+  },
+  "editor": {
+    "titleAdd": "添加计划块",
+    "titleEdit": "编辑计划块",
+    "node": "目标",
+    "nodePlaceholder": "搜索你的目标",
+    "date": "日期",
+    "start": "开始时间（可选）",
+    "planned": "计划时长",
+    "note": "备注（可选）",
+    "overlap": "这和当天另一个计划块重叠了。仍然可以保存。"
+  },
+  "repeat": {
+    "heading": "重复",
+    "weekdays": "重复于",
+    "weeks": "重复几周",
+    "count_other": "{{count}} 个计划块",
+    "tooMany": "这会生成 {{count}} 个计划块，最多可选 {{max}} 个。",
+    "none": "没有符合的日期。换几天，或从本周更早的日期开始。",
+    "weeksRange": "请选择 1 到 {{max}} 周。"
+  },
+  "weekday": {
+    "1": "周一",
+    "2": "周二",
+    "3": "周三",
+    "4": "周四",
+    "5": "周五",
+    "6": "周六",
+    "7": "周日"
+  },
+  "weekdayLong": {
+    "1": "星期一",
+    "2": "星期二",
+    "3": "星期三",
+    "4": "星期四",
+    "5": "星期五",
+    "6": "星期六",
+    "7": "星期日"
+  }
+}

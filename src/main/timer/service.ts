@@ -90,6 +90,7 @@ export class TimerService {
   private state: TimerState = IDLE
   private cfg: TimerCfg = { promptAfterSec: DEFAULT_PROMPT_AFTER_SEC, tzOffsetMin: () => 0 }
   private queue: Promise<void> = Promise.resolve()
+  private calls: Promise<void> = Promise.resolve()
   private stopTicker: (() => void) | null = null
   private releaseBlocker: (() => void) | null = null
   private ctx: CallCtx | null = null
@@ -129,7 +130,17 @@ export class TimerService {
     await this.queue
   }
 
-  async handle(cmd: TimerCommand, env: TimerEnv = {}): Promise<Result<HandleValue>> {
+  /** Calls are serialized: a call's guards run only after the previous call's commits have settled. */
+  handle(cmd: TimerCommand, env: TimerEnv = {}): Promise<Result<HandleValue>> {
+    const run = this.calls.then(() => this.handleNow(cmd, env))
+    this.calls = run.then(
+      () => undefined,
+      () => undefined
+    )
+    return run
+  }
+
+  private async handleNow(cmd: TimerCommand, env: TimerEnv): Promise<Result<HandleValue>> {
     this.cfg = { ...this.cfg, promptAfterSec: env.promptAfterSec ?? this.cfg.promptAfterSec }
     const ctx: CallCtx = { committed: [], failed: false }
     // `run` is synchronous, so the shared slot is never visible to another call.
@@ -298,7 +309,7 @@ export class TimerService {
             const r = await pending
             if (r.ok) {
               ctx?.committed.push(seg)
-              for (const n of deferred?.splice(0) ?? []) n()
+              this.safeNotify(deferred?.splice(0) ?? [])
               return
             }
             this.d.logger?.error('commitSegment failed', r.code)
@@ -334,6 +345,17 @@ export class TimerService {
           this.notice(e.kind, TIMER_MESSAGE_KEYS[e.kind], e.params)
         }
         return
+    }
+  }
+
+  /** A throwing notice hook must never be mistaken for a failed commit. */
+  private safeNotify(notices: (() => void)[]): void {
+    for (const n of notices) {
+      try {
+        n()
+      } catch (x) {
+        this.d.logger?.error('notice failed', x)
+      }
     }
   }
 
@@ -378,7 +400,7 @@ export class TimerService {
         return false
       }
       this.pending.shift()
-      if (landed) for (const n of notifies) n()
+      if (landed) this.safeNotify(notifies)
     }
     return true
   }

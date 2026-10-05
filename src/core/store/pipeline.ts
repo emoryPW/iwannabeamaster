@@ -11,6 +11,7 @@ import {
   creditedDaySec,
   buildSummary,
   daySec,
+  lastPracticedDay,
   rolledOf,
   rolledSec,
   sessionDay,
@@ -64,8 +65,12 @@ function sessionEvents(
   rules: Rules
 ): DomainEvent[] {
   const out: DomainEvent[] = []
-  const chain0 = streakOf(before, now, rules, true)
   const chain1 = streakOf(after, now, rules)
+  // The spent token is read as of the newest practiced day, so a backfill that leaves a later gap open
+  // cannot announce a token that the completion of that later day announces again.
+  const l1 = lastPracticedDay(after, now, rules)
+  const chain0 = streakOf(before, now, rules, true)
+  const used1 = l1 === null ? chain1 : streakOf(after, now, rules, l1)
   const dsh = after.settings.dayStartHour
   const days = new Set<string>()
   let completed = false
@@ -98,7 +103,7 @@ function sessionEvents(
     }
   }
   // The spent token is announced once, with the practice day that bridges the gap (not by every short session).
-  if (completed && chain1.tokensUsed > chain0.tokensUsed)
+  if (completed && used1.tokensUsed > chain0.tokensUsed)
     out.push({ t: 'RestToken', kind: 'used', tokens: chain1.tokens })
   if (chain1.tokens > chain0.tokens)
     out.push({ t: 'RestToken', kind: 'earned', tokens: chain1.tokens })

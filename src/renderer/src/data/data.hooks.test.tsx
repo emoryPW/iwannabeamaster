@@ -143,9 +143,18 @@ describe('DAT-05 provider and hooks', () => {
   })
 
   it('useDerived follows deps and tolerates one name with different deps', async () => {
+    const builds: Record<string, number> = {}
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     function Row({ id }: { id: string }): React.JSX.Element {
-      const v = useDerived('row', () => 'value-' + id, { deps: [id] })
-      return <p data-testid={'row-' + id}>{v}</p>
+      const v = useDerived(
+        'row',
+        () => {
+          builds[id] = (builds[id] ?? 0) + 1
+          return { id: 'value-' + id }
+        },
+        { deps: [id] }
+      )
+      return <p data-testid={'row-' + id}>{v.id}</p>
     }
     function Swap(): React.JSX.Element {
       const [id, setId] = useState('a')
@@ -172,6 +181,13 @@ describe('DAT-05 provider and hooks', () => {
     await settle(() => core.dispatch({ t: 'prefs.update', patch: { sound: true } }))
     expect(screen.getByTestId('row-x').textContent).toBe('value-x')
     expect(screen.getByTestId('row-y').textContent).toBe('value-y')
+    const x = builds['x']
+    const y = builds['y']
+    await settle()
+    expect(builds['x']).toBe(x)
+    expect(builds['y']).toBe(y)
+    expect(errors).not.toHaveBeenCalled()
+    errors.mockRestore()
   })
 })
 

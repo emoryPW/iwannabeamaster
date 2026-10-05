@@ -1,0 +1,132 @@
+{
+  "notFound": {
+    "title": "That mastery isn't here",
+    "body": "It may have been deleted.",
+    "back": "Back to Masteries"
+  },
+  "tabs": {
+    "label": "Views",
+    "outline": "Outline",
+    "graph": "Graph",
+    "mosaic": "Mosaic"
+  },
+  "header": {
+    "bonsai": "Bonsai for {{title}}",
+    "hours": "{{done}} of {{target}} h",
+    "progress": "Progress to 10,000 hours",
+    "eta_one": "About {{count}} day to 10,000 hours at your 30-day pace",
+    "eta_other": "About {{count}} days to 10,000 hours at your 30-day pace",
+    "etaUnknown": "Keep going and an estimate will show up here",
+    "chain_one": "Chain: {{count}} day",
+    "chain_other": "Chain: {{count}} days",
+    "archived": "Archived. The hours still count; no new timers."
+  },
+  "outline": {
+    "label": "Goals",
+    "hint": "Arrow keys move, Enter renames, Delete removes, Alt plus arrow reorders.",
+    "add": "Add sub-goal"
+  },
+  "row": {
+    "cleared": "Cleared",
+    "archived": "Archived",
+    "over": "Over-allocated",
+    "flag": "Benchmark: {{label}}",
+    "flagReached": "Benchmark reached: {{label}}",
+    "progress": "{{done}} / {{target}}",
+    "progressLabel": "Progress of {{title}}"
+  },
+  "node": {
+    "newTitle": "New goal"
+  },
+  "panel": {
+    "label": "Selected goal",
+    "mastery": "Mastery name",
+    "title": "Title",
+    "rootTarget": "A mastery always aims at {{target}}.",
+    "target": "Target",
+    "setTarget": "Set target",
+    "why": "Why (optional)",
+    "note": "Note",
+    "color": "Colour",
+    "colorNone": "No colour",
+    "colorN": "Colour {{n}}",
+    "done": "Mark as done",
+    "startTimer": "Start timer here",
+    "addManual": "Add manual time",
+    "addBenchmark": "Add benchmark",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "delete": "Delete"
+  },
+  "move": {
+    "label": "Move under",
+    "placeholder": "Pick a new parent",
+    "go": "Move"
+  },
+  "alloc": {
+    "title": "Allocation",
+    "allocated": "Planned",
+    "unplanned": "Unplanned",
+    "summary": "{{allocated}} planned, {{unplanned}} unplanned",
+    "over": "Sub-goals add up to {{over}} more than this goal",
+    "fill": "Fill unplanned",
+    "distribute": "Distribute evenly",
+    "distributed": "Sub-goal targets spread evenly."
+  },
+  "flags": {
+    "title": "Benchmarks",
+    "reached": "{{label}} ({{threshold}}) reached",
+    "pending": "{{label}} ({{threshold}})"
+  },
+  "plan": {
+    "title": "Plan",
+    "none": "Nothing scheduled for this goal.",
+    "anyTime": "any time",
+    "status": {
+      "done": "Done",
+      "inProgress": "In progress",
+      "planned": "Planned",
+      "notDone": "Not done"
+    },
+    "progress": "Progress of the block on {{day}}",
+    "more_one": "and {{count}} more block",
+    "more_other": "and {{count}} more blocks",
+    "schedule": "Schedule this",
+    "row": "{{day}} · {{time}} · {{planned}}"
+  },
+  "delete": {
+    "title": "Delete {{title}}?",
+    "done": "Deleted {{title}}.",
+    "cancel": "Keep it",
+    "confirm": "Delete",
+    "rootNote": "A mastery can only be deleted together with its hours. Archive it to keep them.",
+    "mode": "What happens to the hours",
+    "reassign": "Move the hours up to {{parent}}",
+    "reassignHint": "Nothing is lost and no total above changes. This is the safe choice.",
+    "cascade": "Delete the hours too",
+    "cascadeHint": "Sub-goals and their practice go away. A backup is kept and Undo works for a few seconds.",
+    "typeTitle": "Type \"{{title}}\" to confirm",
+    "summaryLeaf": "This goal holds {{hours}} of practice.",
+    "summaryTree": "This goal and its sub-goals hold {{hours}} of practice."
+  },
+  "graph": {
+    "label": "Goal graph",
+    "node": "{{title}}, {{done}} of {{target}}",
+    "table": "Goals with practice and target"
+  },
+  "table": {
+    "goal": "Goal",
+    "practiced": "Practiced",
+    "target": "Target",
+    "hours": "Hours"
+  },
+  "mosaic": {
+    "baseline": "Prior experience",
+    "empty": "No credited hours yet. Each one you log becomes a cell here.",
+    "label": "Hour mosaic, {{hours}} credited hours",
+    "table": "Credited hours by top-level goal",
+    "legend": "Legend",
+    "legendItem": "{{label}}: {{hours}} h",
+    "overflow": "{{hours}} more hours than the mosaic can show."
+  }
+}

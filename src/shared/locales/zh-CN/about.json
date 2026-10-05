@@ -1,0 +1,18 @@
+{
+  "about": {
+    "title": "关于",
+    "tagline": "一万小时，从诚实的一分钟开始。",
+    "version": "版本 {{version}}",
+    "logs": "打开日志文件夹",
+    "honest": "读读实话实说",
+    "creditsHeading": "致谢",
+    "creditsIntro": "游戏里没有任何第三方的美术、音乐或采样。下面这些字体、图标和库是用到了的。",
+    "license": "许可证：{{license}}",
+    "role": {
+      "font": "字体",
+      "icons": "图标",
+      "library": "库",
+      "runtime": "运行环境"
+    }
+  }
+}

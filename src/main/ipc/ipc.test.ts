@@ -206,17 +206,16 @@ describe('IPC-02 routing and durability', () => {
 })
 
 describe('IPC serialisation and the timer commit port', () => {
-  /** Blocks the first file write (inside the Repository) until released. */
-  function blockWrites(r: Awaited<ReturnType<typeof makeIpcRig>>) {
+  /** Blocks the nth file write (inside the Repository) until released. */
+  function blockWrites(r: Awaited<ReturnType<typeof makeIpcRig>>, nth = 1) {
     let release!: () => void
     let reached!: () => void
     const gate = new Promise<void>((res) => (release = res))
     const hit = new Promise<void>((res) => (reached = res))
     const orig = r.fs.writeFile.bind(r.fs)
-    let first = true
+    let n = 0
     r.fs.writeFile = async (...a: Parameters<typeof orig>) => {
-      if (first) {
-        first = false
+      if (++n === nth) {
         reached()
         await gate
       }
@@ -234,7 +233,8 @@ describe('IPC serialisation and the timer commit port', () => {
   it('keeps both an import and a dispatch fired while the import is inside the Repository', async () => {
     const json = await donorJson()
     const r = await makeIpcRig()
-    const block = blockWrites(r)
+    // The first write is the import's own save, so the dispatch lands while the doc it adopts is in flight.
+    const block = blockWrites(r, 1)
     const imp = r.invoke('data:import', { kind: 'json', mode: 'merge', text: json })
     await block.hit
     const add = r.dispatch({ t: 'mastery.create', title: 'Mine', lang: 'en', baselineMin: 30 })
@@ -254,7 +254,8 @@ describe('IPC serialisation and the timer commit port', () => {
     const r = await makeIpcRig()
     const node = (await r.must({ ...create, title: 'Mine' })).applied?.patch.nodes?.[0]
       ?.id as string
-    const block = blockWrites(r)
+    const block = blockWrites(r, 2)
+    // The second write is the backup rotation inside the import's save.
     const imp = r.invoke('data:import', { kind: 'json', mode: 'merge', text: json })
     await block.hit
     const seg = {

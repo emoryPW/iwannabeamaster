@@ -31,7 +31,7 @@ export function streakOf(
   state: DocState,
   now: EpochMs,
   rules: Rules,
-  asOfLastPractice = false
+  asOfLastPractice: boolean | DayKey = false
 ): StreakResult {
   const dsh = state.settings.dayStartHour
   const days = creditedDays(state, { dsh, nowMs: now, rules })
@@ -47,8 +47,26 @@ export function streakOf(
       off = s.tzOffsetMin
     }
   }
-  const t = asOfLastPractice && last !== null ? last : dayKey(now, off, dsh)
+  const t =
+    typeof asOfLastPractice === 'string'
+      ? asOfLastPractice
+      : asOfLastPractice && last !== null
+        ? last
+        : dayKey(now, off, dsh)
   return computeStreak(days, last !== null && last > t ? last : t, rules)
+}
+
+/** The newest day with a full practice day of credited time, or null. */
+export function lastPracticedDay(state: DocState, now: EpochMs, rules: Rules): DayKey | null {
+  let last: DayKey | null = null
+  for (const [k, d] of creditedDays(state, {
+    dsh: state.settings.dayStartHour,
+    nowMs: now,
+    rules
+  })) {
+    if (d.sec >= rules.practiceDaySec && (last === null || k > last)) last = k
+  }
+  return last
 }
 
 /** The practice day a session ends in. */

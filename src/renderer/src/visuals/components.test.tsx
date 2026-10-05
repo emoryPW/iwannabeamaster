@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { createEvent, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Bonsai, Flame, HourMosaic, Medal, RankSigil, TreeGraph } from './index'
 import { PAPER_PALETTE, readPalette } from './palette'
@@ -153,6 +153,30 @@ describe('visual components', () => {
     fireEvent.pointerUp(tree)
     fireEvent.click(tree)
     fireEvent.click(item)
+    expect(onFocus).toHaveBeenCalledWith('r')
+  })
+
+  it('tree graph does not swallow a click that arrives long after a pan ended', () => {
+    const onFocus = vi.fn()
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(
+      <TreeGraph
+        nodes={nodes}
+        label="Tree"
+        describe={(n) => `node ${n.title}`}
+        onFocusNode={onFocus}
+      />
+    )
+    const tree = screen.getByRole('tree')
+    const item = screen.getByRole('treeitem', { name: 'node Root' })
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 100, clientY: 0, buttons: 1 })
+    const up = createEvent.pointerUp(tree)
+    Object.defineProperty(up, 'timeStamp', { value: 10 })
+    fireEvent(tree, up)
+    const click = createEvent.click(item)
+    Object.defineProperty(click, 'timeStamp', { value: 1000 })
+    fireEvent(item, click)
     expect(onFocus).toHaveBeenCalledWith('r')
   })
 

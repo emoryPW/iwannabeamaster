@@ -1,0 +1,101 @@
+{
+  "title": "Plan",
+  "intro": "Pick when you want to practise. Blocks are a gentle plan, not a promise.",
+  "add": "Add a block",
+  "nav": {
+    "label": "Choose the weeks to show",
+    "previous": "Previous week",
+    "next": "Next week",
+    "today": "Today"
+  },
+  "group": {
+    "earlier": "Earlier",
+    "ahead": "Today and ahead"
+  },
+  "day": {
+    "today": "Today",
+    "totals": "{{logged}} logged of {{planned}} planned",
+    "empty": "Nothing planned.",
+    "add": "Add a block on {{date}}",
+    "list": "Blocks on {{date}}"
+  },
+  "block": {
+    "anyTime": "Any time",
+    "planned": "{{minutes}} planned",
+    "progress": "Progress of {{path}}",
+    "overlap": "Overlaps another block",
+    "markDone": "Mark done",
+    "unmarkDone": "Mark not done",
+    "start": "Start timer",
+    "archived": "This goal is archived. Restore it to start a timer.",
+    "edit": "Edit",
+    "editLabel": "Edit the block on {{path}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete the block on {{path}}",
+    "moveToToday": "Move to today",
+    "moveLabel": "Move the block on {{path}} to today",
+    "logged": "{{logged}} of {{planned}}"
+  },
+  "status": {
+    "done": "Done",
+    "inProgress": "In progress",
+    "planned": "Planned",
+    "notDone": "Not done"
+  },
+  "delete": {
+    "title": "Delete this block?",
+    "body": "This block belongs to a repeating series.",
+    "only": "This block only",
+    "following": "This and the following",
+    "cancel": "Keep it"
+  },
+  "toast": {
+    "added": "Block added.",
+    "addedMany_one": "{{count}} block added.",
+    "addedMany_other": "{{count}} blocks added.",
+    "saved": "Block saved.",
+    "deleted": "Block deleted.",
+    "deletedMany_one": "{{count}} block deleted.",
+    "deletedMany_other": "{{count}} blocks deleted.",
+    "moved": "Moved to today."
+  },
+  "editor": {
+    "titleAdd": "Add a block",
+    "titleEdit": "Edit block",
+    "node": "Goal",
+    "nodePlaceholder": "Search your goals",
+    "date": "Date",
+    "start": "Start time (optional)",
+    "planned": "Planned time",
+    "note": "Note (optional)",
+    "overlap": "This overlaps another block that day. You can still save it."
+  },
+  "repeat": {
+    "heading": "Repeat",
+    "weekdays": "Repeat on",
+    "weeks": "For how many weeks",
+    "count_one": "{{count}} block",
+    "count_other": "{{count}} blocks",
+    "tooMany": "That would be {{count}} blocks. Pick up to {{max}}.",
+    "none": "No days match. Pick other days or start earlier in the week.",
+    "weeksRange": "Pick between 1 and {{max}} weeks."
+  },
+  "weekday": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "weekdayLong": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "7": "Sunday"
+  }
+}

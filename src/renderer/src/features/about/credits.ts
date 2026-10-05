@@ -1,0 +1,39 @@
+// Third-party notices shown on the About page (PLAN 8.3). No third-party art, music or samples ship.
+export type CreditRole = 'font' | 'icons' | 'library' | 'runtime'
+
+export interface Credit {
+  name: string
+  role: CreditRole
+  license: string
+  url: string
+}
+
+export const CREDITS: readonly Credit[] = [
+  { name: 'Inter', role: 'font', license: 'SIL OFL-1.1', url: 'https://rsms.me/inter/' },
+  {
+    name: 'Noto Sans SC',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/noto/specimen/Noto+Sans+SC'
+  },
+  {
+    name: 'JetBrains Mono',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://www.jetbrains.com/lp/mono/'
+  },
+  { name: 'Lucide', role: 'icons', license: 'ISC', url: 'https://lucide.dev' },
+  { name: 'Electron', role: 'runtime', license: 'MIT', url: 'https://www.electronjs.org' },
+  {
+    name: 'steamworks.js',
+    role: 'runtime',
+    license: 'MIT',
+    url: 'https://github.com/ceifa/steamworks.js'
+  },
+  { name: 'React', role: 'library', license: 'MIT', url: 'https://react.dev' },
+  { name: 'i18next', role: 'library', license: 'MIT', url: 'https://www.i18next.com' },
+  { name: 'Zustand', role: 'library', license: 'MIT', url: 'https://github.com/pmndrs/zustand' },
+  { name: 'Zod', role: 'library', license: 'MIT', url: 'https://zod.dev' },
+  { name: 'd3-hierarchy', role: 'library', license: 'ISC', url: 'https://d3js.org' },
+  { name: 'Tailwind CSS', role: 'library', license: 'MIT', url: 'https://tailwindcss.com' }
+]

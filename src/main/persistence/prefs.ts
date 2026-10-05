@@ -25,8 +25,9 @@ async function saveFiles(
     const only = names.length === 1 ? names[0] : undefined
     const id = only?.slice('save-'.length, -'.json'.length)
     return { count: names.length, sole: isId(id) ? id : null }
-  } catch {
-    return { count: 0, sole: null }
+  } catch (e) {
+    // -1: the directory could not be listed, so the number of devices is unknown.
+    return { count: errorCode(e) === 'ENOENT' ? 0 : -1, sole: null }
   }
 }
 
@@ -83,7 +84,7 @@ export async function loadPrefs(
     if (files.sole !== null)
       return stored(fs, path, defaultPrefs(files.sole, info.deviceName), atomic, warn)
     // Several save files and no readable identity: any id would be a phantom device.
-    if (files.count > 1) {
+    if (files.count !== 0 && files.count !== 1) {
       return {
         prefs: defaultPrefs(info.deviceId ?? newId(), info.deviceName),
         volatile: true,

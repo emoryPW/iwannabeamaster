@@ -1,0 +1,34 @@
+{
+  "achievements": {
+    "title": "成就",
+    "summary": "已获得 {{earned}} / {{total}}。",
+    "honestLink": "学分怎么算，见“实话实说”页面",
+    "count": "{{earned}} / {{total}}",
+    "noneYet": "第一个成就比你想的要近。",
+    "showAll": "显示全部 {{count}} 档",
+    "showFewer": "收起",
+    "earnedOn": "获得于 {{date}}",
+    "edited": "历史已编辑",
+    "inGameOnly": "仅限游戏内",
+    "inGameOnlyNote": "新游戏在 Steam 上最多只能有 100 个成就。这个先留在游戏里，等上限放开后再同步到 Steam。",
+    "family": {
+      "HOURS": "单个目标的小时数",
+      "TOTAL_HOURS": "总小时数",
+      "STREAK": "连续练习",
+      "DAYS": "练习日",
+      "PLAN": "计划",
+      "OTHER": "探索"
+    },
+    "sync": {
+      "waiting": "等待同步到 Steam",
+      "sent": "已发送到 Steam",
+      "found": "已在 Steam 上找到"
+    },
+    "progress": {
+      "label": "{{name}}的进度",
+      "hours": "已计入 {{value}} / {{target}} 小时",
+      "streak": "最长连续 {{value}} / {{target}} 天",
+      "days": "{{value}} / {{target}} 个练习日"
+    }
+  }
+}

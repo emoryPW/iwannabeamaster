@@ -2,6 +2,7 @@
 import { closeSync, fsyncSync, mkdtempSync, openSync, rmSync, writeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { runAppChecks } from './app/selfcheck'
 import { getAppVersion, getEdition, getSteamAppId, isRelease } from '@shared/buildInfo'
 
 type Extra = Record<string, unknown>
@@ -78,7 +79,8 @@ export async function runSelfTest(write: (line: string) => void): Promise<number
     await guarded('versions', versions),
     await guarded('fsync', fsyncCheck),
     await guarded('steamworks.js:load', steamLoad),
-    await steamInit()
+    await steamInit(),
+    ...(await runAppChecks())
   ]
   const allOk = checks.every((c) => c.ok)
   for (const c of checks) write(`SELFTEST ${JSON.stringify(c)}`)

@@ -251,7 +251,13 @@ export class Repository {
       this.lastSeq = Math.max(doc.writeSeq, this.lastSeq) + 1
       const stamped: SaveData = { ...doc, writeSeq: this.lastSeq, savedAt: now() }
       await writeFileAtomic(fs, own, encodeSave(stamped), this.atomic)
-      this.sig = await sigOf(fs, own)
+      try {
+        this.sig = await sigOf(fs, own)
+      } catch (e) {
+        // The file is written; a failed stat must not turn that into a failed write.
+        this.sig = null
+        this.log.warn('own save file written but not stat-ed', e)
+      }
       this.diskTrusted = true
       return ok(null)
     } catch (e) {
@@ -427,8 +433,18 @@ export class Repository {
           return storage(e)
         }
         const prevDoc = this.doc
+        const sigBefore = this.sig
         this.readonly_ = false
         const r = await this.adopt(planned.value)
+        if (!r.ok && (await this.fileReplaced(sigBefore))) {
+          // The rename landed before a later step failed: the restored file is what the next launch loads.
+          this.doc = planned.value
+          this.pending = null
+          this.noteResult(ok(null))
+          this.roReason = null
+          this.handlers.onReadonlyCleared?.()
+          return ok(this.doc)
+        }
         if (!r.ok) {
           // Nothing was written: keep the document the user still sees and drop the unwritten one.
           this.doc = prevDoc
@@ -448,6 +464,17 @@ export class Repository {
     const planned = planJsonImport(this.doc, incoming, mode, this.ports.now())
     if (!planned.ok) return planned
     return this.adopt(planned.value)
+  }
+
+  /** True when the own save file no longer matches `before` (or cannot be checked as unchanged). */
+  private async fileReplaced(before: Sig | null): Promise<boolean> {
+    try {
+      const now = await sigOf(this.ports.fs, this.paths.own)
+      if (now === null || before === null) return now !== before
+      return now.size !== before.size || now.mtimeMs !== before.mtimeMs
+    } catch {
+      return false
+    }
   }
 
   private async readBytes(path: string): Promise<Result<Uint8Array>> {

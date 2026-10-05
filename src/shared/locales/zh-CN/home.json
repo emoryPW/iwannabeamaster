@@ -1,0 +1,73 @@
+{
+  "home": {
+    "heading": "首页",
+    "chain": {
+      "label": "连续练习",
+      "days_other": "{{count}} 天",
+      "none": "还没有连续练习",
+      "best": "最长：{{count}} 天",
+      "flame_other": "连续练习火焰，{{count}} 天",
+      "secured": "今天已经算数，火焰亮着。"
+    },
+    "tokens": {
+      "label": "休息券",
+      "summary": "{{count}} / {{cap}} 张休息券",
+      "pipFull": "有一张休息券",
+      "pipEmpty": "休息券空位"
+    },
+    "atRisk": "今天练 {{minutes}} 分钟，火焰就能继续亮着",
+    "ring": {
+      "label": "今天 {{done}} / {{target}}",
+      "title": "今天",
+      "met": "今日目标达成。多练的都是额外收获。",
+      "left": "离今日目标还差 {{left}}"
+    },
+    "continue": {
+      "title": "继续练习",
+      "button": "开始计时",
+      "none": "暂时没有可继续的内容。先在下面选一个目标吧。"
+    },
+    "masteries": {
+      "heading": "你的目标",
+      "hours": "{{done}} / {{target}}",
+      "eta_other": "大约 {{count}} 天后升到下一段位",
+      "etaNone": "下一段位：继续练，很快就会有预估",
+      "top": "已到最高段位",
+      "open": "打开{{title}}",
+      "cardLabel": "打开{{title}}：{{rank}}，{{hours}}"
+    },
+    "achievements": {
+      "heading": "接下来",
+      "none": "第一个成就比你想的要近。",
+      "progress": "已完成 {{pct}}",
+      "barLabel": "{{name}}：已完成 {{pct}}"
+    },
+    "first": {
+      "title": "你的盆景已经种下",
+      "body": "十五分钟，足够迈出第一步。",
+      "start": "开始你的第一个 15 分钟"
+    },
+    "plan": {
+      "heading": "今日计划",
+      "totals": "已完成 {{met}} / {{blocks}} 个计划块",
+      "empty": "今天还没有计划。需要的话，添加一个计划块。",
+      "allDone": "今天的计划完成了。不错。",
+      "add": "添加计划块",
+      "planned": "计划 {{count}} 分钟",
+      "start": "开始计时",
+      "startShort": "开始",
+      "archived": "这个目标已归档。恢复后才能开始计时。",
+      "markDone": "标记完成",
+      "unmarkDone": "取消完成标记",
+      "progress": "{{path}} 的进度",
+      "overlap": "与另一个计划块重叠",
+      "noTime": "全天均可",
+      "status": {
+        "done": "已完成",
+        "inProgress": "进行中",
+        "planned": "已计划",
+        "notDone": "未完成"
+      }
+    }
+  }
+}

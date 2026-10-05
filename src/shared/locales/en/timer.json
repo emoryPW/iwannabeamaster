@@ -1,0 +1,73 @@
+{
+  "bar": {
+    "label": "Timer",
+    "node": "What are you practicing?",
+    "nodePlaceholder": "Search goals",
+    "nodeNone": "Add a goal to start the timer",
+    "mode": "Mode",
+    "modeStopwatch": "Stopwatch",
+    "modeMinutes": "{{count}} min countdown",
+    "modeCustom": "Custom countdown",
+    "custom": "Countdown length",
+    "start": "Start",
+    "switch": "Switch here",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "elapsed": "Elapsed time",
+    "remaining": "Time left",
+    "over": "Past the goal by {{time}}",
+    "countdownProgress": "Countdown progress",
+    "paused": "Paused",
+    "pausedSleep": "Paused (sleep)",
+    "pausedGap": "Paused (the clock jumped)",
+    "running": "Practicing"
+  },
+  "announce": {
+    "elapsed_one": "{{count}} minute of practice",
+    "elapsed_other": "{{count}} minutes of practice",
+    "stopped": "Timer stopped",
+    "paused": "Timer paused",
+    "started": "Timer started"
+  },
+  "toast": {
+    "switched": "Saved {{minutes}} min on {{from}}. Now timing {{to}}.",
+    "switchedShort": "Now timing {{to}}.",
+    "switchedSec": "Saved {{seconds}} sec on {{from}}. Now timing {{to}}."
+  },
+  "prompt": {
+    "title": "Still practicing?",
+    "body": "You've been going for {{time}} on {{node}}. Tell us when to stop, or keep going.",
+    "keep": "Keep going",
+    "stopNow": "Stop now",
+    "stopAt": "Stop at",
+    "stopAtTime": "Stop at this time",
+    "stopAtLabel": "Time you stopped"
+  },
+  "goal": {
+    "title": "Goal reached",
+    "body": "You hit your {{time}} on {{node}}. Nice work.",
+    "keep": "Keep going",
+    "stop": "Stop"
+  },
+  "slept": {
+    "title": "Your computer slept",
+    "body": "The timer paused when your computer went to sleep, and the time before that is saved.",
+    "resume": "Resume timer",
+    "ok": "OK"
+  },
+  "recovered": {
+    "title": "We saved your time",
+    "body": "The app closed while the timer ran. We saved {{time}} of {{node}}.",
+    "ok": "OK"
+  },
+  "missing": {
+    "title": "The timer stopped on its own",
+    "body": "Nobody answered for a while, so we saved the time up to the question. About {{time}} after that isn't counted.",
+    "add": "Add the missing time",
+    "dismiss": "Not now"
+  },
+  "node": {
+    "unknown": "your goal"
+  }
+}

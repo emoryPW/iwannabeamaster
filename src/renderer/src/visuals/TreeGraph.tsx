@@ -34,6 +34,8 @@ export function TreeGraph({
   )
   /** Survives pointerup so the click that follows a pan can be swallowed. */
   const panned = useRef(false)
+  /** When the last pan ended; a touch pan may never be followed by a click, so the swallow expires. */
+  const panEndAt = useRef(Number.NEGATIVE_INFINITY)
   const endDrag = (): void => {
     drag.current = null
     setGrabbing(false)
@@ -79,7 +81,10 @@ export function TreeGraph({
         d.py = e.clientY
         setView((v) => ({ ...v, x: v.x + dx, y: v.y + dy }))
       }}
-      onPointerUp={endDrag}
+      onPointerUp={(e) => {
+        if (drag.current?.moved) panEndAt.current = e.timeStamp
+        endDrag()
+      }}
       onPointerCancel={() => {
         panned.current = false
         endDrag()
@@ -90,10 +95,9 @@ export function TreeGraph({
       }}
       onClickCapture={(e) => {
         // Swallow the click that follows a pan, whichever element receives it, so the flag is always consumed.
-        if (panned.current) {
-          panned.current = false
-          e.stopPropagation()
-        }
+        const swallow = panned.current && e.timeStamp - panEndAt.current < 500
+        panned.current = false
+        if (swallow) e.stopPropagation()
       }}
     >
       <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>

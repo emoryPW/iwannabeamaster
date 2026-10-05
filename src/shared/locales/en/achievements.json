@@ -1,0 +1,34 @@
+{
+  "achievements": {
+    "title": "Achievements",
+    "summary": "{{earned}} of {{total}} earned.",
+    "honestLink": "How credit works, on the honest page",
+    "count": "{{earned}} of {{total}}",
+    "noneYet": "Your first one is closer than it looks.",
+    "showAll": "Show all {{count}} rungs",
+    "showFewer": "Show fewer rungs",
+    "earnedOn": "Earned {{date}}",
+    "edited": "history edited",
+    "inGameOnly": "In-game only",
+    "inGameOnlyNote": "Steam allows 100 achievements for a new game. This one is kept here and goes to Steam when the limit is lifted.",
+    "family": {
+      "HOURS": "Hours on a single mastery",
+      "TOTAL_HOURS": "Total hours",
+      "STREAK": "Streaks",
+      "DAYS": "Practice days",
+      "PLAN": "Plan",
+      "OTHER": "Discovery"
+    },
+    "sync": {
+      "waiting": "Waiting for Steam",
+      "sent": "Sent to Steam",
+      "found": "Found on Steam"
+    },
+    "progress": {
+      "label": "Progress toward {{name}}",
+      "hours": "{{value}} of {{target}} credited hours",
+      "streak": "best chain {{value}} of {{target}} days",
+      "days": "{{value}} of {{target}} practice days"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "notFound": {
+    "title": "找不到这个目标",
+    "body": "它可能已被删除。",
+    "back": "回到目标列表"
+  },
+  "tabs": {
+    "label": "视图",
+    "outline": "大纲",
+    "graph": "导图",
+    "mosaic": "小时方格"
+  },
+  "header": {
+    "bonsai": "{{title}}的盆景",
+    "hours": "{{done}} / {{target}} 小时",
+    "progress": "距离一万小时的进度",
+    "eta_other": "按你最近 30 天的节奏，约 {{count}} 天到一万小时",
+    "etaUnknown": "再练一阵，这里就会出现预估",
+    "chain_other": "连续练习：{{count}} 天",
+    "archived": "已归档。小时照常计入，但不能再开计时器。"
+  },
+  "outline": {
+    "label": "子目标",
+    "hint": "方向键移动，回车改名，Delete 删除，Alt 加方向键调整顺序。",
+    "add": "添加子目标"
+  },
+  "row": {
+    "cleared": "已练满",
+    "archived": "已归档",
+    "over": "规划超出",
+    "flag": "里程碑：{{label}}",
+    "flagReached": "已到达里程碑：{{label}}",
+    "progress": "{{done}} / {{target}}",
+    "progressLabel": "{{title}}的进度"
+  },
+  "node": {
+    "newTitle": "新子目标"
+  },
+  "panel": {
+    "label": "所选目标",
+    "mastery": "目标名称",
+    "title": "标题",
+    "rootTarget": "一个目标的终点永远是 {{target}}。",
+    "target": "时间目标",
+    "setTarget": "设置目标",
+    "why": "为什么（可选）",
+    "note": "备注",
+    "color": "颜色",
+    "colorNone": "无颜色",
+    "colorN": "颜色 {{n}}",
+    "done": "标记为完成",
+    "startTimer": "在这里开始计时",
+    "addManual": "补记练习时间",
+    "addBenchmark": "添加里程碑",
+    "archive": "归档",
+    "unarchive": "取消归档",
+    "delete": "删除"
+  },
+  "move": {
+    "label": "移到下面",
+    "placeholder": "选一个新的上级",
+    "go": "移动"
+  },
+  "alloc": {
+    "title": "时间规划",
+    "allocated": "已规划",
+    "unplanned": "未规划",
+    "summary": "已规划 {{allocated}}，未规划 {{unplanned}}",
+    "over": "子目标合计比这个目标多 {{over}}",
+    "fill": "填满未规划",
+    "distribute": "平均分配",
+    "distributed": "子目标的时间已平均分配。"
+  },
+  "flags": {
+    "title": "里程碑",
+    "reached": "{{label}}（{{threshold}}）已到达",
+    "pending": "{{label}}（{{threshold}}）"
+  },
+  "plan": {
+    "title": "计划",
+    "none": "这个目标还没有安排计划块。",
+    "anyTime": "不限时间",
+    "status": {
+      "done": "已完成",
+      "inProgress": "进行中",
+      "planned": "已计划",
+      "notDone": "未完成"
+    },
+    "progress": "{{day}}计划块的进度",
+    "more_other": "还有 {{count}} 个计划块",
+    "schedule": "安排计划",
+    "row": "{{day}} · {{time}} · {{planned}}"
+  },
+  "delete": {
+    "title": "删除“{{title}}”？",
+    "done": "已删除“{{title}}”。",
+    "cancel": "先留着",
+    "confirm": "删除",
+    "rootNote": "删除目标会连同它的小时一起删。想留着小时，请选归档。",
+    "mode": "这些小时怎么处理",
+    "reassign": "把小时并入上级“{{parent}}”",
+    "reassignHint": "什么都不会丢，上级的总数也不变。这是稳妥的选择。",
+    "cascade": "连小时一起删除",
+    "cascadeHint": "子目标和它们的练习都会消失。系统会留一份备份，几秒内还能撤销。",
+    "typeTitle": "输入“{{title}}”以确认",
+    "summaryLeaf": "这个目标共有 {{hours}} 的练习。",
+    "summaryTree": "这个目标和它的子目标共有 {{hours}} 的练习。"
+  },
+  "graph": {
+    "label": "目标导图",
+    "node": "{{title}}，{{done}} / {{target}}",
+    "table": "各目标的练习与时间目标"
+  },
+  "table": {
+    "goal": "目标",
+    "practiced": "已练",
+    "target": "时间目标",
+    "hours": "小时"
+  },
+  "mosaic": {
+    "baseline": "已有经验",
+    "empty": "还没有计入的小时。你记下的每一小时都会变成一格。",
+    "label": "小时方格，已计入 {{hours}} 小时",
+    "table": "按一级目标统计的计入小时",
+    "legend": "图例",
+    "legendItem": "{{label}}：{{hours}} 小时",
+    "overflow": "还有 {{hours}} 小时超出了方格能显示的范围。"
+  }
+}

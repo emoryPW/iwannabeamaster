@@ -1,0 +1,42 @@
+{
+  "title": "This session",
+  "line": "Nice. {{duration}} closer to ten thousand hours.",
+  "progressOnly": "Progress only: this session does not count for Steam.",
+  "counted": "Counts for Steam",
+  "path": {
+    "heading": "Where it went",
+    "change": "{{before}} to {{after}}",
+    "bar": "{{title}}: {{after}} of {{target}}"
+  },
+  "day": {
+    "heading": "Today",
+    "ring": "{{done}} of {{target}} today",
+    "headingOther": "{{date}}",
+    "ringOther": "{{done}} of {{target}} on {{date}}",
+    "crossed": "Daily target reached.",
+    "headingNeutral": "Daily target",
+    "ringNeutral": "{{done}} of {{target}}"
+  },
+  "chain": {
+    "heading": "Chain",
+    "gained": "Chain: day {{before}} to day {{after}}",
+    "same": "Chain: day {{after}}",
+    "tokens_one": "{{count}} Rest Token in reserve",
+    "tokens_other": "{{count}} Rest Tokens in reserve"
+  },
+  "rank": {
+    "up": "Rank: {{rank}}"
+  },
+  "plan": {
+    "today": "Today's plan: {{done}} of {{total}} blocks done",
+    "other": "Plan for {{date}}: {{done}} of {{total}} blocks done"
+  },
+  "moments": {
+    "heading": "Worth noting"
+  },
+  "empty": {
+    "title": "Nothing to show yet",
+    "body": "Your next session will show up here."
+  },
+  "home": "Back to Home"
+}

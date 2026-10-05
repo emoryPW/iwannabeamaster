@@ -1,0 +1,18 @@
+{
+  "about": {
+    "title": "About",
+    "tagline": "Ten thousand hours, one honest minute at a time.",
+    "version": "Version {{version}}",
+    "logs": "Open logs folder",
+    "honest": "Read the honest page",
+    "creditsHeading": "Credits",
+    "creditsIntro": "No third-party art, music or samples ship with the game. These fonts, icons and libraries do.",
+    "license": "License: {{license}}",
+    "role": {
+      "font": "Font",
+      "icons": "Icons",
+      "library": "Library",
+      "runtime": "Runtime"
+    }
+  }
+}

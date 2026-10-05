@@ -121,6 +121,19 @@ describe('DAT-01 snapshot and patches', () => {
   })
 })
 
+describe('DAT-01 first ready state', () => {
+  it('has the real practice day in the same update that sets ready', async () => {
+    const t = stub()
+    const core = createCore({ transport: t, now: () => T, tzOffsetMin: () => 0 })
+    const seen: string[] = []
+    core.mirror.subscribe((s) => {
+      if (s.ready) seen.push(s.today)
+    })
+    await core.load()
+    expect(seen[0]).toBe('2026-03-10')
+  })
+})
+
 describe('DAT-02 version gaps', () => {
   it('resyncs when a version is missing and ignores the late older patch', async () => {
     const t = stub()

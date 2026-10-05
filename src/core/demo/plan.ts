@@ -77,7 +77,8 @@ export function buildBenchmarks(
       if (!inSubtree(node, s.nodeId)) continue
       total += s.durationSec
       if (s.startedAt < created) all += s.durationSec
-      if (s.startedAt < created && s.credit === 'full') before += s.durationSec
+      if (s.startedAt < created && s.credit === 'full' && s.createdAt <= created)
+        before += s.durationSec
     }
     return { before, all, total }
   }

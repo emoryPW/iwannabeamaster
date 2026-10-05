@@ -240,6 +240,28 @@ describe('review fixes', () => {
     expect(new TextDecoder().decode(await fs.readFile(devPath))).toBe('{{')
   })
 
+  it('a corrupt device.json with an unlistable saves directory stays unresolved', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a'))
+    seedSave(fs, doc('dev-b'))
+    fs.seed(devPath, enc('{{'))
+    const readdir = fs.readdir.bind(fs)
+    let calls = 0
+    // The first three listings are the stale-temp sweeps; the fourth is the device-id recovery.
+    fs.readdir = async (d: string) => {
+      if (++calls === 4) {
+        const e = new Error('EACCES') as Error & { code: string }
+        e.code = 'EACCES'
+        throw e
+      }
+      return readdir(d)
+    }
+    const { loaded } = await openNoId(fs)
+    expect(loaded.readonly).toBe(true)
+    expect(await fs.readdir(dirs.saves)).not.toContain('save-phantom.json')
+    expect(new TextDecoder().decode(await fs.readFile(devPath))).toBe('{{')
+  })
+
   it('open survives a stat failure on the own save file', async () => {
     const fs = new MemFs()
     seedSave(fs, doc('dev-a'))
@@ -337,6 +359,42 @@ describe('review fixes', () => {
     const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
     expect(r.ok).toBe(false)
     expect(repo.isReadonly).toBe(true)
+  })
+
+  it('a restore whose directory fsync fails after the rename reports the restored document', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    const fsync = fs.fsyncDir.bind(fs)
+    fs.fsyncDir = async (p: string) => {
+      if (backupDone(fs) && p.startsWith(dirs.saves)) {
+        const e = new Error('EIO') as Error & { code: string }
+        e.code = 'EIO'
+        throw e
+      }
+      return fsync(p)
+    }
+    await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(repo.getDoc().sessions.map((x) => x.id)).toEqual(
+      (await onDisk(fs)).sessions.map((x) => x.id)
+    )
+    expect(repo.getDoc().sessions.map((x) => x.id)).toEqual(['old'])
+    expect(repo.isReadonly).toBe(false)
   })
 })
 

@@ -1,11 +1,8 @@
-// Placeholder page: replaced by the feature task that owns this route.
-import { useTranslation } from 'react-i18next'
+// Mastery workspace route `#/mastery/:id` (PLAN 8.1).
+import { useRoute } from '@renderer/app/router'
+import { MasteryWorkspace } from './Workspace'
 
 export default function MasteryPage(): React.JSX.Element {
-  const { t } = useTranslation('nav')
-  return (
-    <section data-testid="page-mastery">
-      <h2 className="text-xl font-semibold">{t('nav.mastery')}</h2>
-    </section>
-  )
+  const { params } = useRoute()
+  return <MasteryWorkspace key={params.id ?? ''} id={params.id ?? ''} />
 }

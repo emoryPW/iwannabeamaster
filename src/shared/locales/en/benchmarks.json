@@ -1,0 +1,48 @@
+{
+  "title": "Benchmarks",
+  "intro": "Points worth reaching on the way to ten thousand hours.",
+  "add": "Add a benchmark",
+  "empty": {
+    "title": "No benchmarks yet",
+    "body": "Add a benchmark to mark a point worth reaching."
+  },
+  "deleted": "Deleted \"{{label}}\".",
+  "unit": { "h": "h", "min": "min" },
+  "status": {
+    "reached": "Reached",
+    "upcoming": "Upcoming",
+    "overdue": "Past target date"
+  },
+  "row": {
+    "progress": "Progress towards {{label}}",
+    "hours": "{{done}} of {{total}}",
+    "reachedOn": "Reached on {{date}}.",
+    "target": "Target date: {{date}}.",
+    "pastTarget": "Past target date ({{date}}). Pick a new one whenever you like.",
+    "pace": "About {{time}} a day gets you there.",
+    "rung": "It also unlocks the achievement {{name}}.",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "steam": {
+    "yes": "Counts for Steam: yes",
+    "no": "Counts for Steam: no",
+    "reason": {
+      "counts": "You set it at least 1 h above your hours at the time, and you reached it.",
+      "notReached": "You set it at least 1 h above your hours at the time. It counts once you reach it.",
+      "tooClose": "It was set less than 1 h above your hours at the time, so it only tracks progress."
+    }
+  },
+  "editor": {
+    "titleAdd": "Add a benchmark",
+    "titleEdit": "Edit benchmark",
+    "node": "Goal",
+    "label": "Label",
+    "threshold": "Reach at",
+    "chips": "Quick picks",
+    "chip": "{{hours}} h",
+    "date": "Target date (optional)",
+    "dateHint": "Leave it empty for no date.",
+    "steamHint": "For Steam it counts when you set it at least 1 h above your hours at the time."
+  }
+}

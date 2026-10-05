@@ -391,4 +391,38 @@ describe('concurrent and failing replies', () => {
     expect(r).toMatchObject({ ok: false, code: 'STORAGE' })
     expect(h.svc.view().kind).toBe('paused')
   })
+  it('serializes overlapping starts so a failing stop commit cannot let a later start run', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(60)
+    h.setCommit(() => Promise.resolve(err('STORAGE')))
+    const [a, b] = await Promise.all([
+      h.svc.handle({ ...start, nodeId: 'n2' }),
+      h.svc.handle({ ...start, nodeId: 'n3' })
+    ])
+    expect(a).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(b).toMatchObject({ ok: false, code: 'STORAGE' })
+    expect(h.svc.view().kind).toBe('idle')
+    expect(await file(h)).toMatchObject({ kind: 'running', nodeId: 'n1' })
+  })
+
+  it('treats a throwing notice hook as delivered, not as a failed commit', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(HEARTBEAT_SEC + 1)
+    await h.svc.flush()
+    h.commits.length = 0
+    h.hooks.onNotice = () => {
+      throw new Error('window destroyed')
+    }
+    const svc = h.make()
+    await svc.recover()
+    await svc.flush()
+    expect(h.commits).toHaveLength(1)
+    expect(h.retryLoops).toBe(0)
+    expect(await file(h)).toMatchObject({ kind: 'idle' })
+    const r = await svc.handle(start)
+    expect(r.ok).toBe(true)
+    await svc.dispose()
+  })
 })

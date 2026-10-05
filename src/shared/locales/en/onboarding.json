@@ -1,0 +1,46 @@
+{
+  "onboarding": {
+    "title": "Start a mastery",
+    "sentence": {
+      "label": "I wanna be a master of",
+      "prefix": "I wanna be a master of",
+      "suffix": "",
+      "examples": "Guitar, Japanese, AI",
+      "placeholder": "Guitar",
+      "stripped": "Typed \"{{typed}}\"? We'll keep \"{{kept}}\".",
+      "tooShort": "A name needs at least {{min}} characters."
+    },
+    "templates": {
+      "heading": "Start from a template",
+      "hint": "Templates only suggest a tree. You can change every branch later.",
+      "branches_one": "{{count}} branch",
+      "branches_other": "{{count}} branches",
+      "blank": "Blank",
+      "blankHint": "Start with just the goal"
+    },
+    "preview": {
+      "heading": "What the tree looks like",
+      "blank": "Just the goal. You add the branches.",
+      "subgoals_one": "{{count}} sub-goal",
+      "subgoals_other": "{{count}} sub-goals"
+    },
+    "more": {
+      "toggle": "More options",
+      "color": "Colour",
+      "colorOption": "Colour {{n}}",
+      "prior": "Prior experience (hours)",
+      "priorHelp": "Hours you already have. They raise your rank, nothing else.",
+      "priorInvalid": "Enter a number of hours from 0 to 10,000.",
+      "why": "Why this matters to you",
+      "whyHint": "Optional. You'll see it again when you reach a new rank.",
+      "pace": "Daily pace",
+      "paceOption": "{{count}} minutes a day",
+      "paceHelp": "Your daily ring fills at this pace. Change it any time in Settings."
+    },
+    "plant": "Plant my bonsai",
+    "planting": "Planting your bonsai",
+    "skip": "Skip",
+    "creating": "Planting",
+    "failed": "Couldn't create that yet. Your time is safe; try again."
+  }
+}

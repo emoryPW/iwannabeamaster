@@ -1,0 +1,59 @@
+{
+  "timer": {
+    "prompt": {
+      "title": "Still practicing?",
+      "body": "Your timer on {{node}} has been running for a while. Open the app to keep going or stop."
+    },
+    "chime": {
+      "title": "Time is up",
+      "body": "Your countdown on {{node}} reached zero. The timer keeps counting."
+    },
+    "slept": {
+      "title": "Timer paused",
+      "body": "Your computer went to sleep, so the timer on {{node}} was paused."
+    },
+    "missingTime": {
+      "title": "Some time was left out",
+      "body": "About {{minutes}} min on {{node}} could not be verified and was not counted."
+    },
+    "recovered": {
+      "title": "Timer recovered",
+      "body": "The app closed unexpectedly. {{minutes}} min on {{node}} were saved."
+    },
+    "clockSkew": {
+      "title": "Check your clock",
+      "body": "Your system clock differs from Steam's time. New time counts as progress only."
+    }
+  },
+  "quit": {
+    "title": "A timer is running",
+    "message": "Your timer is still running.",
+    "detail": "Save the time you practiced and quit, or keep practicing.",
+    "save": "Save and quit",
+    "keep": "Keep practicing"
+  },
+  "dialog": {
+    "cancel": "Cancel",
+    "replaceImport": {
+      "title": "Replace all data?",
+      "message": "Replace everything with the imported file?",
+      "detail": "Your current data is backed up first. This cannot be undone from the app.",
+      "confirm": "Replace everything"
+    },
+    "restoreBackup": {
+      "title": "Restore backup?",
+      "message": "Restore the backup {{name}}?",
+      "detail": "Your current data is backed up first. Changes made since then are lost.",
+      "confirm": "Restore"
+    }
+  },
+  "export": {
+    "jsonTitle": "Export data",
+    "csvTitle": "Choose a folder for the CSV files",
+    "jsonFilter": "JSON files"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "detail": "An unexpected error occurred. Details were written to the log."
+  }
+}

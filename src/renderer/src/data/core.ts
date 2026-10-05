@@ -114,6 +114,7 @@ export function createCore(opts: CoreOptions): Core {
       const prev = mirror.getState()
       mirror.setState({
         ...snapshotState(snap),
+        today: dayNow({ ...prev, ...snapshotState(snap) }),
         // Notices that arrived as events and are not in the snapshot yet stay.
         notices: mergeNotices(snap.notices, prev.notices),
         epoch: prev.epoch + 1

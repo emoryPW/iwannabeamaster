@@ -430,4 +430,24 @@ describe('settings, marks and validation', () => {
     const moved = run(r, { t: 'session.update', id: sid, startedAt: at('2026-01-01T10:00') })
     expect(moved.patch.sessions?.[0]?.source).toBe('manual')
   })
+  it('a backfilled gap day then the open day announce the spent token once', () => {
+    const r = rig()
+    createAI(r)
+    const ch3 = findNode(r, 'Chapter 3 exercises')
+    for (let d = 0; d < 12; d++) logDay(r, ch3, 20 * 60) // days 1-12, two tokens earned
+    r.ctx.advance(2 * DAY) // days 13 and 14 missed; now is day 15
+    const used = (a: Applied): number =>
+      a.events.filter((e) => e.t === 'RestToken' && e.kind === 'used').length
+    const a = must(commit(r, ch3, 5 * 60))
+    r.ctx.advance(6 * 60_000)
+    const back = run(r, {
+      t: 'session.addManual',
+      nodeId: ch3,
+      startedAt: at('2026-01-13T18:00'),
+      durationSec: 1200
+    })
+    r.ctx.advance(20 * 60_000)
+    const c = must(commit(r, ch3, 15 * 60))
+    expect(used(a) + used(back) + used(c)).toBe(1)
+  })
 })

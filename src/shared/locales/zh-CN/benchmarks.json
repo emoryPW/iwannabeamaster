@@ -1,0 +1,48 @@
+{
+  "title": "里程碑",
+  "intro": "通往一万小时的路上，值得到达的几个点。",
+  "add": "添加里程碑",
+  "empty": {
+    "title": "还没有里程碑",
+    "body": "添加一个里程碑，给自己标出一个值得到达的点。"
+  },
+  "deleted": "已删除“{{label}}”。",
+  "unit": { "h": "小时", "min": "分钟" },
+  "status": {
+    "reached": "已达成",
+    "upcoming": "即将到达",
+    "overdue": "已过目标日期"
+  },
+  "row": {
+    "progress": "“{{label}}”的进度",
+    "hours": "{{done}} / {{total}}",
+    "reachedOn": "{{date}} 达成。",
+    "target": "目标日期：{{date}}。",
+    "pastTarget": "已过目标日期（{{date}}）。想改的话，随时可以换一个。",
+    "pace": "每天约 {{time}} 就能到达。",
+    "rung": "它也会解锁成就“{{name}}”。",
+    "edit": "编辑",
+    "delete": "删除"
+  },
+  "steam": {
+    "yes": "计入成就：是",
+    "no": "计入成就：否",
+    "reason": {
+      "counts": "设定时比当时的进度至少多 1 小时，而且你已经达成。",
+      "notReached": "设定时比当时的进度至少多 1 小时，达成后就会计入。",
+      "tooClose": "设定时比当时的进度多不到 1 小时，所以只记录进度。"
+    }
+  },
+  "editor": {
+    "titleAdd": "添加里程碑",
+    "titleEdit": "编辑里程碑",
+    "node": "目标",
+    "label": "名称",
+    "threshold": "达到时长",
+    "chips": "快速选择",
+    "chip": "{{hours}} 小时",
+    "date": "目标日期（可选）",
+    "dateHint": "留空表示不设日期。",
+    "steamHint": "设定时比当时的进度至少多 1 小时，才会计入成就。"
+  }
+}

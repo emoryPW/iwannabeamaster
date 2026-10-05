@@ -1,0 +1,55 @@
+{
+  "region": "庆祝",
+  "skip": "跳过",
+  "dismiss": "关闭",
+  "achievement": {
+    "title": "解锁成就：{{name}}"
+  },
+  "rankUp": {
+    "title": "你到达了“{{rank}}”。这是 {{hours}} 的真实练习换来的。",
+    "heading": "新段位",
+    "mastery": "{{title}}",
+    "why": "你的初衷：{{why}}",
+    "sigil": "段位徽记：{{rank}}"
+  },
+  "streak": {
+    "heading": "你的连续练习",
+    "days_other": "已经连续 {{count}} 天。休息日也算数。",
+    "flame": "连续练习火焰，{{count}} 天"
+  },
+  "days": {
+    "heading": "练习天数"
+  },
+  "milestone": {
+    "heading": "一个里程碑"
+  },
+  "hours": {
+    "heading": "小时数的里程碑"
+  },
+  "dailyTarget": {
+    "title": "达成今日目标。今天算数。",
+    "titleOther": "达成 {{date}} 的目标。那一天也算数。"
+  },
+  "benchmark": {
+    "title": "你达成了一个里程碑。值得留个记号。"
+  },
+  "node": {
+    "title": "一个目标完成了。值得停下来看一眼。"
+  },
+  "restToken": {
+    "earned": "你得到了一张休息券。休息日也是练习的一部分。",
+    "used": "一张休息券补上了昨天。你的连续练习没有中断。"
+  },
+  "digest": {
+    "title_other": "不错。有 {{count}} 件值得一提的事。"
+  },
+  "grand": {
+    "heading": "一万小时",
+    "bonsai": "金色的盆景",
+    "body": "这是无数个小而诚实的练习累积起来的。它属于你。"
+  },
+  "compact": {
+    "added": "+{{duration}}",
+    "addedPlan": "+{{duration}}。计划：已完成 {{done}} / {{total}} 个计划块"
+  }
+}

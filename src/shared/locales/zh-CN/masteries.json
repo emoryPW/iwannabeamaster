@@ -1,0 +1,23 @@
+{
+  "title": "目标",
+  "new": "新建目标",
+  "archivedTitle": "已归档",
+  "empty": {
+    "title": "这里还空着。",
+    "body": "选一件你想练好的事吧。"
+  },
+  "card": {
+    "archived": "已归档",
+    "hours": "{{done}} / {{target}} 小时",
+    "progress": "{{title}}的进度",
+    "archive": "归档",
+    "unarchive": "取消归档",
+    "delete": "删除"
+  },
+  "delete": {
+    "title": "删除“{{title}}”？",
+    "message": "这会把整个目标连同全部练习一起删除。想保留小时，请选归档。系统会留一份备份，几秒内还能撤销。",
+    "confirm": "删除目标",
+    "done": "已删除“{{title}}”。"
+  }
+}

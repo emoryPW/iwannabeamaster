@@ -77,8 +77,12 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     } catch (e) {
       return errorCode(e) === 'ENOENT'
     }
+    // Park the oldest backup instead of deleting it: it is dropped only once the rotation has succeeded.
+    const stash = `${base}.stash`
+    let stashed = false
     try {
-      await fs.unlink(slot(files - 1))
+      await fs.rename(slot(files - 1), stash)
+      stashed = true
     } catch {
       /* absent */
     }
@@ -87,6 +91,7 @@ export function createLogger(opts: LoggerOpts): FileLogger {
       for (const j of [...shifted].reverse()) {
         await fs.rename(slot(j + 1), slot(j)).catch(() => undefined)
       }
+      if (stashed) await fs.rename(stash, slot(files - 1)).catch(() => undefined)
       await fs.rename(tmp, base).catch(() => undefined)
       return false
     }
@@ -103,6 +108,7 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     } catch {
       return rollback()
     }
+    if (stashed) await fs.unlink(stash).catch(() => undefined)
     return true
   }
 

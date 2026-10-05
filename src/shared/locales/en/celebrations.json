@@ -1,0 +1,57 @@
+{
+  "region": "Celebrations",
+  "skip": "Skip",
+  "dismiss": "Dismiss",
+  "achievement": {
+    "title": "Unlocked: {{name}}"
+  },
+  "rankUp": {
+    "title": "You reached {{rank}}. That took {{hours}} of real practice.",
+    "heading": "New rank",
+    "mastery": "{{title}}",
+    "why": "Why you started: {{why}}",
+    "sigil": "Rank sigil: {{rank}}"
+  },
+  "streak": {
+    "heading": "Your chain",
+    "days_one": "{{count}} day in a row. Rest days count too.",
+    "days_other": "{{count}} days in a row. Rest days count too.",
+    "flame": "Chain flame, {{count}} days"
+  },
+  "days": {
+    "heading": "Practice days"
+  },
+  "milestone": {
+    "heading": "A milestone"
+  },
+  "hours": {
+    "heading": "A milestone of hours"
+  },
+  "dailyTarget": {
+    "title": "Daily target reached. Today counts.",
+    "titleOther": "Daily target reached for {{date}}. That day counts."
+  },
+  "benchmark": {
+    "title": "You reached a benchmark. A good marker to have."
+  },
+  "node": {
+    "title": "A goal is complete. Worth a pause."
+  },
+  "restToken": {
+    "earned": "You earned a Rest Token. Rest days are part of the work.",
+    "used": "A Rest Token covered yesterday. Your chain carries on."
+  },
+  "digest": {
+    "title_one": "Nice. {{count}} thing worth noting.",
+    "title_other": "Nice. {{count}} things worth noting."
+  },
+  "grand": {
+    "heading": "Ten thousand hours",
+    "bonsai": "The bonsai, in gold",
+    "body": "That is a lifetime of small, honest sessions. It is yours."
+  },
+  "compact": {
+    "added": "+{{duration}}",
+    "addedPlan": "+{{duration}}. Plan: {{done}} of {{total}} blocks"
+  }
+}

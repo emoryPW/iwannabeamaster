@@ -1,0 +1,75 @@
+{
+  "title": "Log",
+  "intro": "Every session you have logged, newest first.",
+  "action": {
+    "addManual": "Add time",
+    "addBaseline": "Prior experience",
+    "more": "Show older sessions"
+  },
+  "empty": {
+    "title": "No practice logged yet. Ten minutes is plenty to begin.",
+    "body": "Start the timer, or add time you already practised."
+  },
+  "day": {
+    "total": "{{duration}} that day"
+  },
+  "row": {
+    "baseline": "Prior experience",
+    "nodeDeleted": "(deleted goal)",
+    "edit": "Edit",
+    "editLabel": "Edit the session on {{path}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete the session on {{path}}",
+    "deleted": "Session deleted."
+  },
+  "badge": {
+    "counts": "Counts for Steam",
+    "progress": "Progress only",
+    "link": "{{badge}}: {{reason}}. How credit works."
+  },
+  "reason": {
+    "timer": "Timed with the timer.",
+    "manualAll": "Entered by hand; every manual entry counts.",
+    "manualInWindow_one": "Entered within {{count}} hour of when it ended.",
+    "manualInWindow_other": "Entered within {{count}} hours of when it ended.",
+    "manualOld_one": "Entered more than {{count}} hour after it ended.",
+    "manualOld_other": "Entered more than {{count}} hours after it ended.",
+    "manualTimerOnly": "Only timer sessions count for Steam.",
+    "manualTooLong_one": "Longer than {{count}} hour.",
+    "manualTooLong_other": "Longer than {{count}} hours.",
+    "baseline": "Prior experience raises your rank only.",
+    "import": "Imported time never counts for Steam.",
+    "clockSkew": "The clock looked off when this was saved.",
+    "overlap": "It overlapped other logged time.",
+    "other": "Kept as progress."
+  },
+  "manual": {
+    "title": "Add time",
+    "editTitle": "Edit session",
+    "goal": "Goal",
+    "goalPlaceholder": "Search your goals",
+    "date": "Date",
+    "start": "Started at",
+    "duration": "How long",
+    "note": "Note",
+    "warnOld_one": "This ended more than {{count}} hour ago, so it will count for progress only, not for Steam.",
+    "warnOld_other": "This ended more than {{count}} hours ago, so it will count for progress only, not for Steam.",
+    "warnTimerOnly": "Manual entries count for progress only, not for Steam.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "added": "Time added.",
+    "edited": "Session updated.",
+    "noGoal": "Pick a goal first."
+  },
+  "baseline": {
+    "title": "Prior experience",
+    "caption": "Hours you already have. They raise your rank, nothing else.",
+    "goal": "Goal",
+    "duration": "How much",
+    "note": "Note",
+    "save": "Save",
+    "cancel": "Cancel",
+    "added": "Prior experience added.",
+    "editTitle": "Edit prior experience"
+  }
+}

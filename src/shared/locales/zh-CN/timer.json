@@ -1,0 +1,72 @@
+{
+  "bar": {
+    "label": "计时器",
+    "node": "你在练习什么？",
+    "nodePlaceholder": "搜索目标",
+    "nodeNone": "先添加一个目标再开始计时",
+    "mode": "模式",
+    "modeStopwatch": "正向计时",
+    "modeMinutes": "倒计时 {{count}} 分钟",
+    "modeCustom": "自定义倒计时",
+    "custom": "倒计时时长",
+    "start": "开始",
+    "switch": "切换到这里",
+    "pause": "暂停",
+    "resume": "继续",
+    "stop": "停止",
+    "elapsed": "已用时间",
+    "remaining": "剩余时间",
+    "over": "已超出目标 {{time}}",
+    "countdownProgress": "倒计时进度",
+    "paused": "已暂停",
+    "pausedSleep": "已暂停（睡眠）",
+    "pausedGap": "已暂停（时钟跳变）",
+    "running": "练习中"
+  },
+  "announce": {
+    "elapsed_other": "已练习 {{count}} 分钟",
+    "stopped": "计时已停止",
+    "paused": "计时已暂停",
+    "started": "计时已开始"
+  },
+  "toast": {
+    "switched": "已在 {{from}} 记录 {{minutes}} 分钟，现在开始计时 {{to}}。",
+    "switchedShort": "现在开始计时 {{to}}。",
+    "switchedSec": "已保存 {{from}} 的 {{seconds}} 秒，现在开始计时 {{to}}。"
+  },
+  "prompt": {
+    "title": "还在练习吗？",
+    "body": "你在 {{node}} 上已经练了 {{time}}。告诉我们什么时候停，或者继续。",
+    "keep": "继续",
+    "stopNow": "现在停止",
+    "stopAt": "停在",
+    "stopAtTime": "停在这个时间",
+    "stopAtLabel": "你停下的时间"
+  },
+  "goal": {
+    "title": "目标达成",
+    "body": "你在 {{node}} 上完成了 {{time}}，干得好。",
+    "keep": "继续",
+    "stop": "停止"
+  },
+  "slept": {
+    "title": "电脑休眠了",
+    "body": "电脑休眠时计时已暂停，之前的时间已保存。",
+    "resume": "继续计时",
+    "ok": "好的"
+  },
+  "recovered": {
+    "title": "时间已保存",
+    "body": "计时进行时应用关闭了。我们保存了 {{node}} 的 {{time}}。",
+    "ok": "好的"
+  },
+  "missing": {
+    "title": "计时自动停止了",
+    "body": "一段时间没有回应，所以我们保存到提问时为止的时间。之后约 {{time}} 没有计入。",
+    "add": "补上缺少的时间",
+    "dismiss": "暂不"
+  },
+  "node": {
+    "unknown": "你的目标"
+  }
+}

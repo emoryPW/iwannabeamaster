@@ -184,6 +184,7 @@ describe('createDemoWorld', () => {
       let all = 0
       for (const s of world.sessions.values()) {
         if (s.startedAt >= b.createdAt || !inside(s.nodeId)) continue
+        if (s.createdAt > b.createdAt) continue
         all += s.durationSec
         if (s.credit === 'full') sum += s.durationSec
       }
@@ -191,6 +192,30 @@ describe('createDemoWorld', () => {
       if (all !== sum) differs = true
     }
     expect(differs).toBe(true)
+  })
+
+  it('leaves out a credited session still running at benchmark creation', () => {
+    const w = createDemoWorld({
+      lang: 'en',
+      now: Date.parse('2026-03-10T07:20:00Z'),
+      scale: 'normal'
+    })
+    const b3 = w.benchmarks.get('demo-b-3')
+    const s = w.sessions.get('demo-s110')
+    expect(b3 && s).toBeTruthy()
+    if (!b3 || !s) return
+    expect(s.startedAt).toBeLessThan(b3.createdAt)
+    expect(s.createdAt).toBeGreaterThan(b3.createdAt)
+    let sum = 0
+    for (const x of w.sessions.values()) {
+      if (x.credit !== 'full' || x.createdAt > b3.createdAt || x.startedAt >= b3.createdAt) continue
+      for (let n = w.nodes.get(x.nodeId); n; n = n.parentId ? w.nodes.get(n.parentId) : undefined)
+        if (n.id === b3.nodeId) {
+          sum += x.durationSec
+          break
+        }
+    }
+    expect(b3.creditedAtCreationSec).toBe(sum)
   })
 
   it('stamps the archived mastery update with its archive time', () => {

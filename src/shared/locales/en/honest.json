@@ -1,0 +1,41 @@
+{
+  "honest": {
+    "title": "The honest page",
+    "intro": "Short and plain: what this game measures, what it does not, and where your data goes.",
+    "myth": {
+      "heading": "Ten thousand hours is not a rule",
+      "p1": "The number comes from a 1993 study by Ericsson and colleagues of violin students. It reported an average of about ten thousand hours for the best group, not a threshold. Half of that group had not reached it by the time they were studied.",
+      "p2": "Gladwell's book Outliers turned the average into a rule. Ericsson's own book, Peak, says the opposite: how you practise matters more than the count.",
+      "p3": "So treat 10,000 hours as a long horizon to walk toward, not a finish line that makes you a master."
+    },
+    "credit": {
+      "heading": "How credit works",
+      "intro": "Every minute you log adds to your progress. A smaller set also counts for Steam achievements. The rules below are the ones this build uses.",
+      "timer": "Timer time counts, unless it falls in a case listed below.",
+      "cap": "Credited time is capped at {{cap}} per practice day.",
+      "manualWindow": "Manual entries count when they ended within the last {{window}} h and are {{max}} h or shorter.",
+      "manualTimerOnly": "Manual entries are progress only. Only timer time counts for Steam.",
+      "manualAll": "Manual entries count whenever you add them, if they are {{max}} h or shorter.",
+      "practiceDay": "A practice day needs {{minutes}} minutes of credited time.",
+      "restTokens": "Rest Tokens: you earn one every {{every}} practice days and can hold {{cap}}. A token covers one missed day in your chain.",
+      "noRestTokens": "There are no Rest Tokens in this build: a chain is strictly consecutive practice days.",
+      "progressOnly": "Progress only, never counted for Steam: imported sessions, prior-experience hours, overlapping sessions, sessions dated in the future and sessions logged while the system clock disagrees with Steam. They still move your hours and rank.",
+      "plan": "Plan progress counts timer and manual time. The plan achievement counts credited time only."
+    },
+    "inGame": {
+      "heading": "Why some achievements say \"in-game only\"",
+      "p1": "Steam allows {{cap}} achievements for a new game. This game has {{total}}, so {{count}} are kept in the game only and marked that way.",
+      "p2": "They are earned and shown here like any other. Streak rungs above {{days}} days are among them. They go to Steam if the limit is lifted.",
+      "p3": "Nothing is lost: progress toward them is tracked the whole time."
+    },
+    "privacy": {
+      "heading": "What stays on your machine",
+      "p1": "Your goals, sessions and notes are saved in files on this computer. The game has no account and sends nothing to us.",
+      "p2": "Steam receives only achievement unlocks and a few totals. If Steam Cloud is on, Steam copies your save file between your own computers."
+    },
+    "steamHours": {
+      "heading": "Steam hours are not practice hours",
+      "p1": "The play time Steam shows is how long this app was open. Practice hours here are only the time you logged. Leaving the game open earns nothing."
+    }
+  }
+}

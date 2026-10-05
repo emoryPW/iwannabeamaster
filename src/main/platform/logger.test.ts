@@ -198,6 +198,7 @@ describe('createLogger', () => {
       await log.flush()
     }
     expect(dec(await fs.readFile('/logs/app.log.1'))).toBe('B'.repeat(10))
+    expect(dec(await fs.readFile('/logs/app.log.2'))).toBe('C'.repeat(10))
     // at most the oldest generation (what a successful rotation deletes) is lost
   })
 
