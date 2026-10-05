@@ -211,6 +211,8 @@ export interface EditInput {
   startedAt?: EpochMs
   durationSec?: number
   note?: string
+  /** Explicit new zone for a start edit; absent keeps the session's stored zone. */
+  tzOffsetMin?: number
   reserved?: Interval
 }
 
@@ -271,7 +273,7 @@ export function editSession(
     ...next,
     startedAt: start,
     durationSec: b.value.durationSec,
-    tzOffsetMin: start === old.startedAt ? old.tzOffsetMin : ctx.tzOffsetMin(start),
+    tzOffsetMin: input.tzOffsetMin ?? old.tzOffsetMin,
     flags
   }
   if (inside || old.source === 'import') return ok(edited)

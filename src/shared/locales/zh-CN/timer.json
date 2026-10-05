@@ -1,4 +1,5 @@
 {
+  "lessThanMinute": "不到一分钟",
   "bar": {
     "label": "计时器",
     "node": "你在练习什么？",

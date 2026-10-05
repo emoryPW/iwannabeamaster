@@ -44,11 +44,15 @@ export const test = base.extend<{ run: Runner }>({
         if (saved) console.log(`SCREENSHOT ${path}`)
       }
     }
-    for (const l of opened.reverse()) await l.close()
-    for (const d of dirs) rmSync(d, { recursive: true, force: true })
+    try {
+      for (const l of opened.reverse()) await l.close().catch(() => undefined)
+    } finally {
+      for (const d of dirs) rmSync(d, { recursive: true, force: true })
+    }
   }
 })
 
+export { dismissNotices } from './launch'
 export { expect } from '@playwright/test'
 
 /** The first node with this title in the app's document. */

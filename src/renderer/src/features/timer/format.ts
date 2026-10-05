@@ -12,6 +12,7 @@ export function clock(totalSec: number): string {
 
 /** "1 hour 5 minutes" in the active language (common:duration keys), rounded to the minute. */
 export function words(t: TFunction, sec: number): string {
+  if (sec > 0 && sec < 60) return t('timer:lessThanMinute')
   const total = Math.max(0, Math.round(sec / 60))
   const h = Math.floor(total / 60)
   const m = total % 60

@@ -16,13 +16,19 @@ node node_modules/electron/install.js
 `dev`, `build` (writes `out/`), `build:check`, `typecheck` (`tsc -b`), `lint`, `format`, `test`,
 `test:dir -- <paths>`, `test:coverage`, `test:perf`, `test:tz`, `test:e2e`, `selftest`,
 `shot -- <route[?query]> <name>`, `check:scope -- <paths>`, `check:i18n`, `check:bundle`, `steam:smoke`,
-`steam:export`, `pack:mac`, `pack:win`, `dist:mac`, `dist:win`, `clean`, `verify`.
+`steam:export`, `pack:mac`, `pack:mac:universal`, `pack:win`, `pack:verify -- <mac-arm64|mac-universal|win>`, `dist:mac`, `dist:win`, `clean`, `verify`.
 
 No script uses inline `VAR=value`. Anything that needs environment variables is a
 `node scripts/<name>.mjs` launcher that sets `env` for the child process and removes
 `ELECTRON_RUN_AS_NODE` and `VSCODE_*` (`scripts/lib/electron-env.mjs`), so every script also works in the Windows shell.
 Set `IWBAM_TASK=<id>` to name private output directories: `.out/<id>-<pid>`, `.coverage/<id>`, `.shots/<id>`, `.pw/<id>`.
 Isolated builds (`selftest`, `shot`, `build:check`, `test:e2e`) delete their directory afterwards.
+
+## Packaging and release
+
+`docs/dev/PACKAGING.md` (pack scripts, `pack-verify`, `check-bundle`, builder config), `docs/dev/CI.md` (workflows),
+`docs/release/CHECKLIST.md` (the human's checklist), `STEAMWORKS.md` (partner setup and lifting the 100 achievement cap),
+`SIGNING.md`, `WINDOWS.md`; `steam/README.md` and `scripts/release/` hold the SteamPipe templates and upload scripts.
 
 ## Conventions
 

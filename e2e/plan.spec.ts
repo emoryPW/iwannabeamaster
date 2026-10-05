@@ -28,9 +28,9 @@ test('a plan block starts from the Today strip and Results shows the plan line',
   await expect(page.getByTestId('timer-elapsed')).toBeVisible()
   expect((await invoke(page, 'core:snapshot', undefined)).timer.kind).toBe('running')
 
-  await page.waitForTimeout(4000)
+  await page.waitForTimeout(16_000)
   await page.getByTestId('timer-stop').click()
   await expect(page.getByTestId('results-screen')).toBeVisible()
   await expect(page.getByTestId('results-plan')).toBeVisible()
-  await expect(page.getByTestId('results-plan')).toHaveText("Today's plan: 0 of 1 blocks done")
+  await expect(page.getByTestId('results-plan')).toHaveText("Today's plan: 1 of 1 blocks done")
 })

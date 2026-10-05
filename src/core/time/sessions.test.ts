@@ -267,14 +267,14 @@ describe('SES-05 edit', () => {
       credit: 'full'
     })
   })
-  it('moving the start recomputes the offset; an import stays progress', () => {
+  it('moving the start keeps the stored offset; an import stays progress', () => {
     const c = ctx({ tz: (t) => (t < at('2026-03-10T09:00') ? 60 : 120) })
     const s = world([man('a', '2026-03-10T10:00', 60, { tzOffsetMin: 60 })])
     expect(val(editSession(s, c, { id: 'a', startedAt: at('2026-03-10T08:00') })).tzOffsetMin).toBe(
       60
     )
     expect(val(editSession(s, c, { id: 'a', startedAt: at('2026-03-10T09:30') })).tzOffsetMin).toBe(
-      120
+      60
     )
     const imp = world([
       session({
@@ -289,6 +289,16 @@ describe('SES-05 edit', () => {
       source: 'import',
       credit: 'progress'
     })
+  })
+  it('an edit after travel keeps the stored zone and day assignment', () => {
+    const c = ctx({ tz: () => 480 })
+    const s = world([man('a', '2026-03-10T10:00', 60, { tzOffsetMin: -300 })])
+    const e = val(editSession(s, c, { id: 'a', startedAt: at('2026-03-10T09:00') }))
+    expect(e.tzOffsetMin).toBe(-300)
+    expect(
+      val(editSession(s, c, { id: 'a', startedAt: at('2026-03-10T09:00'), tzOffsetMin: 480 }))
+        .tzOffsetMin
+    ).toBe(480)
   })
   it('a skewed clock makes a reclassified edit progress', () => {
     const c = ctx()

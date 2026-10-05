@@ -110,7 +110,7 @@ export function ComboBox({
           id={`${id}-list`}
           role="listbox"
           aria-label={label}
-          className="absolute top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line bg-paper-raised py-1"
+          className="absolute top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line-strong bg-paper-raised py-1"
           style={{ boxShadow: 'var(--shadow)' }}
         >
           {matches.length === 0 ? (

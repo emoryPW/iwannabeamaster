@@ -1,4 +1,5 @@
 {
+  "lessThanMinute": "less than a minute",
   "bar": {
     "label": "Timer",
     "node": "What are you practicing?",

@@ -13,7 +13,7 @@ import {
   type TimerFile,
   type TimerState
 } from '@core/timer'
-import { DEFAULT_PROMPT_AFTER_HOURS } from '@shared/constants'
+import { DEFAULT_PROMPT_AFTER_HOURS, MIN_TIMER_SEGMENT_SEC } from '@shared/constants'
 import { err, ok, type Logger, type Result } from '@shared/result'
 import type { CommittedSegment, TimerCommand, TimerGuard, TimerView } from '@shared/contract'
 import type { EpochMs, Id } from '@shared/types'
@@ -370,6 +370,8 @@ export class TimerService {
     keys: { titleKey: string; bodyKey: string },
     params: Record<string, string | number>
   ): void {
+    // A recovery that saved nothing (under the segment floor) is never announced.
+    if (kind === 'recovered' && !(Number(params.sec) >= MIN_TIMER_SEGMENT_SEC)) return
     this.d.notifications.notify({ ...keys, params })
     if (kind !== 'chime') this.d.hooks?.onNotice?.(kind, params)
   }

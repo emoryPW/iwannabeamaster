@@ -4,6 +4,7 @@ copyright: Copyright (c) 2026 I Wanna Be A Master
 directories:
   output: dist
   buildResources: build
+# Platform `files` are evaluated before these global ones (PLAN 11.2).
 files:
   - out/**/*
   - package.json
@@ -12,22 +13,34 @@ asar: true
 # The .node addon and the Valve redistributable must be on the real filesystem, side by side.
 asarUnpack:
   - node_modules/steamworks.js/dist/**
-npmRebuild: false
+npmRebuild: false # prebuilt N-API only, never compile at package time
+# No steam_appid.txt and no electron-updater anywhere (check:bundle and pack-verify assert it).
+# Electron fuses (PLAN 4.6): no node-mode escape hatches, the app loads only from an integrity-checked asar.
+# E2E runs the unpackaged app and is not affected. Relax here only if the packaged selftest breaks.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
 mac:
-  identity: null
+  # Ad-hoc signature by default: flipping fuses breaks the stock seal and Apple Silicon kills an unsealed app.
+  # Releases sign with Developer ID and notarize via scripts/release/build-mac-release.mjs (docs/release/SIGNING.md).
+  identity: '-'
+  notarize: false
   category: public.app-category.productivity
   minimumSystemVersion: '13.0'
   hardenedRuntime: true
   gatekeeperAssess: false
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
-  electronLanguages: [en, zh_CN]
-  x64ArchFiles: '**/*.node'
+  electronLanguages: [en, zh_CN] # macOS names the folder zh_CN.lproj
+  x64ArchFiles: '**/*.node' # universal builds: the arm64 and x64 .node files differ
   files:
     - '!node_modules/steamworks.js/dist/win64/**'
     - '!node_modules/steamworks.js/dist/linux64/**'
 win:
-  electronLanguages: [en-US, zh-CN]
+  electronLanguages: [en-US, zh-CN] # keep en-US: removing it blanks the Windows window
   files:
     - '!node_modules/steamworks.js/dist/osx/**'
     - '!node_modules/steamworks.js/dist/linux64/**'

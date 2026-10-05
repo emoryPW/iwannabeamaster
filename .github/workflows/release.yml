@@ -1,0 +1,77 @@
+name: Release build
+
+# Manual only. First releases are built and uploaded from the developer's Mac (docs/release/CHECKLIST.md);
+# this workflow produces release-mode (IWBAM_RELEASE=1) artifacts for inspection and refuses placeholder App IDs.
+on:
+  workflow_dispatch:
+    inputs:
+      notarize:
+        description: Sign and notarize the macOS build (needs the Apple secrets)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Release (macOS universal)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - name: Build, sign and notarize
+        if: ${{ inputs.notarize }}
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          CSC_NAME: ${{ secrets.MAC_CSC_NAME }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node scripts/release/build-mac-release.mjs
+      - name: Build unsigned release-mode app
+        if: ${{ !inputs.notarize }}
+        env:
+          IWBAM_RELEASE: '1'
+        run: |
+          npm run build
+          npm run check:bundle
+          npm run pack:mac:universal
+          npm run pack:verify -- mac-universal
+      - name: Archive with tar
+        run: tar -C dist/mac-universal -cf mac-universal.tar "I Wanna Be A Master.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-mac-universal
+          path: mac-universal.tar
+          retention-days: 14
+
+  windows:
+    name: Release (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm run dist:win
+      - run: npm run check:bundle
+        env:
+          IWBAM_RELEASE: '1'
+      - run: npm run pack:verify -- win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-win-unpacked
+          path: dist/win-unpacked
+          retention-days: 14

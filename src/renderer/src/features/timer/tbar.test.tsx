@@ -282,6 +282,19 @@ describe('TBAR-06 notices', () => {
     await userEvent.setup().click(within(d).getByTestId('recovered-ok'))
     expect(screen.queryByTestId('timer-recovered')).toBeNull()
   })
+  it.each([
+    ['en', 30, 'less than a minute'],
+    ['en', 59, 'less than a minute'],
+    ['en', 61, '1 minute'],
+    ['en', 7200, '2 hours'],
+    ['zh-CN', 30, '不到一分钟']
+  ] as const)('words the recovered time (%s, %i s)', (lang, sec, text) => {
+    const { core } = setup(lang)
+    send(core, 'recovered', { sec, nodeId: 'x' })
+    const body = screen.getByTestId('timer-recovered')
+    expect(body).toHaveTextContent(text)
+    expect(body).not.toHaveTextContent(/\b0 (minutes|min)|0 分钟/)
+  })
   it('shows the slept dialog', async () => {
     const { core } = setup()
     send(core, 'slept', { nodeId: 'x' })

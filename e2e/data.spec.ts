@@ -2,13 +2,14 @@
 import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { invoke } from './support/bridge'
-import { createAi, expect, go, test } from './support/fixture'
+import { createAi, dismissNotices, expect, go, test } from './support/fixture'
 
 test('export then merge-import keeps everything and adds nothing twice', async ({
   run
 }, testInfo) => {
   const userData = run.userData('--preset', 'near100')
   const { app, page } = await run.launch({ userData })
+  await dismissNotices(page)
   const target = join(testInfo.outputPath('export'), 'iwbam-export.json')
   mkdirSync(dirname(target), { recursive: true })
   await app.evaluate(({ dialog }, path) => {
@@ -27,6 +28,7 @@ test('export then merge-import keeps everything and adds nothing twice', async (
 
   // A second, fresh profile merge-imports the exported file.
   const second = await run.launch({ userData: run.userData() })
+  await dismissNotices(second.page)
   await createAi(second.page)
   const empty = await invoke(second.page, 'core:snapshot', undefined)
   expect(empty.doc.sessions).toHaveLength(0)

@@ -64,6 +64,26 @@ describe('TMR-02 recovery', () => {
     expect(h.commits).toHaveLength(1)
   })
 
+  it('announces nothing when the recovered run was under the segment floor', async () => {
+    const h = createHarness()
+    await h.svc.handle(start)
+    h.tickN(2)
+    await h.svc.flush()
+    await h.fs.writeFile(
+      TIMER_PATH,
+      new TextEncoder().encode(
+        JSON.stringify({
+          ...JSON.parse(new TextDecoder().decode(await h.fs.readFile(TIMER_PATH))),
+          elapsedMs: 3000
+        })
+      )
+    )
+    await h.make().recover()
+    expect(h.commits).toHaveLength(0)
+    expect(h.notices).not.toContain('recovered')
+    expect(h.notes).toHaveLength(0)
+  })
+
   it('treats a missing or corrupt timer.json as idle', async () => {
     const h = createHarness()
     await h.svc.recover()

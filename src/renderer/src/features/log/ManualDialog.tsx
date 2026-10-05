@@ -44,8 +44,10 @@ function Form({
   const options = useGoalOptions()
   const doc = useDoc()
   const now = core.ctx.now()
+  const storedZone = edit ? doc.sessions.get(edit.id)?.tzOffsetMin : undefined
+  const zoneAt = (at: EpochMs): number => storedZone ?? offsetAt(at)
   const initial = edit
-    ? wallParts(edit.startedAt, offsetAt(edit.startedAt))
+    ? wallParts(edit.startedAt, zoneAt(edit.startedAt))
     : wallParts(now - 30 * 60_000, offsetAt(now))
   const [goal, setGoal] = useState<Id | null>(edit?.nodeId ?? nodeId ?? options[0]?.value ?? null)
   const [date, setDate] = useState(initial.date)
@@ -54,16 +56,10 @@ function Form({
   const [note, setNote] = useState(edit?.note ?? '')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-
-  // Core re-stamps an edited start with the current zone, so a changed date or time is read in that zone;
-  // an untouched one keeps the session's own instant.
-  const hostAt = (at: EpochMs): number => core.ctx.tzOffsetMin(at)
   const startChanged = !!edit && (date !== initial.date || time !== initial.time)
-  const startedAt =
-    edit && !startChanged
-      ? edit.startedAt
-      : wallToEpoch(`${date}T${time}`, edit ? hostAt : offsetAt)
-  const rezoned = startChanged && offsetAt(startedAt) !== hostAt(startedAt)
+
+  // An edit keeps the session's stored zone, so a changed date or time is read in that zone too.
+  const startedAt = edit && !startChanged ? edit.startedAt : wallToEpoch(`${date}T${time}`, zoneAt)
   const valid = goal !== null && minutes !== null && Number.isFinite(startedAt)
   const hours = !edit && valid ? manualWarning(startedAt + minutes * 60_000, now, rules) : null
 
@@ -162,11 +158,6 @@ function Form({
           testId="manual-entry-duration"
         />
         <Field label={t('log:manual.note')} value={note} onChange={setNote} maxLength={500} />
-        {rezoned ? (
-          <p data-testid="manual-entry-zone-note" className="text-sm text-ink-soft">
-            {t('log:manual.zoneNote')}
-          </p>
-        ) : null}
         {hours !== null ? (
           <p data-testid="manual-entry-warning" className="text-sm text-ink">
             {hours > 0 ? t('log:manual.warnOld', { count: hours }) : t('log:manual.warnTimerOnly')}

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+
+jobs:
+  checks:
+    name: Checks (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:tz
+      - run: npm run check:i18n
+      - run: npm run build
+      - run: npm run check:bundle
+      - run: npm run steam:export
+
+  mac:
+    name: Package (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm run build
+      - run: npm run selftest
+      - run: npm run pack:mac
+      - run: npm run pack:verify -- mac-arm64
+      - run: npm run pack:mac:universal
+      # Archive with tar: zip drops the framework symlinks (PLAN 11.5).
+      - name: Archive the universal app
+        run: tar -C dist/mac-universal -cf mac-universal.tar "I Wanna Be A Master.app"
+      - run: npm run pack:verify -- mac-universal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-universal
+          path: mac-universal.tar
+          retention-days: 7
+
+  windows:
+    name: Package (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm run build
+      - run: npm run selftest
+      - run: npm run pack:win
+      - run: npm run pack:verify -- win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-unpacked
+          path: dist/win-unpacked
+          retention-days: 7

@@ -268,7 +268,7 @@ describe('LOG cleanup regressions', () => {
     expect(screen.getByTestId<HTMLInputElement>('manual-entry-time').value).toBe('00:30')
   })
 
-  it('reads an edited start in the zone core stamps, so the row shows the typed time', async () => {
+  it('reads an edited start in the session stored zone and keeps that zone on save', async () => {
     const core = await freshCore()
     const goal = core.store.toSaveData().nodes[1] ?? core.store.toSaveData().nodes[0]
     await core.dispatch({
@@ -278,17 +278,17 @@ describe('LOG cleanup regressions', () => {
       durationSec: 1800
     })
     const s = core.store.toSaveData().sessions[0]
-    s.tzOffsetMin = 480 // stored zone +480, core stamps its own (UTC) on a start edit
+    s.tzOffsetMin = 480 // stored zone +480, host zone differs
     renderWithCore(<LogPage />, { core })
     await settle()
     await userEvent.click(screen.getByTestId(`log-edit-${s.id}`))
+    expect(screen.getByTestId<HTMLInputElement>('manual-entry-time').value).toBe('00:30')
     expect(screen.queryByTestId('manual-entry-zone-note')).toBeNull()
     setField('manual-entry-time', '00:00')
-    expect(screen.getByTestId('manual-entry-zone-note')).toBeInTheDocument()
     await userEvent.click(screen.getByTestId('manual-entry-save'))
-    await waitFor(() => expect(sessions(core)[0].tzOffsetMin).toBe(0))
+    await waitFor(() => expect(sessions(core)[0].startedAt).toBe(Date.UTC(2026, 2, 9, 16, 0)))
+    expect(sessions(core)[0].tzOffsetMin).toBe(480)
     await settle()
-    expect(sessions(core)[0].startedAt).toBe(Date.UTC(2026, 2, 10, 0, 0))
     expect(screen.getByTestId(`log-row-${s.id}`)).toHaveTextContent('00:00')
   })
 
