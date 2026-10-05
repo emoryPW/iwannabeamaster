@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { dayKey } from '../time/days'
 import { PlanBlockSchema, BenchmarkSchema, GoalNodeSchema, SessionSchema } from '@shared/schema'
 import { at } from '@shared/testing'
 import { allocatePlanDay, blockDaySupply, planStatus } from '../time/plan'
@@ -143,9 +144,57 @@ describe('createDemoWorld', () => {
 
   it('shifts the practice day with tzOffsetMin', () => {
     const now = Date.parse('2026-03-05T01:00:00Z')
+    for (const [tz, day] of [
+      [480, '2026-03-05'],
+      [0, '2026-03-04']
+    ] as const) {
+      const w = createDemoWorld({ lang: 'en', now, scale: 'normal', tzOffsetMin: tz })
+      for (const id of ['demo-p1', 'demo-p2', 'demo-p3'])
+        expect(w.planBlocks.get(id)?.day).toBe(day)
+      for (const s of w.sessions.values()) expect(s.tzOffsetMin).toBe(tz)
+    }
     const w = createDemoWorld({ lang: 'en', now, scale: 'normal', tzOffsetMin: 480 })
-    const days = new Set([...w.planBlocks.values()].map((b) => b.day))
-    expect(days.has('2026-03-04')).toBe(true)
-    for (const s of w.sessions.values()) expect(s.tzOffsetMin).toBe(480)
+    const todays = [...w.sessions.values()].filter((s) => s.startedAt > now - 86_400_000)
+    expect(todays.length).toBeGreaterThan(0)
+    for (const s of todays) expect(dayKey(s.startedAt, 480, 4)).toBe('2026-03-05')
+  })
+
+  it('logs progress-only manual sessions more than 72 h after they ended', () => {
+    const manual = [...world.sessions.values()].filter((s) => s.source === 'manual')
+    expect(manual.length).toBeGreaterThan(0)
+    for (const s of manual) {
+      expect(s.credit).toBe('progress')
+      expect(s.createdAt - (s.startedAt + s.durationSec * 1000)).toBeGreaterThan(72 * 3_600_000)
+    }
+  })
+
+  it('stores creditedAtCreationSec over fully credited sessions only', () => {
+    let differs = false
+    for (const b of world.benchmarks.values()) {
+      const inside = (id: string): boolean => {
+        for (
+          let n = world.nodes.get(id);
+          n;
+          n = n.parentId ? world.nodes.get(n.parentId) : undefined
+        )
+          if (n.id === b.nodeId) return true
+        return false
+      }
+      let sum = 0
+      let all = 0
+      for (const s of world.sessions.values()) {
+        if (s.startedAt >= b.createdAt || !inside(s.nodeId)) continue
+        all += s.durationSec
+        if (s.credit === 'full') sum += s.durationSec
+      }
+      expect(b.creditedAtCreationSec).toBe(sum)
+      if (all !== sum) differs = true
+    }
+    expect(differs).toBe(true)
+  })
+
+  it('stamps the archived mastery update with its archive time', () => {
+    const m = world.nodes.get('demo-m3')
+    expect(m?.updatedAt).toBe(m?.archivedAt)
   })
 })

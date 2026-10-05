@@ -1,5 +1,4 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { createApi } from './api'
 
-contextBridge.exposeInMainWorld('iwbam', {
-  ping: (): Promise<string> => ipcRenderer.invoke('app:ping') as Promise<string>
-})
+contextBridge.exposeInMainWorld('iwbam', createApi(ipcRenderer))

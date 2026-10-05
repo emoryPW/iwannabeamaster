@@ -140,6 +140,12 @@ describe('DIR-04 ladder merges', () => {
     const beats = planCelebration([ach('HOURS_100'), ach('TOTAL_HOURS_50')], ctx)
     expect(beats.map((b) => b.keys[0]).sort()).toEqual(['HOURS_100', 'TOTAL_HOURS_50'])
   })
+  it('gives the leftover TOTAL_HOURS beat the tier of its own rungs', () => {
+    const beats = planCelebration(['HOURS_100', 'TOTAL_HOURS_100', 'TOTAL_HOURS_50'].map(ach), ctx)
+    const rest = beats.find((b) => b.keys.includes('TOTAL_HOURS_50'))
+    expect(rest?.keys).toEqual(['TOTAL_HOURS_50'])
+    expect(rest?.tier).toBe(tierOf('TOTAL_HOURS_50'))
+  })
   it('ignores duplicate events', () => {
     expect(planCelebration([ach('FIRST_WISH'), ach('FIRST_WISH')], ctx)).toHaveLength(1)
     expect(planCelebration([rank(5), rank(5)], ctx)).toHaveLength(1)

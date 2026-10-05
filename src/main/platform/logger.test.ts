@@ -180,6 +180,47 @@ describe('createLogger', () => {
     expect(dec(await fs.readFile('/logs/app.log.2'))).toBe('C'.repeat(10))
   })
 
+  it('a failing final rename keeps the shifted backups across repeated drains', async () => {
+    class LockedTmp extends MemFs {
+      override rename(from: string, to: string): Promise<void> {
+        if (from === '/logs/app.log.rotating')
+          return Promise.reject(new FsError('EBUSY', 'rename', from))
+        return super.rename(from, to)
+      }
+    }
+    const fs = new LockedTmp()
+    fs.seed('/logs/app.log', new Uint8Array(150).fill(65))
+    fs.seed('/logs/app.log.1', new Uint8Array(10).fill(66))
+    fs.seed('/logs/app.log.2', new Uint8Array(10).fill(67))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 3 })
+    for (let i = 0; i < 4; i++) {
+      log.info('hello')
+      await log.flush()
+    }
+    expect(dec(await fs.readFile('/logs/app.log.1'))).toBe('B'.repeat(10))
+    // at most the oldest generation (what a successful rotation deletes) is lost
+  })
+
+  it('a failing mid-chain rename restores shifted slots across repeated drains', async () => {
+    class LockedOne extends MemFs {
+      override rename(from: string, to: string): Promise<void> {
+        if (from === '/logs/app.log.1') return Promise.reject(new FsError('EBUSY', 'rename', from))
+        return super.rename(from, to)
+      }
+    }
+    const fs = new LockedOne()
+    fs.seed('/logs/app.log', new Uint8Array(150).fill(65))
+    fs.seed('/logs/app.log.1', new Uint8Array(10).fill(66))
+    fs.seed('/logs/app.log.2', new Uint8Array(10).fill(67))
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 4 })
+    for (let i = 0; i < 4; i++) {
+      log.info('hello')
+      await log.flush()
+    }
+    expect(dec(await fs.readFile('/logs/app.log.1'))).toBe('B'.repeat(10))
+    expect(dec(await fs.readFile('/logs/app.log.2'))).toBe('C'.repeat(10))
+  })
+
   it('with files=1 and a failing unlink the log is not reported rotated', async () => {
     const fs = new MemFs()
     const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 1 })

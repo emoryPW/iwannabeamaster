@@ -68,16 +68,18 @@ export function buildBenchmarks(
     return false
   }
   const created = now - 90 * 86_400_000
-  /** Rolled seconds of `node` before `created` and in total. */
-  const totals = (node: Id): { before: number; total: number } => {
+  /** Seconds of `node` before `created`: credited (full) only, and all; plus the total. */
+  const totals = (node: Id): { before: number; all: number; total: number } => {
     let before = 0
+    let all = 0
     let total = 0
     for (const s of ordered) {
       if (!inSubtree(node, s.nodeId)) continue
       total += s.durationSec
-      if (s.startedAt < created) before += s.durationSec
+      if (s.startedAt < created) all += s.durationSec
+      if (s.startedAt < created && s.credit === 'full') before += s.durationSec
     }
-    return { before, total }
+    return { before, all, total }
   }
   /** The instant cumulative rolled time of `node` crossed `sec`, or null if it never did. */
   const crossing = (node: Id, sec: number): EpochMs | null => {
@@ -90,10 +92,10 @@ export function buildBenchmarks(
     return null
   }
   const area = (m: number, a: number): Id => at(at(shapes, m).areas, a)
-  /** A threshold (minutes) a fraction of the way between the creation-time and current totals. */
+  /** A threshold (minutes) a fraction of the way between the creation-time (all progress) and current totals. */
   const within = (node: Id, fraction: number): number => {
     const t = totals(node)
-    return Math.max(1, Math.floor((t.before + (t.total - t.before) * fraction) / 60))
+    return Math.max(1, Math.floor((t.all + (t.total - t.all) * fraction) / 60))
   }
   const beyond = (node: Id, extraMin: number): number =>
     Math.floor(totals(node).total / 60) + extraMin

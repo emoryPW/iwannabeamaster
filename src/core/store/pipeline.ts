@@ -28,6 +28,8 @@ export interface Mutation {
   added?: Id[]
   /** Build the ChangeSummary for `added[0]`. */
   summary?: boolean
+  /** Time-adding edit without `added` sessions (edit, baseline): NodeCompleted may fire. Never for restores. */
+  celebrate?: boolean
   /** Reconcile: only unlocks, high-water and rank marks are derived. */
   derivedOnly?: boolean
   durable: boolean
@@ -66,6 +68,7 @@ function sessionEvents(
   const chain1 = streakOf(after, now, rules)
   const dsh = after.settings.dayStartHour
   const days = new Set<string>()
+  let completed = false
   for (const id of added) {
     const s = after.sessions.get(id)
     const node = s ? after.nodes.get(s.nodeId) : undefined
@@ -90,10 +93,12 @@ function sessionEvents(
       creditedDaySec(before, day, now, rules) < p &&
       creditedDaySec(after, day, now, rules) >= p
     ) {
+      completed = true
       out.push({ t: 'PracticeDayCompleted', day, chain: chain1.current })
     }
   }
-  if (chain1.tokensUsed > chain0.tokensUsed)
+  // The spent token is announced once, with the practice day that bridges the gap (not by every short session).
+  if (completed && chain1.tokensUsed > chain0.tokensUsed)
     out.push({ t: 'RestToken', kind: 'used', tokens: chain1.tokens })
   if (chain1.tokens > chain0.tokens)
     out.push({ t: 'RestToken', kind: 'earned', tokens: chain1.tokens })
@@ -184,7 +189,8 @@ export function runPipeline(
   if (m.local && !m.derivedOnly) {
     const added = m.added ?? []
     if (added.length > 0) events.push(...sessionEvents(state0, state3, added, now, rules))
-    events.push(...nodeCompleted(state0, state3), ...benchEvents, ...rankEvents)
+    if (added.length > 0 || m.celebrate === true) events.push(...nodeCompleted(state0, state3))
+    events.push(...benchEvents, ...rankEvents)
     const first = added[0]
     if (m.summary && first !== undefined) {
       summary = buildSummary(state0, state3, first, now, rules) ?? undefined

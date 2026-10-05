@@ -43,10 +43,12 @@ export function buildSessions(
   const list: Session[] = []
   const add = (nodeId: Id, startedAt: EpochMs, minutes: number, manual = false): void => {
     const id = `demo-s${list.length + 1}`
+    // A manual entry is logged 4 days after it ended, outside the 72 h full-credit window (PLAN 2.5).
+    const stamp = startedAt + minutes * MIN + (manual ? 4 * 86_400_000 : 0)
     list.push({
       id,
-      createdAt: startedAt + minutes * MIN,
-      updatedAt: startedAt + minutes * MIN,
+      createdAt: stamp,
+      updatedAt: stamp,
       updatedBy: DEMO_DEVICE,
       deletedAt: null,
       nodeId,

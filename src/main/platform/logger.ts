@@ -82,21 +82,26 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     } catch {
       /* absent */
     }
+    const shifted: number[] = []
+    const rollback = async (): Promise<boolean> => {
+      for (const j of [...shifted].reverse()) {
+        await fs.rename(slot(j + 1), slot(j)).catch(() => undefined)
+      }
+      await fs.rename(tmp, base).catch(() => undefined)
+      return false
+    }
     for (let i = files - 2; i >= 1; i--) {
       try {
         await fs.rename(slot(i), slot(i + 1))
+        shifted.push(i)
       } catch (e) {
-        if (errorCode(e) !== 'ENOENT') {
-          await fs.rename(tmp, base).catch(() => undefined)
-          return false
-        }
+        if (errorCode(e) !== 'ENOENT') return rollback()
       }
     }
     try {
       await fs.rename(tmp, slot(1))
     } catch {
-      await fs.rename(tmp, base).catch(() => undefined)
-      return false
+      return rollback()
     }
     return true
   }

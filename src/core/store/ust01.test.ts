@@ -61,7 +61,23 @@ describe('UST-01 user story', () => {
     const got = unlockedEvents(r).filter((k) => k.startsWith('STREAK_'))
     expect(got).toEqual(rungs.map((d) => d.key))
     expect(r.store.getMetrics()).toMatchObject({ bestStreakDays: 300, restTokensUsed: 2 })
-    const first = getDefinitions(RULES).find((d) => d.key === 'STREAK_1')
-    expect(first?.name['zh-CN']).not.toBe(first?.name.en)
+    const defs = getDefinitions(RULES)
+    for (const key of [
+      'STREAK_1',
+      'HOURS_100',
+      'HOURS_200',
+      'HOURS_300',
+      'TOTAL_HOURS_100',
+      'TOTAL_HOURS_200',
+      'TOTAL_HOURS_300',
+      'STREAK_100',
+      'STREAK_200',
+      'STREAK_300'
+    ]) {
+      const d = defs.find((x) => x.key === key)
+      expect(d, key).toBeDefined()
+      expect(d?.name['zh-CN'], key).toMatch(/[一-鿿]/)
+      expect(d?.name['zh-CN'], key).not.toBe(d?.name.en)
+    }
   })
 })

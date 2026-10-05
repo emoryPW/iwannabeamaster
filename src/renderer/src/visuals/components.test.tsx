@@ -122,4 +122,63 @@ describe('visual components', () => {
     fireEvent.pointerMove(tree, { clientX: 30, clientY: 0, buttons: 0 })
     expect(tf()).toContain('translate(0 0)')
   })
+
+  it('tree graph keeps panning when a child loses pointer capture mid-drag', () => {
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(<TreeGraph nodes={nodes} label="Tree" describe={(n) => `node ${n.title}`} />)
+    const tree = screen.getByRole('tree')
+    const item = screen.getByRole('treeitem', { name: 'node Root' })
+    fireEvent.pointerDown(item, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 10, clientY: 0, buttons: 1 })
+    fireEvent.lostPointerCapture(item)
+    fireEvent.pointerMove(tree, { clientX: 30, clientY: 0, buttons: 1 })
+    expect(tree.querySelector('g')?.getAttribute('transform')).toContain('translate(30 0)')
+  })
+
+  it('tree graph consumes the post-pan click even when it lands on the svg', () => {
+    const onFocus = vi.fn()
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(
+      <TreeGraph
+        nodes={nodes}
+        label="Tree"
+        describe={(n) => `node ${n.title}`}
+        onFocusNode={onFocus}
+      />
+    )
+    const tree = screen.getByRole('tree')
+    const item = screen.getByRole('treeitem', { name: 'node Root' })
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 50, clientY: 0, buttons: 1 })
+    fireEvent.pointerUp(tree)
+    fireEvent.click(tree)
+    fireEvent.click(item)
+    expect(onFocus).toHaveBeenCalledWith('r')
+  })
+
+  it('tree graph clears the pan flag on pointercancel and on a buttonless move', () => {
+    const onFocus = vi.fn()
+    const nodes = [{ id: 'r', parentId: null, title: 'Root', targetMin: 60, creditedMin: 30 }]
+    render(
+      <TreeGraph
+        nodes={nodes}
+        label="Tree"
+        describe={(n) => `node ${n.title}`}
+        onFocusNode={onFocus}
+      />
+    )
+    const tree = screen.getByRole('tree')
+    const item = screen.getByRole('treeitem', { name: 'node Root' })
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 50, clientY: 0, buttons: 1 })
+    fireEvent.pointerCancel(tree)
+    fireEvent.click(item)
+    expect(onFocus).toHaveBeenCalledWith('r')
+    onFocus.mockClear()
+    fireEvent.pointerDown(tree, { clientX: 0, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 50, clientY: 0, buttons: 1 })
+    fireEvent.pointerMove(tree, { clientX: 60, clientY: 0, buttons: 0 })
+    fireEvent.click(item)
+    expect(onFocus).toHaveBeenCalledWith('r')
+  })
 })

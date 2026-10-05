@@ -68,6 +68,14 @@ describe('LAD-04 achievementsView', () => {
     expect(h.progress.ratio).toBeCloseTo(540 / 600)
   })
 
+  it('keeps in-game-only streak rungs at the uncapped high-water', () => {
+    const st = aiWorld({ sessions: [log('s1', 'cs', 10)] })
+    st.highWater.STAT_BEST_STREAK_DAYS = 1200
+    const e = achievementEntries(st, ctx).find((x) => x.key === 'STREAK_1500')!
+    expect(e.inGameOnly).toBe(true)
+    expect(e.progress.ratio).toBeCloseTo(1200 / 1500)
+  })
+
   it('reports plan and single achievements with their ratios', () => {
     const st = aiWorld({ sessions: [log('s1', 'cs', 10)] })
     const dayOne = achievementsView(st, ctx).others.find((e) => e.key === 'DAY_ONE')!

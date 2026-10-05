@@ -379,11 +379,13 @@ describe('stat retry with unreadable stats', () => {
     ledger.hw = { STAT_TOTAL_MIN: 120 }
     adapter.setStatInt = () => false
     svc.start()
-    clock.advance(10 * MIN)
+    clock.advance(70 * MIN)
+    expect(svc.status().reason).toMatch(/keeps refusing STAT_TOTAL_MIN/)
     ledger.hw = {}
     const before = seen.length
     clock.advance(6 * MIN)
     expect(seen.length - before).toBeLessThan(10)
+    expect(svc.status().reason).toBeNull()
   })
 })
 

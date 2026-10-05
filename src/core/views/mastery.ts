@@ -13,7 +13,7 @@ import type {
 import { todayOf } from '../plan/commands'
 import { dayTotals, projection, subtreeIds } from '../progress/stats'
 import { childIndex, liveNode } from '../tree/nav'
-import { allocation, rollup } from '../tree/rollup'
+import { rollup } from '../tree/rollup'
 import { headerView } from './header'
 import { pctOf, rankView, type ViewOpts } from './common'
 
@@ -114,7 +114,7 @@ export function treeView(state: DocState, masteryId: Id): TreeView | null {
     seen.add(n.id)
     const t = totals.get(n.id) ?? { ownSec: 0, rolledSec: 0 }
     const kids = index.get(n.id) ?? []
-    const a = allocation(state, n.id)
+    const allocated = kids.reduce((sum, c) => sum + c.targetMin, 0)
     const arch = archived || n.archivedAt !== null
     rows.push({
       id: n.id,
@@ -130,7 +130,11 @@ export function treeView(state: DocState, masteryId: Id): TreeView | null {
       archived: arch,
       fromTemplate: n.fromTemplate,
       hasChildren: kids.length > 0,
-      allocation: { allocatedMin: a.allocated, unplannedMin: a.unplanned, overMin: a.over },
+      allocation: {
+        allocatedMin: allocated,
+        unplannedMin: Math.max(0, n.targetMin - allocated),
+        overMin: Math.max(0, allocated - n.targetMin)
+      },
       benchmarks: benchmarks.get(n.id) ?? []
     })
     for (const c of kids) walk(c, depth + 1, arch)

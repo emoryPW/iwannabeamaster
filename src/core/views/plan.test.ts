@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { at, makeCtx } from '@shared/testing'
-import { countPlanDaysKept } from '../time/plan'
+import { allocatePlanDay, blockDaySupply, countPlanDaysKept } from '../time/plan'
 import { NOW, aiWorld, block, log } from './testkit'
 import { nodePlanView, planView, todayPlanView } from './plan'
 import { resultsView } from './benchmarks'
@@ -80,6 +80,19 @@ describe('PLN-09 todayPlanView', () => {
     const moved = todayPlanView(st, ctx, live).rows.find((r) => r.id === 'a')!
     expect(moved).toMatchObject({ allocatedSec: 900, status: 'inProgress', fraction: 0.5 })
     expect(countPlanDaysKept(st)).toBe(0)
+    const credited = (liveSeg: typeof live | null): number => {
+      const supply = blockDaySupply(st, {
+        dsh: 4,
+        creditedOnly: true,
+        live: liveSeg ? { ...liveSeg, tzOffsetMin: ctx.tzOffsetMin(liveSeg.startedAt) } : null
+      })
+      const a = allocatePlanDay(st, '2026-03-10', supply, { creditedOnly: true }).find(
+        (x) => x.blockId === 'a'
+      )!
+      return a.allocatedSec
+    }
+    expect(credited(live)).toBe(0)
+    expect(credited(null)).toBe(0)
     const full = todayPlanView(st, ctx, { ...live, elapsedSec: 1800 }).rows.find(
       (r) => r.id === 'a'
     )!

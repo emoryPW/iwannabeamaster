@@ -79,6 +79,7 @@ export function createStore(
           ...(p.silentRank ? { silentRank: true } : {}),
           ...(p.added ? { added: p.added } : {}),
           ...(p.summary ? { summary: true } : {}),
+          ...(p.celebrate ? { celebrate: true } : {}),
           ...(p.undo ? { undo: p.undo } : {})
         })
       )

@@ -126,6 +126,15 @@ describe('MemFs durability model', () => {
     await expect(fs.appendFile('/nodir/x', b('a'))).rejects.toThrow(/appendFile/)
   })
 
+  it('a writeFile failing with ENOENT keeps the pending tear for the next write', async () => {
+    const fs = new MemFs()
+    await fs.mkdir('/d')
+    fs.tearNext(2)
+    await expect(fs.writeFile('/nodir/x', b('hello'))).rejects.toMatchObject({ code: 'ENOENT' })
+    await fs.writeFile('/d/a', b('hello'))
+    expect(await fs.readFile('/d/a')).toEqual(b('he'))
+  })
+
   it('stat, readdir, mkdir and missing paths', async () => {
     const fs = new MemFs()
     await fs.mkdir('/a/b/')

@@ -78,17 +78,13 @@ describe('LAD-03 streak rungs on their own days', () => {
   })
 
   it('a backfill lifting the best chain unlocks the rungs in one evaluation', () => {
-    const rules = {
-      ...RULES,
-      restTokens: { ...RULES.restTokens, enabled: false },
-      credit: { ...RULES.credit, manualWindowH: null }
-    }
+    const rules = { ...RULES, credit: { ...RULES.credit, manualWindowH: null } }
     const r = rig({ rules })
     createAI(r)
     const math = findNode(r, 'Math')
     const day10 = at('2026-01-10T18:00')
-    for (let d = 1; d <= 18; d++) {
-      if (d === 10) r.ctx.advance(DAY)
+    for (let d = 1; d <= 23; d++) {
+      if (d === 10 || d === 11 || d === 17) r.ctx.advance(DAY)
       else logDay(r, math, 20 * 60)
     }
     expect(r.store.getMetrics().bestStreakDays).toBe(9)
@@ -102,12 +98,18 @@ describe('LAD-03 streak rungs on their own days', () => {
     const keys = a.events.flatMap((e) =>
       e.t === 'AchievementUnlocked' && e.key.startsWith('STREAK_') ? [e.key] : []
     )
-    expect(keys).toEqual(['STREAK_10', 'STREAK_15'])
-    expect(r.store.getMetrics().bestStreakDays).toBe(18)
+    expect(keys).toEqual(['STREAK_10', 'STREAK_15', 'STREAK_20'])
+    expect(r.store.getMetrics().bestStreakDays).toBe(21)
   })
 })
 
 describe('RankUp and silent baseline marks (PLAN 5.6)', () => {
+  it('mastery.create with a max baseline completes the root', () => {
+    const r = rig()
+    const root = createAI(r, { baselineMin: 600_000 })
+    expect(r.events.some((e) => e.t === 'NodeCompleted' && e.nodeId === root)).toBe(true)
+  })
+
   it('baseline hours raise the rank silently, later time still celebrates', () => {
     const r = rig()
     const root = createAI(r, { baselineMin: 12_000 }) // 200 h = Apprentice

@@ -166,6 +166,7 @@ export class MemFs implements FsPort {
   private writeFileSync(path: string, bytes: Uint8Array): void {
     const p = norm(path)
     this.begin('writeFile', p)
+    if (!this.dirs.has(parentOf(p))) throw new FsError('ENOENT', 'writeFile', p)
     let data = bytes
     if (this.tear !== null) {
       data = bytes.slice(0, this.tear)

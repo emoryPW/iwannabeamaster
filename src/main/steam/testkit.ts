@@ -28,7 +28,9 @@ export class FakeClock implements TimerPort {
   /** Advance the clock, firing due timers in order (including ones they schedule). */
   advance(ms: number): void {
     const end = this.t + ms
+    let fired = 0
     for (;;) {
+      if (++fired > 100_000) throw new Error('FakeClock: timer spin (over 100000 firings)')
       let next: { id: number; at: EpochMs; fn: () => void } | null = null
       for (const [id, p] of this.pending) {
         if (p.at <= end && (!next || p.at < next.at || (p.at === next.at && id < next.id))) {

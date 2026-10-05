@@ -30,7 +30,8 @@ export function createDemoWorld(opts: DemoOptions): DocState {
   const nodes = new Map<string, GoalNode>()
   for (const s of shapes) for (const n of s.nodes) nodes.set(n.id, n)
   const archived = nodes.get('demo-m3')
-  if (archived) nodes.set(archived.id, { ...archived, archivedAt: cal.at(300, 0) })
+  if (archived)
+    nodes.set(archived.id, { ...archived, archivedAt: cal.at(300, 0), updatedAt: cal.at(300, 0) })
   const blocks = buildPlanBlocks(cal, planned, lang, now)
   const benchmarks = buildBenchmarks(cal, shapes, planned.sessions, lang, now, tz)
   return {

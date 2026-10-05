@@ -59,6 +59,7 @@ export function TreeGraph({
         const d = drag.current
         if (!d) return
         if (e.buttons === 0) {
+          panned.current = false
           endDrag()
           return
         }
@@ -79,8 +80,21 @@ export function TreeGraph({
         setView((v) => ({ ...v, x: v.x + dx, y: v.y + dy }))
       }}
       onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onLostPointerCapture={endDrag}
+      onPointerCancel={() => {
+        panned.current = false
+        endDrag()
+      }}
+      onLostPointerCapture={(e) => {
+        // Capture handoff from a pressed child bubbles up; only the svg itself losing it ends the drag.
+        if (e.target === e.currentTarget) endDrag()
+      }}
+      onClickCapture={(e) => {
+        // Swallow the click that follows a pan, whichever element receives it, so the flag is always consumed.
+        if (panned.current) {
+          panned.current = false
+          e.stopPropagation()
+        }
+      }}
     >
       <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
         {layout.links.map((l) => (
@@ -99,10 +113,6 @@ export function TreeGraph({
               transform={`translate(${n.x} ${n.y})`}
               style={{ cursor: 'pointer' }}
               onClick={() => {
-                if (panned.current) {
-                  panned.current = false
-                  return
-                }
                 onFocusNode?.(n.id)
               }}
               onKeyDown={(e) => {

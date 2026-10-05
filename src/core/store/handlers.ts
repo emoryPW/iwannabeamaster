@@ -53,6 +53,8 @@ export interface Planned {
   durable?: boolean
   /** Build a ChangeSummary for the added session. */
   summary?: boolean
+  /** Time-adding without added sessions: NodeCompleted may fire (never for restores). */
+  celebrate?: boolean
 }
 
 export interface HCtx {
@@ -205,7 +207,7 @@ export const HANDLERS: Handlers = {
     const baseline = c.baselineMin !== undefined
     return ok({
       patch: r.value,
-      ...(baseline ? { silentRank: true, durable: true } : {})
+      ...(baseline ? { silentRank: true, durable: true, celebrate: true } : {})
     })
   },
   'node.create': (c, h) => {
@@ -246,7 +248,9 @@ export const HANDLERS: Handlers = {
       durationSec: c.durationSec,
       ...(c.note === undefined ? {} : { note: c.note })
     })
-    return r.ok ? ok({ patch: { sessions: [r.value] }, silentRank: true, durable: true }) : r
+    return r.ok
+      ? ok({ patch: { sessions: [r.value] }, silentRank: true, durable: true, celebrate: true })
+      : r
   },
   'session.update': (c, h) => {
     const rv = reserved(h)
@@ -264,6 +268,7 @@ export const HANDLERS: Handlers = {
       ? ok({
           patch: { sessions: [r.value] },
           durable: true,
+          celebrate: true,
           ...(r.value.source === 'baseline' ? { silentRank: true } : {})
         })
       : r

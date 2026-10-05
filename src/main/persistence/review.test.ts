@@ -274,4 +274,72 @@ describe('review fixes', () => {
     expect(repo.isReadonly).toBe(true)
     expect(repo.getDoc()).toEqual(before)
   })
+
+  it('a restore whose write fails (after the backup) keeps the visible document and the stop', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    const before = repo.getDoc()
+    const rename = fs.rename.bind(fs)
+    fs.rename = async (from: string, to: string) => {
+      if (to.startsWith(dirs.saves)) {
+        const e = new Error('ENOSPC') as Error & { code: string }
+        e.code = 'ENOSPC'
+        throw e
+      }
+      return rename(from, to)
+    }
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(false)
+    expect(repo.isReadonly).toBe(true)
+    expect(repo.getDoc()).toEqual(before)
+  })
+
+  it('a restore from read-only returns STORAGE when the own file cannot be stat-ed', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(fs, `${dirs.backups}/auto-2026-01-01`, doc('dev-a', { nodes: tree }))
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    const stat = fs.stat.bind(fs)
+    fs.stat = async (p: string) => {
+      if (p === `${dirs.saves}/save-dev-a.json` && backupDone(fs)) {
+        const e = new Error('EACCES') as Error & { code: string }
+        e.code = 'EACCES'
+        throw e
+      }
+      return stat(p)
+    }
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(false)
+    expect(repo.isReadonly).toBe(true)
+  })
 })
+
+function backupDone(fs: MemFs): boolean {
+  return fs.paths().some((p) => p.includes('pre-destructive-'))
+}

@@ -1,7 +1,7 @@
 // Achievements view (PLAN 7.4, 8.1): ladder groups, the flat rest, progress ratios, in-game-only flags.
 import { RULES } from '@shared/constants'
 import { getDefinitions, type AchievementDef } from '@shared/achievements'
-import type { Ctx, DocState } from '@shared/types'
+import type { Ctx, DocState, StatName } from '@shared/types'
 import type {
   AchievementEntryView,
   AchievementGroupView,
@@ -26,13 +26,22 @@ export function achievementEntries(
   return getDefinitions(rules).map((d) => entryOf(state, d, valueOf(state, d, metrics[d.metric])))
 }
 
+/** Steam stat and unit per metric, so rungs without a `stat` (in-game-only streaks) share the high-water. */
+const HIGH_WATER: Partial<Record<AchievementDef['metric'], readonly [StatName, number]>> = {
+  peakMasterySec: ['STAT_PEAK_MASTERY_MIN', 60],
+  totalCreditedSec: ['STAT_TOTAL_MIN', 60],
+  bestStreakDays: ['STAT_BEST_STREAK_DAYS', 1],
+  practiceDays: ['STAT_PRACTICE_DAYS', 1],
+  benchmarksBeaten: ['STAT_BENCH_HIT', 1]
+}
+
 /** Metric value, never below the Steam high-water of its stat (PLAN 7.5: deleting data never lowers it). */
 function valueOf(state: DocState, d: AchievementDef, metric: number): number {
-  if (!d.stat) return metric
-  const hw = state.highWater[d.stat]
+  const map = HIGH_WATER[d.metric]
+  if (!map) return metric
+  const hw = state.highWater[map[0]]
   if (hw === undefined) return metric
-  const unit = d.metric === 'peakMasterySec' || d.metric === 'totalCreditedSec' ? 60 : 1
-  return Math.max(metric, hw * unit)
+  return Math.max(metric, hw * map[1])
 }
 
 function entryOf(state: DocState, d: AchievementDef, value: number): AchievementEntryView {

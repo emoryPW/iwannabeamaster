@@ -1,6 +1,8 @@
 // Command semantics: undo, durability, credit rules, TMR-09a, benchmarks, settings, errors.
+import type { Applied } from '@shared/contract'
 import { at } from '@shared/testing'
 import { describe, expect, it } from 'vitest'
+import { DAY } from '../time/days'
 import { rollup } from '../tree/rollup'
 import { commit, createAI, findNode, logDay, must, rig, run } from './store.testkit'
 
@@ -312,6 +314,39 @@ describe('benchmarks and events', () => {
     r.ctx.advance(2 * 86_400_000)
     const used = must(commit(r, ch3, 20 * 60))
     expect(used.events).toContainEqual({ t: 'RestToken', kind: 'used', tokens: 0 })
+  })
+
+  it('two short sessions on the return day announce the spent token once', () => {
+    const r = rig()
+    createAI(r)
+    const ch3 = findNode(r, 'Chapter 3 exercises')
+    for (let d = 0; d < 7; d++) logDay(r, ch3, 20 * 60) // a token is earned on day 6
+    r.ctx.advance(DAY) // miss a day
+    const used = (a: Applied): number =>
+      a.events.filter((e) => e.t === 'RestToken' && e.kind === 'used').length
+    const counts = [1, 2, 3].map(() => {
+      const a = must(commit(r, ch3, 5 * 60))
+      r.ctx.advance(6 * 60_000)
+      return used(a)
+    })
+    expect(counts.reduce((x, y) => x + y, 0)).toBe(1)
+  })
+})
+
+describe('NodeCompleted and undo', () => {
+  it('the Undo of a delete does not replay NodeCompleted', () => {
+    const r = rig()
+    createAI(r)
+    const ch3 = findNode(r, 'Chapter 3 exercises')
+    expect(must(commit(r, ch3, 90 * 60)).events.map((e) => e.t)).toContain('NodeCompleted')
+    const del = run(r, {
+      t: 'node.delete',
+      id: ch3,
+      mode: 'cascade',
+      confirmTitle: 'Chapter 3 exercises'
+    })
+    const undo = run(r, del.undo as never)
+    expect(undo.events.map((e) => e.t)).not.toContain('NodeCompleted')
   })
 })
 

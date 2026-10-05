@@ -88,11 +88,12 @@ function achievementDrafts(keys: string[]): Draft[] {
   }
   const topRest = rest[0]
   if (topRest) {
+    const restTier = Math.max(...rest.map((d) => d.tier)) as BeatTier
     drafts.push(
       draftOf(
         topRest,
         rest.map((d) => d.key),
-        maxTier.get('TOTAL_HOURS'),
+        restTier,
         [topRest.key]
       )
     )
