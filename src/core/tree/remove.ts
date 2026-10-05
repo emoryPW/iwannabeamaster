@@ -1,6 +1,6 @@
 // deleteNode and restoreBatch (PLAN 2.2, 2.8, 5.10). One operation stamps one shared deletedAt: the batch id.
 import type { DocPatch } from '@shared/contract'
-import { err, ok, type Result } from '@shared/result'
+import { err, ok, type ErrorCode, type Result } from '@shared/result'
 import type {
   Benchmark,
   Ctx,
@@ -12,7 +12,8 @@ import type {
   Session,
   Syncable
 } from '@shared/types'
-import { stampAfter } from './common'
+import { MAX_CHILDREN, MAX_NODES_PER_MASTERY } from '@shared/constants'
+import { maxDepthOf, maxMasteriesOf, stampAfter, type TreeOpts } from './common'
 import { childIndex, descendantsOf, liveNode } from './nav'
 
 export type DeleteMode = 'reassign' | 'cascade'
@@ -63,7 +64,12 @@ export function deleteNode(state: DocState, id: Id, mode: DeleteMode, ctx: Ctx):
  * Undo of a delete: un-tombstone everything stamped with `batch` (plan blocks exempt from the plan limits)
  * and move reassigned sessions back when they are untouched since and the original node is live again.
  */
-export function restoreBatch(state: DocState, batch: EpochMs, ctx: Ctx): Result<DocPatch> {
+export function restoreBatch(
+  state: DocState,
+  batch: EpochMs,
+  ctx: Ctx,
+  opts?: TreeOpts
+): Result<DocPatch> {
   const nodes = [...state.nodes.values()].filter((x) => x.deletedAt === batch)
   if (nodes.length === 0) return err('INVALID_INPUT', { field: 'batch' })
   const inBatch = new Set(nodes.map((x) => x.id))
@@ -72,6 +78,8 @@ export function restoreBatch(state: DocState, batch: EpochMs, ctx: Ctx): Result<
       return err('NODE_DELETED', { id: x.parentId })
     }
   }
+  const violation = restoreViolation(state, nodes, inBatch, opts)
+  if (violation) return err(violation)
   const alive = <T extends Syncable>(e: T): T => ({
     ...e,
     updatedAt: stampAfter(ctx, e),
@@ -99,4 +107,61 @@ export function restoreBatch(state: DocState, batch: EpochMs, ctx: Ctx): Result<
     planBlocks: [...state.planBlocks.values()].filter((p) => p.deletedAt === batch).map(alive),
     sessions
   })
+}
+
+/** The hard rules (PLAN 2.2) over the state the restore would produce; the first broken one, if any. */
+function restoreViolation(
+  state: DocState,
+  restored: GoalNode[],
+  inBatch: Set<Id>,
+  opts?: TreeOpts
+): ErrorCode | null {
+  const live = new Map<Id, GoalNode>()
+  for (const n of state.nodes.values())
+    if (n.deletedAt === null || inBatch.has(n.id)) live.set(n.id, n)
+  const kids = new Map<Id, GoalNode[]>()
+  for (const n of live.values()) {
+    if (n.parentId === null) continue
+    const list = kids.get(n.parentId)
+    if (list) list.push(n)
+    else kids.set(n.parentId, [n])
+  }
+  const depth = (n: GoalNode): number => {
+    let d = 0
+    const seen = new Set<Id>([n.id])
+    for (let p = n.parentId; p !== null;) {
+      const pn = live.get(p)
+      if (!pn || seen.has(p)) break
+      seen.add(p)
+      d++
+      p = pn.parentId
+    }
+    return d
+  }
+  const masteries = new Set<Id>()
+  const parents = new Set<Id>()
+  let newRoots = 0
+  for (const n of restored) {
+    masteries.add(n.masteryId)
+    if (n.parentId === null) newRoots++
+    else {
+      parents.add(n.parentId)
+      const p = live.get(n.parentId)
+      if (p && n.targetMin > p.targetMin) return 'CHILD_EXCEEDS_PARENT'
+    }
+    for (const c of kids.get(n.id) ?? []) if (c.targetMin > n.targetMin) return 'TARGET_BELOW_CHILD'
+    if (depth(n) > maxDepthOf(opts)) return 'DEPTH_LIMIT'
+  }
+  for (const p of parents) if ((kids.get(p)?.length ?? 0) > MAX_CHILDREN) return 'CHILD_LIMIT'
+  for (const m of masteries) {
+    let count = 0
+    for (const n of live.values()) if (n.masteryId === m) count++
+    if (count > MAX_NODES_PER_MASTERY) return 'NODE_LIMIT'
+  }
+  if (newRoots > 0) {
+    let roots = 0
+    for (const n of state.nodes.values()) if (n.parentId === null && n.deletedAt === null) roots++
+    if (roots + newRoots > maxMasteriesOf(opts)) return 'MASTERY_LIMIT'
+  }
+  return null
 }

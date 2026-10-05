@@ -2,7 +2,7 @@
 import type { DocPatch } from '@shared/contract'
 import type { Result } from '@shared/result'
 import { emptyDocState, makeCtx, node, session } from '@shared/testing'
-import type { DocState, EpochMs, Id } from '@shared/types'
+import type { DocState, EpochMs, Id, Template } from '@shared/types'
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import {
@@ -11,6 +11,7 @@ import {
   createNode,
   deleteNode,
   distributeEvenly,
+  instantiateTemplate,
   moveNode,
   reorderNode,
   restoreBatch,
@@ -59,9 +60,24 @@ const pick = (s: DocState, i: number, live = true): Id | undefined => {
   return ids[i % Math.max(1, ids.length)]
 }
 
-function initial(): DocState {
+const TEMPLATE: Template = {
+  id: 'tpl',
+  title: { en: 'Tpl', 'zh-CN': '模板' },
+  nodes: [
+    { key: 'r', parentKey: null, title: { en: 'Root', 'zh-CN': '根' }, targetMin: 600_000 },
+    { key: 'a', parentKey: 'r', title: { en: 'A', 'zh-CN': '甲' }, targetMin: 60_000 },
+    { key: 'a1', parentKey: 'a', title: { en: 'A1', 'zh-CN': '甲一' }, targetMin: 90 },
+    { key: 'b', parentKey: 'r', title: { en: 'B', 'zh-CN': '乙' }, targetMin: 90_000 }
+  ]
+}
+
+/** A user mastery m1 plus a template-origin mastery, so edits could be caught rewriting origin. */
+function initial(ctx: ReturnType<typeof makeCtx>): DocState {
   const r = node({ id: 'm1', parentId: null })
-  return emptyDocState({ nodes: new Map([[r.id, r]]) })
+  const base = emptyDocState({ nodes: new Map([[r.id, r]]) })
+  const t = instantiateTemplate(TEMPLATE, 'en', ctx)
+  if (!t.ok) throw new Error('template')
+  return applyPatch(base, t.value)
 }
 
 interface Run {
@@ -73,7 +89,7 @@ interface Run {
 
 function run(ops: Op[]): Run {
   const ctx = makeCtx()
-  let state = initial()
+  let state = initial(ctx)
   const batches: EpochMs[] = []
   const out: Run = { state, violations: [], originChanged: false, ancestorChanged: false }
   let sid = 0

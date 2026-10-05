@@ -134,7 +134,7 @@ export function getDefinitions(rules: Rules = RULES): AchievementDef[] {
       glyph: 'flame',
       metric: 'bestStreakDays',
       threshold: n,
-      stat: 'STAT_BEST_STREAK_DAYS',
+      ...(n <= rules.steamStreakMaxDays ? { stat: 'STAT_BEST_STREAK_DAYS' as const } : {}),
       onSteam: n <= rules.steamStreakMaxDays
     })
   }

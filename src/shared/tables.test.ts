@@ -173,9 +173,9 @@ describe('ACH-01 default definitions', () => {
     expect(statUnlockValue(map.get('TOTAL_HOURS_10000') as AchievementDef)).toBe(600000)
     expect(statUnlockValue(map.get('STREAK_365') as AchievementDef)).toBe(365)
     expect(statUnlockValue(map.get('MILESTONE_MAKER') as AchievementDef)).toBe(5)
-    expect(map.get('STREAK_1500')?.stat).toBe('STAT_BEST_STREAK_DAYS')
+    expect(map.get('STREAK_1500')?.stat).toBeUndefined()
     const bound = defs.filter((d) => d.stat)
-    expect(bound).toHaveLength(12 + 12 + 65 + 3 + 1)
+    expect(bound).toHaveLength(12 + 12 + 47 + 3 + 1)
     const stats = statsFor(RULES)
     expect(stats.find((s) => s.name === 'STAT_BEST_STREAK_DAYS')?.maxUnlock).toBe(1000)
     expect(stats.find((s) => s.name === 'STAT_PEAK_MASTERY_MIN')?.maxUnlock).toBe(600000)
@@ -223,6 +223,7 @@ describe('ACH-02 RULES variants', () => {
     expect(defs.filter((d) => d.onSteam).length).toBeLessThanOrEqual(200)
     const stats = statsFor(rules)
     expect(stats.find((s) => s.name === 'STAT_BEST_STREAK_DAYS')?.keys).toHaveLength(65)
+    expect(defs.filter((d) => d.family === 'STREAK' && d.stat)).toHaveLength(65)
   })
 
   it('credit-window and practiceDaySec variants change only descriptions', () => {

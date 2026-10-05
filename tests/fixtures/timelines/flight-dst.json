@@ -1,0 +1,1959 @@
+{
+  "name": "eastward flight plus DST weeks",
+  "dayStartHour": 4,
+  "now": 1764471600000,
+  "nodes": [
+    { "id": "m1", "parentId": null, "title": "Mastery", "targetMin": 600000 },
+    { "id": "n1", "parentId": "m1", "title": "Practice", "targetMin": 6000 }
+  ],
+  "sessions": [
+    {
+      "id": "b0",
+      "nodeId": "n1",
+      "startedAt": 1740877200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b1",
+      "nodeId": "n1",
+      "startedAt": 1740963600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b2",
+      "nodeId": "n1",
+      "startedAt": 1741050000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b3",
+      "nodeId": "n1",
+      "startedAt": 1741136400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b4",
+      "nodeId": "n1",
+      "startedAt": 1741222800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b5",
+      "nodeId": "n1",
+      "startedAt": 1741309200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b6",
+      "nodeId": "n1",
+      "startedAt": 1741395600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b7",
+      "nodeId": "n1",
+      "startedAt": 1741482000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b8",
+      "nodeId": "n1",
+      "startedAt": 1741564800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b9",
+      "nodeId": "n1",
+      "startedAt": 1741651200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b10",
+      "nodeId": "n1",
+      "startedAt": 1741737600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b11",
+      "nodeId": "n1",
+      "startedAt": 1741824000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b12",
+      "nodeId": "n1",
+      "startedAt": 1741910400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b13",
+      "nodeId": "n1",
+      "startedAt": 1741996800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b14",
+      "nodeId": "n1",
+      "startedAt": 1742083200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b15",
+      "nodeId": "n1",
+      "startedAt": 1742169600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b16",
+      "nodeId": "n1",
+      "startedAt": 1742256000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b17",
+      "nodeId": "n1",
+      "startedAt": 1742342400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b18",
+      "nodeId": "n1",
+      "startedAt": 1742428800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b19",
+      "nodeId": "n1",
+      "startedAt": 1742515200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b20",
+      "nodeId": "n1",
+      "startedAt": 1742601600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b21",
+      "nodeId": "n1",
+      "startedAt": 1742688000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b22",
+      "nodeId": "n1",
+      "startedAt": 1742774400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b23",
+      "nodeId": "n1",
+      "startedAt": 1742860800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b24",
+      "nodeId": "n1",
+      "startedAt": 1742947200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b25",
+      "nodeId": "n1",
+      "startedAt": 1743033600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b26",
+      "nodeId": "n1",
+      "startedAt": 1743120000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b27",
+      "nodeId": "n1",
+      "startedAt": 1743206400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b28",
+      "nodeId": "n1",
+      "startedAt": 1743292800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b29",
+      "nodeId": "n1",
+      "startedAt": 1743379200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b30",
+      "nodeId": "n1",
+      "startedAt": 1743465600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b31",
+      "nodeId": "n1",
+      "startedAt": 1743552000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b32",
+      "nodeId": "n1",
+      "startedAt": 1743638400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b33",
+      "nodeId": "n1",
+      "startedAt": 1743724800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b34",
+      "nodeId": "n1",
+      "startedAt": 1743811200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b35",
+      "nodeId": "n1",
+      "startedAt": 1743897600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b36",
+      "nodeId": "n1",
+      "startedAt": 1743984000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b37",
+      "nodeId": "n1",
+      "startedAt": 1744070400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b38",
+      "nodeId": "n1",
+      "startedAt": 1744156800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b39",
+      "nodeId": "n1",
+      "startedAt": 1744243200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b40",
+      "nodeId": "n1",
+      "startedAt": 1744329600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b41",
+      "nodeId": "n1",
+      "startedAt": 1744416000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b42",
+      "nodeId": "n1",
+      "startedAt": 1744502400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b43",
+      "nodeId": "n1",
+      "startedAt": 1744588800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b44",
+      "nodeId": "n1",
+      "startedAt": 1744675200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b45",
+      "nodeId": "n1",
+      "startedAt": 1744761600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b46",
+      "nodeId": "n1",
+      "startedAt": 1744848000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b47",
+      "nodeId": "n1",
+      "startedAt": 1744934400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b48",
+      "nodeId": "n1",
+      "startedAt": 1745020800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b49",
+      "nodeId": "n1",
+      "startedAt": 1745107200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b50",
+      "nodeId": "n1",
+      "startedAt": 1745193600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b51",
+      "nodeId": "n1",
+      "startedAt": 1745280000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b52",
+      "nodeId": "n1",
+      "startedAt": 1745366400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b53",
+      "nodeId": "n1",
+      "startedAt": 1745452800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b54",
+      "nodeId": "n1",
+      "startedAt": 1745539200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b55",
+      "nodeId": "n1",
+      "startedAt": 1745625600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b56",
+      "nodeId": "n1",
+      "startedAt": 1745712000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b57",
+      "nodeId": "n1",
+      "startedAt": 1745798400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b58",
+      "nodeId": "n1",
+      "startedAt": 1745884800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b59",
+      "nodeId": "n1",
+      "startedAt": 1745971200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b60",
+      "nodeId": "n1",
+      "startedAt": 1746057600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b61",
+      "nodeId": "n1",
+      "startedAt": 1746144000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b62",
+      "nodeId": "n1",
+      "startedAt": 1746230400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b63",
+      "nodeId": "n1",
+      "startedAt": 1746316800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b64",
+      "nodeId": "n1",
+      "startedAt": 1746403200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b65",
+      "nodeId": "n1",
+      "startedAt": 1746489600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b66",
+      "nodeId": "n1",
+      "startedAt": 1746576000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b67",
+      "nodeId": "n1",
+      "startedAt": 1746662400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b68",
+      "nodeId": "n1",
+      "startedAt": 1746748800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b69",
+      "nodeId": "n1",
+      "startedAt": 1746835200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b70",
+      "nodeId": "n1",
+      "startedAt": 1746921600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b71",
+      "nodeId": "n1",
+      "startedAt": 1747008000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b72",
+      "nodeId": "n1",
+      "startedAt": 1747094400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b73",
+      "nodeId": "n1",
+      "startedAt": 1747180800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b74",
+      "nodeId": "n1",
+      "startedAt": 1747267200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b75",
+      "nodeId": "n1",
+      "startedAt": 1747353600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b76",
+      "nodeId": "n1",
+      "startedAt": 1747440000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b77",
+      "nodeId": "n1",
+      "startedAt": 1747526400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b78",
+      "nodeId": "n1",
+      "startedAt": 1747612800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b79",
+      "nodeId": "n1",
+      "startedAt": 1747699200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b80",
+      "nodeId": "n1",
+      "startedAt": 1747785600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b81",
+      "nodeId": "n1",
+      "startedAt": 1747872000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b82",
+      "nodeId": "n1",
+      "startedAt": 1747958400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b83",
+      "nodeId": "n1",
+      "startedAt": 1748044800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b84",
+      "nodeId": "n1",
+      "startedAt": 1748131200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b85",
+      "nodeId": "n1",
+      "startedAt": 1748217600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b86",
+      "nodeId": "n1",
+      "startedAt": 1748304000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b87",
+      "nodeId": "n1",
+      "startedAt": 1748390400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b88",
+      "nodeId": "n1",
+      "startedAt": 1748476800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b89",
+      "nodeId": "n1",
+      "startedAt": 1748563200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b90",
+      "nodeId": "n1",
+      "startedAt": 1748649600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b91",
+      "nodeId": "n1",
+      "startedAt": 1748736000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b92",
+      "nodeId": "n1",
+      "startedAt": 1748822400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b93",
+      "nodeId": "n1",
+      "startedAt": 1748908800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b94",
+      "nodeId": "n1",
+      "startedAt": 1748995200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b95",
+      "nodeId": "n1",
+      "startedAt": 1749081600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b96",
+      "nodeId": "n1",
+      "startedAt": 1749168000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b97",
+      "nodeId": "n1",
+      "startedAt": 1749254400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b98",
+      "nodeId": "n1",
+      "startedAt": 1749340800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b99",
+      "nodeId": "n1",
+      "startedAt": 1749427200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b100",
+      "nodeId": "n1",
+      "startedAt": 1749513600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b101",
+      "nodeId": "n1",
+      "startedAt": 1749600000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b102",
+      "nodeId": "n1",
+      "startedAt": 1749686400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b103",
+      "nodeId": "n1",
+      "startedAt": 1749772800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b104",
+      "nodeId": "n1",
+      "startedAt": 1749859200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b105",
+      "nodeId": "n1",
+      "startedAt": 1749945600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b106",
+      "nodeId": "n1",
+      "startedAt": 1750032000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b107",
+      "nodeId": "n1",
+      "startedAt": 1750118400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b108",
+      "nodeId": "n1",
+      "startedAt": 1750204800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b109",
+      "nodeId": "n1",
+      "startedAt": 1750291200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b110",
+      "nodeId": "n1",
+      "startedAt": 1750377600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b111",
+      "nodeId": "n1",
+      "startedAt": 1750464000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b112",
+      "nodeId": "n1",
+      "startedAt": 1750550400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b113",
+      "nodeId": "n1",
+      "startedAt": 1750636800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b114",
+      "nodeId": "n1",
+      "startedAt": 1750723200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b115",
+      "nodeId": "n1",
+      "startedAt": 1750809600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b116",
+      "nodeId": "n1",
+      "startedAt": 1750896000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b117",
+      "nodeId": "n1",
+      "startedAt": 1750982400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b118",
+      "nodeId": "n1",
+      "startedAt": 1751068800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b119",
+      "nodeId": "n1",
+      "startedAt": 1751155200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b120",
+      "nodeId": "n1",
+      "startedAt": 1751241600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b121",
+      "nodeId": "n1",
+      "startedAt": 1751328000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b122",
+      "nodeId": "n1",
+      "startedAt": 1751414400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b123",
+      "nodeId": "n1",
+      "startedAt": 1751500800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b124",
+      "nodeId": "n1",
+      "startedAt": 1751587200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b125",
+      "nodeId": "n1",
+      "startedAt": 1751673600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b126",
+      "nodeId": "n1",
+      "startedAt": 1751760000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b127",
+      "nodeId": "n1",
+      "startedAt": 1751846400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b128",
+      "nodeId": "n1",
+      "startedAt": 1751932800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b129",
+      "nodeId": "n1",
+      "startedAt": 1752019200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b130",
+      "nodeId": "n1",
+      "startedAt": 1752105600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b131",
+      "nodeId": "n1",
+      "startedAt": 1752192000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b132",
+      "nodeId": "n1",
+      "startedAt": 1752278400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b133",
+      "nodeId": "n1",
+      "startedAt": 1752364800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b134",
+      "nodeId": "n1",
+      "startedAt": 1752451200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b135",
+      "nodeId": "n1",
+      "startedAt": 1752537600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b136",
+      "nodeId": "n1",
+      "startedAt": 1752624000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b137",
+      "nodeId": "n1",
+      "startedAt": 1752710400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b138",
+      "nodeId": "n1",
+      "startedAt": 1752796800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b139",
+      "nodeId": "n1",
+      "startedAt": 1752883200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b140",
+      "nodeId": "n1",
+      "startedAt": 1752969600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b141",
+      "nodeId": "n1",
+      "startedAt": 1753056000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b142",
+      "nodeId": "n1",
+      "startedAt": 1753142400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b143",
+      "nodeId": "n1",
+      "startedAt": 1753228800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b144",
+      "nodeId": "n1",
+      "startedAt": 1753315200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b145",
+      "nodeId": "n1",
+      "startedAt": 1753401600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b146",
+      "nodeId": "n1",
+      "startedAt": 1753488000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b147",
+      "nodeId": "n1",
+      "startedAt": 1753574400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b148",
+      "nodeId": "n1",
+      "startedAt": 1753660800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b149",
+      "nodeId": "n1",
+      "startedAt": 1753747200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b150",
+      "nodeId": "n1",
+      "startedAt": 1753833600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b151",
+      "nodeId": "n1",
+      "startedAt": 1753920000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b152",
+      "nodeId": "n1",
+      "startedAt": 1754006400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b153",
+      "nodeId": "n1",
+      "startedAt": 1754092800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b154",
+      "nodeId": "n1",
+      "startedAt": 1754179200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b155",
+      "nodeId": "n1",
+      "startedAt": 1754265600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b156",
+      "nodeId": "n1",
+      "startedAt": 1754352000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b157",
+      "nodeId": "n1",
+      "startedAt": 1754438400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b158",
+      "nodeId": "n1",
+      "startedAt": 1754524800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b159",
+      "nodeId": "n1",
+      "startedAt": 1754611200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b160",
+      "nodeId": "n1",
+      "startedAt": 1754697600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b161",
+      "nodeId": "n1",
+      "startedAt": 1754784000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b162",
+      "nodeId": "n1",
+      "startedAt": 1754870400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b163",
+      "nodeId": "n1",
+      "startedAt": 1754956800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b164",
+      "nodeId": "n1",
+      "startedAt": 1755043200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b165",
+      "nodeId": "n1",
+      "startedAt": 1755129600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b166",
+      "nodeId": "n1",
+      "startedAt": 1755216000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b167",
+      "nodeId": "n1",
+      "startedAt": 1755302400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b168",
+      "nodeId": "n1",
+      "startedAt": 1755388800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b169",
+      "nodeId": "n1",
+      "startedAt": 1755475200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b170",
+      "nodeId": "n1",
+      "startedAt": 1755561600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b171",
+      "nodeId": "n1",
+      "startedAt": 1755648000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b172",
+      "nodeId": "n1",
+      "startedAt": 1755734400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b173",
+      "nodeId": "n1",
+      "startedAt": 1755820800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b174",
+      "nodeId": "n1",
+      "startedAt": 1755907200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b175",
+      "nodeId": "n1",
+      "startedAt": 1755993600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b176",
+      "nodeId": "n1",
+      "startedAt": 1756080000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b177",
+      "nodeId": "n1",
+      "startedAt": 1756166400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b178",
+      "nodeId": "n1",
+      "startedAt": 1756252800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b179",
+      "nodeId": "n1",
+      "startedAt": 1756339200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b180",
+      "nodeId": "n1",
+      "startedAt": 1756425600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b181",
+      "nodeId": "n1",
+      "startedAt": 1756512000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b182",
+      "nodeId": "n1",
+      "startedAt": 1756598400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b183",
+      "nodeId": "n1",
+      "startedAt": 1756684800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b184",
+      "nodeId": "n1",
+      "startedAt": 1756771200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b185",
+      "nodeId": "n1",
+      "startedAt": 1756857600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b186",
+      "nodeId": "n1",
+      "startedAt": 1756944000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b187",
+      "nodeId": "n1",
+      "startedAt": 1757030400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b188",
+      "nodeId": "n1",
+      "startedAt": 1757116800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b189",
+      "nodeId": "n1",
+      "startedAt": 1757203200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b190",
+      "nodeId": "n1",
+      "startedAt": 1757289600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b191",
+      "nodeId": "n1",
+      "startedAt": 1757376000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b192",
+      "nodeId": "n1",
+      "startedAt": 1757462400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b193",
+      "nodeId": "n1",
+      "startedAt": 1757548800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b194",
+      "nodeId": "n1",
+      "startedAt": 1757635200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b195",
+      "nodeId": "n1",
+      "startedAt": 1757721600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b196",
+      "nodeId": "n1",
+      "startedAt": 1757808000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b197",
+      "nodeId": "n1",
+      "startedAt": 1757894400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b198",
+      "nodeId": "n1",
+      "startedAt": 1757980800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b199",
+      "nodeId": "n1",
+      "startedAt": 1758067200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b200",
+      "nodeId": "n1",
+      "startedAt": 1758153600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b201",
+      "nodeId": "n1",
+      "startedAt": 1758240000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b202",
+      "nodeId": "n1",
+      "startedAt": 1758326400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b203",
+      "nodeId": "n1",
+      "startedAt": 1758412800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b204",
+      "nodeId": "n1",
+      "startedAt": 1758499200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b205",
+      "nodeId": "n1",
+      "startedAt": 1758585600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b206",
+      "nodeId": "n1",
+      "startedAt": 1758672000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b207",
+      "nodeId": "n1",
+      "startedAt": 1758758400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b208",
+      "nodeId": "n1",
+      "startedAt": 1758844800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b209",
+      "nodeId": "n1",
+      "startedAt": 1758931200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b210",
+      "nodeId": "n1",
+      "startedAt": 1759017600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b211",
+      "nodeId": "n1",
+      "startedAt": 1759104000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b212",
+      "nodeId": "n1",
+      "startedAt": 1759190400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b213",
+      "nodeId": "n1",
+      "startedAt": 1759276800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b214",
+      "nodeId": "n1",
+      "startedAt": 1759363200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b215",
+      "nodeId": "n1",
+      "startedAt": 1759449600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b216",
+      "nodeId": "n1",
+      "startedAt": 1759536000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b217",
+      "nodeId": "n1",
+      "startedAt": 1759622400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b218",
+      "nodeId": "n1",
+      "startedAt": 1759708800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b219",
+      "nodeId": "n1",
+      "startedAt": 1759795200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b220",
+      "nodeId": "n1",
+      "startedAt": 1759881600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b221",
+      "nodeId": "n1",
+      "startedAt": 1759968000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b222",
+      "nodeId": "n1",
+      "startedAt": 1760054400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b223",
+      "nodeId": "n1",
+      "startedAt": 1760140800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b224",
+      "nodeId": "n1",
+      "startedAt": 1760227200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b225",
+      "nodeId": "n1",
+      "startedAt": 1760313600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b226",
+      "nodeId": "n1",
+      "startedAt": 1760400000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b227",
+      "nodeId": "n1",
+      "startedAt": 1760486400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b228",
+      "nodeId": "n1",
+      "startedAt": 1760572800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b229",
+      "nodeId": "n1",
+      "startedAt": 1760659200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b230",
+      "nodeId": "n1",
+      "startedAt": 1760745600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b231",
+      "nodeId": "n1",
+      "startedAt": 1760832000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b232",
+      "nodeId": "n1",
+      "startedAt": 1760918400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b233",
+      "nodeId": "n1",
+      "startedAt": 1761004800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b234",
+      "nodeId": "n1",
+      "startedAt": 1761091200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b235",
+      "nodeId": "n1",
+      "startedAt": 1761177600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b236",
+      "nodeId": "n1",
+      "startedAt": 1761264000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b237",
+      "nodeId": "n1",
+      "startedAt": 1761350400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b238",
+      "nodeId": "n1",
+      "startedAt": 1761436800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b239",
+      "nodeId": "n1",
+      "startedAt": 1761523200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b240",
+      "nodeId": "n1",
+      "startedAt": 1761609600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b241",
+      "nodeId": "n1",
+      "startedAt": 1761696000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b242",
+      "nodeId": "n1",
+      "startedAt": 1761782400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b243",
+      "nodeId": "n1",
+      "startedAt": 1761868800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b244",
+      "nodeId": "n1",
+      "startedAt": 1761955200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b245",
+      "nodeId": "n1",
+      "startedAt": 1762041600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -240
+    },
+    {
+      "id": "b246",
+      "nodeId": "n1",
+      "startedAt": 1762131600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b247",
+      "nodeId": "n1",
+      "startedAt": 1762218000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b248",
+      "nodeId": "n1",
+      "startedAt": 1762304400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b249",
+      "nodeId": "n1",
+      "startedAt": 1762390800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b250",
+      "nodeId": "n1",
+      "startedAt": 1762477200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b251",
+      "nodeId": "n1",
+      "startedAt": 1762563600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b252",
+      "nodeId": "n1",
+      "startedAt": 1762650000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b253",
+      "nodeId": "n1",
+      "startedAt": 1762736400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b254",
+      "nodeId": "n1",
+      "startedAt": 1762822800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b255",
+      "nodeId": "n1",
+      "startedAt": 1762909200000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b256",
+      "nodeId": "n1",
+      "startedAt": 1762995600000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b257",
+      "nodeId": "n1",
+      "startedAt": 1763082000000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b258",
+      "nodeId": "n1",
+      "startedAt": 1763168400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b259",
+      "nodeId": "n1",
+      "startedAt": 1763254800000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b260",
+      "nodeId": "n1",
+      "startedAt": 1763348400000,
+      "durationSec": 1800,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "b261",
+      "nodeId": "n1",
+      "startedAt": 1763409600000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b262",
+      "nodeId": "n1",
+      "startedAt": 1763496000000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b263",
+      "nodeId": "n1",
+      "startedAt": 1763582400000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b264",
+      "nodeId": "n1",
+      "startedAt": 1763668800000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b265",
+      "nodeId": "n1",
+      "startedAt": 1763755200000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b266",
+      "nodeId": "n1",
+      "startedAt": 1763841600000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b267",
+      "nodeId": "n1",
+      "startedAt": 1763928000000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b268",
+      "nodeId": "n1",
+      "startedAt": 1764014400000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b269",
+      "nodeId": "n1",
+      "startedAt": 1764100800000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b270",
+      "nodeId": "n1",
+      "startedAt": 1764187200000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b271",
+      "nodeId": "n1",
+      "startedAt": 1764273600000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b272",
+      "nodeId": "n1",
+      "startedAt": 1764360000000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "b273",
+      "nodeId": "n1",
+      "startedAt": 1764446400000,
+      "durationSec": 1800,
+      "tzOffsetMin": 540
+    },
+    {
+      "id": "dst-spring",
+      "nodeId": "n1",
+      "startedAt": 1741509000000,
+      "durationSec": 3600,
+      "tzOffsetMin": -300
+    },
+    {
+      "id": "dst-fall",
+      "nodeId": "n1",
+      "startedAt": 1762072200000,
+      "durationSec": 3600,
+      "tzOffsetMin": -300
+    }
+  ],
+  "expect": {
+    "practiceDays": 274,
+    "bestStreakDays": 274,
+    "currentStreak": 274,
+    "restTokensUsed": 0,
+    "totalCreditedSec": 500400,
+    "roosterSessions": 13,
+    "comebacks": 0,
+    "sessionCount": 276,
+    "dayTotals": {
+      "2025-03-08": 3600,
+      "2025-03-09": 3600,
+      "2025-11-01": 3600,
+      "2025-11-02": 3600
+    }
+  }
+}

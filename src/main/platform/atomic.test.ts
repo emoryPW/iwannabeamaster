@@ -36,17 +36,45 @@ describe('PER-01 atomic write and crash safety', () => {
     expect(fs.paths()).toEqual(['/d/save.json'])
   })
 
-  it('a kill between temp write and rename keeps the old file; stale temps are cleaned', async () => {
+  it('a kill exactly at the rename keeps the old file; the stale temp is cleaned (win)', async () => {
     const fs = await base('win')
-    fs.crashAfter(1) // writeFile ok, fsyncFile ok, rename crashes (n counts from 0)
+    fs.crashAfter(2) // writeFile (0), fsyncFile (1) ok; the rename (2) crashes
+    await expect(writeFileAtomic(fs, '/d/save.json', NEW, { tempId: 'a' })).rejects.toBeInstanceOf(
+      CrashError
+    )
+    fs.reboot()
+    expect(fs.paths()).toEqual(['/d/save.json', '/d/save.json.tmp-a'])
+    expect(dec(fs.durableBytes('/d/save.json.tmp-a'))).toBe('new-content-longer')
+    expect(dec(await fs.readFile('/d/save.json'))).toBe('old-content')
+    expect(await cleanStaleTemps(fs, '/d')).toEqual(['save.json.tmp-a'])
+    expect(fs.paths()).toEqual(['/d/save.json'])
+    expect(dec(await fs.readFile('/d/save.json'))).toBe('old-content')
+  })
+
+  it('a kill exactly at the rename keeps the old file (posix, temp name not yet durable)', async () => {
+    const fs = await base('posix')
+    fs.crashAfter(2)
     await expect(writeFileAtomic(fs, '/d/save.json', NEW, { tempId: 'a' })).rejects.toBeInstanceOf(
       CrashError
     )
     fs.reboot()
     expect(dec(await fs.readFile('/d/save.json'))).toBe('old-content')
+    await cleanStaleTemps(fs, '/d')
+    expect(fs.paths()).toEqual(['/d/save.json'])
+  })
+
+  it('a kill at the fsync leaves an empty stale temp and the old file intact (win)', async () => {
+    const fs = await base('win')
+    fs.crashAfter(1) // writeFile (0) ok; fsyncFile (1) crashes
+    await expect(writeFileAtomic(fs, '/d/save.json', NEW, { tempId: 'a' })).rejects.toBeInstanceOf(
+      CrashError
+    )
+    fs.reboot()
+    expect(fs.paths()).toEqual(['/d/save.json', '/d/save.json.tmp-a'])
+    expect(fs.durableBytes('/d/save.json.tmp-a')).toEqual(new Uint8Array(0))
+    expect(dec(await fs.readFile('/d/save.json'))).toBe('old-content')
     expect(await cleanStaleTemps(fs, '/d')).toEqual(['save.json.tmp-a'])
     expect(fs.paths()).toEqual(['/d/save.json'])
-    expect(dec(await fs.readFile('/d/save.json'))).toBe('old-content')
   })
 
   it('cleanStaleTemps tolerates a missing directory and rethrows other errors', async () => {

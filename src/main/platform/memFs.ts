@@ -166,6 +166,11 @@ export class MemFs implements FsPort {
   private writeFileSync(path: string, bytes: Uint8Array): void {
     const p = norm(path)
     this.begin('writeFile', p)
+    this.putFile(p, bytes)
+  }
+
+  /** Create-or-replace without a crash point or fault injection (callers have already called begin). */
+  private putFile(p: string, bytes: Uint8Array): void {
     const parent = parentOf(p)
     if (!this.dirs.has(parent)) throw new FsError('ENOENT', 'writeFile', p)
     let data = bytes.slice()
@@ -193,7 +198,7 @@ export class MemFs implements FsPort {
     this.begin('appendFile', p)
     const ino = this.volNs.get(p)
     if (!ino) {
-      this.writeFileSync(p, bytes)
+      this.putFile(p, bytes)
       return
     }
     const next = new Uint8Array(ino.vol.length + bytes.length)

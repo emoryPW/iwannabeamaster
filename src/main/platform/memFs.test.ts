@@ -90,6 +90,17 @@ describe('MemFs durability model', () => {
     expect(await fs.readFile('/d/a')).toEqual(b('hello'))
   })
 
+  it('appendFile creating a file is one crash point and only appendFile faults apply', async () => {
+    const fs = new MemFs()
+    await fs.mkdir('/d')
+    fs.failNext('writeFile', 'EIO')
+    await fs.appendFile('/d/a', b('x')) // writeFile fault must not leak into appendFile
+    await expect(fs.writeFile('/d/b', b('y'))).rejects.toMatchObject({ code: 'EIO' })
+    fs.crashAfter(1)
+    await fs.appendFile('/d/c', b('1')) // exactly one crash point, not two
+    await expect(fs.appendFile('/d/c', b('2'))).rejects.toBeInstanceOf(CrashError)
+  })
+
   it('tearNext keeps a prefix; failNext throws the code N times', async () => {
     const fs = new MemFs()
     await fs.mkdir('/d')

@@ -61,7 +61,8 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     }
   }
 
-  async function rotate(): Promise<void> {
+  /** Returns false when a rename failed for a reason other than the slot being absent (e.g. EPERM/EBUSY on Windows). */
+  async function rotate(): Promise<boolean> {
     const last = slot(files - 1)
     try {
       await fs.unlink(last)
@@ -71,10 +72,11 @@ export function createLogger(opts: LoggerOpts): FileLogger {
     for (let i = files - 2; i >= 0; i--) {
       try {
         await fs.rename(slot(i), slot(i + 1))
-      } catch {
-        /* absent */
+      } catch (e) {
+        if (errorCode(e) !== 'ENOENT') return false
       }
     }
+    return true
   }
 
   async function drain(): Promise<void> {
@@ -90,12 +92,21 @@ export function createLogger(opts: LoggerOpts): FileLogger {
         chunk = ''
         await fs.appendFile(base, enc.encode(text))
       }
+      let rotateFailed = false
       for (const line of lines) {
         const n = enc.encode(line).length
-        if (size > 0 && size + n > maxBytes) {
+        if (size > 0 && size + n > maxBytes && !rotateFailed) {
           await flushChunk()
-          await rotate()
-          size = 0
+          if (await rotate()) {
+            size = 0
+          } else {
+            rotateFailed = true
+            if (size > 2 * maxBytes) {
+              const notice = `${new Date(now()).toISOString()} WARN log rotation failed; active log truncated\n`
+              await fs.writeFile(base, enc.encode(notice))
+              size = enc.encode(notice).length
+            }
+          }
         }
         chunk += line
         size += n

@@ -242,10 +242,16 @@ describe('review fixes', () => {
   it('commits are clamped to the 12 h cap', () => {
     const t = setup()
     t.send(start())
-    t.run(43_198, 1199)
-    t.clock.advance(5000)
-    t.send({ t: 'pause' })
-    for (const c of t.commits()) expect(c.durationSec).toBeLessThanOrEqual(43_200)
+    for (let i = 0; i < 440 && t.state.kind === 'running'; i++) {
+      t.clock.advance(100_000)
+      t.send({ t: 'tick' })
+      t.send({ t: 'answerPrompt', action: 'keep' }) // the user keeps the timer running
+    }
+    expect(t.state.kind).toBe('idle')
+    const c = t.commits()
+    expect(c).toHaveLength(1)
+    expect(c[0].durationSec).toBe(43_200)
+    expect(c[0].flags.autoCapped).toBe(true)
   })
 })
 
@@ -368,4 +374,27 @@ describe('TMR-07 forgotten timer', () => {
     expect(t.state.kind).toBe('idle')
     expect(t.commits()).toMatchObject([{ durationSec: 43_200, flags: { autoCapped: true } }])
   })
+})
+
+describe('countdown chime on the crossing event', () => {
+  const cd = (): TimerEvent => ({ ...start(), mode: 'countdown', targetSec: 25 }) as TimerEvent
+  const chimes = (t: ReturnType<typeof setup>): number =>
+    t.log.filter((e) => e.t === 'Notify' && e.kind === 'chime').length
+  for (const ev of ['pause', 'suspend', 'stop'] as const) {
+    it(`chimes once when ${ev} crosses zero, and resume never chimes late`, () => {
+      const t = setup()
+      t.send(cd())
+      t.run(24)
+      t.clock.advance(800)
+      t.send({ t: 'tick' })
+      expect(chimes(t)).toBe(0)
+      t.clock.advance(500)
+      t.send({ t: ev })
+      expect(chimes(t)).toBe(1)
+      if (ev === 'stop') return
+      t.send({ t: 'resume', segmentId: 'seg-2' })
+      t.run(10)
+      expect(chimes(t)).toBe(1)
+    })
+  }
 })

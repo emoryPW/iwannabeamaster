@@ -1,0 +1,165 @@
+import { describe, expect, it } from 'vitest'
+import { MemFs } from '../platform/memFs'
+import { PRE_MIGRATE_RE, prune } from './backups'
+import { node, session } from '@shared/testing'
+import { defaultPrefs } from './files'
+import { Repository } from './repository'
+import {
+  dirs,
+  doc,
+  enc,
+  makePorts,
+  onDisk,
+  open,
+  ownPath,
+  seedGz,
+  seedSave,
+  testLogger
+} from './testkit'
+
+const tree = [node({ id: 'm1', parentId: null })]
+
+describe('review fixes', () => {
+  it('prunes pre-migrate backups by numeric version', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.backups)
+    for (const v of [9, 10, 11, 12]) fs.seed(`${dirs.backups}/pre-migrate-v${v}`, enc('x'))
+    await prune(fs, dirs, PRE_MIGRATE_RE, 3)
+    expect((await fs.readdir(dirs.backups)).sort()).toEqual([
+      'pre-migrate-v10',
+      'pre-migrate-v11',
+      'pre-migrate-v12'
+    ])
+  })
+
+  it('a locked own file is not quarantined: opens read-only, file stays', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.saves)
+    seedSave(fs, doc('dev-a'))
+    fs.failNext('readFile', 'EBUSY', 7)
+    const { repo, loaded } = await open(fs)
+    expect(repo.isReadonly).toBe(true)
+    expect(loaded.quarantined).toEqual([])
+    expect(await fs.readdir(dirs.saves)).toContain('save-dev-a.json')
+    expect(ownPath()).toContain('save-dev-a.json')
+  })
+
+  it('a failed initial write does not stop open', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.saves)
+    seedSave(fs, doc('dev-b'), `${dirs.saves}/save-dev-b.json`)
+    fs.failNext('rename', 'ENOSPC', 20)
+    const { repo, loaded } = await open(fs)
+    expect(loaded.notices.some((n) => n.kind === 'storage')).toBe(true)
+    await repo.close()
+  })
+
+  it('restore recovers from a read-only fold-guard stop', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    seedGz(
+      fs,
+      `${dirs.backups}/auto-2026-01-01`,
+      doc('dev-a', { nodes: tree, sessions: [session({ id: 'old', nodeId: 'm1' })] })
+    )
+    const { repo } = await Repository.open(
+      dirs,
+      { deviceName: 'T', deviceId: 'dev-a' },
+      testLogger(),
+      {
+        ...makePorts(fs, { t: 5 }),
+        readOptions: { merge: (l: unknown) => l as never } as never
+      }
+    )
+    expect(repo.isReadonly).toBe(true)
+    let cleared = 0
+    repo.handlers.onReadonlyCleared = () => void cleared++
+    const r = await repo.restoreBackup('auto-2026-01-01', { confirmed: true })
+    expect(r.ok).toBe(true)
+    expect(repo.isReadonly).toBe(false)
+    expect(cleared).toBe(1)
+    expect((await onDisk(fs)).sessions.map((x) => x.id)).toEqual(['old'])
+  })
+
+  it('a newer-schema file stays blocked for restore', async () => {
+    const fs = new MemFs()
+    fs.seed(
+      ownPath(),
+      enc(JSON.stringify({ format: 'iwbam-save', schemaVersion: 9, checksum: 'x', data: {} }))
+    )
+    seedGz(fs, `${dirs.backups}/auto-2026-01-01`, doc('dev-a'))
+    const { repo } = await open(fs)
+    expect(await repo.restoreBackup('auto-2026-01-01', { confirmed: true })).toMatchObject({
+      ok: false,
+      code: 'READONLY'
+    })
+  })
+
+  it('a locked stale temp file does not stop open', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.saves)
+    fs.seed(`${ownPath()}.tmp-1-0`, enc('x'))
+    fs.failNext('unlink', 'EBUSY', 3)
+    const { loaded } = await open(fs)
+    expect(loaded.readonly).toBe(false)
+  })
+
+  it('a quarantine with no backup but a foreign file says where the data came from', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.saves)
+    fs.seed(ownPath(), enc('garbage'))
+    seedSave(fs, doc('dev-b', { nodes: tree, sessions: [session({ id: 'sb', nodeId: 'm1' })] }))
+    const { loaded } = await open(fs)
+    expect(loaded.source).toEqual({ kind: 'foreign' })
+    expect(loaded.quarantined).toHaveLength(1)
+    expect(loaded.notices.map((n) => [n.kind, n.params['source']])).toEqual([
+      ['recovered', 'foreign']
+    ])
+  })
+
+  it('a quarantine that leaves an empty app says so', async () => {
+    const fs = new MemFs()
+    await fs.mkdir(dirs.saves)
+    fs.seed(ownPath(), enc('garbage'))
+    const { loaded } = await open(fs)
+    expect(loaded.notices.map((n) => n.kind)).toEqual(['recovered'])
+  })
+
+  it('a failing migration keeps the own file and opens read-only', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a', { nodes: tree }))
+    fs.seed(`${dirs.userData}/device.json`, enc(JSON.stringify(defaultPrefs('dev-a', 'T'))))
+    const { loaded, repo } = await Repository.open(dirs, { deviceName: 'T' }, testLogger(), {
+      ...makePorts(fs, { t: 1 }),
+      readOptions: {
+        latest: 2,
+        migrations: {
+          1: () => {
+            throw new Error('boom')
+          }
+        }
+      }
+    })
+    expect(loaded.readonly).toBe(true)
+    expect(loaded.quarantined).toEqual([])
+    expect(repo.isReadonly).toBe(true)
+    expect(await fs.readdir(dirs.saves)).toContain('save-dev-a.json')
+    expect(loaded.notices.map((n) => n.params['reason'])).toEqual(['migration'])
+  })
+
+  it('an unreadable device.json with several save files opens read-only and mints no id', async () => {
+    const fs = new MemFs()
+    seedSave(fs, doc('dev-a'))
+    seedSave(fs, doc('dev-b'))
+    fs.seed(`${dirs.userData}/device.json`, enc(JSON.stringify(defaultPrefs('dev-a', 'T'))))
+    fs.failNext('readFile', 'EBUSY', 3)
+    const { loaded, repo } = await Repository.open(dirs, { deviceName: 'T' }, testLogger(), {
+      ...makePorts(fs, { t: 1 }),
+      newId: () => 'phantom'
+    })
+    expect(loaded.readonly).toBe(true)
+    expect(await fs.readdir(dirs.saves)).not.toContain('save-phantom.json')
+    expect(await repo.updatePrefs({ theme: 'dark' })).toMatchObject({ ok: false, code: 'STORAGE' })
+  })
+})

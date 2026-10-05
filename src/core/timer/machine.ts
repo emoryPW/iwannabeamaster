@@ -88,10 +88,17 @@ function toIdle(effects: TimerEffect[]): StepResult {
   return { state: IDLE, effects: [...effects, persist(IDLE)] }
 }
 
-/** Seconds of the countdown still to run after `ms` of this segment; null when it has chimed or has no target. */
+/** Seconds of the countdown still to run after `ms` of this segment; null when it has chimed (or just crossed zero) or has no target. */
 function remainingTargetSec(t: Running, ms: number): number | null {
   if (t.targetSec === null || t.chimed) return null
-  return Math.max(0, Math.ceil(t.targetSec - ms / 1000))
+  if (ms >= t.targetSec * 1000) return null // crossed zero: the crossing event already chimed
+  return Math.ceil(t.targetSec - ms / 1000)
+}
+
+/** Chime effect when `ms` of this segment reaches the countdown's zero for the first time. */
+function chimeIfCrossed(t: Running, ms: number): TimerEffect[] {
+  if (t.targetSec === null || t.chimed || ms < t.targetSec * 1000) return []
+  return [{ t: 'Notify', kind: 'chime', params: { nodeId: t.nodeId } }]
 }
 
 function toPaused(
@@ -168,7 +175,7 @@ function suspend(t: Running, clock: Clock): StepResult {
   const next = advance(t, clock)
   // Up to the suspend instant; a stale gap (hung loop) is left uncounted.
   const ms = next === 'gap' ? t.elapsedMs : next.elapsedMs
-  return toPaused(t, wall, 'sleep', commitEffects(t, ms, {}), ms)
+  return toPaused(t, wall, 'sleep', [...commitEffects(t, ms, {}), ...chimeIfCrossed(t, ms)], ms)
 }
 
 function answer(
@@ -247,14 +254,20 @@ export function step(
       if (state.kind !== 'running') return none
       const next = advance(state, clock)
       const ms = next === 'gap' ? state.elapsedMs : next.elapsedMs
-      return toPaused(state, clock.wallNow(), 'user', commitEffects(state, ms), ms)
+      return toPaused(
+        state,
+        clock.wallNow(),
+        'user',
+        [...commitEffects(state, ms), ...chimeIfCrossed(state, ms)],
+        ms
+      )
     }
     case 'stop': {
       if (state.kind === 'paused') return toIdle([])
       if (state.kind !== 'running') return none
       const next = advance(state, clock)
       const ms = next === 'gap' ? state.elapsedMs : next.elapsedMs
-      return toIdle(commitEffects(state, ms))
+      return toIdle([...commitEffects(state, ms), ...chimeIfCrossed(state, ms)])
     }
     case 'recover':
       return state.kind === 'idle' ? recoverFromFile(event.file) : none

@@ -122,4 +122,36 @@ describe('createLogger', () => {
     expect(text).toContain('kept')
     expect(text).not.toContain('lost')
   })
+
+  it('keeps the real size when rotation fails, retries on the next drain, then truncates past 2x', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 200, files: 3 })
+    for (let i = 0; i < 6; i++) log.info(`message number ${i}`)
+    await log.flush()
+    fs.failNext('rename', 'EPERM', 1000)
+    for (let i = 6; i < 12; i++) log.info(`message number ${i}`)
+    await log.flush()
+    // rotation failed: nothing was dropped, the file kept growing beyond the limit
+    expect((await fs.readFile('/logs/app.log')).length).toBeGreaterThan(200)
+    expect(dec(await fs.readFile('/logs/app.log'))).toContain('message number 11')
+    // rename recovers: the next drain rotates
+    fs.failNext('rename', 'EPERM', 0)
+    log.info('after recovery')
+    await log.flush()
+    expect(await fs.readdir('/logs')).toContain('app.log.1')
+    expect((await fs.readFile('/logs/app.log')).length).toBeLessThanOrEqual(200)
+  })
+
+  it('truncates the active log with a notice when rotation keeps failing past twice the limit', async () => {
+    const fs = new MemFs()
+    const log = createLogger({ fs, dir: '/logs', now: () => 0, maxBytes: 100, files: 3 })
+    fs.seed('/logs/app.log', new Uint8Array(500).fill(65))
+    fs.failNext('rename', 'EBUSY', 1000)
+    log.info('hello')
+    await log.flush()
+    const text = dec(await fs.readFile('/logs/app.log'))
+    expect(text.length).toBeLessThan(300)
+    expect(text).toContain('log rotation failed')
+    expect(text).toContain('INFO hello')
+  })
 })
