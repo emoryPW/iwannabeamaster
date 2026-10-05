@@ -71,14 +71,31 @@ function vertical(w, h, title) {
 
 // Library hero: no text; the safe area (860x380) stays centered and quiet.
 function hero(w, h) {
-  const s = h * 0.9
+  // Three stages left to right, centred on 25%, 50% and 75% of the width: the 10,000 h tree sits in the middle
+  // (inside the 860x380 safe area), the others flank it. Every tree stays inside the canvas with a margin.
+  const stages = [
+    [100, 0.25, 0.5],
+    [10000, 0.5, 0.82],
+    [1000, 0.75, 0.62]
+  ]
+  const margin = h * 0.04
+  const trees = stages.map(([hours, cx, k]) => {
+    const size = h * k
+    const x = w * cx - size / 2
+    const y = h - margin - size
+    if (x < margin || x + size > w - margin || y < margin)
+      throw new Error(`hero tree ${hours} off canvas`)
+    return { hours, x, y, size }
+  })
+  trees.forEach((t, i) => {
+    const n = trees[i + 1]
+    if (n && t.x + t.size > n.x) throw new Error(`hero trees ${t.hours} and ${n.hours} overlap`)
+  })
   return svgDoc(
     w,
     h,
     `<rect width="${w}" height="${h}" fill="${P.paperSunken}"/>` +
-      bonsai(100, w * 0.12, h * 0.1, s * 0.6) +
-      bonsai(1000, w * 0.2, h * 0.08, s * 0.7) +
-      bonsai(10000, w * 0.74, h * 0.05, s)
+      trees.map((t) => bonsai(t.hours, t.x, t.y, t.size)).join('')
   )
 }
 

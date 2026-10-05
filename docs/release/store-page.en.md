@@ -24,7 +24,7 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 
 **Yours, offline.** Your data is a file on your computer. There are no accounts, no ads, no purchases inside the game and no telemetry. Steam Cloud keeps your save in sync across your computers.
 
-**Languages.** English and Simplified Chinese. The Simplified Chinese text was translated with AI assistance and then reviewed by a person; tell us about mistakes.
+**Languages.** English and Simplified Chinese. [if a native-speaker review is done: The Simplified Chinese text was translated with AI assistance and reviewed by a native speaker] / [else: The Simplified Chinese text was machine-translated with AI and has not yet been reviewed by a native speaker]; tell us about mistakes.
 
 **Be realistic.** Ten thousand hours is a rule of thumb from research on experts, not a guarantee of mastery. How you practice matters at least as much as how long. This game records time; it does not teach a skill for you.
 
@@ -56,8 +56,8 @@ No telemetry and no accounts.
 
 ## System requirements
 
-Windows: Windows 10 or later, 64-bit. 4 GB RAM, 300 MB storage, display 1280x720 or larger.
-macOS: macOS 13 or later, Apple silicon or Intel (check the build you upload). 4 GB RAM, 300 MB storage.
+Windows: Windows 10 or later, 64-bit. 4 GB RAM, 600 MB available space, display 1280x720 or larger.
+macOS: macOS 13 or later, Apple silicon or Intel (check the build you upload). 4 GB RAM, 600 MB available space.
 Languages: English, Simplified Chinese. Controller support: none. Steam features: Achievements, Stats, Cloud.
 
 ## Content survey answers (draft; the publisher must answer the live form)
@@ -72,10 +72,12 @@ Languages: English, Simplified Chinese. Controller support: none. Steam features
 - User-generated content shared with other players: none.
 - Online interaction between players: none.
 - Real-money transactions in game: none.
-- AI disclosure (pre-generated content): Simplified Chinese localization was machine-translated with AI and then checked by a person. No AI-generated art or audio ships in the game. If any asset is generated, disclose it here before release. No live-generated AI content.
+- AI disclosure (pre-generated content): [if native review done: Simplified Chinese localization was machine-translated with AI and reviewed by a native speaker] / [else: Simplified Chinese localization is AI-generated and has not been reviewed by a native speaker; disclose it as AI-generated]. No AI-generated art or audio ships in the game. If any asset is generated, disclose it here before release. No live-generated AI content.
 
 ## Review reminders
 
+- Choose one of the two bracketed zh-CN localization statements (Languages paragraph and AI disclosure) after the `zh-CN-review.csv` pass; do not claim a human review that did not happen.
+- Storage: measured footprint is about 360 MB on Windows and 520 MB for the universal macOS app, hence 600 MB available space.
 - The description has no external links and promises no outcomes.
 - Mention at most the 93 published achievements. The 18 in-game-only streak rungs are not advertised as Steam achievements.
 - Only features present at launch may be named.

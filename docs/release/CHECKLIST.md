@@ -22,8 +22,8 @@ Check items off in order. Irreversible after release: the App ID, the folder nam
 ## 4. Build
 
 - [ ] Set the real App ID, then `npm run dist:win` and `node scripts/release/build-mac-release.mjs` (sign, notarize, staple); `npm run check:bundle` is run in release mode by the script (run it with `IWBAM_RELEASE=1` for Windows).
-- [ ] `npm run pack:verify -- win` and `-- mac-universal`; then `rm -rf dist out`.
-- [ ] Upload both depots to `beta` from the Mac: `STEAM_USER=<account> scripts/release/upload-mac.sh beta`.
+- [ ] `npm run pack:verify -- win` and `-- mac-universal`. Keep `dist/` until the upload is done.
+- [ ] Upload both depots to `beta` from the Mac: `STEAM_USER=<account> scripts/release/upload-mac.sh beta`. The script refuses a build that is not a release build (the mac app's selftest must report `"release":true`, and `check-bundle --release` must pass on the app.asar of both depots). Only then `rm -rf dist out`.
 
 ## 5. Test from `beta`
 

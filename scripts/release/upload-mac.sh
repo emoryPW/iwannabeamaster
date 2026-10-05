@@ -22,6 +22,24 @@ app="$root/dist/mac-universal/I Wanna Be A Master.app"
 [ -L "$app/Contents/Frameworks/Electron Framework.framework/Versions/Current" ] \
   || { echo "framework symlinks are gone: rebuild, never zip or copy with a tool that flattens links" >&2; exit 1; }
 
+# Release check (both depots): only builds made with IWBAM_RELEASE=1 may go to Steam. A `pack:*` build (App ID 480,
+# demo and sentinel strings, ad-hoc signature) must never be uploaded. Done two ways:
+#  1. the mac app runs its own selftest; its versions line must say "release":true;
+#  2. the app.asar of each depot is unpacked and `check-bundle --release` must pass (no sentinels, real App ID).
+exe="$app/Contents/MacOS/I Wanna Be A Master"
+selftest_out="$(cd / && IWBAM_SELFTEST=1 IWBAM_USER_DATA="$(mktemp -d)" "$exe" 2>/dev/null || true)"
+printf '%s\n' "$selftest_out" | grep -E '^SELFTEST .*"versions"' | grep -Eq '"release" ?: ?true' \
+  || { echo "refusing to upload: the mac app is not a release build (selftest has no \"release\":true); run build-mac-release.mjs" >&2; exit 1; }
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+for asar in "$app/Contents/Resources/app.asar" "$root/dist/win-unpacked/resources/app.asar"; do
+  [ -f "$asar" ] || { echo "missing $asar" >&2; exit 1; }
+  d="$tmp/$(echo "$asar" | cksum | cut -d' ' -f1)"
+  node -e 'require(process.argv[1]).extractAll(process.argv[2], process.argv[3])' "$root/node_modules/@electron/asar" "$asar" "$d"
+  node "$root/scripts/check-bundle.mjs" "$d/out" --release \
+    || { echo "refusing to upload: $asar is not a release build" >&2; exit 1; }
+done
+
 vdf="$(node "$root/scripts/release/render-vdf.mjs" --branch "$branch")"
 mkdir -p "$root/dist-steam/steamcmd-logs"
 echo "uploading to branch '$branch' with $vdf"

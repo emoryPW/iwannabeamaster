@@ -15,6 +15,8 @@ Steam wants at least 5 gameplay-only screenshots at 1920x1080 with no marketing 
 | 7   | `benchmarks`      | `en-benchmarks.png`      | `zh-CN-benchmarks.png`      | Benchmarks                         |
 | 8   | `log`             | `en-log.png`             | `zh-CN-log.png`             | Practice log                       |
 
+The achievements shots show the in-game total (111 rungs); Steam has 93 achievements, so never present 111 as the Steam count in store text. The demo world marks all but one recent unlock as synced to Steam, so the cards do not read 'Waiting for Steam'.
+
 Suggested store order: 4, 1, 3, 2, 5, 6, 7, 8. Upload the English set to the English page and the Chinese set to the Simplified Chinese page.
 
 Capsule candidates (`npm run store-art`) live next to them in `steam/art/store/`: `header.png` 920x430, `small.png` 462x174, `main.png` 1232x706, `vertical.png` 748x896, `library-capsule.png` 600x900, `library-hero.png` 3840x1240 (no text) and `logo.png` 1280 wide on a transparent background. The bonsai is shown at 100, 1,000 and 10,000 hours. The Steam capsule text rules require a readable title; check the fonts on a machine that has the intended typeface.

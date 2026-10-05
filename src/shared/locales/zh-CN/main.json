@@ -18,7 +18,8 @@
     },
     "recovered": {
       "title": "计时已恢复",
-      "body": "应用意外关闭，已保存“{{node}}”的 {{minutes}} 分钟。"
+      "body": "应用意外关闭，已保存“{{node}}”的 {{minutes}} 分钟。",
+      "bodyShort": "应用意外关闭，已保存“{{node}}”不到一分钟的时间。"
     },
     "clockSkew": {
       "title": "请检查系统时钟",

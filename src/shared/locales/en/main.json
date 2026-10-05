@@ -18,7 +18,8 @@
     },
     "recovered": {
       "title": "Timer recovered",
-      "body": "The app closed unexpectedly. {{minutes}} min on {{node}} were saved."
+      "body": "The app closed unexpectedly. {{minutes}} min on {{node}} were saved.",
+      "bodyShort": "The app closed unexpectedly. Less than a minute on {{node}} was saved."
     },
     "clockSkew": {
       "title": "Check your clock",

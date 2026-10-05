@@ -28,13 +28,21 @@ describe('createDemoWorld', () => {
     )
   })
 
-  it('has three masteries, about 400 nodes, fixed ids and no unlocks', () => {
+  it('has three masteries, about 400 nodes, fixed ids', () => {
     const roots = [...world.nodes.values()].filter((n) => n.parentId === null)
     expect(roots.map((r) => r.id)).toEqual(['demo-m1', 'demo-m2', 'demo-m3'])
     expect(world.nodes.size).toBe(399)
     expect(world.nodes.has('demo-m1-n1')).toBe(true)
-    expect(world.unlocks.size).toBe(0)
     expect(world.nodes.get('demo-m3')?.archivedAt).not.toBeNull()
+  })
+
+  it('has unlock records, all synced to Steam except the most recent', () => {
+    const list = [...world.unlocks.values()]
+    expect(list.length).toBeGreaterThan(10)
+    const waiting = list.filter((u) => u.steamSyncedAt === null)
+    expect(waiting).toHaveLength(1)
+    expect(waiting[0]).toBe(list[list.length - 1])
+    for (const u of list.slice(0, -1)) expect(u.steamSyncedAt).toBe(u.unlockedAt)
   })
 
   it('switches titles with lang', () => {

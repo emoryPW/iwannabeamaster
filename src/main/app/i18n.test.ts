@@ -67,6 +67,24 @@ describe('NotificationPort', () => {
     expect(r.shown).toEqual([['Timer recovered', expect.stringContaining('25 min on Piano')]])
     expect(r.refreshed()).toBe(1)
   })
+  it('says less than a minute for a recovery under 60 s, in both languages', () => {
+    const r = make()
+    const n = {
+      titleKey: 'timer.recovered.title',
+      bodyKey: 'timer.recovered.body',
+      params: { nodeId: 'n1', sec: 15 }
+    }
+    r.port.notify(n)
+    expect(r.shown[0]?.[1]).toBe(
+      'The app closed unexpectedly. Less than a minute on Piano was saved.'
+    )
+    const zh = createMainI18n('zh-CN')
+    expect(zh.t('timer.recovered.bodyShort', { node: 'Piano' })).toContain('不到一分钟')
+    r.port.notify({ ...n, params: { nodeId: 'n1', sec: 59 } })
+    expect(r.shown[1]?.[1]).toContain('Less than a minute')
+    r.port.notify({ ...n, params: { nodeId: 'n1', sec: 60 } })
+    expect(r.shown[2]?.[1]).toContain('1 min on Piano')
+  })
   it('copes with an unknown node and no seconds', () => {
     const r = make()
     r.port.notify({ titleKey: 'timer.clockSkew.title', bodyKey: 'timer.slept.body', params: {} })

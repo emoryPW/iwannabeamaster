@@ -1,6 +1,9 @@
-// Deterministic demo world (T13b): a DocState without unlocks (the Store derives them at startup).
+// Deterministic demo world (T13b): a DocState whose unlock records come from the real rules, shown as already
+// synced to Steam except the most recent one (so screenshots do not read 'Waiting for Steam' everywhere).
+import { RULES } from '@shared/constants'
 import { defaultSettings } from '@shared/testing'
 import type { DocState, GoalNode, Lang } from '@shared/types'
+import { createStore } from '../store'
 import { DSH, makeCalendar } from './calendar'
 import { DEMO_DEVICE, buildMastery } from './nodes'
 import { buildBenchmarks, buildPlanBlocks } from './plan'
@@ -34,7 +37,7 @@ export function createDemoWorld(opts: DemoOptions): DocState {
     nodes.set(archived.id, { ...archived, archivedAt: cal.at(300, 0), updatedAt: cal.at(300, 0) })
   const blocks = buildPlanBlocks(cal, planned, lang, now)
   const benchmarks = buildBenchmarks(cal, shapes, planned.sessions, lang, now, tz)
-  return {
+  const doc: DocState = {
     deviceId: DEMO_DEVICE,
     clock: now,
     nodes,
@@ -47,4 +50,30 @@ export function createDemoWorld(opts: DemoOptions): DocState {
     settings: { ...defaultSettings(DEMO_DEVICE), dayStartHour: DSH, updatedAt: now },
     devices: { [DEMO_DEVICE]: { name: 'Demo', lastSeenAt: now } }
   }
+  return withSyncedUnlocks(doc, now, tz)
+}
+
+function withSyncedUnlocks(doc: DocState, now: number, tz: number): DocState {
+  let seq = 0
+  const store = createStore(
+    doc,
+    {
+      now: () => now,
+      newId: () => `demo-u${++seq}`,
+      deviceId: DEMO_DEVICE,
+      stamp: () => now,
+      clockSkewed: () => false,
+      tzOffsetMin: () => tz
+    },
+    RULES
+  )
+  store.reconcileDerived()
+  const records = [...store.state().unlocks.values()]
+  const unlocks = new Map(
+    records.map((u, i) => [
+      u.key,
+      i === records.length - 1 ? u : { ...u, steamSyncedAt: u.unlockedAt }
+    ])
+  )
+  return { ...store.state(), unlocks }
 }

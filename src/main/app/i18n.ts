@@ -75,7 +75,10 @@ export function createNotificationPort(d: NotifierDeps): NotificationPort {
         node: d.nodeTitle(nodeId) ?? '',
         minutes: Math.max(1, Math.round(sec / 60))
       }
-      d.show(d.i18n.t(n.titleKey, params), d.i18n.t(n.bodyKey, params))
+      // Under a minute: the "less than a minute" variant, as the in-app dialog says (never a rounded "1 min").
+      const shortKey = `${n.bodyKey}Short`
+      const bodyKey = sec < 60 && d.i18n.has(shortKey) ? shortKey : n.bodyKey
+      d.show(d.i18n.t(n.titleKey, params), d.i18n.t(bodyKey, params))
     }
   }
 }
