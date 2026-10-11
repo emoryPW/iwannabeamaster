@@ -385,6 +385,23 @@ describe('HUD Practice readable pair', () => {
     expect(w.getAttribute('aria-label')).toContain(exact)
     expect(w.getAttribute('aria-label')).not.toContain(compact)
   })
+  it('switches to the compact figure when the exact duration is wider than its line (R8a 1)', () => {
+    const w = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200)
+    const c = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100)
+    try {
+      render(wrap(<HudRow hud={demoHud()} />, 'zh-CN'))
+      const line = screen.getByTestId('hud-practice').querySelector('.pq-hud-time')
+      expect(line?.getAttribute('data-fit')).toBe('compact')
+    } finally {
+      w.mockRestore()
+      c.mockRestore()
+    }
+  })
+  it('keeps the exact figure when it fits', () => {
+    render(wrap(<HudRow hud={demoHud()} />, 'en'))
+    const line = screen.getByTestId('hud-practice').querySelector('.pq-hud-time')
+    expect(line?.getAttribute('data-fit')).toBe('exact')
+  })
   it('practiceTexts returns the compact text', () => {
     const Probe = (): React.JSX.Element => {
       const f = useHudFmt()

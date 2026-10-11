@@ -9,6 +9,8 @@ export interface QuestRowLabels {
   anyTime: string
   /** Planned amount, e.g. `30 min`. */
   planned: string
+  /** Full sentence of `planned`, shown as the tooltip when `planned` is the short form. */
+  plannedTitle?: string
   /** Logged line, e.g. `Logged 15 min of 30 min`. */
   logged: string
   /** The status word of `row.status`. */
@@ -162,7 +164,9 @@ export function QuestRow({
           <div className="pq-qr-l1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {status}
             {time}
-            <span className="pq-qr-planned text-sm text-ink-soft">{labels.planned}</span>
+            <span className="pq-qr-planned text-sm text-ink-soft" title={labels.plannedTitle}>
+              {labels.planned}
+            </span>
             {overlap}
           </div>
           <div className="flex min-w-0 items-center gap-2">
@@ -192,7 +196,9 @@ export function QuestRow({
         {time}
         {series}
         {pathEl}
-        <span className="pq-qr-planned text-sm text-ink-soft">{labels.planned}</span>
+        <span className="pq-qr-planned text-sm text-ink-soft" title={labels.plannedTitle}>
+          {labels.planned}
+        </span>
         {overlap}
       </div>
       {meter}

@@ -160,8 +160,36 @@
     gap: calc(2 * var(--px));
     color: var(--accent);
   }
+  html[data-skin='pixel'] .pq-hud-exact {
+    flex: none;
+  }
   html[data-skin='pixel'] .pq-hud-compact {
     display: none;
+    flex: none;
+  }
+  /* The exact duration is wider than the line (PracticeWindow measures it): the compact hours take over;
+     the exact span stays laid out but invisible and out of flow so it can be measured again. */
+  html[data-skin='pixel'] .pq-hud-time[data-fit='compact'] .pq-hud-exact {
+    position: absolute;
+    visibility: hidden;
+  }
+  html[data-skin='pixel'] .pq-hud-time[data-fit='compact'] .pq-hud-compact {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-hud-time {
+    position: relative;
+  }
+  /* Rings sit on the third line (all-time label, rings after it) so the figure line keeps its width. */
+  html[data-skin='pixel'] .pq-hud-alltime {
+    display: flex;
+    align-items: center;
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-alltime > span:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   html[data-skin='pixel'] .pq-hud-rings {
     display: inline-flex;

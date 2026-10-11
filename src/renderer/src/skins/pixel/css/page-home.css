@@ -92,7 +92,7 @@
     min-width: 0;
   }
   html[data-skin='pixel'] .pq-home-here {
-    color: var(--cyan);
+    color: var(--pq-white);
   }
   html[data-skin='pixel'] .pq-title-actions > .pq-home-here,
   html[data-skin='pixel'] .pq-title-actions > .pq-home-pace {
@@ -108,7 +108,10 @@
     gap: calc(6 * var(--px));
   }
   html[data-skin='pixel'] .pq-home-pace {
-    color: var(--ink-soft);
+    color: var(--pq-white);
+  }
+  html[data-skin='pixel'] .pq-home-extra {
+    color: var(--cyan);
   }
   html[data-skin='pixel'] .pq-home-bars {
     display: grid;
@@ -215,7 +218,9 @@
   html[data-skin='pixel'][data-tier='medium'] .pq-home-items {
     grid-template-columns: minmax(0, 1fr);
   }
-  html[data-skin='pixel'][data-tier='full'] [data-slot='home-lower'] {
-    grid-template-columns: minmax(0, 1fr);
+  /* Wide (stage 800, content 678 art px): Your masteries and Next up side by side (data-wide is set by the page). */
+  html[data-skin='pixel'][data-tier='full'] .pq-home[data-wide] [data-slot='home-lower'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 }

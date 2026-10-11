@@ -32,6 +32,72 @@
   html[data-skin='pixel'] .pq-cel-banner .pq-cel-win {
     box-shadow: inset 0 0 0 var(--px) var(--pq-yellow);
   }
+  /* The kind icon: an item frame (16 in a toast, 24 in a banner) holding a 16 art px glyph or the level number. */
+  html[data-skin='pixel'] .pq-cel-icon {
+    --ic-n: 16;
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--ic-n) * var(--px));
+    height: calc(var(--ic-n) * var(--px));
+    background: var(--pq-navy);
+    clip-path: polygon(
+      var(--px) 0,
+      calc(100% - var(--px)) 0,
+      100% var(--px),
+      100% calc(100% - var(--px)),
+      calc(100% - var(--px)) 100%,
+      var(--px) 100%,
+      0 calc(100% - var(--px)),
+      0 var(--px)
+    );
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-size='24'] {
+    --ic-n: 24;
+  }
+  html[data-skin='pixel'] .pq-cel-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--px) var(--ic-ring, var(--pq-t1-base));
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-size='24']::after {
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--ic-ring, var(--pq-t1-base));
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-tier='1'] {
+    --ic-ring: var(--pq-t1-base);
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-tier='2'] {
+    --ic-ring: var(--pq-t2-base);
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-tier='3'] {
+    --ic-ring: var(--pq-t3-base);
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-tier='4'] {
+    --ic-ring: var(--pq-t4-base);
+  }
+  html[data-skin='pixel'] .pq-cel-icon .pq-icon {
+    position: relative;
+  }
+  html[data-skin='pixel'] .pq-cel-icon-num {
+    font-family: var(--font-num);
+    font-size: calc(8 * var(--px));
+    line-height: 1;
+    color: var(--pq-ui-hi);
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-size='24'] .pq-cel-icon-num {
+    font-size: calc(10 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-row {
+    align-items: flex-start;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-text {
+    min-width: 0;
+  }
   html[data-skin='pixel'] .pq-cel-title {
     margin: 0;
     font-weight: 400;

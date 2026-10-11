@@ -119,9 +119,9 @@ describe('character.css static invariants', () => {
   it('hides the closed frame by default and for reduced motion and hidden windows', () => {
     expect(css).toMatch(/\.pq-blink \{[^}]*visibility: hidden/)
     expect(css).toContain("[data-reduce-motion='on'] .pq-blink")
-    expect(css).toContain('prefers-reduced-motion: reduce')
     expect(css).toContain('[data-hidden] .pq-blink')
-    expect(css).toMatch(/animation: pq-blink 6s infinite/)
+    expect(css).toContain('[data-blink]')
+    expect(css).not.toMatch(/animation:|@keyframes/)
   })
   it('uses no opacity, blur, radius or colour literals', () => {
     expect(css).not.toMatch(/opacity|blur|border-radius|#[0-9a-f]{3,8}\b|rgba?\(/i)

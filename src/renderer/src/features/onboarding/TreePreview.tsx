@@ -88,6 +88,9 @@ export function TemplateGrid({
             type="button"
             data-testid={`onboarding-template-${tpl.id}`}
             aria-pressed={tpl.id === templateId}
+            aria-label={t('onboarding.templates.pick', {
+              name: tpl.id === 'blank' ? t('onboarding.templates.blank') : tpl.title[lang]
+            })}
             onClick={() => onPick(tpl.id)}
             className="pq-onb-tpl flex items-center gap-2 p-2 text-left"
           >

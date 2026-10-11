@@ -120,4 +120,21 @@
   html[data-skin='pixel'][data-readable][data-tier='medium'] .pq-hud-rings {
     display: none;
   }
+  /* The window keeps its 36 art px height, so the readable text (14T) only fits two lines: the title and
+     the figure, each half of the 30 art px inner height. The all-time label and the rings (decoration, the
+     exact text stays in the accessible name and the title) drop, and the window widens to its text, the
+     hero window gives the room back; no glyph is cut at any scale (R8a 1). */
+  html[data-skin='pixel'][data-readable] .pq-hud-practice {
+    width: auto;
+    min-width: calc(68 * var(--px));
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-practice .pq-hud-l10 {
+    height: calc(15 * var(--px));
+    line-height: calc(15 * var(--px));
+    overflow: visible;
+    text-overflow: clip;
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-practice .pq-hud-alltime {
+    display: none;
+  }
 } /* @layer skin */

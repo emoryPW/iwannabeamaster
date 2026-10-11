@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { formatDate, formatDuration, formatHoursFixed } from '@shared/i18n/format'
+import {
+  formatDate,
+  formatDuration,
+  formatHoursFixed,
+  formatPercentSpaced
+} from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { BenchmarkRowView } from '@shared/views'
 import { useCore } from '@renderer/data'
@@ -37,6 +42,11 @@ export function BenchmarkRow({
   const units = { h: t('unit.h'), min: t('unit.min') }
   const rung = hoursRungFor(row.thresholdMin, isRoot)
   const counts = row.steamReason === 'counts'
+  // Floored, so 99.6 % never reads 100 % before the benchmark is reached.
+  const pct =
+    row.thresholdMin > 0
+      ? Math.min(1, Math.floor((row.rolledSec / (row.thresholdMin * 60)) * 100) / 100)
+      : 0
   return (
     <li data-testid={`benchmark-row-${row.id}`} data-status={row.status} className="pq-bm-item">
       <Panel
@@ -63,14 +73,19 @@ export function BenchmarkRow({
             </p>
           </div>
         </div>
-        <ProgressBar
-          value={row.rolledSec}
-          max={row.thresholdMin * 60}
-          label={t('row.progress', { label: row.label })}
-          variant="blocks"
-          segments={10}
-          size="S"
-        />
+        <div className="pq-bm-meter">
+          <ProgressBar
+            value={row.rolledSec}
+            max={row.thresholdMin * 60}
+            label={t('row.progress', { label: row.label })}
+            variant="blocks"
+            segments={10}
+            size="S"
+          />
+          <span className="pq-bm-pct pq-figs" data-testid="benchmark-percent">
+            {formatPercentSpaced(lang, pct, 0)}
+          </span>
+        </div>
         {row.status === 'reached' && row.reachedAt !== null ? (
           <p className="pq-bm-dates">
             {t('row.reachedOn', {

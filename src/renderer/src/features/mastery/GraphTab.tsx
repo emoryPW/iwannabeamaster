@@ -40,6 +40,9 @@ export function GraphTab({
         height={520}
         sessionKey={tree.rows.find((r) => r.parentId === null)?.id}
         metrics={metrics}
+        // The integer-zoom skin shows 1x in a 270 art px pane: root and children with their labels fit,
+        // a third column would be cut at the edge; its rooms open through the +N badge.
+        openDepth={(metrics as { zoom?: string } | undefined)?.zoom === 'steps' ? 1 : undefined}
         resetLabel={t('graph.reset')}
         zoomInLabel={t('graph.zoomIn')}
         zoomOutLabel={t('graph.zoomOut')}

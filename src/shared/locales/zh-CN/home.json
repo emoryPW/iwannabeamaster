@@ -21,6 +21,7 @@
       "title": "今天",
       "met": "今日目标达成。多练的都是额外收获。",
       "left": "离今日目标还差 {{left}}",
+      "extra": "额外 +{{extra}}",
       "legend": "内圈是每日目标，外圈是额外练习的时间。"
     },
     "continue": {
@@ -55,6 +56,7 @@
       "allDone": "今天的计划完成了。不错。",
       "add": "添加计划块",
       "planned": "计划 {{count}} 分钟",
+      "plannedShort": "计划 {{count}} 分钟",
       "start": "开始计时",
       "startShort": "开始",
       "archived": "这个目标已归档。恢复后才能开始计时。",

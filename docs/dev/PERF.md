@@ -137,3 +137,11 @@ ps -o rss= -p $PIDS | awk '{s+=$1} END {print s/1024 " MB"}'   # once per second
   skip sha256 of unchanged sessions and to move the encode to a worker.
 - The numbers are from a development machine (Apple M4); a low-end Windows laptop will be slower, which is why the vitest
   assertions keep 5x slack.
+
+## Closing ladder
+
+Before sign-off run, in order: the vitest suites, `npm run test:perf`, then idle CPU and RSS with
+`node scripts/measure-idle.mjs --scenarios home,route:settings,route:mastery/demo-m1,route:results,hidden`
+(exit 1 over budget: CPU < 3 %, RSS < 600 MB). Idle animation rule: no infinite CSS animation that is not
+compositor-only; the blink (`portrait/blink.ts`) and the flame (`camp/Fire.tsx`) are slow JS timers, and
+`html[data-hidden]` pauses every `.pq-anim` with an `!important` rule in `camp.css`.

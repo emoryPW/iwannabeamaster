@@ -1,5 +1,5 @@
 // Campfire pieces (scr/home 1.1, 7): the animated flame, the logs and the pit.
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { PixelSprite } from '../../_kit/PixelSprite'
 import { overlay, type Grid } from '../../_kit/sprite'
 import {
@@ -68,6 +68,9 @@ const sheetOf = (dim: boolean): Grid => {
 const SHEET = sheetOf(false)
 const SHEET_DIM = sheetOf(true)
 
+/** One flame frame every 500 ms: the 3 frames loop in 1.5 s, as the old CSS steps(3) did. */
+const FLAME_STEP_MS = 500
+
 export interface FireProps {
   /** Size multiplier of the art pixel (1 in the camp, 2 for a celebration). */
   k?: number
@@ -76,9 +79,18 @@ export interface FireProps {
   dim?: boolean
 }
 
-/** The flame: three frames of 22 x 30 on one sheet, shifted by CSS `steps(3)`; frame 1 is the base. */
+/** The flame: three frames of 22 x 30 on one sheet, shifted by a slow interval; frame 1 is the base. */
 export function Fire({ k = 1, testId, dim = false }: FireProps): React.JSX.Element {
   const still = useStill()
+  const animated = !still && !dim
+  const [frame, setFrame] = useState(0)
+  useEffect(() => {
+    if (!animated) return
+    const id = setInterval(() => {
+      if (!document.hidden) setFrame((f) => (f + 1) % 3)
+    }, FLAME_STEP_MS)
+    return () => clearInterval(id)
+  }, [animated])
   return (
     <span
       data-testid={testId}
@@ -89,7 +101,11 @@ export function Fire({ k = 1, testId, dim = false }: FireProps): React.JSX.Eleme
       <PixelSprite
         grid={dim ? SHEET_DIM : SHEET}
         className={still || dim ? 'pq-flame-sheet' : 'pq-flame-sheet pq-anim'}
-        style={{ width: art(FLAME_W * 3 * k), height: art(FLAME_H * k) }}
+        style={{
+          width: art(FLAME_W * 3 * k),
+          height: art(FLAME_H * k),
+          ...(animated && frame ? { transform: `translateX(${(-frame * 100) / 3}%)` } : {})
+        }}
       />
     </span>
   )

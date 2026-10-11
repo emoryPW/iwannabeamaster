@@ -2,6 +2,7 @@
 // bottom bar zone, placed from the frame variables of `useFrameVars`. Lives outside `parts/` so it
 // may read the data layer (the practice day of the Today window).
 import { useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useToday } from '@renderer/data'
 import { FrameLayoutContext } from '../../FrameLayout'
 import type { ShellFrameProps } from '../../types'
@@ -26,6 +27,7 @@ export function ShellGrid({
   const { tier, short } = useLayoutTier()
   useFrameVars(tier, short)
   const day = useToday()
+  const { t } = useTranslation('hud')
   const main = useRef<HTMLElement>(null)
   const [railStatusTarget, setRailStatusTarget] = useState<HTMLElement | null>(null)
   const small = tier === 'compact' || tier === 'tight'
@@ -47,7 +49,6 @@ export function ShellGrid({
         data-short={short ? '' : undefined}
       >
         <div className="pq-stage">
-          <h1 className="sr-only">{title}</h1>
           <button
             type="button"
             className="pq-skip"
@@ -56,11 +57,12 @@ export function ShellGrid({
           >
             {skipLabel}
           </button>
-          <div className="pq-side">
+          <aside className="pq-side" aria-label={t('menu.title')}>
             <Menu nav={nav} />
             {tier === 'full' && !short && hud ? <TodayWindow today={hud.today} day={day} /> : null}
-          </div>
+          </aside>
           <header className="pq-header" data-testid="app-header">
+            <h1 className="sr-only">{title}</h1>
             <div className="pq-hud" data-testid="hud">
               {hud ? (
                 <HudRow hud={hud} tier={tier === 'full' ? 'full' : 'medium'} compact={small} />

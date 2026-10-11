@@ -19,6 +19,13 @@ Check items off in order. Irreversible after release: the App ID, the folder nam
 - [ ] Proofread `docs/release/zh-CN-review.csv`; a native editor reviews it before launch, otherwise disclose AI localization on the store page.
 - [ ] **Manual Chinese IME check on Windows** (Microsoft Pinyin): in a title field type `wo xiang cheng wei da shi`, confirm composition shows the candidate window, Space/number picks a candidate, Enter while composing does not submit the form, Esc cancels composition only, Backspace edits the composition; the committed text `我想成为大师` is saved and shown after restart. Repeat in the note, search and manual-entry fields.
 
+- [ ] **Native zh review of the Pixel Quest strings** (the 402 new and 72 changed strings in `docs/release/zh-CN-review.csv`): also decide the material name 大师 vs the rank 大师 (docs/design/pixel-quest/MATERIAL-LADDER.zh-CN.md, last section) and whether zh-CN percent keeps the space (`51.6 %`, docs/dev/copy-deck.md).
+- [ ] **Steamworks text read**: the achievement texts (frozen after publish, for example the streak text `休息券能补上休息的那一天`), the store page drafts (now Pixel Quest wording) and the content survey, read once in both languages in the live entry.
+- [ ] **Windows display scaling 125 % and 150 %** on a real Windows 11 PC: walk the 17 screens at 960x640 and larger; nothing clipped, targets still reachable, the focus ring visible on the SVG mastery-tree nodes (the automated sweep only emulates the scale factor on macOS).
+- [ ] **Minimised-window CPU on a packaged build** (macOS and Windows): start the app, minimise or hide the window, wait a minute and check the renderer's CPU in Activity Monitor or Task Manager; it should be near idle. Automation cannot set `document.hidden` through a real minimise. Then run `node scripts/measure-idle.mjs` for the closing ladder.
+- [ ] **Screen reader pass** (VoiceOver on macOS, Narrator or NVDA on Windows): real tab order on Home, a mastery, Plan, Stats and Settings; progress bars, badges and the practice log read sensibly.
+- [ ] **IME** composition in every text input (the Windows check above), and once on macOS with the Pinyin input source.
+
 ## 4. Build
 
 - [ ] Set the real App ID, then `npm run dist:win` and `node scripts/release/build-mac-release.mjs` (sign, notarize, staple); `npm run check:bundle` is run in release mode by the script (run it with `IWBAM_RELEASE=1` for Windows).

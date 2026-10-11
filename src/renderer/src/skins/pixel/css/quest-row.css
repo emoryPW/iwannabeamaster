@@ -65,8 +65,8 @@
     text-overflow: ellipsis;
   }
   html[data-skin='pixel'] .pq-quest-row[data-variant='compact'] .pq-qr-side [data-ui='button'] {
-    min-height: calc(12 * var(--px));
-    height: calc(12 * var(--px));
+    min-height: var(--target);
+    min-width: var(--target);
     padding-block: 0;
   }
   html[data-skin='pixel'] .pq-quest-row[data-variant='compact'] .pq-qr-l1 {
@@ -90,7 +90,7 @@
   }
   html[data-skin='pixel'] .pq-quest-row[data-variant='compact'] .pq-qr-side {
     width: auto;
-    gap: calc(2 * var(--px));
+    gap: calc(4 * var(--px));
   }
 
   /* ---- page (Plan): two lines, buttons on line 2 ---- */

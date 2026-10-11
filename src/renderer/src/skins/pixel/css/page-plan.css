@@ -126,6 +126,17 @@
     border-color: var(--ink-soft);
   }
 
+  /* ---- editor: pressed weekday chips carry a 3 x 3 tick pixel at the left (scr/plan 2.8) ---------- */
+  html[data-skin='pixel'] .pq-plan-weekdays [aria-pressed='true']::before {
+    content: '';
+    display: inline-block;
+    flex: none;
+    width: calc(3 * var(--px));
+    height: calc(3 * var(--px));
+    margin-right: calc(2 * var(--px));
+    background: currentColor;
+  }
+
   /* ---- Medium and narrower: the week buttons wrap under the title; pins keep one row -------------- */
   html[data-skin='pixel'][data-tier='medium'] [data-win='plan-board'] > .pq-title,
   html[data-skin='pixel'][data-tier='compact'] [data-win='plan-board'] > .pq-title,

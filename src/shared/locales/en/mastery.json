@@ -12,7 +12,6 @@
     "title": "Goal tree"
   },
   "header": {
-    "bonsai": "Bonsai for {{title}}",
     "hours": "{{done}} of {{target}} h",
     "progress": "Progress to 10,000 hours",
     "eta_one": "About {{count}} day to 10,000 hours at your 30-day pace",

@@ -53,12 +53,72 @@ function CampScene({ scene }: { scene: HomeSceneView }): React.JSX.Element {
   )
 }
 
-/** The Camp window; without a live mastery it shows the road invitation instead of the scene. */
+/** A scene with no mastery (`hero.masteryId === ''`): the part draws the cloth silhouette, an unlit pit and the tent. */
+const BLANK_SCENE: HomeSceneView = {
+  hero: {
+    masteryId: '',
+    title: '',
+    color: null,
+    archived: false,
+    rankIndex: 0,
+    rankName: { en: '', 'zh-CN': '' },
+    nextRankName: null,
+    rankFraction: 0,
+    rankIntoSec: 0,
+    rankSpanSec: 0,
+    remainingToRankSec: 0,
+    level: {
+      level: 0,
+      spanHours: 1,
+      startSec: 0,
+      nextSec: 3600,
+      intoSec: 0,
+      spanSec: 3600,
+      remainingSec: 3600,
+      fraction: 0,
+      litPips: 0,
+      partial: 0,
+      xpInto: 0,
+      xpSpan: 1
+    },
+    outfit: { tier: 0, nextTier: 1, nextAtHours: null },
+    position: 0,
+    rolledSec: 0,
+    creditedSec: 0,
+    masteryPct: 0
+  },
+  day: { sec: 0, targetSec: 0, bonusSec: 0, met: false },
+  streak: { days: 0, best: 0, flameLevel: 1 },
+  tokens: null,
+  regions: [],
+  pace: { nextRank: null, etaDays: null },
+  goals: { nextLevelSec: null, nextRankSec: null, nextItem: null },
+  atRisk: false,
+  practicedToday: false
+}
+
+function EmptyCampScene(): React.JSX.Element {
+  const { t } = useTranslation('home')
+  const labels: HomeSceneLabels = {
+    title: t('home.camp.title'),
+    day: t('home.chain.none'),
+    fire: t('home.camp.fireNone'),
+    perLog: null,
+    signNext: '',
+    signLeft: '',
+    invitation: null,
+    hero: t('home.road.none'),
+    flame: t('home.camp.fireNone')
+  }
+  return <HomeScene view={BLANK_SCENE} labels={labels} />
+}
+
+/** The Camp window; without a live mastery it shows the empty camp (cloth silhouette, unlit pit, tent). */
 export function Camp({ scene }: { scene: HomeSceneView | null }): React.JSX.Element {
   const { t } = useTranslation('home')
   return (
     <Panel testId="home-chain" ariaLabel={t('home.chain.label')} className="pq-home-camp">
-      {scene ? <CampScene scene={scene} /> : <p className="text-ink-soft">{t('home.road.none')}</p>}
+      {scene ? <CampScene scene={scene} /> : <EmptyCampScene />}
     </Panel>
   )
 }

@@ -12,7 +12,6 @@
     "title": "目标树"
   },
   "header": {
-    "bonsai": "{{title}}的盆景",
     "hours": "{{done}} / {{target}} 小时",
     "progress": "距离一万小时的进度",
     "eta_other": "按你最近 30 天的节奏，约 {{count}} 天到一万小时",

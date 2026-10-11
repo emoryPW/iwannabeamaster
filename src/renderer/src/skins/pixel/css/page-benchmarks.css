@@ -97,4 +97,76 @@
     color: var(--deep);
     box-shadow: inset 0 0 0 var(--px) var(--ink);
   }
+  /* Meter and its percent text on one line (spec 1.1: percent right of the meter). */
+  html[data-skin='pixel'] .pq-bm-meter {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-bm-pct {
+    flex: none;
+    min-width: calc(20 * var(--px));
+    color: var(--ink);
+    text-align: right;
+  }
+  /* Past-target sprite: one art px in four takes the panel colour, a slight dim without opacity (SKN-15). */
+  html[data-skin='pixel'] .pq-bm-sprite {
+    position: relative;
+  }
+  html[data-skin='pixel'] .pq-bm-sprite[data-status='overdue']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: conic-gradient(var(--paper-raised) 0 25%, transparent 0) 0 0 / calc(2 * var(--px))
+      calc(2 * var(--px));
+  }
+  /* Compact and Tight: the sprite drops to 24 art px and the status chip sits under the title. */
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-sprite svg,
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-sprite .pq-icon {
+    width: calc(24 * var(--px));
+    height: calc(24 * var(--px));
+  }
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-window > .pq-title {
+    flex-wrap: wrap;
+    align-content: center;
+    padding-block: var(--px);
+  }
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight'])
+    .pq-bm-window
+    > .pq-title
+    > .pq-title-text {
+    flex: 1 0 100%;
+  }
+  /* ---- editor dialog ---- */
+  html[data-skin='pixel'] .pq-bm-editor {
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-bm-chips {
+    gap: calc(4 * var(--px));
+    padding: calc(2 * var(--px));
+    background: var(--deep);
+    border: var(--px) dotted var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-bm-chips [aria-pressed='true'] {
+    position: relative;
+  }
+  /* The tick pixel of a pressed quick pick (state is never colour alone). */
+  html[data-skin='pixel'] .pq-bm-chips [aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    top: var(--px);
+    right: var(--px);
+    width: calc(4 * var(--px));
+    height: calc(4 * var(--px));
+    background: var(--deep);
+    clip-path: polygon(0 50%, 20% 30%, 40% 50%, 80% 0, 100% 20%, 40% 100%);
+  }
+  html[data-skin='pixel'] .pq-bm-steam-hint {
+    margin: 0;
+    padding: calc(2 * var(--px)) calc(4 * var(--px));
+    font-family: var(--font-read);
+    background: var(--deep);
+    border-left: calc(2 * var(--px)) solid var(--pq-cyan);
+  }
 }

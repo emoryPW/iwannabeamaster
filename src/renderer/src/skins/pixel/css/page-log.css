@@ -109,6 +109,7 @@
   }
   html[data-skin='pixel'] .pq-log-badge {
     flex: none;
+    min-height: var(--target);
     text-decoration: none;
   }
   /* The link cue is drawn here so it never lands in textContent. */

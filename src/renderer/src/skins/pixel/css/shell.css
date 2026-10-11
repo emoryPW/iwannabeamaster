@@ -124,32 +124,21 @@
     align-self: center;
     margin-inline-start: auto;
   }
-  html[data-skin='pixel'][data-tier='medium'] .pq-hud .pq-emblem {
-    width: calc(64 * var(--px));
-  }
-  /* Readable: Days and Best stay one line each (no wrap onto a third line); the emblem keeps its nominal
-     width as a minimum and grows to the text, the flexible hero window gives the room back. */
-  html[data-skin='pixel'][data-readable]:is([data-tier='full'], [data-tier='medium'])
-    .pq-hud
-    .pq-emblem {
+  /* Days and Best stay one line each in every mode (no wrap onto a third line, R8a 2); the emblem keeps its
+     nominal width as a minimum and grows to the text, the flexible hero window gives the room back. */
+  html[data-skin='pixel'] .pq-hud .pq-emblem {
     width: auto;
     min-width: calc(70 * var(--px));
   }
-  html[data-skin='pixel'][data-readable][data-tier='medium'] .pq-hud .pq-emblem {
+  html[data-skin='pixel'][data-tier='medium'] .pq-hud .pq-emblem {
     min-width: calc(64 * var(--px));
   }
-  html[data-skin='pixel'][data-readable]:is([data-tier='full'], [data-tier='medium'])
-    .pq-hud
-    .pq-hud-hero {
+  html[data-skin='pixel'] .pq-hud .pq-hud-hero {
     flex: 0 1 auto;
     min-width: 0;
   }
-  html[data-skin='pixel'][data-readable]:is([data-tier='full'], [data-tier='medium'])
-    .pq-hud
-    .pq-emblem-days,
-  html[data-skin='pixel'][data-readable]:is([data-tier='full'], [data-tier='medium'])
-    .pq-hud
-    .pq-emblem-best {
+  html[data-skin='pixel'] .pq-hud .pq-emblem-days,
+  html[data-skin='pixel'] .pq-hud .pq-emblem-best {
     white-space: nowrap;
   }
 

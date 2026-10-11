@@ -9,7 +9,7 @@ import { createStore, type Store } from '@core/store'
 import { createFakeClock, type FakeClock } from '@core/timer/testing'
 import type { Command, DispatchReply, Snapshot } from '@shared/contract'
 import { at, emptyDocState } from '@shared/testing'
-import type { Lang } from '@shared/types'
+import type { DocState, Lang } from '@shared/types'
 import { createI18n } from '@renderer/app/i18n'
 import { CoreProvider } from '@renderer/app/providers'
 import { AudioEngine, type AudioContextLike } from '@renderer/audio'
@@ -30,6 +30,8 @@ export interface TestCoreOptions {
   now?: number
   /** Start from the T13b demo world (ids `demo-m1..m3`) instead of an empty document. */
   demo?: boolean
+  /** Start from this document instead (takes precedence over `demo`), e.g. a trimmed demo world. */
+  world?: DocState
   /** Language of the demo world's text and of `renderWithCore` (default `en`). */
   lang?: Lang
   prefs?: MemoryTransportOptions['prefs']
@@ -48,9 +50,11 @@ export function createTestCore(opts: TestCoreOptions = {}): TestCore {
   const now = opts.now ?? TEST_NOW
   const lang = opts.lang ?? 'en'
   const clock = createFakeClock(now)
-  const world = opts.demo
-    ? createDemoWorld({ lang, now, scale: 'normal', tzOffsetMin: 0 })
-    : emptyDocState({ clock: now })
+  const world = opts.world
+    ? opts.world
+    : opts.demo
+      ? createDemoWorld({ lang, now, scale: 'normal', tzOffsetMin: 0 })
+      : emptyDocState({ clock: now })
   const ctx = createClockCtx(clock, { deviceId: world.deviceId, idPrefix: 'tst-' })
   const store = createStore(world, ctx)
   store.reconcileDerived()

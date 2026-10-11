@@ -61,7 +61,7 @@ export function BarsWindow({ bars }: { bars: StatsView['bars'] }): React.JSX.Ele
   return (
     <Panel title={t('bars.title')} testId="stats-bars-card" className="pq-st-win">
       <div className="pq-st-bars" data-slot="stats-bars">
-        <div className="pq-st-scroll">
+        <div className="pq-st-scroll" tabIndex={0} role="region" aria-label={t('bars.scrollLabel')}>
           <BarsPainter
             bars={bars}
             targetSec={target > 0 ? target : null}
@@ -117,35 +117,42 @@ export function BreakdownWindow({
   if (rows.length === 0) return null
   return (
     <Panel title={t('breakdown.title')} testId="stats-breakdown" className="pq-st-win">
-      <ul className="pq-st-break" data-slot="stats-breakdown">
-        {rows.map((b, i) => (
-          <li key={b.nodeId} className="pq-st-break-row">
-            <BranchMark
-              branch={{ index: i, title: b.title, color: doc.nodes.get(b.nodeId)?.color ?? null }}
-              size="row"
-            />
-            <span className="pq-st-break-title" title={b.title}>
-              {b.title}
-            </span>
-            <span className="pq-st-break-lv pq-figs">
-              {tc('level.short', { level: levelProgress(b.rolledSec).level })}
-            </span>
-            <span className="pq-st-break-time pq-figs">
-              {formatDuration(lang, b.rolledSec / 60, units)}
-            </span>
-            <span className="pq-st-break-bar">
-              <ProgressBar
-                value={b.pct}
-                max={1}
-                label={t('breakdown.progress', { title: b.title })}
-                variant="blocks"
-                segments={10}
-                size="S"
+      <div
+        className="pq-st-break-wrap"
+        tabIndex={0}
+        role="region"
+        aria-label={t('breakdown.scrollLabel')}
+      >
+        <ul className="pq-st-break" data-slot="stats-breakdown">
+          {rows.map((b, i) => (
+            <li key={b.nodeId} className="pq-st-break-row">
+              <BranchMark
+                branch={{ index: i, title: b.title, color: doc.nodes.get(b.nodeId)?.color ?? null }}
+                size="row"
               />
-            </span>
-          </li>
-        ))}
-      </ul>
+              <span className="pq-st-break-title" title={b.title}>
+                {b.title}
+              </span>
+              <span className="pq-st-break-lv pq-figs">
+                {tc('level.short', { level: levelProgress(b.rolledSec).level })}
+              </span>
+              <span className="pq-st-break-time pq-figs">
+                {formatDuration(lang, b.rolledSec / 60, units)}
+              </span>
+              <span className="pq-st-break-bar">
+                <ProgressBar
+                  value={b.pct}
+                  max={1}
+                  label={t('breakdown.progress', { title: b.title })}
+                  variant="blocks"
+                  segments={10}
+                  size="S"
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Panel>
   )
 }

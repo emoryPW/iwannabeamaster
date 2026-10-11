@@ -105,7 +105,7 @@
   html[data-skin='pixel'] .pq-honest-nav > [data-ui='button'] {
     justify-content: flex-start;
     text-align: left;
-    min-height: calc(12 * var(--px));
+    min-height: var(--target);
   }
   html[data-skin='pixel'] .pq-honest-nav > [data-ui='button'][data-active='true'] {
     background: var(--band);

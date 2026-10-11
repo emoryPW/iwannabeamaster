@@ -134,4 +134,23 @@ describe('STA-PX heatmap through the facade', () => {
     expect(screen.queryAllByTestId('heat-cell')).toHaveLength(0)
     expect(screen.getByTestId('stats-garden-readout').textContent).toBe('')
   })
+
+  it('Tight draws the last 26 weeks until "Show the full year"; the table keeps every day', async () => {
+    document.documentElement.dataset.tier = 'tight'
+    try {
+      const user = userEvent.setup()
+      pixel()
+      expect(screen.getAllByTestId('heat-cell')).toHaveLength(26 * 7)
+      await user.click(screen.getByTestId('heatmap-full-year'))
+      expect(screen.getAllByTestId('heat-cell')).toHaveLength(371)
+      expect(screen.queryByTestId('heatmap-full-year')).toBeNull()
+    } finally {
+      delete document.documentElement.dataset.tier
+    }
+  })
+
+  it('other tiers have no full-year button', () => {
+    pixel()
+    expect(screen.queryByTestId('heatmap-full-year')).toBeNull()
+  })
 })

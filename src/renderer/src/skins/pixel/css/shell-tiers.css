@@ -135,7 +135,8 @@
     min-width: 0;
   }
   html[data-skin='pixel'] .pq-shell--compact .pq-hud .pq-emblem {
-    width: calc(64 * var(--px));
+    width: auto;
+    min-width: calc(64 * var(--px));
   }
 
   /* ---- Tight (under 300 art px): single column, one HUD row of 24, icon row under it --------------- */

@@ -47,3 +47,12 @@ Severity: H = visible defect on a main screen; M = spec item missing or a state 
 17. Several pages were checked only at 1280x800 Full: run the standard shot set (spec section 7) for all 17
     screens, en and zh-CN, 960x640, and grain 2, and read them.
 18. Axe was run only in jsdom with en for many pages; R8b covers the real-app axe in both languages.
+
+## Lead review at 960x640 (Medium), after wave 3
+19. (H) HUD Practice window: in plain (non-readable) mode at 960x640 the all-time figure "492 h 17 min" is followed by a
+    clipped ring glyph; with R8a 1 (zh clip at 960x640) the Practice window must never cut a glyph in any tier/mode.
+20. (M) Stats totals cards (Today, This week, ... ) print their numbers in small body text; use the pixel figures family at
+    the size the screen spec gives (like the HUD figures).
+21. (M) Stats road at Medium cuts the last tile ("5,00"); see 8 (Medium 26 px tiles) and make the scroll affordance obvious.
+22. (L) Practice badges at Medium: six tall cards push the wall below the fold; consider a compact card (art left, text right)
+    at Medium and below.

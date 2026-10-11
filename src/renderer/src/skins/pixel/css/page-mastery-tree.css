@@ -6,7 +6,7 @@
   }
   html[data-skin='pixel'] [data-ui='panel'].pq-mastery-tree > .pq-title {
     justify-content: flex-end;
-    color: var(--pq-silver);
+    color: var(--pq-white);
   }
   html[data-skin='pixel'] [data-ui='panel'].pq-mastery-tree > .pq-title > .pq-title-text {
     text-align: end;
@@ -24,6 +24,19 @@
   }
   html[data-skin='pixel'] .pq-mastery-tree > .pq-window-body > div > [role='tabpanel'] {
     padding: 0;
+  }
+
+  /* Tabs carry an icon; it shows alone at Tight (the label text stays for the accessible name). */
+  html[data-skin='pixel'] .pq-mastery-tree [data-ui='tab-icon'] {
+    display: none;
+  }
+  html[data-skin='pixel'][data-tier='tight'] .pq-mastery-tree [data-ui='tab'] {
+    font-size: 0;
+    padding: 0 calc(2 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='tight'] .pq-mastery-tree [data-ui='tab-icon'] {
+    display: inline-flex;
+    font-size: initial;
   }
 
   /* ---- Outline ---------------------------------------------------------------------------------------- */
@@ -98,7 +111,7 @@
   }
   html[data-skin='pixel'] .pq-tree-hours {
     flex: none;
-    min-width: calc(68 * var(--px));
+    min-width: calc(76 * var(--px));
     white-space: nowrap;
     text-align: end;
     overflow: visible;
@@ -108,7 +121,7 @@
     width: calc(49 * var(--px));
   }
   html[data-skin='pixel'] .pq-tree-row[aria-selected='true'] .pq-tree-lv {
-    color: var(--pq-yellow, var(--gold, var(--pq-white)));
+    color: var(--pq-white);
   }
   html[data-skin='pixel'][data-tier='compact'] .pq-tree-meter,
   html[data-skin='pixel'][data-tier='tight'] .pq-tree-meter,

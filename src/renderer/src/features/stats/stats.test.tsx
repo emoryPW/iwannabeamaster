@@ -132,6 +132,27 @@ describe('STA-UI-02 road to 10,000', () => {
 })
 
 describe('STA-UI-03 cleanup', () => {
+  it('the bars scroller and the breakdown list are focusable named regions', async () => {
+    const core = await practice([30, 20])
+    const root = [...core.store.toSaveData().nodes].find((n) => n.parentId === null)?.id as Id
+    await core.dispatch({ t: 'node.create', parentId: root, title: 'Scales', targetMin: 600 })
+    const child = [...core.store.toSaveData().nodes].find((n) => n.title === 'Scales')?.id as Id
+    await core.dispatch({
+      t: 'session.addManual',
+      nodeId: child,
+      startedAt: TEST_NOW - DAY,
+      durationSec: 600
+    })
+    mount(core)
+    for (const sel of ['.pq-st-scroll', '.pq-st-break-wrap']) {
+      const el = document.querySelector<HTMLElement>(sel)
+      expect(el, sel).toBeTruthy()
+      expect(el?.tabIndex).toBe(0)
+      expect(el?.getAttribute('role')).toBe('region')
+      expect(el?.getAttribute('aria-label')).toBeTruthy()
+    }
+  })
+
   it('lets keyboard users scroll an open table', async () => {
     const core = await practice([60, 30])
     mount(core)

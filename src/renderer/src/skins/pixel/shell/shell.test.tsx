@@ -42,6 +42,10 @@ describe('SHELL pixel frame', () => {
     mount(lang)
     await screen.findByText('stub home')
     expect(document.querySelectorAll('h1')).toHaveLength(1)
+    // R8b 1: the sr-only h1 and the side column sit inside landmarks (axe `region`).
+    expect(screen.getByTestId('app-header')).toContainElement(document.querySelector('h1'))
+    expect(document.querySelector('.pq-side')?.tagName).toBe('ASIDE')
+    expect(document.querySelector('.pq-side')).toHaveAccessibleName()
     const nav = screen.getByRole('navigation')
     expect(within(nav).getAllByRole('link')).toHaveLength(8)
     const header = screen.getByTestId('app-header')

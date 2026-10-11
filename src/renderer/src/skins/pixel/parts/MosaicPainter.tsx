@@ -1,5 +1,5 @@
 // Pixel MosaicPainter: the fog-of-war map (200 x 200 art px canvas) plus its legend and sr-only table.
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatNumber } from '@shared/i18n/format'
 import { PixelCanvas, type DrawFn } from '../../_kit/PixelCanvas'
@@ -7,7 +7,7 @@ import type { Ctx2D } from '../../../visuals/mosaic'
 import { SPRITE_PALETTE } from '../../_kit/palette'
 import type { MosaicPainterProps } from '../../types'
 import { FogLegend } from '../fog/FogLegend'
-import { FOG_SIZE, paintFog, type TileFill } from '../fog/paintFog'
+import { FOG_SIZE, paintFog, type BiomeKey, type TileFill } from '../fog/paintFog'
 
 /** Real canvases tile each biome through a CanvasPattern (one fillRect per run); recorders do not. */
 function tileFill(ctx: Ctx2D): TileFill | undefined {
@@ -72,15 +72,21 @@ function MosaicPainter({
 }: MosaicPainterProps): React.JSX.Element {
   const { t, i18n } = useTranslation(['mastery', 'stats'])
   const lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
+  const [highlight, setHighlight] = useState<BiomeKey | null>(null)
   const draw = useCallback<DrawFn>(
     (ctx) => {
-      paintFog(ctx, { cells, branches, level, order }, tileFill(ctx))
+      paintFog(ctx, { cells, branches, level, order, highlight }, tileFill(ctx))
     },
-    [cells, branches, level, order]
+    [cells, branches, level, order, highlight]
   )
   const version = useMemo(
-    () => mosaicKey({ cells, branches, level, order }),
-    [cells, branches, level, order]
+    () =>
+      (mosaicKey({ cells, branches, level, order }) ^
+        (highlight === null
+          ? 0
+          : Math.imul(highlight === 'baseline' ? 9 : highlight + 1, 0x9e3779b1))) >>>
+      0,
+    [cells, branches, level, order, highlight]
   )
   const rows = useMemo(() => {
     const counts = new Map<string, { label: string; hours: number }>()
@@ -103,7 +109,7 @@ function MosaicPainter({
         label={label}
         className="pq-fog-canvas"
       />
-      <FogLegend cells={cells} branches={branches} />
+      <FogLegend cells={cells} branches={branches} onHover={setHighlight} />
       <table className="sr-only">
         <caption>{label}</caption>
         <thead>

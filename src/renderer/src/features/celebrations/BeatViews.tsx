@@ -14,6 +14,7 @@ import type { ComponentType } from 'react'
 import type { ConfettiProps } from '@renderer/feel/Confetti'
 import { BADGE_EMBLEM } from '../achievements/Badges'
 import { beatText, definitionOf } from './beatText'
+import { LightIcon } from './LightIcon'
 
 export interface ShownBeat {
   /** Unique per showing. */
@@ -56,8 +57,10 @@ export function LightBeat({
   const lang = useLang()
   const today = useToday()
   const { Art, pixel } = useConfetti()
+  const { id: skinId } = useSkin()
   const { beat } = shown
   const text = beatText(beat, t, lang, today, shown.levelLeftSec)
+  const withIcon = skinId === 'pixel' && beat.presentation !== 'text' && beat.kind !== 'material'
   const banner = beat.tier === 2
   const testId =
     beat.kind === 'achievement' || beat.kind === 'digest'
@@ -89,6 +92,7 @@ export function LightBeat({
           </div>
         ) : null}
         <div className="pq-cel-row relative flex items-start gap-3 text-ink">
+          {withIcon ? <LightIcon beat={beat} size={banner ? 24 : 16} /> : null}
           <div className="pq-cel-text flex-1">
             <p className="pq-cel-title font-medium" title={text.title}>
               {text.title}

@@ -23,14 +23,16 @@
     "label": "Practice heatmap of the past 371 days: {{days}} days with practice.",
     "caption": "Practice time per day over the past 371 days",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "fullYear": "Show the full year"
   },
   "bars": {
     "title": "The past 28 days",
     "label": "Bar chart of practice time over the past 28 days: {{time}} in total.",
     "caption": "Practice time per day over the past 28 days",
     "max": "Tallest day: {{time}}",
-    "target": "Daily target: {{time}}"
+    "target": "Daily target: {{time}}",
+    "scrollLabel": "Practice time per day, scrollable"
   },
   "table": {
     "show": "Show as table",
@@ -39,6 +41,7 @@
     "time": "Time"
   },
   "road": {
+    "scrollHint": "Scroll sideways to see the whole road.",
     "for": "Road to 10,000: {{title}}",
     "title": "Road to 10,000",
     "hours": "{{done}} of {{total}} ({{pct}}).",
@@ -70,7 +73,8 @@
   },
   "breakdown": {
     "title": "Where the time went",
-    "progress": "Progress of {{title}}"
+    "progress": "Progress of {{title}}",
+    "scrollLabel": "Time per practice, scrollable"
   },
   "heat": {
     "relative": "relative heat {{percent}}%",

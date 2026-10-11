@@ -18,9 +18,11 @@ export function swatchGrid(key: BiomeKey): Grid {
 export interface FogLegendProps {
   cells: readonly MosaicCellView[]
   branches: readonly MosaicBranchView[]
+  /** Pointer or focus over an entry (its biome), or null when it leaves. */
+  onHover?: (biome: BiomeKey | null) => void
 }
 
-export function FogLegend({ cells, branches }: FogLegendProps): React.JSX.Element {
+export function FogLegend({ cells, branches, onHover }: FogLegendProps): React.JSX.Element {
   const { t, i18n } = useTranslation('mastery')
   const lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const baseline = cells.reduce((n, c) => (c.branch < 0 ? n + 1 : n), 0)
@@ -44,7 +46,11 @@ export function FogLegend({ cells, branches }: FogLegendProps): React.JSX.Elemen
   return (
     <ul className="pq-fog-legend" data-testid="fog-legend" aria-label={t('mosaic.legend')}>
       {entries.map((e) => (
-        <li key={e.key}>
+        <li
+          key={e.key}
+          onMouseEnter={() => onHover?.(e.biome)}
+          onMouseLeave={() => onHover?.(null)}
+        >
           <PixelSprite grid={swatchGrid(e.biome)} />
           {t('mosaic.legendItem', {
             label: e.label,

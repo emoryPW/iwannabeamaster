@@ -10,7 +10,9 @@ import { createRouter } from '@renderer/app/router'
 import { defaultRoutes } from '@renderer/app/routes'
 import { Shell } from '@renderer/app/Shell'
 import { SkinProvider } from '@renderer/skins'
-import { expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
+import { createDemoWorld } from '@core/demo'
+import type { DocState } from '@shared/types'
+import { expectNoAxeViolations, renderWithCore, TEST_NOW } from '@renderer/data/testing'
 
 /** route (hash path) -> test id of the page root. */
 export const PAGE_ID: Record<string, string> = {
@@ -35,13 +37,38 @@ afterEach(() => {
   window.location.hash = ''
 })
 
+/**
+ * The log route renders up to 200 rows (about 40 day windows); axe over that DOM takes seconds and
+ * times out under load. A trimmed demo world keeps one pair of rows per row kind (source x badge x
+ * flags) plus the newest rows, so every row variant, the day headers and the badges stay covered.
+ */
+function trimmedLogWorld(lang: 'en' | 'zh-CN'): DocState {
+  const world = createDemoWorld({ lang, now: TEST_NOW, scale: 'normal', tzOffsetMin: 0 })
+  const sorted = [...world.sessions.values()].sort((a, b) => b.startedAt - a.startedAt)
+  const seen = new Map<string, number>()
+  const keep = new Set(sorted.slice(0, 12).map((s) => s.id))
+  for (const s of sorted) {
+    const kind = `${s.source}|${s.credit}|${Object.entries(s.flags)
+      .filter(([, v]) => v)
+      .map(([k]) => k)
+      .join(',')}`
+    const n = seen.get(kind) ?? 0
+    if (n < 2) keep.add(s.id)
+    seen.set(kind, n + 1)
+  }
+  return {
+    ...world,
+    sessions: new Map([...world.sessions].filter(([id]) => keep.has(id)))
+  }
+}
+
 async function axeRoute(route: string, lang: 'en' | 'zh-CN', pixel: boolean): Promise<void> {
   const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
   window.location.hash = `#/${route}`
   const shell = createElement(Shell, { router: createRouter({ routes: defaultRoutes }) })
   const view = renderWithCore(
     pixel ? createElement(SkinProvider, { skin: 'pixel', children: shell }) : shell,
-    { demo: true, lang }
+    route === 'log' ? { world: trimmedLogWorld(lang), lang } : { demo: true, lang }
   )
   await waitFor(() => expect(screen.queryByTestId('page-loading')).toBeNull(), { timeout: 4000 })
   await waitFor(

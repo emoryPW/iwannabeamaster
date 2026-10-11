@@ -42,7 +42,6 @@
     "plant": "Start my mastery",
     "planting": "Setting up camp",
     "skip": "Skip",
-    "creating": "Planting",
     "failed": "Couldn't create that yet. Your time is safe; try again.",
     "scene": {
       "label": "Your camp is being set up"

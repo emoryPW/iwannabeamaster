@@ -6,9 +6,10 @@ import { heroView } from '@core/views/quest'
 import { skillsView } from '@core/views/questLists'
 import type { Id } from '@shared/types'
 import { useDerived, useDispatch } from '@renderer/data'
-import { Panel } from '@renderer/skins'
+import { Icon, Panel } from '@renderer/skins'
 import { EmptyState } from '@renderer/ui/EmptyState'
 import { Tabs } from '@renderer/ui/Tabs'
+import { useWide } from '@renderer/ui/useWide'
 import { CharacterSheet } from './CharacterSheet'
 import { DeleteNodeDialog } from './DeleteNodeDialog'
 import { GraphTab } from './GraphTab'
@@ -17,9 +18,14 @@ import { NodePanel } from './NodePanel'
 import { Outline } from './Outline'
 import { SkillsWindow } from './SkillsWindow'
 
+/** Content width, in art px, from which the goal tree is 400 wide (scr/mastery 1 Wide: content about 678). */
+const WIDE_ART_PX = 678
+
 export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const { t } = useTranslation('mastery')
   const dispatch = useDispatch()
+  const pageRef = useRef<HTMLElement | null>(null)
+  const wide = useWide(pageRef, WIDE_ART_PX)
   const view = useDerived('masteryView', ({ state, ctx }) => masteryView(state, ctx, id), {
     deps: [id]
   })
@@ -127,7 +133,12 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const deleteRow = rows.find((r) => r.id === deleting)
 
   return (
-    <section data-testid="page-mastery" className="pq-mastery flex flex-col gap-4">
+    <section
+      ref={pageRef}
+      data-testid="page-mastery"
+      className="pq-mastery flex flex-col gap-4"
+      data-wide={wide ? '' : undefined}
+    >
       <div className="pq-mastery-top" data-slot="mastery-top">
         <div data-slot="mastery-sheet" className="pq-mastery-slot">
           <CharacterSheet view={view} hero={hero} />
@@ -157,6 +168,7 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
                 {
                   id: 'outline',
                   label: t('tabs.outline'),
+                  icon: <Icon name="ui.dots" size={8} />,
                   content: (
                     <Outline
                       rows={rows}
@@ -178,9 +190,15 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
                 {
                   id: 'graph',
                   label: t('tabs.graph'),
+                  icon: <Icon name="glyph.tree" size={8} />,
                   content: <GraphTab tree={tree} focusId={selectedId} onFocusNode={setSelected} />
                 },
-                { id: 'mosaic', label: t('tabs.mosaic'), content: <MosaicTab masteryId={id} /> }
+                {
+                  id: 'mosaic',
+                  label: t('tabs.mosaic'),
+                  icon: <Icon name="empty.map" size={8} />,
+                  content: <MosaicTab masteryId={id} />
+                }
               ]}
             />
           </Panel>

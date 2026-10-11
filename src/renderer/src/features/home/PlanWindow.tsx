@@ -23,7 +23,8 @@ function rowLabels(
   const toggle = row.checked ? t('home:home.plan.unmarkDone') : t('home:home.plan.markDone')
   const labels: QuestRowLabels = {
     anyTime: t('home:home.plan.noTime'),
-    planned: t('home:home.plan.planned', { count: row.plannedMin }),
+    planned: t('home:home.plan.plannedShort', { count: row.plannedMin }),
+    plannedTitle: t('home:home.plan.planned', { count: row.plannedMin }),
     logged: t('plan:block.logged', { logged, planned }),
     status: t(`home:home.plan.status.${row.status}`),
     overlap: t('home:home.plan.overlap'),
@@ -64,6 +65,13 @@ function Ring({ day }: { day: HomeView['day'] }): React.JSX.Element {
                 left: formatDuration(lang, Math.max(0, day.targetSec - day.sec) / 60, units)
               })}
         </p>
+        {day.sec > day.targetSec ? (
+          <p className="pq-text pq-home-extra" data-testid="home-ring-extra">
+            {t('home.ring.extra', {
+              extra: formatDuration(lang, Math.floor((day.sec - day.targetSec) / 60), units)
+            })}
+          </p>
+        ) : null}
       </div>
     </div>
   )

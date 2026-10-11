@@ -135,6 +135,10 @@
     outline: calc(2 * var(--px)) solid var(--pq-cyan);
     outline-offset: calc(-1 * var(--px));
   }
+  /* DS 4.3: silver never sits on a band; the hint line turns white on the selected and hovered card. */
+  html[data-skin='pixel'] .pq-onb-tpl:is([aria-pressed='true'], :hover) .text-ink-soft {
+    color: var(--pq-white);
+  }
   /* The check: a 6 x 6 art px pixel at the top right, so the selection never relies on colour alone. */
   html[data-skin='pixel'] .pq-onb-tpl[aria-pressed='true']::after {
     content: '';

@@ -1,7 +1,7 @@
 // R4x5: MosaicPainter repaints when a branch colour changes, and wires the tiled fill on real canvases.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useState } from 'react'
-import { act, screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, within } from '@testing-library/react'
 import { renderWithCore } from '@renderer/data/testing'
 import { SkinProvider } from '../../SkinProvider'
 import { part } from './MosaicPainter'
@@ -74,6 +74,19 @@ describe('R4x5 MosaicPainter', () => {
     expect(st.fills.length).toBe(first)
     act(() => screen.getByText('blue').click())
     expect(st.fills.length).toBeGreaterThan(first)
+    st.restore()
+  })
+
+  it('hovering a legend row redraws the map with that region outlined, leaving repaints it back', () => {
+    const st = stubCanvas()
+    renderWithCore(ui())
+    const first = st.fills.length
+    const row = within(screen.getByTestId('fog-legend')).getByText('Math: 2 h')
+    fireEvent.mouseEnter(row)
+    const hovered = st.fills.length - first
+    expect(hovered).toBeGreaterThan(first)
+    fireEvent.mouseLeave(row)
+    expect(st.fills.length - first - hovered).toBe(first)
     st.restore()
   })
 })

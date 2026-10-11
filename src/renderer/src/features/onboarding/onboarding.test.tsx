@@ -50,6 +50,13 @@ describe('ONB-01 templates and preview', () => {
     expect(preview).toHaveTextContent('Computer Science')
   })
 
+  it('template buttons carry the templates.pick accessible name', async () => {
+    renderWithCore(<App />)
+    const blank = await screen.findByTestId('onboarding-template-blank')
+    expect(blank).toHaveAccessibleName('Pick Blank')
+    expect(screen.getByTestId('onboarding-template-ai')).toHaveAccessibleName(/^Pick /)
+  })
+
   it('the too-short hint interpolates the minimum', async () => {
     const user = userEvent.setup()
     renderWithCore(<App />)

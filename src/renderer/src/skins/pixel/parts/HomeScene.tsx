@@ -58,6 +58,8 @@ export function CampScene({
   sceneRef
 }: CampSceneProps): React.JSX.Element {
   const { hero, streak, tokens } = view
+  // No mastery (the empty profile): cloth silhouette, unlit pit, tent; no sign, no flame emblem.
+  const empty = hero.masteryId === ''
   const rank = hero.rankIndex
   const seed = seedOf(hero.masteryId)
   const draw: DrawFn = (ctx, a) =>
@@ -92,30 +94,43 @@ export function CampScene({
           ghost={logs.ghost}
           bounds={{ left: -fireX, right: w - fireX }}
         >
-          <StreakEmblem
-            days={streak.days}
-            best={streak.best}
-            flameLevel={streak.flameLevel}
-            size="scene"
-            labels={{
-              days: String(streak.days),
-              best: null,
-              flame: labels.flame ?? labels.fire
-            }}
-          />
+          {empty ? null : (
+            <StreakEmblem
+              days={streak.days}
+              best={streak.best}
+              flameLevel={streak.flameLevel}
+              size="scene"
+              labels={{
+                days: String(streak.days),
+                best: null,
+                flame: labels.flame ?? labels.fire
+              }}
+            />
+          )}
         </FireSite>
       </span>
 
-      <button
-        type="button"
-        data-testid="home-camp-hero"
-        className="pq-camp-hero"
-        aria-label={labels.hero}
-        style={{ left: art(heroX - 24), top: art(FEET_Y - 72) }}
-        onClick={() => onOpenMastery?.(hero.masteryId)}
-      >
-        <MasteryPortrait hero={hero} size="hero" />
-      </button>
+      {empty ? (
+        <span
+          data-testid="home-camp-silhouette"
+          className="pq-camp-hero"
+          style={{ left: art(heroX - 24), top: art(FEET_Y - 72) }}
+          aria-hidden="true"
+        >
+          <MasteryPortrait hero={null} size="hero" />
+        </span>
+      ) : (
+        <button
+          type="button"
+          data-testid="home-camp-hero"
+          className="pq-camp-hero"
+          aria-label={labels.hero}
+          style={{ left: art(heroX - 24), top: art(FEET_Y - 72) }}
+          onClick={() => onOpenMastery?.(hero.masteryId)}
+        >
+          <MasteryPortrait hero={hero} size="hero" />
+        </button>
+      )}
 
       <span
         className="pq-camp-obj pq-camp-tent"
@@ -134,23 +149,27 @@ export function CampScene({
         ) : null}
       </span>
 
-      <span
-        className="pq-camp-obj pq-camp-post"
-        style={{ left: art(signX - 1), top: art(FEET_Y - 24) }}
-        aria-hidden="true"
-      />
-      <CampChip
-        testId="camp-sign"
-        tone="sign"
-        align="center"
-        x={signX}
-        y={FEET_Y - 40}
-        maxWidth={72}
-        lines={[
-          { text: labels.signNext, tone: 'ink' },
-          { text: labels.signLeft, tone: 'ink' }
-        ]}
-      />
+      {empty ? null : (
+        <>
+          <span
+            className="pq-camp-obj pq-camp-post"
+            style={{ left: art(signX - 1), top: art(FEET_Y - 24) }}
+            aria-hidden="true"
+          />
+          <CampChip
+            testId="camp-sign"
+            tone="sign"
+            align="center"
+            x={signX}
+            y={FEET_Y - 40}
+            maxWidth={72}
+            lines={[
+              { text: labels.signNext, tone: 'ink' },
+              { text: labels.signLeft, tone: 'ink' }
+            ]}
+          />
+        </>
+      )}
 
       <CampChip
         tone="panel"

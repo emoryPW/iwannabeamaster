@@ -33,6 +33,8 @@ export interface DayPiece {
   key: DayKey
   start: EpochMs
   end: EpochMs
+  /** Whole credited seconds of this piece; the pieces of a session sum to `round(durationSec)` exactly. */
+  sec: number
 }
 
 /** The pieces of a session cut at day boundaries. Never for baseline sessions (they have no interval). */
@@ -40,10 +42,15 @@ export function dayPieces(s: SplitInput, dsh: number): DayPiece[] {
   if (s.source === 'baseline') throw new Error('splitByDay is never called for a baseline session')
   const end = s.startedAt + s.durationSec * 1000
   const out: DayPiece[] = []
+  const total = Math.round(s.durationSec)
   let t = s.startedAt
+  let prev = 0
   while (t < end) {
     const b = Math.min(nextBoundary(t, s.tzOffsetMin, dsh), end)
-    out.push({ key: dayKey(t, s.tzOffsetMin, dsh), start: t, end: b })
+    // Cumulative rounding: a session starting at a fractional second must not yield fractional piece seconds.
+    const cum = b >= end ? total : Math.min(total, Math.round((b - s.startedAt) / 1000))
+    out.push({ key: dayKey(t, s.tzOffsetMin, dsh), start: t, end: b, sec: cum - prev })
+    prev = cum
     t = b
   }
   return out
@@ -52,8 +59,7 @@ export function dayPieces(s: SplitInput, dsh: number): DayPiece[] {
 /** Seconds per day; the sum equals `durationSec`. */
 export function splitByDay(s: SplitInput, dsh: number): Map<DayKey, number> {
   const out = new Map<DayKey, number>()
-  for (const p of dayPieces(s, dsh))
-    out.set(p.key, (out.get(p.key) ?? 0) + (p.end - p.start) / 1000)
+  for (const p of dayPieces(s, dsh)) out.set(p.key, (out.get(p.key) ?? 0) + p.sec)
   return out
 }
 

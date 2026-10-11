@@ -61,9 +61,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: calc(12 * var(--px));
-    height: calc(12 * var(--px));
-    min-width: calc(12 * var(--px));
+    width: max(var(--target), calc(12 * var(--px)));
+    height: max(var(--target), calc(12 * var(--px)));
+    min-width: max(var(--target), calc(12 * var(--px)));
+    min-height: var(--target);
     padding: 0;
     border: var(--px) solid var(--ink-soft);
     border-radius: 0;

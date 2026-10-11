@@ -21,6 +21,8 @@ export interface FogArgs {
   branches: readonly MosaicBranchView[]
   level: number
   order: 'square' | 'rows'
+  /** A legend entry under the pointer or focus: the border of its region is drawn in white. */
+  highlight?: BiomeKey | null
 }
 
 /** Optional browser seam: a fill style that tiles one biome pattern (one fillRect per run). */
@@ -170,6 +172,21 @@ export function paintFog(ctx: Ctx2D, args: FogArgs, tile?: TileFill): number {
   // Accents last (sorted by colour so fillStyle changes are batched); bases never overlap them.
   accents.sort((a, b) => (a.color < b.color ? -1 : a.color > b.color ? 1 : 0))
   for (const a of accents) rect(a.color, a.x, a.y, 1, a.h)
+  if (args.highlight !== undefined && args.highlight !== null) {
+    const hc = code(args.highlight)
+    const same = (x: number, y: number): boolean =>
+      x >= 0 && y >= 0 && x < FOG_SIDE && y < FOG_SIDE && grid[y * FOG_SIDE + x] === hc
+    for (let cy = 0; cy < FOG_SIDE; cy++) {
+      for (let cx = 0; cx < FOG_SIDE; cx++) {
+        if (grid[cy * FOG_SIDE + cx] !== hc) continue
+        const [px, py, s] = [cx * FOG_CELL, cy * FOG_CELL, FOG_CELL]
+        if (!same(cx, cy - 1)) rect(OUTLINE, px, py, s, 1)
+        if (!same(cx, cy + 1)) rect(OUTLINE, px, py + s - 1, s, 1)
+        if (!same(cx - 1, cy)) rect(OUTLINE, px, py, 1, s)
+        if (!same(cx + 1, cy)) rect(OUTLINE, px + s - 1, py, 1, s)
+      }
+    }
+  }
   const level = Math.min(FOG_SIDE, Math.max(0, Math.floor(args.level)))
   if (level > 0 && levelSquare(level) <= FOG_TOTAL) {
     const s = level * FOG_CELL

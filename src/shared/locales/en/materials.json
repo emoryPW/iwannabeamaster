@@ -3,7 +3,7 @@
   "badge": {
     "practice-day": {
       "name": "Practice day",
-      "rule": "A day with at least 15 minutes of credited practice."
+      "rule": "A day with at least 15 minutes of credited practice."
     },
     "long-day": {
       "name": "Long day",
@@ -11,7 +11,7 @@
     },
     "focus": {
       "name": "Focus session",
-      "rule": "One timer run of at least 25 minutes, pauses included."
+      "rule": "One timer run of at least 25 minutes, pauses included."
     },
     "plan-day": {
       "name": "Plan kept",
@@ -23,7 +23,7 @@
     },
     "cleared": {
       "name": "Conquest",
-      "rule": "A goal of 10 hours or more that you have completed."
+      "rule": "A goal of 10 hours or more that you have completed."
     }
   },
   "material": {

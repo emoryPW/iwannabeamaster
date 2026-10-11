@@ -1,5 +1,5 @@
 // Home (scr/home): Camp, Today's plan and Overworld windows above the fold, then Continue, masteries, Next up.
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { homeView } from '@core/views'
 import { heroView, homeSceneView } from '@core/views/quest'
@@ -8,6 +8,7 @@ import { navigate, parseHash } from '@renderer/app/router'
 import { useDerived, useDispatch, usePrefs, useReadonly, useTimerView } from '@renderer/data'
 import { Panel } from '@renderer/skins'
 import { Button } from '@renderer/ui'
+import { useWide } from '@renderer/ui/useWide'
 import { Camp } from './Camp'
 import { continueTarget } from './continueNode'
 import { Continue, Masteries, NextUp } from './Lower'
@@ -57,9 +58,14 @@ function useFirstNode(): string | undefined {
   return parseHash(hash).query.first
 }
 
+/** Content width, in art px, from which the lower row sits side by side (scr/home 1.3 Wide: stage 800, content 678). */
+const WIDE_ART_PX = 640
+
 export default function HomePage(): React.JSX.Element {
   const { t } = useTranslation('home')
   const first = useFirstNode()
+  const pageRef = useRef<HTMLElement | null>(null)
+  const wide = useWide(pageRef, WIDE_ART_PX)
   const [prefs] = usePrefs()
   const lastNodeId = prefs.lastNodeId
   const timer = useTimerView()
@@ -87,7 +93,12 @@ export default function HomePage(): React.JSX.Element {
   }, [redirect])
   if (redirect) return <section data-testid="page-home" />
   return (
-    <section data-testid="page-home" className="pq-home">
+    <section
+      ref={pageRef}
+      data-testid="page-home"
+      className="pq-home"
+      data-wide={wide ? '' : undefined}
+    >
       <h2 className="sr-only">{t('home.heading')}</h2>
       {first ? <FirstRun nodeId={first} /> : null}
       <div data-slot="home-upper" className="pq-home-upper">

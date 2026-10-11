@@ -23,6 +23,7 @@
       "title": "Today",
       "met": "Daily target met. Anything more is a bonus.",
       "left": "{{left}} to your daily target",
+      "extra": "+{{extra}} extra",
       "legend": "Inner dots: your daily target. Outer dots: bonus time."
     },
     "continue": {
@@ -58,6 +59,7 @@
       "allDone": "Today's plan is done. Nice.",
       "add": "Add a block",
       "planned": "{{count}} min planned",
+      "plannedShort": "{{count}} min",
       "start": "Start timer",
       "startShort": "Start",
       "archived": "This goal is archived. Restore it to start a timer.",

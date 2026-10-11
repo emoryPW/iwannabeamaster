@@ -1,6 +1,6 @@
 // CMP-01 to CMP-04, SKN-07c: the pixel camp (drawCamp, HomeScene, StreakEmblem, RestTokens).
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import { expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
 import type { Ctx2D } from '../../../visuals/mosaic'
 import { HomeScene, RestTokens, StreakEmblem } from '../../parts'
@@ -178,12 +178,20 @@ describe('SKN-07c pixel camp parts', () => {
 })
 
 describe('R4x2 fixes', () => {
-  it('the flame sheet shifts by whole frames: camp.css has steps(3) to -100% of a 3-frame sheet', () => {
-    const css = readFileSync(resolve(__dirname, '../css/camp.css'), 'utf8')
-    expect(css).toMatch(/animation:\s*pq-flame\s+[\d.]+s\s+steps\(3\)/)
-    expect(css).toMatch(/@keyframes pq-flame\s*{\s*from\s*{\s*transform:\s*translateX\(0\)/)
-    expect(css).toMatch(/to\s*{\s*transform:\s*translateX\(-100%\)/)
-    // the sheet is FLAME_FRAMES.length frames wide, so steps(3) lands on 0, 1/3 and 2/3
+  it('the flame sheet shifts by whole frames, swapped by a slow interval (no CSS animation)', () => {
+    vi.useFakeTimers()
+    try {
+      document.documentElement.dataset.reduceMotion = 'off'
+      const { container } = scene(7, 24)
+      const sheet = container.querySelector<HTMLElement>('.pq-flame-sheet')!
+      expect(sheet.style.transform).toBe('')
+      act(() => void vi.advanceTimersByTime(500))
+      expect(sheet.style.transform).toMatch(/^translateX\(-33\.3/)
+      act(() => void vi.advanceTimersByTime(1000))
+      expect(sheet.style.transform).toBe('')
+    } finally {
+      vi.useRealTimers()
+    }
     expect(FLAME_FRAMES).toHaveLength(3)
     expect([0, 1, 2].map((i) => (FLAME_W * FLAME_FRAMES.length * i) / 3)).toEqual([0, 22, 44])
   })

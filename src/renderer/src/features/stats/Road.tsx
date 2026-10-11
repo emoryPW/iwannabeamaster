@@ -88,6 +88,9 @@ export function Road({
         compact
         showTable={showTable}
       />
+      <p className="pq-st-road-hint pq-st-soft" data-testid="stats-road-hint">
+        {t('road.scrollHint')}
+      </p>
       <div className="pq-st-log" data-slot="stats-log">
         {!road.ready ? (
           <p data-testid="projection-hidden" className="pq-st-soft">

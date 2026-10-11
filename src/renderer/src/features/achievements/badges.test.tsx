@@ -95,3 +95,10 @@ describe('L3 emblems', () => {
     expect(seen.size).toBe(6)
   })
 })
+
+describe('badge emblems', () => {
+  it('differ at a glance: six distinct icons, and plan-day is a check, not a calendar', () => {
+    expect(new Set(Object.values(BADGE_EMBLEM)).size).toBe(6)
+    expect(BADGE_EMBLEM['plan-day']).toBe('ui.check')
+  })
+})

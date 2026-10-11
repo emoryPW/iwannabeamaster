@@ -326,6 +326,42 @@ describe('HOM-07 empty profile', () => {
   })
 })
 
+describe('HOM-07b empty camp and extra line', () => {
+  it('draws the cloth silhouette and an unlit pit for an empty profile (pixel)', async () => {
+    const core = createTestCore()
+    await core.dispatch({ t: 'meta.mark', key: 'firstRunDone' })
+    renderWithCore(
+      <SkinProvider skin="pixel">
+        <HomePage />
+      </SkinProvider>,
+      { core }
+    )
+    const camp = screen.getByTestId('home-camp')
+    expect(within(camp).getByTestId('home-camp-silhouette')).toBeInTheDocument()
+    expect(within(camp).queryByTestId('home-camp-hero')).toBeNull()
+    expect(within(camp).queryByTestId('camp-sign')).toBeNull()
+    for (const log of within(camp).queryAllByTestId('camp-log')) {
+      expect(log).toHaveAttribute('data-state', 'pit')
+    }
+  })
+
+  it('prints the "+N extra" line only above the daily target', () => {
+    renderWithCore(<HomePage />, { demo: true })
+    const extra = screen.getByTestId('home-ring-extra')
+    expect(extra.textContent).toMatch(/^\+.+ extra$/)
+    expect(within(screen.getByTestId('home-ring')).getByTestId('home-ring-extra')).toBe(extra)
+  })
+
+  it('compact rows carry the full planned sentence as a tooltip', () => {
+    renderWithCore(<HomePage />, { demo: true })
+    const row = screen.getAllByTestId(/^plan-block-/)[0]
+    expect(row.querySelector('.pq-qr-planned')).toHaveAttribute(
+      'title',
+      expect.stringMatching(/min planned$/)
+    )
+  })
+})
+
 describe('HOM-08 pace sentence', () => {
   const NOW = Date.parse('2026-10-05T14:20:00Z')
   const world = createDemoWorld({ lang: 'en', now: NOW, scale: 'normal', tzOffsetMin: 0 })

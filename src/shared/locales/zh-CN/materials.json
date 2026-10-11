@@ -3,15 +3,15 @@
   "badge": {
     "practice-day": {
       "name": "练习日",
-      "rule": "某一天累计练习至少 15 分钟。"
+      "rule": "某一天累计练习至少 15 分钟。"
     },
     "long-day": {
       "name": "长练日",
-      "rule": "某一天累计练习至少 1 小时。"
+      "rule": "某一天累计练习至少 1 小时。"
     },
     "focus": {
       "name": "专注时段",
-      "rule": "一次计时连续练满至少 25 分钟，暂停和恢复算同一次。"
+      "rule": "一次计时连续练满至少 25 分钟，暂停和恢复算同一次。"
     },
     "plan-day": {
       "name": "守约日",
@@ -23,7 +23,7 @@
     },
     "cleared": {
       "name": "攻克",
-      "rule": "完成了一个 10 小时以上的目标。"
+      "rule": "完成了一个 10 小时以上的目标。"
     }
   },
   "material": {
@@ -40,7 +40,7 @@
     "eternal": "永恒"
   },
   "count": "已获得 {{count}} 次",
-  "remaining": "再 {{remaining}} 次升级为{{material}}",
+  "remaining": "再 {{remaining}} 次升级为{{material}}",
   "top": "已达最高材质",
   "over": "已获得 {{count}} 次，超过最高档",
   "none": "尚未获得",

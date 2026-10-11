@@ -22,7 +22,7 @@ export const BADGE_EMBLEM: Record<BadgeView['id'], IconName> = {
   'practice-day': 'glyph.calendar',
   'long-day': 'glyph.sun',
   focus: 'glyph.hourglass',
-  'plan-day': 'nav.plan',
+  'plan-day': 'ui.check',
   benchmark: 'nav.benchmarks',
   cleared: 'nav.achievements'
 }

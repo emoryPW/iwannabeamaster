@@ -1,17 +1,20 @@
 // Achievements page (PLAN 7.4, 8.1; scr/achievements): the inventory wall. The page owns the set, the selection and the
 // views it hands to the skin's AchievementWall; `buildAchievementsModel` stays free of React.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AchievementItemView, AchievementSetView, BadgesView } from '@shared/questViews'
 import type { Lang } from '@shared/types'
 import { formatDateNumeric } from '@shared/i18n/format'
-import { useDerived } from '@renderer/data'
+import { useCore, useDerived } from '@renderer/data'
 import { badgesView } from '@core/views'
-import { buildHash } from '@renderer/app/router'
+import { buildHash, parseHash } from '@renderer/app/router'
 import { AchievementWall } from '@renderer/skins'
 import { Badges } from './Badges'
 import { buildAchievementsModel, type AchievementsModel } from './model'
 import { achievementSets, recentItems, type InvItem, type InvSet, type SetId } from './sets'
+
+/** Vite `define` literal: a release build folds the dev trigger below away. */
+declare const __RELEASE__: boolean
 
 const WEEK_MS = 7 * 24 * 3600 * 1000
 
@@ -96,7 +99,7 @@ export function AchievementsBody({
 
   return (
     <section data-testid="page-achievements" className="space-y-2">
-      <h2 className="text-xl font-semibold">{t('achievements.title')}</h2>
+      <h2 className="sr-only">{t('achievements.title')}</h2>
       <div data-slot="achievements-badges">{badges && <Badges view={badges} />}</div>
       <h3 className="sr-only">{t('achievements.inv.tabs.label')}</h3>
       <div data-slot="achievements-wall">
@@ -138,5 +141,16 @@ export function AchievementsBody({
 export default function AchievementsPage(): React.JSX.Element {
   const model = useDerived('achievements', ({ state, ctx }) => buildAchievementsModel(state, ctx))
   const badges = useDerived('badges', ({ state, ctx }) => badgesView(state, ctx))
+  const core = useCore()
+  // Dev and demo only: `celebrate=material:<badge>:<n>` in the hash plays that promotion beat (see devCelebrate.ts).
+  useEffect(() => {
+    if (__RELEASE__) return undefined
+    const spec = parseHash(window.location.hash).query.celebrate
+    if (!spec) return undefined
+    const id = window.setTimeout(() => {
+      void import('./devCelebrate').then((m) => m.fireCelebrate(core, spec))
+    }, 600)
+    return () => window.clearTimeout(id)
+  }, [core])
   return <AchievementsBody model={model} badges={badges} />
 }

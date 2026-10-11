@@ -48,16 +48,6 @@ export function tempUserData(): string {
 /** Writes a seed (scripts/seed-save.mjs) into `userData`. */
 export function seed(userData: string, ...args: string[]): void {
   const full = [...args]
-  if (args.includes('near100') && !args.includes('--now')) {
-    // KNOWN PRODUCT BUG (escalated; remove this pin once fixed): splitByDay (src/core/time/days.ts) yields
-    // fractional seconds when a session starts at a non-whole second and crosses dayStartHour, so
-    // UnlockRecord.value is non-integer, SaveDataSchema fails and the save is quarantined (app starts empty).
-    // Pin "now" to a whole-second 04:00 local, over an hour past, to avoid it.
-    const d = new Date(Date.now() - 3_600_000)
-    if (d.getHours() < 4) d.setDate(d.getDate() - 1)
-    d.setHours(4, 0, 0, 0)
-    full.push('--now', String(d.getTime()))
-  }
   execFileSync(process.execPath, [resolve('scripts/seed-save.mjs'), '--out', userData, ...full], {
     stdio: 'pipe',
     timeout: 60_000

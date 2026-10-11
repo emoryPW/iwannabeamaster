@@ -22,6 +22,8 @@ export function figureGrids(
   return { open: draw(), closed: look && blink ? draw('closed') : null }
 }
 
+import { useBlinkDriver } from './blink'
+
 export interface FigureProps {
   open: Grid
   closed: Grid | null
@@ -33,6 +35,7 @@ export interface FigureProps {
 
 export function Figure({ open, closed, ramp, className, map }: FigureProps): React.JSX.Element {
   const f = map ?? ((g: Grid) => g)
+  useBlinkDriver(closed !== null)
   return (
     <span className="pq-figure">
       <PixelSprite grid={f(open)} ramp={ramp} className={className} />

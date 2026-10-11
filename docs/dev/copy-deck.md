@@ -56,6 +56,7 @@ Notes on the Pixel Quest vocabulary:
 - **Outfit** is the character's gear (`装备`) shown in the Character sheet; **Items** (`物品`) is the achievements wall, **Skills** (`技能`) the sub-goal list.
 - **Quest board** (`任务板`) is the week strip on the Plan page. The page heading stays "Plan" / 计划.
 - Bonsai and 盆景 survive only in classic-only keys (`celebrations.grand.bonsai`, `mastery.header.bonsai`); no pixel-visible string uses them.
+- Percent in zh-CN is written with a space before the sign (`51.6 %`, `2.7 %`, `不到 0.1 %`) on purpose: DESIGN-SYSTEM.md section on number formats and IMPLEMENTATION.md fix `formatPercentSpaced(lang, fraction, 1)` for both languages, in the same style as `273.0 h` and `1,022 / 1,980 XP`. No pixel-font legibility reason is recorded; it is a consistency choice. Mainland usage often omits the space, so the native review may ask to drop it for zh-CN (a change in `format.ts`, not in strings).
 - Practice badge materials: Silver 银, Gold 金, Diamond 钻石, Obsidian 黑曜, Crystal 晶钻, Starlight 星耀, Master 大师, Grand Master 宗师, Legend 传奇, Myth 神话, Eternal 永恒 (see `materials.json`). Open: the material 大师 shares a word with the rank 大师 (see findings R8a).
 
 ## Empty states

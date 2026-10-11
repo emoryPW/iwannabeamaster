@@ -92,7 +92,7 @@ export function BenchmarkEditor({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="pq-bm-editor flex flex-col gap-3">
         {existing ? null : (
           <ComboBox
             label={t('editor.node')}
@@ -123,7 +123,7 @@ export function BenchmarkEditor({
           testId="benchmark-threshold"
         />
         {chips.length > 0 ? (
-          <div className="flex gap-2" role="group" aria-label={t('editor.chips')}>
+          <div className="pq-bm-chips flex gap-2" role="group" aria-label={t('editor.chips')}>
             {chips.map((h) => (
               <Button
                 key={h}
@@ -145,7 +145,7 @@ export function BenchmarkEditor({
           hint={t('editor.dateHint')}
           testId="benchmark-date"
         />
-        <p className="text-sm text-ink-soft">{t('editor.steamHint')}</p>
+        <p className="pq-bm-steam-hint text-sm text-ink-soft">{t('editor.steamHint')}</p>
       </div>
     </Dialog>
   )

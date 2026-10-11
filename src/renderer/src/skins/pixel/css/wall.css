@@ -45,7 +45,10 @@
     display: flex;
     gap: var(--px);
   }
-  html[data-skin='pixel'] .pq-wall-view [aria-pressed='true'] {
+  html[data-skin='pixel'] .pq-wall-view [aria-pressed='true'],
+  html[data-skin='pixel']
+    .pq-wall-view
+    [data-ui='button'][aria-pressed='true']:hover:not(:disabled) {
     background-color: var(--accent);
     color: var(--accent-ink);
   }
@@ -140,6 +143,10 @@
   }
   html[data-skin='pixel'] .pq-wall-table tr[aria-current='true'] {
     background: var(--band);
+  }
+  /* DS 4.3: no cyan on a band; the selected row's link is white. */
+  html[data-skin='pixel'] .pq-wall-table tr[aria-current='true'] .pq-wall-link {
+    color: var(--pq-white);
   }
   html[data-skin='pixel'] .pq-wall-link {
     min-width: var(--target);

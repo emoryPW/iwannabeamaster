@@ -4,38 +4,20 @@
     position: relative;
     display: block;
   }
+  /* the closed frame shows while html[data-blink] is set by portrait/blink.ts (a slow timer, no animation) */
   html[data-skin='pixel'] .pq-blink {
     position: absolute;
     left: 0;
     top: 0;
     visibility: hidden;
-    animation: pq-blink 6s infinite;
   }
-  @keyframes pq-blink {
-    0%,
-    95% {
-      visibility: hidden;
-    }
-    95.1%,
-    97.5% {
-      visibility: visible;
-    }
-    97.6%,
-    100% {
-      visibility: hidden;
-    }
+  html[data-skin='pixel'][data-blink]:not([data-hidden]):not([data-reduce-motion='on']) .pq-blink {
+    visibility: visible;
   }
   /* hidden window or reduced motion: the still open-eye frame only */
   html[data-skin='pixel'][data-hidden] .pq-blink,
   html[data-skin='pixel'][data-reduce-motion='on'] .pq-blink {
-    animation: none;
     visibility: hidden;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html[data-skin='pixel']:not([data-reduce-motion='off']) .pq-blink {
-      animation: none;
-      visibility: hidden;
-    }
   }
 
   /* settings preview and choosers */

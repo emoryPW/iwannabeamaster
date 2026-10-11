@@ -55,6 +55,11 @@
     min-width: calc(60 * var(--px));
     max-width: calc(190 * var(--px));
   }
+  /* The node ComboBox input is a plain field without data-ui: give it the shared target floor (R8b 14). */
+  html[data-skin='pixel'] .pq-node input[role='combobox'] {
+    box-sizing: border-box;
+    min-height: var(--target);
+  }
   html[data-skin='pixel'] .pq-node label {
     font-family: var(--font-text);
     font-size: calc(12 * var(--tpx));

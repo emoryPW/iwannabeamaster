@@ -8,7 +8,7 @@ Working title: **I Wanna Be A Master**. Subtitle: **10,000-Hour Mastery Tracker*
 
 ## Short description (about 190 characters, limit 300)
 
-Pick a skill, practice it, and watch your hours grow toward 10,000. A calm, offline tracker with a timer, a plan, benchmarks and a bonsai that grows with every hour you really put in.
+Pick a skill, practice it, and watch your hours grow toward 10,000. A calm, offline tracker with a timer, a plan, benchmarks and a small pixel character who levels up and moves across a map with every hour you really put in.
 
 ## Long description
 
@@ -18,7 +18,7 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 
 **Plan your hours.** Spread the 10,000 hours over the goals that matter, schedule practice blocks, and see what is planned and what is not.
 
-**See progress honestly.** Statistics, a log, hour grids, benchmarks you set yourself, and a bonsai that grows as your hours do. Rest days are part of the design, and a few rest tokens protect your streak.
+**See progress honestly.** Statistics, a log, hour grids, benchmarks you set yourself, and a pixel character whose level, rank, outfit and camp follow your hours, from the first step to the twelfth region of the Overworld. Practice badges change material as your practice adds up. Rest days are part of the design, and a few rest tokens protect your streak.
 
 **Achievements.** There are 93 Steam achievements, for streaks, hours, practice days and a few other milestones. A small extra set of long-streak rungs exists inside the game only.
 

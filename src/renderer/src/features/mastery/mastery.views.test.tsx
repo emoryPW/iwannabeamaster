@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { TEST_NOW, expectNoAxeViolations, settle } from '@renderer/data/testing'
 import { renderWithCore, createTestCore } from '@renderer/data/testing'
 import { createRouter } from '@renderer/app/router'
+import { SkinProvider } from '@renderer/skins'
 import MasteryPage from './index'
 import { MasteryWorkspace } from './Workspace'
 import { createAi, setupWorkspace } from './testkit'
@@ -33,6 +34,23 @@ describe('MST-07b header, graph and mosaic', () => {
       screen.getByRole('table', { name: 'Goals with practice and target' })
     ).toBeInTheDocument()
     await expectNoAxeViolations(h.container)
+  })
+
+  it('pixel graph opens one level of rooms (a third column would be cut), the pixel tabs carry icons', async () => {
+    const user = userEvent.setup()
+    const h = await setupWorkspace((_c, id) => (
+      <SkinProvider skin="pixel">
+        <MasteryWorkspace id={id} />
+      </SkinProvider>
+    ))
+    for (const name of ['Outline', 'Graph', 'Mosaic'])
+      expect(screen.getByRole('tab', { name }).querySelector('[data-ui="tab-icon"]')).not.toBeNull()
+    await user.click(screen.getByRole('tab', { name: 'Graph' }))
+    const items = within(screen.getByRole('tree', { name: 'Goal graph' })).getAllByRole('treeitem')
+    expect(items.length).toBeLessThan(h.nodes().length)
+    expect(items.some((i) => /^Computer Science/.test(i.getAttribute('aria-label') ?? ''))).toBe(
+      true
+    )
   })
 
   it('mosaic tab is empty without hours and tabulates hours (MST-08)', async () => {

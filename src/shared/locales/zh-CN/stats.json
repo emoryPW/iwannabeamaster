@@ -23,14 +23,16 @@
     "label": "过去 371 天的练习热力图：有 {{days}} 天练习。",
     "caption": "过去 371 天每天的练习时间",
     "less": "少",
-    "more": "多"
+    "more": "多",
+    "fullYear": "显示整年"
   },
   "bars": {
     "title": "过去 28 天",
     "label": "过去 28 天练习时间的柱状图：共 {{time}}。",
     "caption": "过去 28 天每天的练习时间",
     "max": "最长的一天：{{time}}",
-    "target": "每日目标：{{time}}"
+    "target": "每日目标：{{time}}",
+    "scrollLabel": "每天的练习时间（可滚动）"
   },
   "table": {
     "show": "以表格查看",
@@ -39,6 +41,7 @@
     "time": "时间"
   },
   "road": {
+    "scrollHint": "左右滚动，可以看到整条路。",
     "for": "通往 10,000 小时：{{title}}",
     "title": "通往 10,000 小时",
     "hours": "{{done}} / {{total}}（{{pct}}）。",
@@ -67,7 +70,8 @@
   },
   "breakdown": {
     "title": "时间花在哪里",
-    "progress": "“{{title}}”的进度"
+    "progress": "“{{title}}”的进度",
+    "scrollLabel": "各项练习的时间（可滚动）"
   },
   "heat": {
     "relative": "相对热度 {{percent}}%",

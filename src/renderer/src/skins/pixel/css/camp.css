@@ -72,20 +72,12 @@
     display: block;
     max-width: none;
   }
-  html[data-skin='pixel'] .pq-flame-sheet.pq-anim {
-    animation: pq-flame 1.5s steps(3) infinite;
-  }
-  /* the sheet is 3 frames of 22 art px; steps(3) jumps to 0, 1/3, 2/3 of the end value, so the end is -100% */
-  @keyframes pq-flame {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-  html[data-hidden] .pq-anim {
-    animation-play-state: paused;
+  /* the flame's 3 frames are swapped by a slow JS interval (Fire.tsx), not a CSS animation (idle CPU) */
+  /* every .pq-anim user (flame sheet, MaterialBadge, celebration halo): the animation shorthands set the play
+     state, so the pause must be !important to outrank them whatever their specificity */
+  html[data-hidden] .pq-anim,
+  html[data-hidden] .pq-anim * {
+    animation-play-state: paused !important;
   }
 
   /* ---- hero, tent, signpost ---- */

@@ -41,6 +41,38 @@
     overflow-wrap: normal;
     cursor: pointer;
   }
+  /* A number stays with its unit (the strings carry no-break spaces); CJK text breaks only at spaces. */
+  html[data-skin='pixel'] .pq-bdg-rule {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* Medium and below: a compact card, art on the left, text on the right (screens/achievements.md 1.2). */
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc(150 * var(--px)), 1fr));
+  }
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    column-gap: calc(3 * var(--px));
+    row-gap: var(--px);
+    text-align: start;
+  }
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > .pq-mat {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    zoom: 0.5; /* the 64 art px badge drawn at 32: one source pixel is still a whole number of device pixels */
+  }
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > :not(.pq-mat) {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+  }
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > [role='progressbar'],
+  html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > :last-child {
+    justify-self: stretch;
+  }
   html[data-skin='pixel'] .pq-bdg-mat {
     font-weight: 700;
   }
