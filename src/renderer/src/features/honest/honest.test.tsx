@@ -1,6 +1,6 @@
-// HON-01..04: the Honest Page (PLAN 8.1).
+// HON-01..05: the Honest Page (PLAN 8.1).
 import { describe, expect, it, vi } from 'vitest'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { RULES, type Rules } from '@shared/constants'
 import {
   createTestCore,
@@ -9,6 +9,7 @@ import {
   settle
 } from '@renderer/data/testing'
 import HonestPage, { HonestBody } from './index'
+import { RANKS } from '@shared/ranks'
 import { creditLines, inGameCounts } from './credit'
 
 const withRules = (over: Partial<Rules>): Rules => ({ ...RULES, ...over })
@@ -111,6 +112,43 @@ describe('HON-04 accessibility', () => {
   it('has no axe violations', async () => {
     const view = renderWithCore(<HonestBody />)
     await expectNoAxeViolations(view.container)
+  })
+})
+
+describe('HON-05 level section and jump buttons', () => {
+  it('states the rank marks and keeps the DOM order header, glance, sections', () => {
+    renderWithCore(<HonestBody />)
+    const level = screen.getByTestId('honest-level')
+    expect(level).toHaveTextContent('How levels and ranks work')
+    expect(level).toHaveTextContent('2L + 1')
+    expect(level).toHaveTextContent(
+      '10, 50, 100, 250, 500, 1,000, 2,500, 5,000, 7,500, 9,000, and 10,000'
+    )
+    expect(RANKS.slice(1)).toHaveLength(11)
+    const page = screen.getByTestId('page-honest')
+    const glance = screen.getByTestId('honest-glance')
+    const myth = screen.getByTestId('honest-myth')
+    expect(glance.compareDocumentPosition(myth) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(page.firstElementChild?.querySelector('h2')).toHaveTextContent('The honest page')
+    expect(page.children[1]).toBe(glance)
+  })
+
+  it('six jump buttons scroll to and focus the section heading', () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderWithCore(<HonestBody />)
+    const ids = ['myth', 'credit', 'level', 'in-game', 'privacy', 'steam-hours']
+    expect(screen.getByTestId('honest-nav').querySelectorAll('button')).toHaveLength(6)
+    for (const id of ids) {
+      fireEvent.click(screen.getByTestId(`honest-nav-${id}`))
+      expect(document.activeElement).toBe(document.getElementById(`honest-${id}-h`))
+    }
+    expect(scroll).toHaveBeenCalledTimes(6)
+  })
+
+  it('zh-CN lists the marks with the Chinese list format', () => {
+    renderWithCore(<HonestBody />, { lang: 'zh-CN' })
+    expect(screen.getByTestId('honest-level')).toHaveTextContent('等级和段位怎么算')
   })
 })
 

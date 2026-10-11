@@ -1,0 +1,214 @@
+/* Pixel Quest HD: Onboarding (scr/onboarding 1): three windows, hero preview, templates, camp setup scene. */
+@layer skin {
+  html[data-skin='pixel'] .pq-onb-page {
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-onb-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'a b'
+      'd b'
+      'go b';
+    grid-template-rows: auto auto 1fr;
+    gap: calc(4 * var(--px));
+    align-items: start;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-onb-a {
+    grid-area: a;
+  }
+  html[data-skin='pixel'] .pq-onb-b {
+    grid-area: b;
+  }
+  html[data-skin='pixel'] .pq-onb-d {
+    grid-area: d;
+  }
+  html[data-skin='pixel'] .pq-onb-go {
+    grid-area: go;
+  }
+  html[data-skin='pixel'] .pq-onb-go > [data-ui='button'] {
+    width: 100%;
+    min-height: calc(16 * var(--px));
+  }
+  html[data-skin='pixel']:is([data-tier='medium'], [data-tier='compact'], [data-tier='tight'])
+    .pq-onb-form,
+  html[data-skin='pixel'] .pq-onb-form[data-mode='dialog'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'a'
+      'b'
+      'd'
+      'go';
+    grid-template-rows: none;
+  }
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-onb-hero {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-onb-ell {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-onb-sentence {
+    font-family: var(--font-head);
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-onb-name {
+    border-bottom: calc(2 * var(--px)) solid var(--pq-silver);
+    font-family: var(--font-head);
+    font-size: inherit;
+    outline: none;
+  }
+  html[data-skin='pixel'] .pq-onb-name:focus-visible {
+    border-bottom-color: var(--pq-cyan);
+  }
+  html[data-skin='pixel'] .pq-onb-hint {
+    margin: 0;
+    min-height: calc(8 * var(--px));
+  }
+  /* ---- hero preview ---- */
+  html[data-skin='pixel'] .pq-onb-hero {
+    display: flex;
+    gap: calc(4 * var(--px));
+    align-items: center;
+    padding: calc(2 * var(--px));
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-onb-hero-portrait {
+    flex: none;
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    position: relative;
+  }
+  html[data-skin='pixel'] .pq-onb-hero-lines {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-onb-hero-name {
+    display: flex;
+    gap: calc(2 * var(--px));
+    align-items: center;
+    min-width: 0;
+    font-family: var(--font-head);
+    color: var(--pq-white);
+  }
+  html[data-skin='pixel'] .pq-onb-hero-ghost {
+    color: var(--pq-silver);
+  }
+  html[data-skin='pixel'] .pq-onb-hero-facts {
+    display: flex;
+    gap: calc(4 * var(--px));
+    font-family: var(--font-text);
+  }
+  html[data-skin='pixel'] .pq-onb-hero-facts > span:first-child {
+    color: var(--pq-yellow);
+  }
+  html[data-skin='pixel'] .pq-onb-hero-facts > span:last-child {
+    color: var(--pq-cyan);
+  }
+  /* ---- templates ---- */
+  html[data-skin='pixel'] .pq-onb-templates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-onb-tpl {
+    position: relative;
+    min-width: 0;
+    min-height: calc(30 * var(--px));
+    padding: calc(2 * var(--px));
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+    color: var(--pq-white);
+    font-family: var(--font-text);
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-onb-tpl:hover {
+    background: var(--band-pressed);
+  }
+  html[data-skin='pixel'] .pq-onb-tpl[aria-pressed='true'] {
+    background: var(--band);
+    outline: calc(2 * var(--px)) solid var(--pq-cyan);
+    outline-offset: calc(-1 * var(--px));
+  }
+  /* The check: a 6 x 6 art px pixel at the top right, so the selection never relies on colour alone. */
+  html[data-skin='pixel'] .pq-onb-tpl[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    top: calc(2 * var(--px));
+    right: calc(2 * var(--px));
+    width: calc(6 * var(--px));
+    height: calc(6 * var(--px));
+    background: var(--pq-cyan);
+    clip-path: polygon(0 50%, 20% 30%, 40% 50%, 80% 0, 100% 20%, 40% 100%);
+  }
+  html[data-skin='pixel'] .pq-onb-tpl-icon {
+    flex: none;
+    width: calc(20 * var(--px));
+    height: calc(20 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-onb-pit {
+    background: var(--deep);
+    border: var(--px) solid var(--track);
+    border-radius: 0;
+    padding: calc(2 * var(--px));
+    font-family: var(--font-text);
+  }
+  /* ---- options ---- */
+  html[data-skin='pixel'] .pq-onb-swatches {
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-onb-swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(12 * var(--px));
+    height: calc(12 * var(--px));
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-onb-swatch[aria-pressed='true'] {
+    border-color: var(--pq-cyan);
+    outline: var(--px) solid var(--pq-cyan);
+  }
+  html[data-skin='pixel'] .pq-onb-start {
+    margin: 0;
+    color: var(--pq-cyan);
+  }
+  /* ---- camp setup ---- */
+  html[data-skin='pixel'] .pq-onb-plant-win {
+    max-width: calc(336 * var(--px));
+    margin-inline: auto;
+  }
+  html[data-skin='pixel'] .pq-onb-planting {
+    margin-inline: auto;
+    max-width: calc(322 * var(--px));
+    padding-block: calc(4 * var(--px));
+    text-align: center;
+  }
+  html[data-skin='pixel'] .pq-onb-scene {
+    width: 100%;
+    max-width: calc(210 * var(--px));
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-onb-strip {
+    display: flex;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-onb-strip > span {
+    width: calc(8 * var(--px));
+    height: calc(4 * var(--px));
+    background: var(--track);
+  }
+  html[data-skin='pixel'] .pq-onb-strip > span[data-on] {
+    background: var(--pq-cyan);
+  }
+}

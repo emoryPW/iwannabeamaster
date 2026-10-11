@@ -1,0 +1,90 @@
+/* Practice badges section on the Achievements page (L3). Pixel units only; no radius, no fades. */
+@layer skin {
+  html[data-skin='pixel'] .pq-bdg {
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-bdg-lead {
+    margin-bottom: calc(3 * var(--px));
+    color: var(--pq-ink-soft, inherit);
+  }
+  html[data-skin='pixel'] .pq-bdg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(78 * var(--px)), 1fr));
+    gap: calc(3 * var(--px));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-skin='pixel'] .pq-bdg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    height: 100%;
+    min-width: 0;
+    padding: calc(3 * var(--px));
+    text-align: center;
+    cursor: pointer;
+    background: var(--pq-panel-sunken, transparent);
+    outline: var(--px) solid var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-bdg-card[data-focus] {
+    outline: calc(2 * var(--px)) solid var(--pq-gold, var(--pq-void));
+  }
+  html[data-skin='pixel'] .pq-bdg .pq-bdg-card .pq-bdg-name {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    max-width: 100%;
+    overflow-wrap: normal;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-bdg-mat {
+    font-weight: 700;
+  }
+  html[data-skin='pixel'] .pq-bdg-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(3 * var(--px));
+    margin-top: calc(3 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder,
+  html[data-skin='pixel'] .pq-bdg-table {
+    margin-top: calc(3 * var(--px));
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder ol {
+    display: flex;
+    gap: calc(2 * var(--px));
+    list-style: none;
+    margin: 0;
+    padding: 0 0 calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder li {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(1 * var(--px));
+    min-width: calc(48 * var(--px));
+    padding: calc(2 * var(--px));
+    outline: var(--px) solid var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder li[data-state='current'] {
+    outline: calc(2 * var(--px)) solid var(--pq-gold, var(--pq-void));
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder li[data-state='todo'] {
+    color: var(--pq-ink-soft, inherit);
+  }
+  html[data-skin='pixel'] .pq-bdg-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  html[data-skin='pixel'] .pq-bdg-table th,
+  html[data-skin='pixel'] .pq-bdg-table td {
+    padding: calc(1 * var(--px)) calc(2 * var(--px));
+    text-align: left;
+  }
+}

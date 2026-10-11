@@ -4,6 +4,9 @@ import type { Lang } from '@shared/types'
 import { isRelease } from '@shared/buildInfo'
 import { Button } from '@renderer/ui'
 import { useCore, useDispatch, useSteamStatus } from '@renderer/data'
+import { Icon } from '@renderer/skins'
+import { Panel } from '@renderer/skins/parts'
+import { steamDotState } from './model'
 
 export function SteamSection(): React.JSX.Element {
   const { t, i18n } = useTranslation('settings')
@@ -31,15 +34,24 @@ export function SteamSection(): React.JSX.Element {
   ]
   if (steam.reason) rows.push(['reason', t('settings.steam.reason'), steam.reason])
   return (
-    <section aria-labelledby="settings-steam-h" data-testid="settings-steam" className="space-y-4">
-      <h3 id="settings-steam-h" className="text-lg font-semibold">
-        {t('settings.steam.heading')}
-      </h3>
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
+    <Panel
+      level={3}
+      title={t('settings.steam.heading')}
+      testId="settings-steam"
+      win="settings-steam"
+    >
+      <dl className="pq-set-dl">
         {rows.map(([id, label, value]) => (
-          <div key={id} className="contents">
-            <dt className="text-ink-soft">{label}</dt>
-            <dd data-testid={`steam-${id}`}>{value}</dd>
+          <div key={id} className="pq-set-dl-row">
+            <dt>{label}</dt>
+            <dd data-testid={`steam-${id}`}>
+              {id === 'status' ? (
+                <span className="pq-set-led" data-state={steamDotState(steam)}>
+                  <Icon name={`ui.led.${steamDotState(steam)}`} />
+                </span>
+              ) : null}
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -50,16 +62,16 @@ export function SteamSection(): React.JSX.Element {
         {t('settings.steam.retry')}
       </Button>
       {isRelease() ? null : (
-        <div data-testid="steam-dev" className="rounded-lg border border-line p-3 text-sm">
-          <p className="font-medium">{t('settings.steam.dev')}</p>
-          <p className="text-ink-soft">
+        <div data-testid="steam-dev" className="pq-set-dev">
+          <p>{t('settings.steam.dev')}</p>
+          <p className="pq-set-hint">
             {t('settings.steam.devLanguage', {
               lang: steam.language ?? t('settings.steam.devNone')
             })}
           </p>
         </div>
       )}
-    </section>
+    </Panel>
   )
 }
 

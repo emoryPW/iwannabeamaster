@@ -5,7 +5,8 @@ import { applyAppearance, appearanceFromHash, type Appearance } from './app/appe
 import { defaultRouter } from './app/routes'
 import type { Router } from './app/router'
 import { Shell } from './app/Shell'
-import { ErrorBoundary } from './ui/ErrorBoundary'
+import { useTranslation } from 'react-i18next'
+import { ErrorBoundary, StaticWindow } from './ui/ErrorBoundary'
 import { LiveAnnouncer } from './ui/LiveAnnouncer'
 import { SkinProvider } from '@renderer/skins'
 import { DEFAULT_SKIN } from '@shared/skins'
@@ -20,7 +21,38 @@ export interface AppProps {
   cosmetics?: CosmeticsSelection | null
 }
 
-export function App({ router = defaultRouter, appearance, cosmetics = null }: AppProps): React.JSX.Element {
+/** App-level fallback (outside the skin provider): a sr-only title in a main plus the static window. */
+export function AppFallback({ reset }: { reset: () => void }): React.JSX.Element {
+  const { t } = useTranslation('common')
+  return (
+    <main className="pq-static-screen" data-testid="app-error">
+      <h1 className="sr-only">{t('app.title')}</h1>
+      <div role="alert" data-testid="error-boundary" data-ui="error-window">
+        <StaticWindow title={t('error.boundaryTitle')}>
+          <p>{t('error.boundaryBody')}</p>
+          <button
+            type="button"
+            id="error-retry"
+            data-ui="button"
+            data-variant="primary"
+            data-size="md"
+            data-autofocus
+            autoFocus
+            onClick={reset}
+          >
+            {t('action.retry')}
+          </button>
+        </StaticWindow>
+      </div>
+    </main>
+  )
+}
+
+export function App({
+  router = defaultRouter,
+  appearance,
+  cosmetics = null
+}: AppProps): React.JSX.Element {
   const [routeRendered, setRouteRendered] = useState(false)
   const resolved = useMemo<Appearance>(
     () => ({ ...appearanceFromHash(window.location.hash, navigator.language), ...appearance }),
@@ -45,7 +77,7 @@ export function App({ router = defaultRouter, appearance, cosmetics = null }: Ap
 
   return (
     <I18nextProvider i18n={i18n}>
-      <ErrorBoundary>
+      <ErrorBoundary fallback={(reset) => <AppFallback reset={reset} />}>
         <SkinProvider skin={resolved.skin ?? DEFAULT_SKIN} cosmetics={cosmetics}>
           <ToastProvider>
             <LiveAnnouncer>

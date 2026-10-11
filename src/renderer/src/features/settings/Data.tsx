@@ -5,6 +5,8 @@ import type { BackupInfo } from '@shared/ipc'
 import type { Lang } from '@shared/types'
 import { Button, ConfirmDialog, useToast } from '@renderer/ui'
 import { useCore, useReadonly, useSteamStatus } from '@renderer/data'
+import { Icon } from '@renderer/skins'
+import { Panel } from '@renderer/skins/parts'
 import { useChannel, type Run } from './channel'
 import { cloudProblem } from './model'
 import { ImportBox } from './ImportBox'
@@ -16,20 +18,14 @@ function Banners(): React.JSX.Element {
   return (
     <>
       {readonly ? (
-        <p
-          role="status"
-          data-testid="banner-readonly"
-          className="rounded-lg border border-line bg-paper-sunken p-3 text-sm"
-        >
+        <p role="status" data-testid="banner-readonly" className="pq-set-banner">
+          <Icon name="ui.info" size={8} />
           {t('settings.data.readonly')}
         </p>
       ) : null}
       {problem ? (
-        <p
-          role="status"
-          data-testid="banner-cloud"
-          className="rounded-lg border border-line bg-paper-sunken p-3 text-sm"
-        >
+        <p role="status" data-testid="banner-cloud" className="pq-set-banner">
+          <Icon name="ui.info" size={8} />
           {t(problem === 'account' ? 'settings.data.cloudAccount' : 'settings.data.cloudApp')}
         </p>
       ) : null}
@@ -42,6 +38,7 @@ function Backups({ run }: { run: Run }): React.JSX.Element {
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const core = useCore()
   const toast = useToast()
+  const readonly = useReadonly()
   const [list, setList] = useState<BackupInfo[] | null>(null)
   const [pending, setPending] = useState<BackupInfo | null>(null)
   const load = useCallback(
@@ -62,27 +59,28 @@ function Backups({ run }: { run: Run }): React.JSX.Element {
     await load()
   }
   return (
-    <div className="space-y-2">
-      <h4 className="font-medium">{t('settings.data.backupsHeading')}</h4>
+    <div className="pq-set-block">
+      <h4 className="pq-set-h4">{t('settings.data.backupsHeading')}</h4>
       {list && list.length === 0 ? (
-        <p className="text-sm text-ink-soft" data-testid="backups-empty">
+        <p className="pq-set-hint" data-testid="backups-empty">
           {t('settings.data.backupsEmpty')}
         </p>
       ) : null}
-      <ul className="space-y-1">
+      <ul className="pq-set-list">
         {(list ?? []).map((b) => (
-          <li
-            key={b.name}
-            data-testid={`backup-${b.name}`}
-            className="flex items-center justify-between gap-3 text-sm"
-          >
+          <li key={b.name} data-testid={`backup-${b.name}`} className="pq-set-backup">
             <span>
               {t('settings.data.backupRow', {
                 name: b.name,
                 date: formatDate(lang, b.savedAt, core.ctx.tzOffsetMin(b.savedAt))
               })}
             </span>
-            <Button size="sm" data-testid={`restore-${b.name}`} onClick={() => setPending(b)}>
+            <Button
+              size="sm"
+              disabled={readonly}
+              data-testid={`restore-${b.name}`}
+              onClick={() => setPending(b)}
+            >
               {t('settings.data.restore')}
             </Button>
           </li>
@@ -107,8 +105,8 @@ function Verify({ run }: { run: Run }): React.JSX.Element {
   const core = useCore()
   const [result, setResult] = useState<{ checked: number; problems: string[] } | null>(null)
   return (
-    <div className="space-y-2">
-      <h4 className="font-medium">{t('settings.data.verifyHeading')}</h4>
+    <div className="pq-set-block">
+      <h4 className="pq-set-h4">{t('settings.data.verifyHeading')}</h4>
       <Button
         data-testid="data-verify"
         onClick={() =>
@@ -120,7 +118,7 @@ function Verify({ run }: { run: Run }): React.JSX.Element {
         {t('settings.data.verify')}
       </Button>
       {result ? (
-        <div role="status" data-testid="verify-result" className="text-sm">
+        <div role="status" data-testid="verify-result" className="pq-set-result">
           {result.problems.length === 0 ? (
             <p>{t('settings.data.verifyOk', { checked: result.checked })}</p>
           ) : (
@@ -131,7 +129,7 @@ function Verify({ run }: { run: Run }): React.JSX.Element {
                   count: result.problems.length
                 })}
               </p>
-              <ul className="list-disc pl-5">
+              <ul className="pq-set-problems">
                 {result.problems.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
@@ -157,14 +155,11 @@ export function DataSection(): React.JSX.Element {
   const open = (target: 'data' | 'logs' | 'backups'): void =>
     void run(core.transport.invoke('system:openPath', { target }))
   return (
-    <section aria-labelledby="settings-data-h" data-testid="settings-data" className="space-y-4">
-      <h3 id="settings-data-h" className="text-lg font-semibold">
-        {t('settings.data.heading')}
-      </h3>
+    <Panel level={3} title={t('settings.data.heading')} testId="settings-data" win="settings-data">
       <Banners />
-      <div className="space-y-2">
-        <h4 className="font-medium">{t('settings.data.exportHeading')}</h4>
-        <div className="flex flex-wrap gap-2">
+      <div className="pq-set-block">
+        <h4 className="pq-set-h4">{t('settings.data.exportHeading')}</h4>
+        <div className="pq-set-row">
           <Button data-testid="export-json" onClick={() => void doExport('json')}>
             {t('settings.data.exportJson')}
           </Button>
@@ -176,9 +171,9 @@ export function DataSection(): React.JSX.Element {
       <ImportBox run={run} />
       <Backups run={run} />
       <Verify run={run} />
-      <div className="space-y-2">
-        <h4 className="font-medium">{t('settings.data.foldersHeading')}</h4>
-        <div className="flex flex-wrap gap-2">
+      <div className="pq-set-block">
+        <h4 className="pq-set-h4">{t('settings.data.foldersHeading')}</h4>
+        <div className="pq-set-row">
           <Button data-testid="open-data" onClick={() => open('data')}>
             {t('settings.data.openData')}
           </Button>
@@ -190,6 +185,6 @@ export function DataSection(): React.JSX.Element {
           </Button>
         </div>
       </div>
-    </section>
+    </Panel>
   )
 }

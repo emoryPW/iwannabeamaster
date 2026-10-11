@@ -2,12 +2,26 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RULES, type Rules } from '@shared/constants'
-import { formatDuration } from '@shared/i18n/format'
+import { formatDuration, formatNumber } from '@shared/i18n/format'
+import type { IconName } from '@shared/iconNames'
+import { RANKS } from '@shared/ranks'
 import type { Lang } from '@shared/types'
 import { useDispatch, useDoc, useReadonly } from '@renderer/data'
+import { Icon, Panel } from '@renderer/skins'
 import { creditLines, inGameCounts } from './credit'
+import { Glance } from './Glance'
 
 const MARK = 'seen:honest'
+
+const CREDIT_ICON: Record<string, IconName> = {
+  timer: 'log.timer',
+  manual: 'log.manual',
+  cap: 'glyph.sun',
+  'practice-day': 'glyph.sun',
+  rest: 'item.tent',
+  'progress-only': 'state.planned',
+  plan: 'item.book'
+}
 
 function Section({
   id,
@@ -18,13 +32,21 @@ function Section({
   heading: string
   children: React.ReactNode
 }): React.JSX.Element {
+  const hid = `honest-${id}-h`
   return (
-    <section aria-labelledby={`honest-${id}-h`} data-testid={`honest-${id}`} className="space-y-2">
-      <h3 id={`honest-${id}-h`} className="text-lg font-semibold">
-        {heading}
-      </h3>
-      {children}
-    </section>
+    <Panel
+      testId={`honest-${id}`}
+      win="honest-section"
+      level="none"
+      labelledBy={hid}
+      title={
+        <h3 id={hid} tabIndex={-1} className="pq-honest-h">
+          {heading}
+        </h3>
+      }
+    >
+      <div className="pq-honest-text">{children}</div>
+    </Panel>
   )
 }
 
@@ -34,39 +56,52 @@ export function HonestBody({ rules = RULES }: { rules?: Rules }): React.JSX.Elem
   const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
   const cap = formatDuration(lang, rules.dayCapSec / 60, units)
   const { total, count } = inGameCounts(rules)
+  const marks = new Intl.ListFormat(lang, { style: 'long', type: 'conjunction' }).format(
+    RANKS.slice(1).map((r) => formatNumber(lang, r.minHours))
+  )
   return (
-    <div data-testid="page-honest" className="max-w-prose space-y-8">
-      <header className="space-y-2">
-        <h2 className="text-xl font-semibold">{t('honest.title')}</h2>
-        <p className="text-ink-soft">{t('honest.intro')}</p>
-      </header>
-      <Section id="myth" heading={t('honest.myth.heading')}>
-        <p>{t('honest.myth.p1')}</p>
-        <p>{t('honest.myth.p2')}</p>
-        <p>{t('honest.myth.p3')}</p>
-      </Section>
-      <Section id="credit" heading={t('honest.credit.heading')}>
-        <p>{t('honest.credit.intro')}</p>
-        <ul className="list-disc space-y-1 pl-5">
-          {creditLines(rules, cap).map((l) => (
-            <li key={l.id} data-testid={`honest-credit-${l.id}`}>
-              {t(l.key, l.params)}
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section id="in-game" heading={t('honest.inGame.heading')}>
-        <p>{t('honest.inGame.p1', { cap: rules.steamAchievementCap, total, count })}</p>
-        <p>{t('honest.inGame.p2', { days: rules.steamStreakMaxDays })}</p>
-        <p>{t('honest.inGame.p3')}</p>
-      </Section>
-      <Section id="privacy" heading={t('honest.privacy.heading')}>
-        <p>{t('honest.privacy.p1')}</p>
-        <p>{t('honest.privacy.p2')}</p>
-      </Section>
-      <Section id="steam-hours" heading={t('honest.steamHours.heading')}>
-        <p>{t('honest.steamHours.p1')}</p>
-      </Section>
+    <div data-testid="page-honest" data-slot="honest-page" className="pq-honest" data-read>
+      <Panel win="honest-head" level={2} title={t('honest.title')} className="pq-honest-head">
+        <p className="pq-read">{t('honest.intro')}</p>
+      </Panel>
+      <Glance />
+      <div className="pq-honest-sections">
+        <Section id="myth" heading={t('honest.myth.heading')}>
+          <p className="pq-read">{t('honest.myth.p1')}</p>
+          <p className="pq-read">{t('honest.myth.p2')}</p>
+          <p className="pq-read">{t('honest.myth.p3')}</p>
+        </Section>
+        <Section id="credit" heading={t('honest.credit.heading')}>
+          <p className="pq-read">{t('honest.credit.intro')}</p>
+          <ul className="pq-honest-credits">
+            {creditLines(rules, cap).map((l) => (
+              <li key={l.id} data-testid={`honest-credit-${l.id}`} className="pq-read">
+                <Icon name={CREDIT_ICON[l.id] ?? 'state.planned'} size={12} />
+                {t(l.key, l.params)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Section id="level" heading={t('honest.level.heading')}>
+          <p className="pq-read">{t('honest.level.p1')}</p>
+          <p className="pq-read">{t('honest.level.p2', { marks })}</p>
+          <p className="pq-read">{t('honest.level.p3')}</p>
+        </Section>
+        <Section id="in-game" heading={t('honest.inGame.heading')}>
+          <p className="pq-read">
+            {t('honest.inGame.p1', { cap: rules.steamAchievementCap, total, count })}
+          </p>
+          <p className="pq-read">{t('honest.inGame.p2', { days: rules.steamStreakMaxDays })}</p>
+          <p className="pq-read">{t('honest.inGame.p3')}</p>
+        </Section>
+        <Section id="privacy" heading={t('honest.privacy.heading')}>
+          <p className="pq-read">{t('honest.privacy.p1')}</p>
+          <p className="pq-read">{t('honest.privacy.p2')}</p>
+        </Section>
+        <Section id="steam-hours" heading={t('honest.steamHours.heading')}>
+          <p className="pq-read">{t('honest.steamHours.p1')}</p>
+        </Section>
+      </div>
     </div>
   )
 }

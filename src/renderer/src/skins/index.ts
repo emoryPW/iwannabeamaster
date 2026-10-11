@@ -47,6 +47,7 @@ export {
   heatFill,
   type HeatReading
 } from './_kit/heatScale'
+export { needsReadableHint } from './_kit/grain'
 export { DataTable, type DataTableProps } from './_fallback/DataTable'
 export {
   ShellFrame,
@@ -65,5 +66,6 @@ export {
   MosaicPainter,
   GraphNode,
   HeatmapPainter,
-  BarsPainter
+  BarsPainter,
+  MaterialBadge
 } from './parts'

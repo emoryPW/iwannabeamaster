@@ -40,6 +40,16 @@
     "newTitle": "New goal"
   },
   "panel": {
+    "shape": {
+      "circle": "circle",
+      "square": "square",
+      "triangle": "triangle",
+      "diamond": "diamond",
+      "plus": "plus",
+      "star": "star",
+      "cross": "cross",
+      "bars": "bars"
+    },
     "label": "Selected goal",
     "mastery": "Mastery name",
     "title": "Title",

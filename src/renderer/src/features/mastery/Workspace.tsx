@@ -95,6 +95,7 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
     return (
       <section data-testid="page-mastery">
         <EmptyState
+          icon="empty.signpost"
           title={t('notFound.title')}
           body={t('notFound.body')}
           action={<a href="#/masteries">{t('notFound.back')}</a>}

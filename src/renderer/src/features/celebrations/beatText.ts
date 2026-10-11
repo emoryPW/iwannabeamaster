@@ -19,7 +19,13 @@ export interface BeatText {
 }
 
 /** `today` (the app's practice day) lets the daily-target beat tell an entry for another day apart. */
-export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): BeatText {
+export function beatText(
+  beat: Beat,
+  t: TFunction,
+  lang: Lang,
+  today?: string,
+  levelLeftSec?: number | null
+): BeatText {
   switch (beat.kind) {
     case 'achievement': {
       const def = definitionOf(beat.keys[0])
@@ -36,18 +42,29 @@ export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): 
           rank: rank?.name[lang] ?? '',
           hours: formatHours(lang, (rank?.minHours ?? 0) * 60, units, 0)
         }),
-        detail: null
+        detail:
+          beat.levelAlso !== null
+            ? t('celebrations:rankUp.alsoLevel', { level: beat.levelAlso })
+            : null
       }
     }
-    case 'levelUp':
-      // Interim text until R7g.
+    case 'levelUp': {
+      const level = beat.level ?? 0
+      const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
       return {
-        title: t('celebrations:level.title', {
-          level: beat.level ?? 0,
-          defaultValue: `Level ${beat.level ?? 0}`
-        }),
-        detail: null
+        title: t('celebrations:level.title', { level }),
+        // What is left in the new level: the real remainder when known, else the full 2 * level + 1 hours.
+        detail: t('celebrations:level.detail', {
+          left: formatHours(
+            lang,
+            levelLeftSec != null ? Math.ceil(levelLeftSec / 60) : (2 * level + 1) * 60,
+            units,
+            0
+          ),
+          next: level + 1
+        })
       }
+    }
     case 'dailyTarget': {
       const day = beat.id.startsWith('dailyTarget:') ? beat.id.slice('dailyTarget:'.length) : null
       if (day && today && day !== today) {

@@ -18,7 +18,7 @@ checkpoint notes. Full texts are in the wave results; each line names the file a
 
 - `S/SkinProvider.tsx`: `version` also bumps when the same definition is set again (first mount loads `pixel` over the already-present default), causing one extra re-render and canvas repaint at startup; bump only when the definition object changes.
 - `S/registry.ts`: the eager glob hard-codes `./pixel/index.ts` (derive it from `DEFAULT_SKIN`), its JSDoc still says the default skin is statically imported, and the path also matches the lazy glob (possible Vite chunk warning).
-- `F/celebrations/beatText.ts`: the interim `levelUp` case has no test and `celebrations:level.title` exists in neither locale (R4n seeds the key, R7g replaces the case).
+- `F/celebrations/beatText.ts`: resolved by R7g (2026-10-11): the `levelUp` case uses `celebrations:level.title` and `level.detail` and is covered by CEL-07 in `celebrations.level.test.tsx`.
 - `S/SkinProvider.test.tsx`: remove the old weak "keeps the previous parts while another skin loads" test.
 - `P/css/controls.css`: the switch ON check is 2 x 2 art px; DS 5.4 says 3 x 3. Either draw 3 x 3 or record the deviation in DS 5.4.
 - `S/_fallback/achievements.i18n.test.tsx`: the "no raw key text" checks cover only part of the rendered output.

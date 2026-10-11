@@ -1,0 +1,111 @@
+/* Pixel Quest HD: error, loading and bridge-missing states (scr/error-boundary 1 to 4). Sizes are art px (var(--px)).
+   The static window and core-loading rules must work before any skin part or data-skin attribute exists. */
+@layer skin {
+  html[data-skin='pixel'] [data-ui='error-window'],
+  html[data-skin='pixel'] .pq-static-window {
+    width: min(calc(300 * var(--px)), 100%);
+    margin-inline: auto;
+  }
+  html[data-skin='pixel'] .pq-err-mark {
+    display: inline-block;
+    width: calc(12 * var(--px));
+    margin-inline-end: calc(2 * var(--px));
+    color: var(--danger);
+    font-family: var(--font-head);
+    text-align: center;
+  }
+  html[data-skin='pixel'] .pq-err-body {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(8 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-err-art {
+    display: block;
+    flex: none;
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-err-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+    flex: 1;
+  }
+  html[data-skin='pixel'] .pq-err-text p {
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-err-text > button {
+    align-self: flex-start;
+  }
+  html[data-skin='pixel'] .pq-err-details summary {
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-err-details pre {
+    max-height: calc(40 * var(--px));
+    margin: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    font-family: var(--font-text);
+  }
+  html[data-skin='pixel'][data-tier='compact'] .pq-err-art,
+  html[data-skin='pixel'][data-tier='tight'] .pq-err-art {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-static-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+    padding: calc(8 * var(--px));
+    background: var(--pq-void);
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-static-screen > [data-ui='error-window'],
+  html[data-skin='pixel'] .pq-static-screen > .pq-static-window {
+    margin-inline: 0;
+  }
+  html[data-skin='pixel'] [data-ui='loading'] {
+    display: flex;
+    align-items: center;
+    gap: calc(3 * var(--px));
+    width: fit-content;
+    min-width: calc(96 * var(--px));
+    min-height: calc(24 * var(--px));
+    margin: calc(8 * var(--px)) auto 0;
+    padding: calc(4 * var(--px)) calc(6 * var(--px));
+    background: var(--paper-raised);
+    border: var(--px) solid var(--ink-soft);
+    color: var(--ink);
+    font-family: var(--font-text);
+  }
+  html[data-skin='pixel'] [data-ui='loading'] .pq-loading-icon {
+    display: block;
+    flex: none;
+    pointer-events: none;
+  }
+  /* core-loading: the Void background and one static hourglass (frame 1) as a data-URI; no JS, no fonts. */
+  [data-testid='core-loading'] {
+    position: fixed;
+    inset: 0;
+    background-color: rgb(26, 28, 44);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='rgb(26,28,44)' d='M1 0h14v1h-14zM1 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h2v1h-2zM13 3h2v1h-2zM2 4h2v1h-2zM12 4h2v1h-2zM3 5h2v1h-2zM11 5h2v1h-2zM4 6h2v1h-2zM10 6h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM3 10h2v1h-2zM11 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM1 12h2v1h-2zM13 12h2v1h-2zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h1v1h-1zM14 14h1v1h-1zM1 15h14v1h-14z'/%3E%3Cpath fill='rgb(148,176,194)' d='M13 2h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM4 11h8v1h-8zM3 12h10v1h-10zM3 14h11v1h-11z'/%3E%3Cpath fill='rgb(211,225,234)' d='M13 1h1v1h-1zM2 2h11v1h-11zM3 3h9v1h-9zM4 4h7v1h-7zM5 5h6v1h-6zM6 6h4v1h-4zM7 9h3v1h-3zM6 10h5v1h-5zM3 13h11v1h-11zM2 14h1v1h-1z'/%3E%3Cpath fill='rgb(255,255,255)' d='M2 1h11v1h-11zM7 7h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1zM2 13h1v1h-1z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: calc(32 * 1px) calc(32 * 1px); /* px-ok */
+    image-rendering: pixelated;
+  }
+  /* The tent sprite for the skin-free screens: empty.tent at 32, as a data-URI so no skin chunk or context is needed. */
+  .pq-static-tent {
+    display: block;
+    width: calc(32 * var(--px, 2 * var(--tpx)));
+    height: calc(32 * var(--px, 2 * var(--tpx)));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='rgb(26,28,44)' d='M20 5h3v1h-3zM9 6h3v1h-3zM20 6h1v1h-1zM22 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM16 8h5v1h-5zM22 8h1v1h-1zM9 9h1v1h-1zM11 9h6v1h-6zM22 9h2v1h-2zM8 10h2v1h-2zM11 10h1v1h-1zM23 10h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM23 11h2v1h-2zM8 12h1v1h-1zM11 12h1v1h-1zM24 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM25 13h1v1h-1zM7 14h1v1h-1zM12 14h1v1h-1zM25 14h2v1h-2zM6 15h2v1h-2zM13 15h1v1h-1zM26 15h2v1h-2zM6 16h1v1h-1zM10 16h1v1h-1zM13 16h2v1h-2zM27 16h2v1h-2zM5 17h2v1h-2zM10 17h1v1h-1zM14 17h1v1h-1zM28 17h2v1h-2zM5 18h1v1h-1zM9 18h2v1h-2zM15 18h1v1h-1zM29 18h1v1h-1zM4 19h2v1h-2zM9 19h2v1h-2zM15 19h2v1h-2zM29 19h1v1h-1zM4 20h1v1h-1zM9 20h2v1h-2zM16 20h1v1h-1zM28 20h2v1h-2zM3 21h2v1h-2zM9 21h2v1h-2zM17 21h1v1h-1zM27 21h2v1h-2zM2 22h2v1h-2zM9 22h2v1h-2zM17 22h2v1h-2zM25 22h3v1h-3zM2 23h1v1h-1zM9 23h3v1h-3zM18 23h1v1h-1zM23 23h3v1h-3zM2 24h1v1h-1zM8 24h2v1h-2zM11 24h1v1h-1zM19 24h1v1h-1zM21 24h3v1h-3zM2 25h7v1h-7zM11 25h7v1h-7zM19 25h3v1h-3zM17 26h3v1h-3z'/%3E%3Cpath fill='rgb(148,176,194)' d='M21 9h1v1h-1zM10 11h1v1h-1zM22 11h1v1h-1zM10 12h1v1h-1zM11 14h1v1h-1zM24 14h1v1h-1zM10 15h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM9 17h1v1h-1zM8 18h1v1h-1zM8 19h1v1h-1zM14 19h1v1h-1zM28 19h1v1h-1zM8 20h1v1h-1zM27 20h1v1h-1zM8 21h1v1h-1zM25 21h2v1h-2zM8 22h1v1h-1zM16 22h1v1h-1zM23 22h2v1h-2zM8 23h1v1h-1zM21 23h2v1h-2zM4 24h4v1h-4zM13 24h5v1h-5z'/%3E%3Cpath fill='rgb(211,225,234)' d='M21 6h1v1h-1zM10 7h1v1h-1zM21 7h1v1h-1zM10 8h1v1h-1zM21 8h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM17 10h6v1h-6zM13 11h9v1h-9zM12 12h12v1h-12zM10 13h2v1h-2zM14 13h11v1h-11zM9 14h2v1h-2zM13 14h11v1h-11zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h12v1h-12zM8 16h1v1h-1zM16 16h11v1h-11zM8 17h1v1h-1zM12 17h2v1h-2zM15 17h13v1h-13zM7 18h1v1h-1zM12 18h3v1h-3zM16 18h13v1h-13zM7 19h1v1h-1zM12 19h2v1h-2zM18 19h10v1h-10zM6 20h2v1h-2zM12 20h4v1h-4zM17 20h10v1h-10zM6 21h2v1h-2zM12 21h5v1h-5zM18 21h7v1h-7zM5 22h3v1h-3zM11 22h5v1h-5zM20 22h3v1h-3zM4 23h4v1h-4zM13 23h5v1h-5zM19 23h2v1h-2zM3 24h1v1h-1zM12 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM18 25h1v1h-1z'/%3E%3Cpath fill='rgb(255,255,255)' d='M17 9h4v1h-4zM12 10h5v1h-5zM9 11h1v1h-1zM12 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1zM7 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM6 18h1v1h-1zM11 18h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM17 19h1v1h-1zM5 20h1v1h-1zM11 20h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM4 22h1v1h-1zM19 22h1v1h-1zM3 23h1v1h-1zM12 23h1v1h-1z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+}

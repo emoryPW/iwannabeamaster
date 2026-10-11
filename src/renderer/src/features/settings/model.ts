@@ -1,4 +1,7 @@
 // Pure helpers of the Settings page.
+import { SKIN_META, resolveSkin, type Skin } from '@shared/skins'
+import { needsReadableHint } from '@renderer/skins'
+import { grainFor } from '@renderer/skins/_kit/grain'
 import { normalizeNumeric } from '@renderer/ui'
 
 /** A whole number from `text` (full-width digits accepted) inside [min, max], else null. */
@@ -34,4 +37,19 @@ export function cloudProblem(
   if (!cloud) return null
   if (!cloud.account) return 'account'
   return cloud.app ? null : 'app'
+}
+
+/** The sections of the page, in order; the navigator and the page both read this list. */
+export const SECTIONS = ['general', 'practice', 'data', 'steam', 'about'] as const
+export type SectionId = (typeof SECTIONS)[number]
+
+/** True when a pixel skin would draw its text smaller than the system and the UI scale ask (GRN-04). */
+export function showReadableHint(
+  skin: Skin,
+  dpr: number,
+  uiScale: number,
+  built?: readonly Skin[]
+): boolean {
+  if (SKIN_META[resolveSkin(skin, built)].grain !== 'pixel') return false
+  return needsReadableHint(grainFor({ dpr: dpr > 0 ? dpr : 1, uiScale }).fidelity)
 }

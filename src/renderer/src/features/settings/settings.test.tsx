@@ -68,17 +68,19 @@ describe('SET-01 general prefs', () => {
     expect(view.core.transport.prefs().language).toBe('zh-CN')
   })
 
-  it('theme, motion, results mode, quiet and sound go through prefs.update', async () => {
+  it('pixel locks the theme select with its hint (SET-01 b); the rest go through prefs.update', async () => {
     const view = page()
     const user = userEvent.setup()
-    await user.selectOptions(screen.getByTestId('settings-theme'), 'dark')
+    expect(screen.getByTestId('settings-theme')).toBeDisabled()
+    expect(screen.getByTestId('settings-theme')).toHaveAccessibleDescription(
+      /night-time look, so the theme stays fixed/
+    )
     await user.selectOptions(screen.getByTestId('settings-motion'), 'on')
     await user.selectOptions(screen.getByTestId('settings-results-mode'), 'never')
     await user.click(screen.getByTestId('settings-quiet'))
     await user.click(screen.getByTestId('settings-sound'))
     const p = view.core.transport.prefs()
-    expect([p.theme, p.reduceMotion, p.resultsMode, p.quiet, p.sound]).toEqual([
-      'dark',
+    expect([p.reduceMotion, p.resultsMode, p.quiet, p.sound]).toEqual([
       'on',
       'never',
       true,

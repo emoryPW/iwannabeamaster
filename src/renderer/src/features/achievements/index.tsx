@@ -2,12 +2,14 @@
 // views it hands to the skin's AchievementWall; `buildAchievementsModel` stays free of React.
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AchievementItemView, AchievementSetView } from '@shared/questViews'
+import type { AchievementItemView, AchievementSetView, BadgesView } from '@shared/questViews'
 import type { Lang } from '@shared/types'
 import { formatDateNumeric } from '@shared/i18n/format'
 import { useDerived } from '@renderer/data'
+import { badgesView } from '@core/views'
 import { buildHash } from '@renderer/app/router'
 import { AchievementWall } from '@renderer/skins'
+import { Badges } from './Badges'
 import { buildAchievementsModel, type AchievementsModel } from './model'
 import { achievementSets, recentItems, type InvItem, type InvSet, type SetId } from './sets'
 
@@ -74,7 +76,13 @@ function defaultKey(set: InvSet | undefined): string | null {
   return (latest ?? set.items.find((i) => i.state === 'next') ?? set.items[0])?.key ?? null
 }
 
-export function AchievementsBody({ model }: { model: AchievementsModel }): React.JSX.Element {
+export function AchievementsBody({
+  model,
+  badges
+}: {
+  model: AchievementsModel
+  badges?: BadgesView
+}): React.JSX.Element {
   const { t, i18n } = useTranslation('achievements')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const sets = achievementSets(model)
@@ -89,7 +97,7 @@ export function AchievementsBody({ model }: { model: AchievementsModel }): React
   return (
     <section data-testid="page-achievements" className="space-y-2">
       <h2 className="text-xl font-semibold">{t('achievements.title')}</h2>
-      <div data-slot="achievements-badges" />
+      <div data-slot="achievements-badges">{badges && <Badges view={badges} />}</div>
       <h3 className="sr-only">{t('achievements.inv.tabs.label')}</h3>
       <div data-slot="achievements-wall">
         <AchievementWall
@@ -129,5 +137,6 @@ export function AchievementsBody({ model }: { model: AchievementsModel }): React
 
 export default function AchievementsPage(): React.JSX.Element {
   const model = useDerived('achievements', ({ state, ctx }) => buildAchievementsModel(state, ctx))
-  return <AchievementsBody model={model} />
+  const badges = useDerived('badges', ({ state, ctx }) => badgesView(state, ctx))
+  return <AchievementsBody model={model} badges={badges} />
 }

@@ -8,7 +8,7 @@ import MasteryPage from './index'
 import { MasteryWorkspace } from './Workspace'
 import { createAi, setupWorkspace } from './testkit'
 
-describe('MST-07 header, graph and mosaic', () => {
+describe('MST-07b header, graph and mosaic', () => {
   it('shows the header and a not-found state', async () => {
     const h = await setupWorkspace()
     expect(screen.getByTestId('mastery-title')).toHaveTextContent('AI')
@@ -35,13 +35,14 @@ describe('MST-07 header, graph and mosaic', () => {
     await expectNoAxeViolations(h.container)
   })
 
-  it('mosaic tab is empty without hours and tabulates credited hours', async () => {
+  it('mosaic tab is empty without hours and tabulates hours (MST-08)', async () => {
     const user = userEvent.setup()
     const core = createTestCore()
     const rootId = await createAi(core)
     renderWithCore(<MasteryWorkspace id={rootId} />, { core })
     await user.click(screen.getByRole('tab', { name: 'Mosaic' }))
     expect(screen.getByTestId('mosaic-empty')).toBeInTheDocument()
+    expect(screen.getByTestId('mosaic-empty').querySelector('[data-empty-icon]')).not.toBeNull()
     const math = core.store.toSaveData().nodes.find((n) => n.title === 'Math')
     await core.dispatch({
       t: 'session.addManual',
@@ -51,9 +52,7 @@ describe('MST-07 header, graph and mosaic', () => {
     })
     await core.dispatch({ t: 'session.addBaseline', nodeId: rootId, durationSec: 2 * 3600 })
     await settle()
-    expect(
-      screen.getByRole('table', { name: 'Hours by top-level goal' })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: 'Hours by top-level goal' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Hour mosaic, 5 hours/ })).toBeInTheDocument()
     expect(screen.getByText('Prior experience: 2 h')).toBeInTheDocument()
   })

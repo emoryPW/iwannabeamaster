@@ -3,12 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_HEAVY, planCelebration, type Beat } from '@core/celebration'
+import { levelProgress } from '@core/progress/levels'
+import { levelUpsOf } from '@core/views/questResults'
 import type { ChangeSummary, DomainEvent } from '@shared/contract'
 import { formatDuration } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import { useDoc, useDomainEvents, usePrefs, useTimerView, useToday } from '@renderer/data'
 import { useReducedMotion } from '@renderer/feel'
 import { navigate } from '@renderer/app/router'
+import { ErrorBoundary } from '@renderer/ui/ErrorBoundary'
 import { useAnnounce } from '@renderer/ui/LiveAnnouncer'
 import { useToast } from '@renderer/ui/Toast'
 import { playCue } from './audio'
@@ -69,6 +72,10 @@ export function CelebrationHost(): React.JSX.Element {
   const uid = useRef(1)
   const recent = useRef<number[]>([])
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>())
+  /** Expiry of every light beat on screen, so hover or focus can pause it and resume with the time left. */
+  const clocks = useRef(
+    new Map<number, { id: ReturnType<typeof setTimeout> | null; left: number; due: number }>()
+  )
   const timerView = useTimerView()
   const timerKind = timerView.kind
   const timerNodeId = timerView.kind === 'idle' ? null : timerView.nodeId
@@ -86,9 +93,39 @@ export function CelebrationHost(): React.JSX.Element {
     }
   }, [])
 
-  const dropLight = useCallback(
-    (id: number) => setLight((all) => all.filter((s) => s.uid !== id)),
-    []
+  const dropLight = useCallback((id: number) => {
+    const c = clocks.current.get(id)
+    if (c?.id) {
+      clearTimeout(c.id)
+      timers.current.delete(c.id)
+    }
+    clocks.current.delete(id)
+    setLight((all) => all.filter((s) => s.uid !== id))
+  }, [])
+  const arm = useCallback(
+    (uidOf: number, ms: number) => {
+      const id = setTimeout(() => {
+        timers.current.delete(id)
+        dropLight(uidOf)
+      }, ms)
+      timers.current.add(id)
+      clocks.current.set(uidOf, { id, left: ms, due: Date.now() + ms })
+    },
+    [dropLight]
+  )
+  const hold = useCallback(
+    (uidOf: number, held: boolean) => {
+      const c = clocks.current.get(uidOf)
+      if (!c) return
+      if (held && c.id) {
+        clearTimeout(c.id)
+        timers.current.delete(c.id)
+        clocks.current.set(uidOf, { id: null, left: Math.max(0, c.due - Date.now()), due: 0 })
+      } else if (!held && !c.id) {
+        arm(uidOf, c.left)
+      }
+    },
+    [arm]
   )
   const skipHeavy = useCallback(() => setHeavy((all) => all.slice(1)), [])
 
@@ -105,7 +142,7 @@ export function CelebrationHost(): React.JSX.Element {
     const head = heavyRef.current[0]
     if (head?.uid === headUid) {
       if (head.beat.cue) playCue(head.beat.cue, p.sound, p.volume)
-      say(beatText(head.beat, tr, l, day).title)
+      say(beatText(head.beat, tr, l, day, head.levelLeftSec).title)
     }
     const id = setTimeout(
       () => setHeavy((all) => (all[0]?.uid === headUid ? all.slice(1) : all)),
@@ -114,51 +151,63 @@ export function CelebrationHost(): React.JSX.Element {
     return () => clearTimeout(id)
   }, [headUid, headMs])
 
-  const play = useCallback((beats: Beat[], summary: ChangeSummary | undefined) => {
-    const { doc: d, prefs: p, lang: l, t: tr, announce: say, today: day } = latest.current
-    const now = Date.now()
-    const shown: ShownBeat[] = beats.map((beat) => {
-      const masteryId = beat.masteryId ?? summary?.masteryId ?? null
-      const root = masteryId ? d.nodes.get(masteryId) : undefined
-      const why = root?.note.trim() ? root.note.trim() : null
-      return {
-        uid: uid.current++,
-        beat,
-        masteryId,
-        why: beat.tier >= 3 ? why : null,
-        masteryTitle: beat.tier >= 3 ? (root?.title ?? null) : null
+  const play = useCallback(
+    (beats: Beat[], summary: ChangeSummary | undefined) => {
+      const { doc: d, prefs: p, lang: l, t: tr, announce: say, today: day } = latest.current
+      const now = Date.now()
+      const shown: ShownBeat[] = beats.map((beat) => {
+        const masteryId = beat.masteryId ?? summary?.masteryId ?? null
+        const root = masteryId ? d.nodes.get(masteryId) : undefined
+        const why = root?.note.trim() ? root.note.trim() : null
+        const end = summary?.path.at(-1)
+        const endProgress = end ? levelProgress(end.afterSec) : null
+        return {
+          uid: uid.current++,
+          beat,
+          levelLeftSec:
+            beat.kind === 'levelUp' && endProgress && beat.level === endProgress.level
+              ? endProgress.remainingSec
+              : null,
+          masteryId,
+          why: beat.tier >= 3 ? why : null,
+          masteryTitle: beat.tier >= 3 ? (root?.title ?? null) : null
+        }
+      })
+      const lights = shown.filter((s) => s.beat.tier < 3)
+      recent.current = [
+        ...recent.current.filter((x) => now - x < RECENT_MS),
+        ...lights.map(() => now)
+      ]
+      setLight((all) => [...all, ...lights])
+      // One T3/T4 at a time with a queue of MAX_HEAVY, the one on screen included; the overflow is dropped.
+      setHeavy((all) => [...all, ...shown.filter((s) => s.beat.tier >= 3)].slice(0, MAX_HEAVY))
+      for (const s of lights) arm(s.uid, s.beat.durationMs)
+      for (const s of lights) {
+        if (s.beat.cue) playCue(s.beat.cue, p.sound, p.volume)
+        say(beatText(s.beat, tr, l, day, s.levelLeftSec).title)
       }
-    })
-    const lights = shown.filter((s) => s.beat.tier < 3)
-    recent.current = [
-      ...recent.current.filter((x) => now - x < RECENT_MS),
-      ...lights.map(() => now)
-    ]
-    setLight((all) => [...all, ...lights])
-    // One T3/T4 at a time with a queue of MAX_HEAVY, the one on screen included; the overflow is dropped.
-    setHeavy((all) => [...all, ...shown.filter((s) => s.beat.tier >= 3)].slice(0, MAX_HEAVY))
-    for (const s of lights) {
-      const id = setTimeout(() => {
-        timers.current.delete(id)
-        setLight((all) => all.filter((x) => x.uid !== s.uid))
-      }, s.beat.durationMs)
-      timers.current.add(id)
-    }
-    for (const s of lights) {
-      if (s.beat.cue) playCue(s.beat.cue, p.sound, p.volume)
-      say(beatText(s.beat, tr, l, day).title)
-    }
-  }, [])
+    },
+    [arm]
+  )
 
   const present = useCallback(
     (events: DomainEvent[], summary: ChangeSummary | undefined) => {
       const { prefs: p, reduceMotion: rm, toast: tst, t: tr, lang: l } = latest.current
       const now = Date.now()
       const recentLight = recent.current.filter((x) => now - x < RECENT_MS).length
-      const beats = planCelebration(events, { reduceMotion: rm, quiet: p.quiet, recentLight })
+      const levelUps = summary ? levelUpsOf(summary) : []
+      const beats = planCelebration(
+        events,
+        { reduceMotion: rm, quiet: p.quiet, recentLight },
+        { levelUps }
+      )
       if (beats.length > 0) play(beats, summary)
       if (!summary) return
-      const decision = decideResults(p.resultsMode, events)
+      const decision = decideResults(
+        p.resultsMode,
+        events,
+        beats.some((b) => b.kind === 'levelUp')
+      )
       if (decision === 'screen') {
         setResultsSession({ summary, beats })
         navigate('results')
@@ -222,13 +271,23 @@ export function CelebrationHost(): React.JSX.Element {
         role="region"
         aria-label={t('celebrations:region')}
         data-testid="celebration-host"
-        className="pointer-events-none fixed top-16 right-4 z-[55] flex max-w-sm flex-col gap-2 [&>*]:pointer-events-auto"
+        className="pq-cel-region pointer-events-none fixed right-[calc(var(--frame-right,0rem)+1rem)] top-[calc(var(--frame-top,3.5rem)+0.5rem)] z-[55] flex max-w-sm flex-col gap-2 [&>*]:pointer-events-auto"
       >
         {light.map((s) => (
-          <LightBeat key={s.uid} shown={s} onDismiss={() => dropLight(s.uid)} />
+          <ErrorBoundary key={s.uid} fallback={() => null}>
+            <LightBeat
+              shown={s}
+              onDismiss={() => dropLight(s.uid)}
+              onHold={(held) => hold(s.uid, held)}
+            />
+          </ErrorBoundary>
         ))}
       </div>
-      {head ? <Ceremony key={head.uid} shown={head} onSkip={skipHeavy} /> : null}
+      {head ? (
+        <ErrorBoundary key={head.uid} fallback={() => null}>
+          <Ceremony shown={head} onSkip={skipHeavy} />
+        </ErrorBoundary>
+      ) : null}
     </>
   )
 }

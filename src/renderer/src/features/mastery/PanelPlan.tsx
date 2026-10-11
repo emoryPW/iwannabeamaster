@@ -5,8 +5,16 @@ import { formatDate } from '@shared/i18n/format'
 import type { Id } from '@shared/types'
 import { emitIntent, useDerived } from '@renderer/data'
 import { Button } from '@renderer/ui/Button'
+import { Chip, type ChipShape, type ChipTone } from '@renderer/ui/Chip'
 import { ProgressBar } from '@renderer/ui/ProgressBar'
 import { clockText, useFmt } from './format'
+
+const STATUS_CHIP: Record<string, { tone: ChipTone; shape: ChipShape }> = {
+  done: { tone: 'lime', shape: 'check' },
+  inProgress: { tone: 'cyan', shape: 'dash' },
+  planned: { tone: 'silver', shape: 'dot' },
+  notDone: { tone: 'rose', shape: 'dot' }
+}
 
 export function PanelPlan({
   nodeId,
@@ -26,7 +34,11 @@ export function PanelPlan({
     }
   )
   return (
-    <section aria-labelledby="plan-h" className="flex flex-col gap-2" data-testid="node-plan">
+    <section
+      aria-labelledby="plan-h"
+      className="pq-edit-sec pq-edit-plan flex flex-col gap-1"
+      data-testid="node-plan"
+    >
       <h3 id="plan-h" className="font-semibold">
         {t('plan.title')}
       </h3>
@@ -44,7 +56,9 @@ export function PanelPlan({
                     planned: fmt.minutes(r.plannedMin)
                   })}
                 </span>
-                <span className="text-ink-soft">{t(`plan.status.${r.status}`)}</span>
+                <Chip {...(STATUS_CHIP[r.status] ?? STATUS_CHIP.planned)}>
+                  {t(`plan.status.${r.status}`)}
+                </Chip>
               </div>
               <ProgressBar
                 value={r.fraction}
@@ -52,7 +66,9 @@ export function PanelPlan({
                 label={t('plan.progress', {
                   day: formatDate(fmt.lang, Date.parse(`${r.day}T00:00:00Z`))
                 })}
-                height={6}
+                variant="blocks"
+                segments={10}
+                size="S"
               />
             </li>
           ))}

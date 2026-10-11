@@ -318,6 +318,8 @@ export interface MaterialBadgeProps {
   label: string
   reduceMotion: boolean
   quiet: boolean
+  /** Which badge this is: a small icon on a plate at the bottom-right corner (pixel skin; the fallback ignores it). */
+  emblem?: IconName
   /** Called once when the promotion ended, or at once when it is suppressed (reduceMotion, quiet). */
   onPromotionEnd?: () => void
 }

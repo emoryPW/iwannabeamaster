@@ -43,9 +43,33 @@ export function MaterialGallery(): React.JSX.Element {
         mode="static"
         size="card"
         label="empty"
+        emblem="glyph.hourglass"
         reduceMotion
         quiet={false}
       />
+      <div style={{ display: 'flex', gap: 'calc(2 * var(--px))' }}>
+        {(
+          [
+            'glyph.calendar',
+            'glyph.sun',
+            'glyph.hourglass',
+            'nav.plan',
+            'nav.benchmarks',
+            'nav.achievements'
+          ] as const
+        ).map((e) => (
+          <MaterialBadge
+            key={e}
+            art="master"
+            mode="static"
+            size="card"
+            label={e}
+            emblem={e}
+            reduceMotion
+            quiet={false}
+          />
+        ))}
+      </div>
     </div>
   )
 }

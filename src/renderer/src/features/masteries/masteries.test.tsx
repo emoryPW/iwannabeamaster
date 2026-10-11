@@ -83,6 +83,7 @@ describe('MST-09 masteries list', () => {
   it('shows an empty state without masteries', () => {
     renderWithCore(<MasteriesPage />)
     expect(screen.getByTestId('masteries-empty')).toHaveTextContent('Nothing here yet.')
+    expect(screen.getByTestId('masteries-empty').querySelector('[data-empty-icon]')).not.toBeNull()
   })
 })
 

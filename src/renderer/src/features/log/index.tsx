@@ -1,154 +1,121 @@
-// Log page (PLAN 8.1): sessions by day, credit badges linking to the Honest Page, edit, delete with Undo.
-import { useState } from 'react'
+// Log page (PLAN 8.1): the adventure journal. One window per day, credit chips linking to the Honest Page.
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { logView } from '@core/views'
-import { RULES } from '@shared/constants'
-import { formatDate, formatDuration, formatTime } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { LogRowView } from '@shared/views'
 import { emitIntent, useDerived, useDispatch, useDoc, useReadonly } from '@renderer/data'
-import { Button, EmptyState } from '@renderer/ui'
+import { Panel } from '@renderer/skins'
+import { Button, EmptyState, useAnnounce } from '@renderer/ui'
 import { BaselineDialog } from './BaselineDialog'
+import { DayWindow } from './DayWindow'
 import { ManualDialog } from './ManualDialog'
-import { reasonOf } from './reason'
 
 const PAGE_ROWS = 200
-
-function dayStamp(day: string): number {
-  const [y, m, d] = day.split('-').map(Number)
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)
-}
 
 export default function LogPage(): React.JSX.Element {
   const { t, i18n } = useTranslation(['log', 'common'])
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const dispatch = useDispatch()
+  const announce = useAnnounce()
   const readonly = useReadonly()
   const doc = useDoc()
+  const root = useRef<HTMLElement>(null)
+  const pagingRef = useRef<HTMLDivElement>(null)
   const [limit, setLimit] = useState(PAGE_ROWS)
   const [editing, setEditing] = useState<LogRowView | null>(null)
   const view = useDerived('log', ({ state }) => logView(state, { limit }), { deps: [limit] })
-  const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
   /** The zone the session was logged in; travel never rewrites history (PLAN 2.4). */
   const offsetOf = (row: LogRowView): number => doc.sessions.get(row.id)?.tzOffsetMin ?? 0
-  const dur = (sec: number): string => formatDuration(lang, sec / 60, units)
+  const shown = view.days.reduce((n, d) => n + d.rows.length, 0)
+  const pagingText = t('log:paging.showing', { shown, count: view.totalRows })
+
+  const more = (): void => {
+    const next = limit + PAGE_ROWS
+    setLimit(next)
+    announce(
+      t('log:paging.showing', { shown: Math.min(next, view.totalRows), count: view.totalRows })
+    )
+    // Keep focus where the reader is: the button stays while older sessions remain.
+    if (next >= view.totalRows) setTimeout(() => pagingRef.current?.focus(), 0)
+  }
+  // After a delete, focus the badge that took its place (next row, else previous), else the add
+  // button. The dispatch is an IPC round trip, so wait for the reply and for the row to unmount.
+  const remove = async (row: LogRowView): Promise<void> => {
+    const query = (): HTMLElement[] =>
+      Array.from(root.current?.querySelectorAll<HTMLElement>('[data-testid^="log-badge-"]') ?? [])
+    const links = query()
+    const at = links.findIndex((l) => l.dataset.testid === `log-badge-${row.id}`)
+    const neighbour = links[at + 1] ?? links[at - 1]
+    const nextId = neighbour?.dataset.testid
+    const reply = await dispatch(
+      { t: 'session.delete', id: row.id },
+      { undoMessage: t('log:row.deleted') }
+    )
+    if (!reply.ok) return
+    const gone = (): boolean => !query().some((l) => l.dataset.testid === `log-badge-${row.id}`)
+    for (let i = 0; i < 60 && !gone(); i++) await new Promise((r) => setTimeout(r, 16))
+    const next = nextId ? query().find((l) => l.dataset.testid === nextId) : undefined
+    ;(
+      next ?? root.current?.querySelector<HTMLElement>('[data-testid="manual-entry-open"]')
+    )?.focus()
+  }
 
   return (
-    <section data-testid="page-log" className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-semibold">{t('log:title')}</h2>
-          <p className="text-ink-soft">{t('log:intro')}</p>
+    <section ref={root} data-testid="page-log" data-slot="log-page" className="pq-lg">
+      <Panel level={2} title={t('log:title')} win="log-head" className="pq-log-head">
+        <div className="pq-log-head-body">
+          <p>{t('log:intro')}</p>
+          <div className="pq-log-head-acts">
+            <Button
+              variant="primary"
+              data-testid="manual-entry-open"
+              disabled={readonly}
+              onClick={() => emitIntent('manualEntry', {})}
+            >
+              {t('log:action.addManual')}
+            </Button>
+            <Button
+              data-testid="baseline-open"
+              disabled={readonly}
+              onClick={() => emitIntent('baselineEntry', {})}
+            >
+              {t('log:action.addBaseline')}
+            </Button>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <Button
-            variant="primary"
-            data-testid="manual-entry-open"
-            disabled={readonly}
-            onClick={() => emitIntent('manualEntry', {})}
-          >
-            {t('log:action.addManual')}
-          </Button>
-          <Button
-            data-testid="baseline-open"
-            disabled={readonly}
-            onClick={() => emitIntent('baselineEntry', {})}
-          >
-            {t('log:action.addBaseline')}
-          </Button>
-        </div>
-      </header>
+        {readonly ? <p className="pq-log-readonly">{t('log:readonly')}</p> : null}
+      </Panel>
 
       {view.totalRows === 0 ? (
-        <EmptyState testId="log-empty" title={t('log:empty.title')} body={t('log:empty.body')} />
+        <EmptyState
+          testId="log-empty"
+          icon="empty.journal"
+          title={t('log:empty.title')}
+          body={t('log:empty.body')}
+        />
       ) : (
         view.days.map((day) => (
-          <section
+          <DayWindow
             key={day.day}
-            data-testid={`log-day-${day.day}`}
-            aria-labelledby={`d-${day.day}`}
-          >
-            <h3 id={`d-${day.day}`} className="flex flex-wrap items-baseline gap-2 font-semibold">
-              {formatDate(lang, dayStamp(day.day), 0, 'long')}
-              <span className="text-sm font-normal text-ink-soft">
-                {t('log:day.total', { duration: dur(day.totalSec) })}
-              </span>
-            </h3>
-            <ul className="mt-2 flex flex-col gap-2">
-              {day.rows.map((row) => {
-                const path = row.path.join(' > ')
-                const reason = reasonOf(row, RULES)
-                const badge = t(`log:badge.${row.badge}`)
-                const reasonText = t(`log:reason.${reason.key}`, { count: reason.count })
-                return (
-                  <li
-                    key={row.id}
-                    data-testid={`log-row-${row.id}`}
-                    className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-paper-raised px-3 py-2"
-                  >
-                    <span className="w-14 text-ink-soft">
-                      {row.source === 'baseline'
-                        ? '—'
-                        : formatTime(lang, row.startedAt, offsetOf(row))}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium">
-                        {path}
-                        {row.nodeDeleted ? ` ${t('log:row.nodeDeleted')}` : ''}
-                      </span>
-                      <span className="block text-sm text-ink-soft">
-                        {row.source === 'baseline' ? `${t('log:row.baseline')} · ` : ''}
-                        {row.note}
-                      </span>
-                    </span>
-                    <span className="tabular-nums">{dur(row.durationSec)}</span>
-                    <span className="max-w-48 text-sm text-ink-soft">{reasonText}</span>
-                    <a
-                      href="#/honest"
-                      data-testid={`log-badge-${row.id}`}
-                      data-badge={row.badge}
-                      title={reasonText}
-                      aria-label={t('log:badge.link', { badge, reason: reasonText })}
-                      className="rounded-full border border-line px-2 py-0.5 text-sm underline"
-                    >
-                      {badge}
-                    </a>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      data-testid={`log-edit-${row.id}`}
-                      aria-label={t('log:row.editLabel', { path })}
-                      disabled={readonly}
-                      onClick={() => setEditing(row)}
-                    >
-                      {t('log:row.edit')}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      data-testid={`log-delete-${row.id}`}
-                      aria-label={t('log:row.deleteLabel', { path })}
-                      disabled={readonly}
-                      onClick={() =>
-                        void dispatch(
-                          { t: 'session.delete', id: row.id },
-                          { undoMessage: t('log:row.deleted') }
-                        )
-                      }
-                    >
-                      {t('log:row.delete')}
-                    </Button>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
+            day={day}
+            lang={lang}
+            readonly={readonly}
+            offsetOf={offsetOf}
+            onEdit={setEditing}
+            onDelete={(r) => void remove(r)}
+          />
         ))
       )}
-      {view.totalRows > limit ? (
-        <Button data-testid="log-more" onClick={() => setLimit((n) => n + PAGE_ROWS)}>
-          {t('log:action.more')}
-        </Button>
+      {view.totalRows > 0 ? (
+        <div ref={pagingRef} tabIndex={-1} data-testid="log-paging" className="pq-log-paging">
+          <span className="pq-figs">{pagingText}</span>
+          {view.totalRows > limit ? (
+            <Button size="sm" data-testid="log-more" onClick={more}>
+              {t('log:action.more')}
+            </Button>
+          ) : null}
+        </div>
       ) : null}
 
       <ManualDialog

@@ -14,7 +14,15 @@ import {
 } from './voices'
 
 export type CueName =
-  'start' | 'stop' | 'benchmark' | 'achievement' | 'rankUp' | 'dailyTarget' | 'prompt' | 'error'
+  | 'start'
+  | 'stop'
+  | 'benchmark'
+  | 'achievement'
+  | 'rankUp'
+  | 'dailyTarget'
+  | 'prompt'
+  | 'error'
+  | 'tick'
 
 export interface Cue {
   name: CueName
@@ -71,6 +79,8 @@ export function createSfx(): Record<CueName, Cue> {
     error: cue('error', 1, (t) => {
       wood(t, 0, 330, 0.7)
       pluck(t, 0.1, pentatonic(-3), 0.5)
-    })
+    }),
+    // One soft pip of the Results XP bar.
+    tick: cue('tick', 0.2, (t) => wood(t, 0, 1568, 0.4))
   }
 }

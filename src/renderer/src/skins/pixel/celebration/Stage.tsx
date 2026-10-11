@@ -262,7 +262,7 @@ function Streak({ p }: { p: CelebrationArtProps }): React.JSX.Element {
 
 function Planted({ p }: { p: CelebrationArtProps }): React.JSX.Element {
   const step = Math.round((p.progress ?? 0) * CAMP_STEPS)
-  const f = campSetupFrame(step, 7)
+  const f = campSetupFrame(step, p.seed ?? 7)
   const backdrop = useMemo(() => campBackdrop(f.level), [f.level])
   const stars = useMemo(() => starGrid(f.stars, STAGE_W, 34), [f.stars])
   const tent = useMemo(() => tentGrid(f.tent), [f.tent])

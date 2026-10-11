@@ -5,6 +5,10 @@ import { useTranslation } from 'react-i18next'
 import type { Id } from '@shared/types'
 import type { TreeRowView } from '@shared/views'
 import { Button } from '@renderer/ui/Button'
+import { levelProgress } from '@core/progress/levels'
+import { formatNumber } from '@shared/i18n/format'
+import { BranchMark } from '@renderer/skins'
+import { Chip } from '@renderer/ui/Chip'
 import { ProgressBar } from '@renderer/ui/ProgressBar'
 import { useFmt } from './format'
 
@@ -117,14 +121,18 @@ export function Outline(props: OutlineProps): React.JSX.Element {
   const seen = new Map<Id | null, number>()
 
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm text-ink-soft">{t('outline.hint')}</p>
+    <div className="pq-outline">
+      <div className="pq-outline-head mb-2 flex items-center justify-between">
+        <p className="pq-outline-hint pq-text text-sm text-ink-soft">{t('outline.hint')}</p>
         <Button size="sm" data-testid="node-add" onClick={props.onAdd}>
           {t('outline.add')}
         </Button>
       </div>
-      <div role="tree" aria-label={t('outline.label')} className="flex flex-col gap-0.5">
+      <div
+        role="tree"
+        aria-label={t('outline.label')}
+        className="pq-tree-list flex flex-col gap-0.5"
+      >
         {visible.map((row, index) => {
           const pos = (seen.get(row.parentId) ?? 0) + 1
           seen.set(row.parentId, pos)
@@ -152,12 +160,12 @@ export function Outline(props: OutlineProps): React.JSX.Element {
               }}
               onClick={() => onSelect(row.id)}
               onKeyDown={(e) => onKeyDown(e, row, index)}
-              className={`flex items-center gap-3 rounded-lg border px-2 py-1.5 ${selected ? 'border-accent bg-paper-sunken' : 'border-transparent hover:bg-paper-sunken'} ${row.archived ? 'opacity-60' : ''}`}
+              className={`pq-tree-row flex items-center gap-3 rounded-lg border px-2 py-1.5 ${selected ? 'border-accent bg-paper-sunken' : 'border-transparent hover:bg-paper-sunken'} ${row.archived ? 'opacity-60' : ''}`}
               style={{ marginLeft: `${row.depth * 1.25}rem` }}
             >
               <span
                 aria-hidden="true"
-                className="w-4 shrink-0 cursor-pointer text-ink-soft"
+                className="pq-tree-chevron w-4 shrink-0 cursor-pointer text-ink-soft"
                 onClick={(e) => {
                   e.stopPropagation()
                   if (row.hasChildren) onToggle(row.id, !isOpen(open, row))
@@ -166,26 +174,29 @@ export function Outline(props: OutlineProps): React.JSX.Element {
                 {row.hasChildren ? (expanded ? '▾' : '▸') : ''}
               </span>
               {row.color ? (
-                <span
-                  aria-hidden="true"
-                  className="h-3 w-3 shrink-0 rounded-full"
-                  style={{ background: row.color }}
-                />
+                <BranchMark branch={{ index: 0, title: row.title, color: row.color }} size="chip" />
               ) : null}
-              <span className="min-w-0 flex-1 truncate">{row.title}</span>
-              {row.done ? <span className="text-xs text-jade-ink">{t('row.cleared')}</span> : null}
+              <span className="pq-tree-title pq-text min-w-0 flex-1 truncate">{row.title}</span>
+              {row.done ? (
+                <Chip tone="lime" shape="check">
+                  {t('row.cleared')}
+                </Chip>
+              ) : null}
               {row.archived ? (
-                <span className="text-xs text-ink-soft">{t('row.archived')}</span>
+                <Chip tone="silver" shape="dash">
+                  {t('row.archived')}
+                </Chip>
               ) : null}
               {row.allocation.overMin > 0 ? (
-                <span className="text-xs text-danger" data-testid={`node-over-${row.id}`}>
+                <Chip tone="rose" shape="dot" testId={`node-over-${row.id}`}>
                   {t('row.over')}
-                </span>
+                </Chip>
               ) : null}
               {row.benchmarks.map((b) => (
                 <span
                   key={b.id}
-                  className={`text-xs ${b.reached ? 'text-jade-ink' : 'text-ink-soft'}`}
+                  className={`pq-tree-flag text-xs ${b.reached ? 'text-jade-ink' : 'text-ink-soft'}`}
+                  data-reached={b.reached ? '' : undefined}
                   role="img"
                   title={b.label}
                   aria-label={t(b.reached ? 'row.flagReached' : 'row.flag', { label: b.label })}
@@ -193,17 +204,26 @@ export function Outline(props: OutlineProps): React.JSX.Element {
                   ⚑
                 </span>
               ))}
-              <span className="w-40 shrink-0 whitespace-nowrap text-right text-xs text-ink-soft">
+              <span className="pq-tree-lv pq-text pq-figs shrink-0 text-xs">
+                {t('common:level.short', { level: levelProgress(row.rolledSec).level })}
+              </span>
+              <span className="pq-tree-hours pq-text pq-figs shrink-0 whitespace-nowrap text-right text-xs text-ink-soft">
                 {t('row.progress', {
-                  done: fmt.hours(row.rolledSec),
+                  done: formatNumber(fmt.lang, row.rolledSec / 3600, {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1
+                  }),
                   target: fmt.hours(row.targetMin * 60, 0)
                 })}
               </span>
-              <span className="w-24 shrink-0">
+              <span className="pq-tree-meter w-24 shrink-0">
                 <ProgressBar
                   value={row.rolledSec}
                   max={row.targetMin * 60}
                   label={t('row.progressLabel', { title: row.title })}
+                  variant="blocks"
+                  segments={10}
+                  size="S"
                   height={6}
                 />
               </span>

@@ -3,7 +3,10 @@
 // CSS steps() slide of a strip inside a 64 art px window. Reduced motion and quiet give the base alone.
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { MaterialBadgeProps } from '../../types'
+import { part as iconPart } from './Icon'
 import { MATERIAL_ART } from '../sprites/materials/index.generated'
+
+const Icon = iconPart.component
 
 function MaterialBadge({
   art,
@@ -12,6 +15,7 @@ function MaterialBadge({
   label,
   reduceMotion,
   quiet,
+  emblem,
   onPromotionEnd
 }: MaterialBadgeProps): React.JSX.Element {
   const still = reduceMotion || quiet
@@ -57,6 +61,17 @@ function MaterialBadge({
           onAnimationEnd={effective === 'promotion' ? () => onPromotionEnd?.() : undefined}
         >
           <img className="pq-mat-sheet" src={strip.src} alt="" draggable={false} />
+        </span>
+      )}
+      {emblem && (
+        <span
+          className="pq-mat-plate"
+          data-testid="material-emblem"
+          data-emblem={emblem}
+          data-empty={art === null ? '' : undefined}
+          aria-hidden="true"
+        >
+          <Icon name={emblem} size={16} />
         </span>
       )}
     </span>

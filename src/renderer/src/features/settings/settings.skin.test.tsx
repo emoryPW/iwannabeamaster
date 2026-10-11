@@ -1,0 +1,139 @@
+// SKN-04, SET-08, SET-09 and the Readable hint: the skin picker of the Settings page (R7b).
+import { describe, expect, it, vi } from 'vitest'
+import { act, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { I18nextProvider } from 'react-i18next'
+import { createI18n } from '@renderer/app/i18n'
+import { applyAppearance } from '@renderer/app/appearance'
+import { useEffect } from 'react'
+import { useCore, type Core } from '@renderer/data'
+import { createTestCore, expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
+import SettingsPage from './index'
+import { showReadableHint } from './model'
+
+const probed: { core: Core | null } = { core: null }
+function Probe(): null {
+  const core = useCore()
+  useEffect(() => {
+    probed.core = core
+  })
+  return null
+}
+
+function page(prefs: Parameters<typeof createTestCore>[0] = {}): ReturnType<typeof renderWithCore> {
+  const core = createTestCore(prefs)
+  return renderWithCore(
+    <I18nextProvider i18n={createI18n(prefs.prefs?.language === 'zh-CN' ? 'zh-CN' : 'en')}>
+      <Probe />
+      <SettingsPage />
+    </I18nextProvider>,
+    { core }
+  )
+}
+
+describe('SKN-04 the skin select', () => {
+  it('lists only built skins, changes prefs.skin and re-sends the zoom', async () => {
+    const view = page()
+    const select = screen.getByTestId('settings-skin')
+    expect(select).toHaveValue('pixel')
+    expect(within(select).getAllByRole('option')).toHaveLength(1)
+    const spy = vi.spyOn(view.core.transport, 'invoke')
+    await userEvent.setup().selectOptions(select, 'pixel')
+    // same skin: nothing is written
+    expect(spy).not.toHaveBeenCalledWith('system:setZoom', expect.anything())
+    expect(view.core.transport.prefs().skin).toBe('pixel')
+  })
+
+  it('applyAppearance writes data-skin for the stored skin', () => {
+    const root = document.createElement('html')
+    const off = applyAppearance(root, {
+      lang: 'en',
+      theme: 'dark',
+      uiScale: 1,
+      reduceMotion: 'system',
+      skin: 'pixel',
+      readableText: false
+    })
+    expect(root.dataset.skin).toBe('pixel')
+    off()
+  })
+})
+
+describe('SET-08 readable switch', () => {
+  it('toggles the readableText pref that drives html[data-readable]', async () => {
+    const view = page()
+    const user = userEvent.setup()
+    const sw = screen.getByTestId('settings-readable')
+    expect(sw).toHaveAttribute('aria-checked', 'false')
+    await user.click(sw)
+    expect(view.core.transport.prefs().readableText).toBe(true)
+    expect(screen.getByTestId('settings-readable')).toHaveAttribute('aria-checked', 'true')
+    const root = document.createElement('html')
+    applyAppearance(root, {
+      lang: 'en',
+      theme: 'dark',
+      uiScale: 1,
+      reduceMotion: 'system',
+      skin: 'pixel',
+      readableText: view.core.transport.prefs().readableText
+    })
+    expect(root.dataset.readable).toBe('')
+  })
+})
+
+describe('SET-09 skin cards', () => {
+  it('marks the active card and keeps unbuilt ones inert', async () => {
+    page()
+    const list = screen.getByRole('list', { name: 'Skins' })
+    expect(within(list).getAllByRole('listitem')).toHaveLength(4)
+    expect(screen.queryByTestId('settings-skin-classic')).toBeNull()
+    const pixel = screen.getByTestId('settings-skin-pixel')
+    expect(pixel).toHaveAttribute('aria-current', 'true')
+    expect(pixel).toHaveTextContent('In use')
+    for (const id of ['summit', 'card-album', 'guild-forge']) {
+      const card = screen.getByTestId(`settings-skin-${id}`)
+      expect(card).toHaveAttribute('aria-disabled', 'true')
+      expect(card).toHaveAttribute('data-state', 'soon')
+      expect(card).toHaveTextContent('Not available yet')
+      expect(within(card).queryByRole('button')).toBeNull()
+    }
+    await userEvent.setup().click(screen.getByTestId('settings-skin-summit'))
+    expect(screen.getByTestId('settings-skin')).toHaveValue('pixel')
+  })
+
+  it('the navigator focuses the section heading', async () => {
+    page()
+    await userEvent.setup().click(screen.getByTestId('settings-nav-data'))
+    expect(screen.getByRole('heading', { name: 'Data', level: 3 })).toHaveFocus()
+  })
+})
+
+describe('Readable text hint (pure) and read-only', () => {
+  it('shows only for a pixel skin whose text would be drawn too small', () => {
+    expect(showReadableHint('pixel', 1, 1)).toBe(false)
+    expect(showReadableHint('pixel', 1.25, 1)).toBe(true)
+    expect(showReadableHint('pixel', 1.5, 1)).toBe(false)
+    expect(showReadableHint('pixel', 1, 0.8)).toBe(false)
+    expect(showReadableHint('summit', 1.25, 1, ['pixel', 'summit'])).toBe(false)
+  })
+
+  it('a read-only save disables Practice, Import and Restore', () => {
+    page()
+    expect(screen.getByTestId('settings-day-start')).toBeEnabled()
+    expect(screen.getByTestId('import-choose')).toBeEnabled()
+    act(() => probed.core?.mirror.setState({ readonly: true }))
+    expect(screen.getByTestId('settings-day-start')).toBeDisabled()
+    expect(screen.getByTestId('import-choose')).toBeDisabled()
+    expect(screen.getByTestId('export-json')).toBeEnabled()
+  })
+
+  it('has no axe violations in en and zh-CN', async () => {
+    const en = page()
+    await screen.findByTestId('backups-empty')
+    await expectNoAxeViolations(en.container)
+    en.unmount()
+    const zh = page({ prefs: { language: 'zh-CN' } })
+    await screen.findByRole('heading', { name: '设置' })
+    await expectNoAxeViolations(zh.container)
+  })
+})

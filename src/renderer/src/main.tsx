@@ -2,10 +2,12 @@ import '@fontsource-variable/inter/wght.css'
 import '@fontsource-variable/noto-sans-sc/wght.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import './styles/index.css'
-import { StrictMode, useMemo } from 'react'
+import { StrictMode, useEffect, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { ApiTransport } from '@shared/ipc'
 import { App } from './App'
+import { StaticWindow } from './ui/ErrorBoundary'
+import { DEFAULT_SKIN } from '@shared/skins'
 import { appearanceFromHash, type Appearance } from './app/appearance'
 import { CoreProvider } from './app/providers'
 import { appearanceFromPrefs } from './data/appearance'
@@ -44,7 +46,7 @@ async function pickTransport(): Promise<ApiTransport | null> {
         const pinned = shiftedClock(realClock(), parsedNow)
         pinnedNow = () => pinned.wallNow()
       }
-      return createDevTransport({
+      const transport = createDevTransport({
         demo,
         lang: look.lang,
         theme: look.theme,
@@ -54,6 +56,14 @@ async function pickTransport(): Promise<ApiTransport | null> {
         now: Number.isFinite(parsedNow) ? query.now : undefined,
         tz: Number.isFinite(parsedTz) && Number.isInteger(parsedTz) ? parsedTz : undefined
       })
+      // Dev/demo only: `results=always|events|never` sets the results preference for this session (shot tool).
+      if (query.results === 'always' || query.results === 'events' || query.results === 'never') {
+        void transport.invoke('core:dispatch', {
+          t: 'prefs.update',
+          patch: { resultsMode: query.results }
+        })
+      }
+      return transport
     }
   }
   return hasBridge() ? electronTransport() : null
@@ -77,15 +87,25 @@ function Root(): React.JSX.Element {
 }
 
 function BridgeMissing(): React.JSX.Element {
+  // The window classes need the default skin's attribute and unit; no App has mounted to set them.
+  useEffect(() => {
+    const el = document.documentElement
+    if (!el.dataset.skin) el.dataset.skin = DEFAULT_SKIN
+    if (!el.style.getPropertyValue('--ui-scale')) el.style.setProperty('--ui-scale', '1')
+  }, [])
   // No i18n here: the bridge that carries the player's language is the thing that is missing.
+  // The inline styles stay as the fallback if the skin CSS ever fails.
   return (
     <main
       role="alert"
       data-testid="bridge-missing"
+      className="pq-static-screen"
       style={{ padding: 32, fontFamily: 'sans-serif' }}
     >
-      <h1>I Wanna Be A Master</h1>
-      <p>The app could not reach its core. Close it and start it again. Your time is safe.</p>
+      <StaticWindow title="I Wanna Be A Master">
+        <h1 className="sr-only">I Wanna Be A Master</h1>
+        <p>The app could not reach its core. Close it and start it again. Your time is safe.</p>
+      </StaticWindow>
     </main>
   )
 }

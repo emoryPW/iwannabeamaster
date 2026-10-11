@@ -135,6 +135,7 @@ describe('BEN-UI-02 list', () => {
     const { core } = await world()
     mount(core)
     expect(screen.getByTestId('benchmarks-empty')).toBeTruthy()
+    expect(screen.getByTestId('benchmarks-empty').querySelector('[data-empty-icon]')).not.toBeNull()
     await userEvent.setup().click(screen.getAllByTestId('benchmark-add')[0])
     expect(screen.getByTestId('benchmark-editor')).toBeTruthy()
   })

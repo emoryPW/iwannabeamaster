@@ -43,5 +43,25 @@
   "remaining": "再 {{remaining}} 次升级为{{material}}",
   "top": "已达最高材质",
   "over": "已获得 {{count}} 次，超过最高档",
-  "none": "尚未获得"
+  "none": "尚未获得",
+  "section": "六枚徽章，拿得越多，材质越高。",
+  "times": "{{count}} 次",
+  "ladder": {
+    "title": "材质阶梯",
+    "show": "展开阶梯",
+    "hide": "收起阶梯",
+    "current": "当前",
+    "for": "{{badge}} 的阶梯"
+  },
+  "table": {
+    "show": "以表格查看",
+    "hide": "收起表格",
+    "label": "练习徽章表格",
+    "badge": "徽章",
+    "count": "次数",
+    "material": "材质",
+    "next": "下一档",
+    "remaining": "还差"
+  },
+  "progress": "{{badge}}：距下一材质的进度"
 }

@@ -43,5 +43,25 @@
   "remaining": "{{remaining}} more for {{material}}",
   "top": "Top material reached",
   "over": "{{count}} times, past the top",
-  "none": "Not earned yet"
+  "none": "Not earned yet",
+  "section": "Six badges, each one grows a material the more often you earn it.",
+  "times": "{{count}}x",
+  "ladder": {
+    "title": "Material ladder",
+    "show": "Show ladder",
+    "hide": "Hide ladder",
+    "current": "Current",
+    "for": "Ladder for {{badge}}"
+  },
+  "table": {
+    "show": "Show as table",
+    "hide": "Hide table",
+    "label": "Practice badges as a table",
+    "badge": "Badge",
+    "count": "Count",
+    "material": "Material",
+    "next": "Next",
+    "remaining": "Remaining"
+  },
+  "progress": "{{badge}}: progress to the next material"
 }

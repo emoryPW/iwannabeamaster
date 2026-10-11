@@ -46,7 +46,7 @@ export default function BenchmarksPage(): React.JSX.Element {
               {t('add')}
             </Button>
           }
-          icon="benchmark.upcoming"
+          icon="empty.signpost"
         />
       ) : (
         <ul className="pq-bm-list" data-testid="benchmark-list" aria-label={t('list')}>

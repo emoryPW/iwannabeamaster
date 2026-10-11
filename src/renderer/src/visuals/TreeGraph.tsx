@@ -193,7 +193,14 @@ export function TreeGraph({
   const nodeAt = new Map(layout.nodes.map((q) => [q.id, q]))
   return (
     <div className="relative">
-      <div className="absolute left-2 top-2 z-10 flex items-center gap-1">
+      <div
+        data-slot="graph-controls"
+        className={
+          steps
+            ? 'pq-graph-controls flex items-center gap-1'
+            : 'absolute left-2 top-2 z-10 flex items-center gap-1'
+        }
+      >
         {(
           [
             ['graph-zoom-out', zoomOutLabel, () => zoomCentre(-1)],

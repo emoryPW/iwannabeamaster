@@ -3,6 +3,8 @@
 
 import { defineSkin, collectParts } from '../define'
 import { SPRITE_PALETTE } from '../_kit/palette'
+import { PixelConfetti } from './feel/PixelConfetti'
+import { PIXEL_GRAPH_METRICS } from './graph/metrics'
 
 // Side-effect CSS imports: the glob order is file-name order (rule 6).
 import.meta.glob('./*.css', { eager: true })
@@ -57,7 +59,9 @@ const pixel = defineSkin({
     '--pq-green-base'
   ],
   parts: collectParts(partModules),
+  graph: PIXEL_GRAPH_METRICS,
   feel: {
+    Confetti: PixelConfetti,
     confetti: [
       SPRITE_PALETTE.Y,
       SPRITE_PALETTE.C,

@@ -19,8 +19,8 @@ export const FIRE_X = 94
 export const FIRE_Y = GROUND_Y - 30
 export const LOGS_X = 86
 export const LOGS_Y = GROUND_Y - 16
-/** Hero walks in from the left: x at steps 15, 16, 17, 18. */
-export const HERO_WALK_X: readonly number[] = [-18, -2, 14, 30]
+/** Hero walks in from the left edge: x at steps 15, 16, 17, 18 (always fully on stage). */
+export const HERO_WALK_X: readonly number[] = [0, 8, 16, 30]
 
 export interface CampFrame {
   step: number

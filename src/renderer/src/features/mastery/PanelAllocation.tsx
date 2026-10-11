@@ -1,10 +1,12 @@
 // Allocation bar with the hatched Unplanned segment, "Fill unplanned", "Distribute evenly" and benchmark flags.
 import { useTranslation } from 'react-i18next'
 import { distributeEvenly, fillUnplanned } from '@core/tree'
+import { allocationBlocks } from '@core/views/questLists'
 import type { Id } from '@shared/types'
 import type { TreeRowView } from '@shared/views'
 import { useDispatch, useDoc } from '@renderer/data'
 import { Button } from '@renderer/ui/Button'
+import { Chip } from '@renderer/ui/Chip'
 import { HatchedBar } from '@renderer/ui/HatchedBar'
 import { useToast } from '@renderer/ui/Toast'
 import { useFmt } from './format'
@@ -22,6 +24,16 @@ export function PanelAllocation({ row, onCreated }: PanelAllocationProps): React
   const dispatch = useDispatch()
   const toast = useToast()
   const { allocatedMin, unplannedMin, overMin } = row.allocation
+  const blocks = allocationBlocks(allocatedMin, unplannedMin, row.targetMin)
+  const solid = Math.round(blocks.solid)
+  const open = Math.min(40 - solid, Math.round(blocks.unplanned))
+  const perBlockH = blocks.perBlockMin / 60
+  const blockText =
+    blocks.perBlockMin <= 0
+      ? null
+      : blocks.perBlockMin >= 60
+        ? fmt.hours(blocks.perBlockMin * 60, Number.isInteger(perBlockH) ? 0 : 1)
+        : fmt.minutes(Math.round(blocks.perBlockMin))
 
   const fill = async (): Promise<void> => {
     const target = fillUnplanned(doc, row.id)
@@ -67,7 +79,7 @@ export function PanelAllocation({ row, onCreated }: PanelAllocationProps): React
   }
 
   return (
-    <section aria-labelledby="alloc-h" className="flex flex-col gap-2">
+    <section aria-labelledby="alloc-h" className="pq-edit-sec pq-edit-alloc flex flex-col gap-1">
       <h3 id="alloc-h" className="font-semibold">
         {t('mastery:alloc.title')}
       </h3>
@@ -76,17 +88,22 @@ export function PanelAllocation({ row, onCreated }: PanelAllocationProps): React
         segments={[
           {
             id: 'allocated',
-            value: Math.min(allocatedMin, row.targetMin),
+            value: solid,
             label: t('mastery:alloc.allocated')
           },
           {
             id: 'unplanned',
-            value: unplannedMin,
+            value: open,
             label: t('mastery:alloc.unplanned'),
             hatched: true
           }
         ]}
       />
+      {blockText ? (
+        <p className="pq-edit-caption text-xs text-ink-soft" data-testid="alloc-block">
+          {t('mastery:alloc.block', { time: blockText })}
+        </p>
+      ) : null}
       <p className="text-sm text-ink-soft" data-testid="alloc-summary">
         {t('mastery:alloc.summary', {
           allocated: fmt.minutes(allocatedMin),
@@ -94,12 +111,11 @@ export function PanelAllocation({ row, onCreated }: PanelAllocationProps): React
         })}
       </p>
       {overMin > 0 ? (
-        <p
-          data-testid="alloc-over"
-          className="self-start rounded-full bg-paper-sunken px-2 py-0.5 text-sm text-danger"
-        >
-          {t('mastery:alloc.over', { over: fmt.minutes(overMin) })}
-        </p>
+        <span className="self-start">
+          <Chip tone="rose" shape="dot" testId="alloc-over">
+            {t('mastery:alloc.over', { over: fmt.minutes(overMin) })}
+          </Chip>
+        </span>
       ) : null}
       <div className="flex flex-wrap gap-2">
         <Button
@@ -120,7 +136,10 @@ export function PanelAllocation({ row, onCreated }: PanelAllocationProps): React
         </Button>
       </div>
       {row.benchmarks.length > 0 ? (
-        <ul className="flex flex-col gap-1 text-sm" aria-label={t('mastery:flags.title')}>
+        <ul
+          className="pq-edit-flags flex flex-col gap-1 text-sm"
+          aria-label={t('mastery:flags.title')}
+        >
           {row.benchmarks.map((b) => (
             <li key={b.id} data-testid={`flag-${b.id}`}>
               <span aria-hidden="true">⚑ </span>

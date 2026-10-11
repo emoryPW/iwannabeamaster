@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Id } from '@shared/types'
 import type { TreeView } from '@shared/views'
+import { useSkin } from '@renderer/skins'
 import { TreeGraph } from '@renderer/visuals'
 import { useFmt } from './format'
 
@@ -17,6 +18,7 @@ export function GraphTab({
 }): React.JSX.Element {
   const { t } = useTranslation('mastery')
   const fmt = useFmt()
+  const metrics = useSkin().def.graph
   const nodes = useMemo(
     () =>
       tree.rows.map((r) => ({
@@ -29,7 +31,7 @@ export function GraphTab({
     [tree]
   )
   return (
-    <div>
+    <div className="pq-graph-tab">
       <TreeGraph
         nodes={nodes}
         label={t('graph.label')}
@@ -37,7 +39,11 @@ export function GraphTab({
         onFocusNode={onFocusNode}
         height={520}
         sessionKey={tree.rows.find((r) => r.parentId === null)?.id}
+        metrics={metrics}
         resetLabel={t('graph.reset')}
+        zoomInLabel={t('graph.zoomIn')}
+        zoomOutLabel={t('graph.zoomOut')}
+        zoomLabel={(level) => t('graph.zoom', { level })}
         toggleLabel={(n, count, expanded) =>
           expanded
             ? t('graph.less', { title: n.title })

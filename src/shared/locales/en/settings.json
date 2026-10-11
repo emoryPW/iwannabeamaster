@@ -37,7 +37,8 @@
       "readableHint": "Swap the pixel lettering for a plain, easy-to-read font.",
       "themeLocked": "Pixel Quest is a night-time look, so the theme stays fixed while it is in use.",
       "scaleHint": "Pixel skins draw at 1x, 2x or 3x pixel size, so this picks the closest size.",
-      "scaleCompact": "80 % and 90 % use a compact layout."
+      "scaleCompact": "80 % and 90 % use a compact layout.",
+      "scaleSmall": "Pixel text is drawn smaller than your system asks. Readable text sizes it smoothly."
     },
     "practice": {
       "heading": "Practice",
