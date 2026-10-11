@@ -40,6 +40,29 @@ describe('shot-flow steps', () => {
     expect(mod.parseStep({ shot: '03-outline' }, 'w')).toEqual({ type: 'shot', name: '03-outline' })
   })
 
+  it('accepts scroll and time steps', () => {
+    expect(mod.parseStep({ scroll: { by: 240 } }, 'w')).toEqual({ type: 'scroll', by: 240 })
+    expect(mod.parseStep({ scroll: { selector: 'main', to: 0 } }, 'w')).toEqual({
+      type: 'scroll',
+      selector: 'main',
+      to: 0
+    })
+    expect(mod.parseStep({ time: 60000 }, 'w')).toEqual({ type: 'time', ms: 60000 })
+    for (const bad of [
+      { scroll: 5 },
+      { scroll: {} },
+      { scroll: { by: 1, to: 2 } },
+      { scroll: { by: 'x' } },
+      { scroll: { to: -1 } },
+      { scroll: { by: 1, nope: 1 } },
+      { scroll: { selector: '', by: 1 } },
+      { time: -5 },
+      { time: '5' }
+    ]) {
+      expect(() => mod.parseStep(bad, 'w')).toThrow(/^w:/)
+    }
+  })
+
   it('rejects malformed steps', () => {
     for (const bad of [
       null,
@@ -84,6 +107,16 @@ describe('shot-flow flows', () => {
     expect(f.hash).toBe(
       '#/home?lang=zh-CN&theme=dark&skin=pixel&grain=2&readable=1&now=2026-10-05T14%3A20%3A00Z&tz=0&results=always'
     )
+  })
+
+  it('takes timeScale from 1 to 100 and defaults it to 1', () => {
+    expect(mod.parseFlows({ steps: [shot()] }, SKINS)[0]).toMatchObject({ timeScale: 1 })
+    expect(mod.parseFlows({ timeScale: 30, steps: [shot()] }, SKINS)[0]).toMatchObject({
+      timeScale: 30
+    })
+    for (const bad of [0, 101, '30']) {
+      expect(() => mod.parseFlows({ timeScale: bad, steps: [shot()] }, SKINS)).toThrow(/timeScale/)
+    }
   })
 
   it('accepts an array, a single flow and defaults', () => {

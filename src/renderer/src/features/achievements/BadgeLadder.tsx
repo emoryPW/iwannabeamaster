@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import type { MaterialId } from '@shared/materials'
 import type { BadgeView } from '@shared/questViews'
+import { MaterialBadge } from '@renderer/skins/parts'
 
 export function BadgeLadder({
   rungs,
@@ -26,6 +27,14 @@ export function BadgeLadder({
             data-state={i === badge.tier ? 'current' : i < badge.tier ? 'done' : 'todo'}
             aria-current={i === badge.tier ? 'step' : undefined}
           >
+            <MaterialBadge
+              art={r.id}
+              mode="static"
+              size="card"
+              label={t(`material.${r.id}`)}
+              reduceMotion
+              quiet
+            />
             <span className="pq-head">{t(`material.${r.id}`)}</span>
             <span>{t('times', { count: r.at })}</span>
             {i === badge.tier && <em>{t('ladder.current')}</em>}

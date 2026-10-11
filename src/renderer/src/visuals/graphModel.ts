@@ -8,7 +8,6 @@ import type { LaidNode, TreeNodeIn } from './treeLayout'
  * `radiusOf` gives one node's radius from its credited minutes (default: `radius`).
  */
 export interface TreeMetrics extends GraphMetrics {
-  zoom?: 'smooth' | 'steps'
   unit?: number
   margin?: number
   badgeH?: number
@@ -161,6 +160,40 @@ export function truncateTitle(title: string, maxUnits: number): { text: string; 
   return { text: `${out}\u2026`, units: units + 1 }
 }
 
+/**
+ * How a node's title is drawn. Integer-zoom skins stack the root's title in up to two lines under its room
+ * (`units` beside the room is then 0, so the +N badge sits right of the room); everything else is one line
+ * right of the room, cut to `labelUnits`.
+ */
+export function nodeLabel(
+  m: TreeMetrics,
+  title: string,
+  depth: number
+): { lines: string[]; units: number } {
+  if (m.zoom !== 'steps' || depth !== 0) {
+    const cut = truncateTitle(title, m.labelUnits)
+    return { lines: [cut.text], units: cut.units }
+  }
+  const chars = [...title]
+  let used = 0
+  let n = 0
+  while (n < chars.length && used + unitsOf(chars[n] ?? '') <= STACK_UNITS) {
+    used += unitsOf(chars[n] ?? '')
+    n++
+  }
+  if (n >= chars.length) return { lines: [title], units: 0 }
+  const space = chars.slice(0, n).lastIndexOf(' ')
+  const at = space > 0 ? space : n
+  const rest = chars.slice(at).join('').replace(/^\s+/, '')
+  return {
+    lines: [chars.slice(0, at).join('').trimEnd(), truncateTitle(rest, STACK_UNITS).text],
+    units: 0
+  }
+}
+
+/** One line of a stacked root title, in label units (about 52 art px). */
+const STACK_UNITS = 14
+
 const snap = (n: number, unit: number): number => Math.round(n / unit) * unit
 
 /** One integer zoom step (clamped to 1..3) keeping the screen point (px, py) fixed; the offset snaps to whole units. */
@@ -212,7 +245,7 @@ export function labelEnd(
   openDepth: number,
   credited: ReadonlyMap<string, number>
 ): number {
-  const cut = truncateTitle(q.title, m.labelUnits)
+  const cut = nodeLabel(m, q.title, q.depth)
   const hasBadge = hidden !== undefined && (hidden > 0 || q.depth >= openDepth)
   const badgeLen = hidden !== undefined && hidden > 0 ? `+${hidden}`.length : 1
   const badge = hasBadge ? 8 + badgeLen * m.badgeChar + 14 : 0
@@ -234,8 +267,9 @@ export function badgeBox(
   units: number,
   badge: string | null
 ): { x: number; w: number; h: number } {
+  const x = r + 8 + units * m.unitPx + 8
   return {
-    x: r + 8 + units * m.unitPx + 8,
+    x: m.zoom === 'steps' ? Math.round(x) : x,
     w: (badge?.length ?? 0) * m.badgeChar + 14,
     h: m.badgeH ?? 20
   }

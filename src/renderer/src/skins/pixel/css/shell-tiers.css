@@ -74,6 +74,38 @@
   html[data-skin='pixel'] .pq-shell--compact .pq-menu-nav::-webkit-scrollbar {
     display: none;
   }
+  /* G-06 scroll cue: a sticky 4 art px dashed bar on the bottom edge of the rail, shown only while there
+     is more below (scroll-driven; it stays hidden where the rail does not scroll or the browser lacks it). */
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu-nav::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: calc(4 * var(--px));
+    margin-top: calc(-4 * var(--px));
+    pointer-events: none;
+    visibility: hidden;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--pq-yellow) 0 calc(2 * var(--px)),
+        transparent calc(2 * var(--px)) calc(4 * var(--px))
+      ),
+      var(--deep);
+    animation: pq-rail-cue linear both;
+    animation-timeline: scroll(nearest);
+  }
+  @keyframes pq-rail-cue {
+    0% {
+      visibility: visible;
+    }
+    92% {
+      visibility: visible;
+    }
+    100% {
+      visibility: hidden;
+    }
+  }
   html[data-skin='pixel'] .pq-shell--compact .pq-side {
     scrollbar-width: none;
   }

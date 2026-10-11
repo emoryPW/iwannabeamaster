@@ -1,5 +1,15 @@
 /* Pixel Quest HD: Onboarding (scr/onboarding 1): three windows, hero preview, templates, camp setup scene. */
 @layer skin {
+  /* New-mastery dialog (Dialog variant="flat", G-15): the wizard brings its own windows, so the dialog drops the
+     raised window frame for a 1 art px line; the title bar stays. Other dialogs keep the frame. */
+  html[data-skin='pixel'] [data-ui='dialog'][data-variant='flat'] {
+    border: var(--px) solid var(--ink-soft);
+    border-image: none;
+    background: var(--deep);
+  }
+  html[data-skin='pixel'] [data-ui='dialog'][data-variant='flat'] [data-ui='dialog-body'] {
+    padding: calc(2 * var(--px));
+  }
   html[data-skin='pixel'] .pq-onb-page {
     min-width: 0;
   }

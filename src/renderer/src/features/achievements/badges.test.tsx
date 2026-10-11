@@ -63,6 +63,9 @@ describe('L3-02 section', () => {
     await user.click(screen.getByTestId('badge-ladder-toggle'))
     const ladder = screen.getByTestId('badge-ladder')
     expect(within(ladder).getAllByRole('listitem')).toHaveLength(11)
+    expect(within(ladder).getAllByTestId('material-badge')).toHaveLength(11)
+    for (const b of within(ladder).getAllByTestId('material-badge'))
+      expect(b.getAttribute('data-mode')).toBe('static')
     await user.click(screen.getByTestId('badge-ladder-toggle'))
     expect(screen.queryByTestId('badge-ladder')).toBeNull()
   })
@@ -100,5 +103,12 @@ describe('badge emblems', () => {
   it('differ at a glance: six distinct icons, and plan-day is a check, not a calendar', () => {
     expect(new Set(Object.values(BADGE_EMBLEM)).size).toBe(6)
     expect(BADGE_EMBLEM['plan-day']).toBe('ui.check')
+  })
+
+  it('the card text keeps a material name on one line (no-break spaces)', () => {
+    show('en')
+    const text = screen.getAllByText(/more for/).map((n) => n.textContent ?? '')
+    expect(text.length).toBeGreaterThan(0)
+    for (const t of text) expect(t).not.toMatch(/Grand Master/)
   })
 })

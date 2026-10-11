@@ -14,6 +14,10 @@ interface Mod {
     rssAvgMb: number
     processes: number
   }
+  fxViolations(
+    fx: { cls: string; name: string; play: string; anims: string[] }[],
+    dataHidden: boolean
+  ): string[]
   overBudget(s: { cpuPct: number; rssMaxMb: number }): string[]
   parseArgs(a: string[]): {
     scenarios: string[]
@@ -119,5 +123,32 @@ describe('measure-idle', () => {
     expect(() => mod.parseArgs(['--seconds', '1'])).toThrow(/Invalid/)
     expect(() => mod.parseArgs(['--json'])).toThrow(/Missing/)
     expect(() => mod.parseArgs(['--x'])).toThrow(/Unknown argument/)
+  })
+})
+
+describe('measure-idle hidden-fx verdict', () => {
+  const el = (cls: string, play = 'paused', anims = ['paused'], name = 'x') => ({
+    cls,
+    name,
+    play,
+    anims
+  })
+  const both = [el('pq-mat-sheet'), el('pq-cel-halo pq-cel-halo1')]
+
+  it('accepts paused sheets and halos under data-hidden', () => {
+    expect(mod.fxViolations(both, true)).toEqual([])
+  })
+  it('reports a running animation, a missing kind and a missing attribute', () => {
+    expect(mod.fxViolations([both[0], el('pq-cel-halo', 'running', ['running'])], true)).toEqual([
+      expect.stringMatching(/pq-cel-halo: animation-play-state running/),
+      expect.stringMatching(/pq-cel-halo: an animation is running/)
+    ])
+    expect(mod.fxViolations([both[0]], true)).toEqual(['no animated pq-cel-halo element found'])
+    expect(mod.fxViolations([], true)).toHaveLength(3)
+    expect(mod.fxViolations(both, false)).toEqual(['html[data-hidden] is not set'])
+  })
+  it('knows hidden-fx as a scenario but keeps it out of the default run', () => {
+    expect(mod.parseArgs(['--scenarios', 'hidden-fx']).scenarios).toEqual(['hidden-fx'])
+    expect(mod.parseArgs([]).scenarios).not.toContain('hidden-fx')
   })
 })

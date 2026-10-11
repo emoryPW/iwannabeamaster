@@ -36,7 +36,26 @@
   }
   html[data-skin='pixel'][data-tier='tight'] .pq-mastery-tree [data-ui='tab-icon'] {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(16 * var(--px));
+    height: calc(16 * var(--px));
     font-size: initial;
+  }
+  /* Whole-pixel 16 art px icons need a taller tab strip; the panel starts below it. */
+  html[data-skin='pixel'][data-tier='tight']
+    .pq-mastery-tree
+    > .pq-window-body
+    > div
+    > [data-ui='tablist'] {
+    height: calc(20 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='tight']
+    .pq-mastery-tree
+    > .pq-window-body
+    > div
+    > [role='tabpanel'] {
+    padding-top: calc(9 * var(--px));
   }
 
   /* ---- Outline ---------------------------------------------------------------------------------------- */

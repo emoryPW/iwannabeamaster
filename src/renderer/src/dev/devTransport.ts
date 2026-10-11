@@ -14,6 +14,8 @@ import { createMemoryTransport, type MemoryTransport } from './memoryTransport'
 export interface DevTransportOptions {
   /** Seed the demo world (`demo=1`) instead of an empty document. */
   demo: boolean
+  /** An empty document that skips onboarding (`empty=1`, shot tool). */
+  firstRunDone?: boolean
   lang?: Lang
   theme?: DevicePrefs['theme']
   /** Language preference stored in the prefs ('auto' when the hash named none). */
@@ -42,6 +44,7 @@ export function createDevTransport(o: DevTransportOptions): MemoryTransport {
         tzOffsetMin
       })
     : emptyDocState({ deviceId: 'dev-local', clock: now })
+  if (o.firstRunDone && !o.demo) world.marks.firstRunDone = now
   const ctx = createClockCtx(clock, {
     deviceId: world.deviceId,
     tzOffsetMin: o.tz != null ? o.tz : hostTzOffsetMin,

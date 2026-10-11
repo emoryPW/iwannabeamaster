@@ -48,6 +48,10 @@ export function FogLegend({ cells, branches, onHover }: FogLegendProps): React.J
       {entries.map((e) => (
         <li
           key={e.key}
+          tabIndex={0}
+          data-testid="fog-legend-item"
+          onFocus={() => onHover?.(e.biome)}
+          onBlur={() => onHover?.(null)}
           onMouseEnter={() => onHover?.(e.biome)}
           onMouseLeave={() => onHover?.(null)}
         >

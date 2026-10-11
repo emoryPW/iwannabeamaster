@@ -97,6 +97,12 @@
     color: var(--deep);
     box-shadow: inset 0 0 0 var(--px) var(--ink);
   }
+  /* Editor fields: square corners like the text input (the Goal box and the unit select kept rounded ones). */
+  html[data-skin='pixel']
+    [data-testid='benchmark-editor']
+    :is(textarea, select, input, [class*='rounded']) {
+    border-radius: 0;
+  }
   /* Meter and its percent text on one line (spec 1.1: percent right of the meter). */
   html[data-skin='pixel'] .pq-bm-meter {
     display: flex;
@@ -109,24 +115,25 @@
     color: var(--ink);
     text-align: right;
   }
-  /* Past-target sprite: one art px in four takes the panel colour, a slight dim without opacity (SKN-15). */
+  /* Past-target sprite: a sparse dither (1 art px in 8, panel colour) plus a dimmer silver tone (G-13). */
   html[data-skin='pixel'] .pq-bm-sprite {
     position: relative;
+  }
+  html[data-skin='pixel'] .pq-bm-sprite[data-status='overdue'] {
+    filter: saturate(0.5);
   }
   html[data-skin='pixel'] .pq-bm-sprite[data-status='overdue']::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: conic-gradient(var(--paper-raised) 0 25%, transparent 0) 0 0 / calc(2 * var(--px))
-      calc(2 * var(--px));
+    background: var(--paper-raised);
+    /* 4 x 2 tile with one opaque art px: 1 in 8. */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1'/%3E%3C/svg%3E")
+      0 0 / calc(4 * var(--px)) calc(2 * var(--px)) repeat;
+    image-rendering: pixelated;
   }
-  /* Compact and Tight: the sprite drops to 24 art px and the status chip sits under the title. */
-  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-sprite svg,
-  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-sprite .pq-icon {
-    width: calc(24 * var(--px));
-    height: calc(24 * var(--px));
-  }
+  /* Compact keeps the 32 px sprite (integer scale, G-14); Tight hides it. The status chip sits under the title. */
   html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-bm-window > .pq-title {
     flex-wrap: wrap;
     align-content: center;

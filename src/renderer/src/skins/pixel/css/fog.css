@@ -28,6 +28,10 @@
     gap: calc(2 * var(--px));
     align-items: flex-start;
   }
+  html[data-skin='pixel'] .pq-fog-legend > li:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 calc(var(--px)) var(--pq-cyan, var(--accent));
+  }
   html[data-skin='pixel'] .pq-fog-legend > li > svg {
     flex: none;
   }

@@ -116,6 +116,7 @@ const LICENSE_FILES = [
   'fonts/OFL-Jersey.txt',
   'fonts/OFL-Fusion-Pixel.txt',
   'fonts/LICENSES/ark-pixel/OFL.txt',
+  'fonts/LICENSES/boutique-bitmap-9x9/OFL.txt',
   'fonts/LICENSES/cubic-11/OFL.txt',
   'fonts/LICENSES/galmuri/LICENSE.txt',
   'fonts/inter/LICENSE',

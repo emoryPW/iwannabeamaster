@@ -48,7 +48,7 @@
   }
   /* Medium and below: a compact card, art on the left, text on the right (screens/achievements.md 1.2). */
   html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-grid {
-    grid-template-columns: repeat(auto-fill, minmax(calc(150 * var(--px)), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(calc(160 * var(--px)), 1fr));
   }
   html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card {
     display: grid;
@@ -61,8 +61,8 @@
   }
   html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > .pq-mat {
     grid-column: 1;
-    grid-row: 1 / span 6;
-    zoom: 0.5; /* the 64 art px badge drawn at 32: one source pixel is still a whole number of device pixels */
+    grid-row: 1 / span 7;
+    /* the 64 art px badge at true scale (no zoom): one source pixel is one art pixel everywhere */
   }
   html[data-skin='pixel']:not([data-tier='full']) .pq-bdg-card > :not(.pq-mat) {
     grid-column: 2;
@@ -100,9 +100,14 @@
     flex: none;
     flex-direction: column;
     gap: calc(1 * var(--px));
-    min-width: calc(48 * var(--px));
+    min-width: calc(72 * var(--px));
+    align-items: center;
+    text-align: center;
     padding: calc(2 * var(--px));
     outline: var(--px) solid var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-bdg-ladder li > .pq-mat {
+    align-self: center;
   }
   html[data-skin='pixel'] .pq-bdg-ladder li[data-state='current'] {
     outline: calc(2 * var(--px)) solid var(--pq-gold, var(--pq-void));

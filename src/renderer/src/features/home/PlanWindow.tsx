@@ -65,7 +65,7 @@ function Ring({ day }: { day: HomeView['day'] }): React.JSX.Element {
                 left: formatDuration(lang, Math.max(0, day.targetSec - day.sec) / 60, units)
               })}
         </p>
-        {day.sec > day.targetSec ? (
+        {day.sec - day.targetSec >= 60 ? (
           <p className="pq-text pq-home-extra" data-testid="home-ring-extra">
             {t('home.ring.extra', {
               extra: formatDuration(lang, Math.floor((day.sec - day.targetSec) / 60), units)

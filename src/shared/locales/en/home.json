@@ -115,7 +115,7 @@
         "rank": "Rank: {{from}} to {{to}}",
         "master": "Master",
         "caption": "{{into}} / {{span}} {{unit}}, {{pct}}",
-        "tiny": "less than 0.1 %"
+        "tiny": "less than 0.1%"
       }
     }
   }

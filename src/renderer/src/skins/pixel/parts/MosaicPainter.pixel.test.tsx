@@ -89,4 +89,18 @@ describe('R4x5 MosaicPainter', () => {
     expect(st.fills.length - first - hovered).toBe(first)
     st.restore()
   })
+
+  it('legend rows take focus and highlight their region like hover does', () => {
+    const st = stubCanvas()
+    renderWithCore(ui())
+    const first = st.fills.length
+    const row = screen.getAllByTestId('fog-legend-item')[0]
+    expect(row.tabIndex).toBe(0)
+    act(() => row.focus())
+    const focused = st.fills.length - first
+    expect(focused).toBeGreaterThan(first)
+    act(() => row.blur())
+    expect(st.fills.length - first - focused).toBe(first)
+    st.restore()
+  })
 })

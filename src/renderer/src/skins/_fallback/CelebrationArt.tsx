@@ -16,6 +16,8 @@ function CelebrationArt({
 }: CelebrationArtProps): React.JSX.Element | null {
   if (quiet) return null
   switch (kind) {
+    case 'light':
+      return null
     case 'rankUp':
       return <RankSigil rank={rankIndex ?? 0} size={120} label={label} />
     case 'streak':

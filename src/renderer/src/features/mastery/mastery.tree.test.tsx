@@ -53,7 +53,7 @@ describe('MTR-03 fog caption', () => {
     })
     await settle()
     expect(screen.getByTestId('fog-caption')).toHaveTextContent(
-      'Explored 3 of 10,000 tiles (0.0 %)'
+      'Explored 3 of 10,000 tiles (0.0%)'
     )
   })
 })

@@ -56,7 +56,7 @@
     "master": "大师",
     "bar": "{{scale}}：{{after}}",
     "delta": "+{{delta}}",
-    "deltaTiny": "+不到 {{min}}",
+    "deltaTiny": "不到 {{min}}",
     "deltaHint": "百分点的变化"
   },
   "chip": {

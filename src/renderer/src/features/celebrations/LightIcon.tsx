@@ -3,19 +3,21 @@
 import type { Beat } from '@core/celebration'
 import type { IconName } from '@shared/iconNames'
 import type { Tier } from '@shared/achievementData'
-import { Icon } from '@renderer/skins'
+import { CelebrationArt } from '@renderer/skins'
 import { definitionOf } from './beatText'
 
-const KIND_ICON: Partial<Record<Beat['kind'], IconName>> = {
-  dailyTarget: 'glyph.calendar',
-  benchmark: 'item.compass',
+type LightGlyph = IconName | 'signpost' | 'dayRing'
+
+const KIND_ICON: Partial<Record<Beat['kind'], LightGlyph>> = {
+  dailyTarget: 'dayRing',
+  benchmark: 'signpost',
   node: 'glyph.flag',
   restToken: 'item.tent',
   digest: 'item.chest'
 }
 
 /** The glyph and tier ramp of a light beat. */
-export function lightIconOf(beat: Beat): { name: IconName | null; tier: Tier } {
+export function lightIconOf(beat: Beat): { name: LightGlyph | null; tier: Tier } {
   if (beat.kind === 'achievement') {
     const def = definitionOf(beat.keys[0])
     return { name: def ? (`glyph.${def.glyph}` as IconName) : 'glyph.star', tier: def?.tier ?? 1 }
@@ -37,11 +39,16 @@ export function LightIcon({ beat, size }: { beat: Beat; size: 16 | 24 }): React.
       data-tier={tier}
       data-icon={name ?? 'level'}
     >
-      {name ? (
-        <Icon name={name} size={16} tier={tier} />
-      ) : (
-        <span className="pq-cel-icon-num">{beat.level ?? 0}</span>
-      )}
+      <CelebrationArt
+        kind="light"
+        tier={tier}
+        label=""
+        lightSize={size}
+        lightGlyph={name}
+        level={beat.level ?? undefined}
+        reduceMotion
+        quiet={false}
+      />
     </span>
   )
 }

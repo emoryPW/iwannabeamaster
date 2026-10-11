@@ -13,42 +13,64 @@ No code was changed to take these numbers.
 | Idle CPU < 3%                              | 0.57% of one core (0.17 CPU-s over 30 s, all 4 Electron processes)                                                                                                                      | PASS                                                                                                 |
 | RAM < 600 MB                               | about 455 MB summed RSS of main, GPU, network and renderer processes (30 samples, max 458 MB)                                                                                           | PASS                                                                                                 |
 
-## Pixel Quest skin (R8c, 2026-10-11)
+## Pixel Quest skin (G-42 re-measure, 2026-10-11)
 
-Hardware: Apple M4, macOS (Darwin 25.6, arm64), Node 26.7, Electron 44.5.1, branch `redesign/pixel-quest` at 617700b.
-Other agents were building and testing on the same Mac during these runs (load average 1.5 to 2.8), so CPU figures
-carry some noise; the freeze rows below show the effect is far larger than that noise.
+Hardware: Apple M4, macOS (Darwin 25.6, arm64), Node 26.7, Electron 44.5.1, branch `redesign/pixel-quest` at 07a3a00
+(plus the uncommitted work of the parallel fine-tuning tracks). The machine was not quiet: other agents were building
+and testing at the same time (load average 2.1 to 11.0 at the start of each scenario, 18.8 at the very start), so
+every CPU figure is an upper-ish bound. The first run, which had the highest load, is the slowest on every row.
 
 ### Idle CPU and RAM (`node scripts/measure-idle.mjs`)
 
-Isolated build, demo world, mock Steam, 1280 x 800, 20 s settle, then 30 s of `ps` samples over the 4 Electron
-processes. Budgets: CPU < 3 % of one core, RAM < 600 MB.
+Three full runs of the default four scenarios on the current tree (`--no-budget`, 1280 x 800, 10 s settle, then 30 s of
+`ps` samples over the 4 Electron processes). Each cell is the **median of the three runs** (the three values in
+brackets, in run order). Budgets: CPU < 3 % of one core, RAM < 600 MB.
 
-| Scenario                 | CPU    | RSS avg / max | rAF calls | Verdict           |
-| ------------------------ | ------ | ------------- | --------- | ----------------- |
-| Home (flame running)     | 5.75 % | 491 / 512 MB  | 0         | CPU OVER budget   |
-| Mastery, Graph tab       | 3.67 % | 516 / 538 MB  | 0         | CPU OVER budget   |
-| Results (`always`)       | 3.32 % | 472 / 488 MB  | 0         | CPU OVER budget   |
-| Window hidden (emulated) | 4.15 % | 485 / 505 MB  | 0         | CPU OVER budget   |
-| Settings (static route)  | 4.09 % | 491 / 501 MB  | 0         | CPU OVER budget   |
-| Home, `--freeze`         | 0.98 % | 499 / 514 MB  | 0         | PASS (diagnostic) |
-| Settings, `--freeze`     | 0.93 % | 495 / 509 MB  | 0         | PASS (diagnostic) |
+| Scenario                 | CPU median (runs)           | RSS avg / max median (MB) | rAF calls | Verdict |
+| ------------------------ | --------------------------- | ------------------------- | --------- | ------- |
+| Home (flame running)     | 2.79 % (2.29 / 2.79 / 2.86) | 508 / 520                 | 0         | PASS    |
+| Mastery, Graph tab       | 1.14 % (0.88 / 1.27 / 1.14) | 527 / 542                 | 0         | PASS    |
+| Results (`always`)       | 0.82 % (0.85 / 0.82 / 0.78) | 415 / 495                 | 0         | PASS    |
+| Window hidden (emulated) | 0.36 % (0.46 / 0.29 / 0.36) | 396 / 461                 | 0         | PASS    |
 
-RAM passes everywhere (max 538 MB). v1 reference: 0.57 % CPU, about 455 MB.
+RAM passes everywhere (highest single max 553 MB). v1 reference: 0.57 % CPU, about 455 MB. Home stays the most
+expensive scenario and its median, 2.79 %, is close to the 3 % budget; it passed in all three runs even under load, and
+R8c measured 1.64 % on a quiet machine, so a quiet re-run is still wanted before sign-off.
 
-What the numbers say (details in `docs/design/pixel-quest/findings/R8c.md`):
+What the numbers say:
 
-- No `requestAnimationFrame` loop runs at idle: 0 calls in 30 s in every scenario (the script wraps rAF with an init
-  script and counts).
-- The CPU is spent by CSS animations, not by JS: with `--freeze` (injects `animation: none`) every route drops to
-  about 1 %. Per process, the renderer costs about 2.5 % and the GPU process about 1.2 % while one `pq-blink`
-  (animating `visibility`, repaints on the main thread every frame) or `pq-flame` animation is alive.
-- `html[data-hidden]` does not pause the flame: in the hidden scenario `.pq-flame-sheet.pq-anim` still has
-  `animation-play-state: running` (the `animation` shorthand in `camp.css` has higher specificity than the
-  `html[data-hidden] .pq-anim` rule), so a hidden window keeps costing about 4 %. The blink does stop when hidden.
-- The hidden scenario is emulated: `BrowserWindow.minimize()` plus `hide()` under Playwright did not turn
-  `document.hidden` true, so the script overrides `document.hidden` and fires `visibilitychange`, which exercises the
+- No `requestAnimationFrame` loop runs at idle: 0 calls in 30 s in every scenario and run.
+- The 5.75 % home figure of the first R8c pass is gone. The flame is now a slow JS frame swap (`camp/Fire.tsx`), not a
+  CSS animation, and the remaining cost sits in the renderer (about 1.0 to 1.3 %) and GPU (about 1.1 to 1.4 %)
+  processes on Home; on the other routes the renderer is at 0.3 to 0.6 %.
+- `html[data-hidden]` now pauses `.pq-anim`: in the hidden scenario the one `.pq-anim` element reports
+  `animation-play-state: paused` and the CPU drops to 0.36 %.
+- The hidden scenario is emulated in all three runs: `BrowserWindow.minimize()` plus `hide()` under Playwright did not
+  turn `document.hidden` true, so the script overrides `document.hidden` and fires `visibilitychange`, which exercises the
   app's own handler (`appearance.ts`) but not Chromium's own background throttling. The JSON output says which mode ran.
+  A real minimised window stays a manual check (CHECKLIST).
+- The default hidden scenario does not run the MaterialBadge or the celebration halos (it sits on Home). Those are
+  covered by the `hidden-fx` scenario and `e2e/hidden-pause.spec.ts` (see below).
+
+Not re-run in this pass (figures from the R8c pass at 617700b, before the flame and pause fixes, kept only as the
+diagnostic baseline): Settings static route 4.09 %, Home `--freeze` 0.98 %, Settings `--freeze` 0.93 %. They show that
+CSS animation cost, not JS, dominated then; re-run `route:settings` and `--freeze` if that comparison is needed.
+
+### Hidden-window pause check (G-41)
+
+`css/hidden.pause.test.ts` only matches CSS text. The real check runs in Electron:
+
+- `node scripts/measure-idle.mjs --scenarios hidden-fx --no-budget`: opens the real material promotion beat
+  (`#/achievements?demo=1&celebrate=material:practice-day:5&results=never`), hides the window (emulated as above) and
+  reads `animation-play-state` and `Animation.playState` of every `.pq-mat-fx .pq-mat-sheet` and `.pq-cel-halo1/2`.
+  Exit 1 if any is running, if `data-hidden` is missing, or if either kind is absent. Result at 07a3a00: 4 sheet
+  animations and 2 halo probes, all paused.
+- `e2e/hidden-pause.spec.ts` (`npm run test:e2e -- e2e/hidden-pause.spec.ts`): the same check, plus the proof that the
+  halos are running while visible and run again after the window shows.
+- Limit: the halos belong to the rank-up and gold-tier beats, which no dev hash reaches, so both checks mount two probe
+  elements with the halos' real class names (`pq-cel-halo pq-cel-halo1 pq-anim`). They test the stylesheet's pause
+  rule against Chromium; that `Stage.tsx` renders the real halos is covered by `celebration.pixel.test.tsx`, and
+  `css/hidden.pause.test.ts` asserts `Stage.tsx` contains `pq-anim`.
 
 ### Compute budgets (`npm run test:perf`, 2 files added, 12 tests in 5 files, 5x slack)
 
@@ -75,12 +97,14 @@ including the isolated build 4.1 s.
 
 ```sh
 IWBAM_TASK=<id> node scripts/measure-idle.mjs --json out.json   # all four scenarios, about 4 minutes
+IWBAM_TASK=<id> node scripts/measure-idle.mjs --scenarios hidden-fx --no-budget   # pause rule of MaterialBadge and halos
 IWBAM_TASK=<id> node scripts/measure-idle.mjs --scenarios route:settings --freeze --no-budget
 IWBAM_PERF_LOG=1 npm run test:perf
 IWBAM_TASK=<id> node scripts/shot-flow.mjs flow.json [--out dir]   # scripted screenshots, used by review-pack
+# flow steps: route, click, fill, press, wait, waitFor, scroll {selector?, by|to}, time (virtual ms; flow key timeScale), shot
 ```
 
-`measure-idle.mjs` flags: `--scenarios home,mastery-graph,results,hidden` or `route:<path>`, `--seconds 30`,
+`measure-idle.mjs` flags: `--scenarios home,mastery-graph,results,hidden,hidden-fx` (the last is not in the default run) or `route:<path>`, `--seconds 30`,
 `--settle 10`, `--json <file>`, `--no-budget` (do not exit 1 over budget), `--freeze` (diagnostic). It removes its
 `iwbam-demo-*` profile directories afterwards. macOS and Linux only (needs `ps`).
 
@@ -144,4 +168,5 @@ Before sign-off run, in order: the vitest suites, `npm run test:perf`, then idle
 `node scripts/measure-idle.mjs --scenarios home,route:settings,route:mastery/demo-m1,route:results,hidden`
 (exit 1 over budget: CPU < 3 %, RSS < 600 MB). Idle animation rule: no infinite CSS animation that is not
 compositor-only; the blink (`portrait/blink.ts`) and the flame (`camp/Fire.tsx`) are slow JS timers, and
-`html[data-hidden]` pauses every `.pq-anim` with an `!important` rule in `camp.css`.
+`html[data-hidden]` pauses every `.pq-anim` with an `!important` rule in `camp.css` (checked in Electron by the
+`hidden-fx` scenario and `e2e/hidden-pause.spec.ts`).

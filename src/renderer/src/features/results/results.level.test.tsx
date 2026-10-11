@@ -82,7 +82,7 @@ describe('RES-06 zoom rows', () => {
   it('prints the tiny case when the shown values do not move', () => {
     show(rootPath(36_000, 36_030))
     renderWithCore(<ResultsPage />)
-    expect(screen.getByTestId('results-delta-master')).toHaveTextContent('+less than 0.01')
+    expect(screen.getByTestId('results-delta-master')).toHaveTextContent('under 0.01')
   })
 
   it('counts across the boundary when a level was crossed (never a negative delta)', () => {

@@ -30,6 +30,11 @@ describe('light beat icon', () => {
     expect(icon).not.toBeNull()
     expect(icon).toHaveAttribute('aria-hidden', 'true')
     expect(['16', '24']).toContain(icon?.getAttribute('data-size'))
-    expect(icon?.querySelector('[data-ui="icon"]')).not.toBeNull()
+    // The frame is a pixel sprite (round at tier 1, hexagon at tier 2) holding the day ring sprite.
+    expect(icon?.querySelector('.pq-cel-frame')).toHaveAttribute(
+      'data-shape',
+      icon?.getAttribute('data-tier') === '1' ? 'round' : 'hexagon'
+    )
+    expect(icon?.querySelectorAll('svg').length).toBeGreaterThanOrEqual(2)
   })
 })

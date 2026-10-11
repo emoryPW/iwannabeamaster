@@ -12,6 +12,9 @@ import { MaterialBadge } from '@renderer/skins/parts'
 import { Button } from '@renderer/ui/Button'
 import { ProgressBar } from '@renderer/ui/ProgressBar'
 import { remainingText, type TFn } from './badgeText'
+
+/** Material names never break across lines ("Grand Master"): spaces become no-break spaces in the card text. */
+const nbsp = (s: string): string => s.replace(/ /g, '\u00A0')
 import { BadgesTable } from './BadgesTable'
 import { BadgeLadder } from './BadgeLadder'
 
@@ -36,6 +39,9 @@ export function Badges({ view }: { view: BadgesView }): React.JSX.Element {
   const [ladder, setLadder] = useState(false)
   const [table, setTable] = useState(false)
   const tt = t as unknown as T
+  // The card's "N more for <Material>" keeps a material name on one line.
+  const cardT: TFn = (key, opts) =>
+    key.startsWith('material.') ? nbsp(tt(key, opts)) : tt(key, opts)
   const focused = view.badges.find((b) => b.id === focus) ?? view.badges[0]
   const rungs: { id: MaterialId; at: number }[] = MATERIAL_IDS.map((id, i) => ({
     id,
@@ -79,7 +85,7 @@ export function Badges({ view }: { view: BadgesView }): React.JSX.Element {
                   {b.count > 0 ? t('count', { count: b.count }) : t('none')}
                 </span>
                 {b.material && <span className="pq-bdg-mat">{matName}</span>}
-                <span className="pq-bdg-next">{remainingText(tt, b)}</span>
+                <span className="pq-bdg-next">{remainingText(cardT, b)}</span>
                 <ProgressBar
                   value={b.progress}
                   max={1}

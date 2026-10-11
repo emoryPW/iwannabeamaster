@@ -55,15 +55,15 @@ describe('FMT-01 number formats', () => {
     expect(formatHoursCeil('en', 100 * 3600, EN)).toBe('100 h')
   })
 
-  it('formatPercentSpaced: 0.5162 gives 51.6 %', () => {
-    expect(formatPercentSpaced('en', 0.5162)).toBe('51.6 %')
+  it('formatPercentSpaced: 0.5162 gives 51.6%', () => {
+    expect(formatPercentSpaced('en', 0.5162)).toBe('51.6%')
   })
 
   it('formatPercentSpaced: other fractions', () => {
-    expect(formatPercentSpaced('en', 0, 0)).toBe('0 %')
-    expect(formatPercentSpaced('en', 1, 0)).toBe('100 %')
-    expect(formatPercentSpaced('en', 0.0921, 1)).toBe('9.2 %')
-    expect(formatPercentSpaced('zh-CN', 0.306, 1)).toBe('30.6 %')
+    expect(formatPercentSpaced('en', 0, 0)).toBe('0%')
+    expect(formatPercentSpaced('en', 1, 0)).toBe('100%')
+    expect(formatPercentSpaced('en', 0.0921, 1)).toBe('9.2%')
+    expect(formatPercentSpaced('zh-CN', 0.306, 1)).toBe('30.6%')
   })
 
   it('xpMinutes: 61,320 s gives 1,022', () => {

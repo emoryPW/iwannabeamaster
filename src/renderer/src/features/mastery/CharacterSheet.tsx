@@ -6,7 +6,7 @@ import { MASTERY_HOURS } from '@shared/constants'
 import { OUTFITS } from '@shared/regions'
 import { RANKS } from '@shared/ranks'
 import { timeEquivalent } from '@core/views/questLists'
-import { MasteryPortrait, Panel } from '@renderer/skins'
+import { Icon, MasteryPortrait, Panel } from '@renderer/skins'
 import { ProgressBar } from '@renderer/ui/ProgressBar'
 import { useFmt, type Fmt } from './format'
 
@@ -60,12 +60,45 @@ function SheetBar({
   )
 }
 
+/** Title-bar toggle that folds the sheet and Skills into one line (G-19). */
+function SheetToggle({
+  collapsed,
+  onToggle,
+  t
+}: {
+  collapsed: boolean
+  onToggle: () => void
+  t: T
+}): React.JSX.Element {
+  const label = t(collapsed ? 'sheet.expand' : 'sheet.collapse')
+  return (
+    <button
+      type="button"
+      className="pq-sheet-toggle"
+      data-testid="sheet-toggle"
+      aria-expanded={!collapsed}
+      aria-label={label}
+      title={label}
+      onClick={onToggle}
+    >
+      <Icon name={collapsed ? 'ui.chevronD' : 'ui.chevronU'} size={8} />
+    </button>
+  )
+}
+
 export function CharacterSheet({
   view,
-  hero
+  hero,
+  collapsed = false,
+  skillsTotal = 0,
+  onToggle
 }: {
   view: MasteryView
   hero: HeroView | null
+  /** The one-line summary replaces the body; Skills is hidden by the page. */
+  collapsed?: boolean
+  skillsTotal?: number
+  onToggle?: () => void
 }): React.JSX.Element {
   const { t: tt } = useTranslation(['mastery', 'common'])
   const t: T = (key, opts) => tt(key, opts as never) as unknown as string
@@ -87,10 +120,38 @@ export function CharacterSheet({
       : ''
   const days = timeEquivalent(view.rolledSec).days
   const rankSpan = hero?.rankSpanSec ?? 0
+  const toggle = onToggle ? (
+    <SheetToggle collapsed={collapsed} onToggle={onToggle} t={t} />
+  ) : undefined
+  if (collapsed) {
+    return (
+      <Panel
+        level="none"
+        title={t('sheet.title')}
+        actions={toggle}
+        testId="mastery-sheet"
+        className="pq-mastery-sheet"
+      >
+        <p className="pq-sheet-summary pq-text pq-figs" data-testid="sheet-summary">
+          {t('sheet.folded', {
+            name: view.title,
+            rank: rankName,
+            level: level?.level ?? 0,
+            progress: t('header.hours', {
+              done: fmt.hoursFixed(view.rolledSec),
+              target: fmt.number(MASTERY_HOURS)
+            }),
+            skills: skillsTotal
+          })}
+        </p>
+      </Panel>
+    )
+  }
   return (
     <Panel
       level="none"
       title={t('sheet.title')}
+      actions={toggle}
       testId="mastery-sheet"
       className="pq-mastery-sheet"
     >

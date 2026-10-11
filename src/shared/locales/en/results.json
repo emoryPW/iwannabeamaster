@@ -57,7 +57,7 @@
     "master": "Master",
     "bar": "{{scale}}: {{after}}",
     "delta": "+{{delta}}",
-    "deltaTiny": "+less than {{min}}",
+    "deltaTiny": "under {{min}}",
     "deltaHint": "Change in percentage points"
   },
   "chip": {

@@ -66,7 +66,7 @@ describe('pixel graph', () => {
     const nx = Number(/translate\(([-\d.]+)/.exec(deep.getAttribute('transform') ?? '')?.[1])
     const k = scale()
     expect(k).toBe(2)
-    expect(tx + k * (nx + 5 + 8 + 21 * M.unitPx)).toBeLessThanOrEqual(540)
+    expect(tx + k * (nx + 5 + 8 + M.labelUnits * M.unitPx)).toBeLessThanOrEqual(540)
     expect(screen.getAllByTestId('graph-room').length).toBe(4)
     const press = (key: string): void => {
       fireEvent.keyDown(screen.getByRole('treeitem', { name: 'node r' }), { key })
@@ -181,7 +181,7 @@ describe('pixel graph', () => {
       )?.[1]
     )
     expect(tx).toBeLessThan(0)
-    expect(tx + scale() * (nx + 5 + 8 + 21 * M.unitPx)).toBeLessThanOrEqual(540)
+    expect(tx + scale() * (nx + 5 + 8 + M.labelUnits * M.unitPx)).toBeLessThanOrEqual(540)
     spy.mockRestore()
   })
 

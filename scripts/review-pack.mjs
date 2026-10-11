@@ -32,8 +32,8 @@ export const LANGS = ['en', 'zh-CN']
 export const SETS = ['review', 'extra', 'store']
 
 const TAB = (n) => `[role=tablist] [role=tab]:nth-of-type(${n})`
-/** Six arrow presses scroll the Mastery page by about 240 px so the goal-tree tabs sit under the sheet. */
-const SCROLL = Array.from({ length: 6 }, () => ({ press: 'ArrowDown' }))
+/** Scrolls the Mastery page by 240 px so the goal-tree tabs sit under the sheet (shot-flow `scroll`, no key presses). */
+const SCROLL = [{ scroll: { by: 240 } }]
 
 /** The 13 review screens in order: [number, name, route]; 03 to 07 are scripted, see `reviewSteps`. */
 export const SCREENS = [

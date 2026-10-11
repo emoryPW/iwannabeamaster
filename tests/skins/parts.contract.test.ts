@@ -213,9 +213,9 @@ describe('SKN-11 part render contract, reduce-motion x quiet matrix', () => {
     })
   }
 
-  // The fallback never calls onPromotionEnd (finding R8b-1), so only the pixel part is asserted.
-  it('a suppressed promotion still reports its end once (pixel)', () => {
-    for (const skin of ['pixel'] as const)
+  // Both the pixel part and the fallback report a suppressed promotion's end exactly once.
+  it('a suppressed promotion still reports its end once (pixel and fallback)', () => {
+    for (const skin of SKINS)
       for (const m of MOTION.slice(1)) {
         const end = vi.fn()
         const { unmount } = render(

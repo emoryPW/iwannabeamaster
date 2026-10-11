@@ -2,14 +2,14 @@
 import { roomSide } from '@core/views/questLists'
 import type { TreeMetrics } from '../../../visuals/graphModel'
 
-/** Latin 1 label unit = 3 art px, CJK 2 units; a label is 21 units = 63 art px (64 with the gap). */
+/** One label unit = 3.8 art px (measured: Latin glyphs of the 6 px face average 3.5 to 3.8), CJK 2 units; a label is 17 units = 65 art px. */
 export const PIXEL_GRAPH_METRICS: TreeMetrics = {
   row: 30,
   col: 104,
   radius: 14,
   font: 6,
-  labelUnits: 21,
-  unitPx: 3,
+  labelUnits: 17,
+  unitPx: 3.8,
   badgeChar: 4,
   badgeFont: 6,
   zoom: 'steps',

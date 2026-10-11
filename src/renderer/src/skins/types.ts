@@ -30,6 +30,8 @@ export interface GraphMetrics {
   unitPx: number
   badgeChar: number
   badgeFont: number
+  /** 'steps' draws in whole art px at integer zoom (pixel skins); absent or 'smooth' zooms freely. */
+  zoom?: 'smooth' | 'steps'
 }
 
 // ---------------------------------------------------------------------------
@@ -210,7 +212,7 @@ export interface BranchMarkProps {
 }
 
 export interface CelebrationArtProps {
-  kind: 'rankUp' | 'levelUp' | 'achievement' | 'streak' | 'master' | 'planted'
+  kind: 'rankUp' | 'levelUp' | 'achievement' | 'streak' | 'master' | 'planted' | 'light'
   tier: Tier
   label: string
   rankIndex?: number
@@ -223,6 +225,10 @@ export interface CelebrationArtProps {
   progress?: number
   /** Seed of the planted camp (the onboarding seed); the planted kind draws with it. */
   seed?: number
+  /** The `light` kind: the item frame of a light beat, 16 art px (toast) or 24 (banner); the fallback draws nothing. */
+  lightSize?: 16 | 24
+  /** The `light` kind: the picture inside the frame (an icon name, signpost, day ring); null draws the level number. */
+  lightGlyph?: IconName | 'signpost' | 'dayRing' | null
   reduceMotion: boolean
   quiet: boolean
 }

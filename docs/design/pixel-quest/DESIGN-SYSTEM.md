@@ -162,7 +162,7 @@ All pages are in `font-tests/` and were rendered with `node docs/design/v2-propo
 
 | Page | What it shows |
 |---|---|
-| `01-numbers.html/png` | 15 candidate faces at 1:1 and 2:1: digits, look-alikes (5S 0O 1Il 2Z 6G 8B 3E) and real numbers: `273.0 h`, `1,020 / 1,980 XP`, `17/33`, `492 h 17 min`, `10/5/2026`, `LV 16`, `00:00`, `45/30`, `51.5 %` |
+| `01-numbers.html/png` | 15 candidate faces at 1:1 and 2:1: digits, look-alikes (5S 0O 1Il 2Z 6G 8B 3E) and real numbers: `273.0 h`, `1,020 / 1,980 XP`, `17/33`, `492 h 17 min`, `10/5/2026`, `LV 16`, `00:00`, `45/30`, `51.5%` |
 | `02-chinese.html/png` | real zh-CN UI strings (`首页 计划 目标 成就 统计 里程碑 练习记录 设置`, `连续练习 7 天`, `休息券 1 / 3 张`, `输入“钢琴”以确认`, dates) in Fusion Pixel 12 and 10, Ark Pixel 12, DotGothic16 and the v1 Noto Sans SC |
 | `03-pairing.html/png` | the production roles (Text 12, Head 20, Display 28; Jersey + Fusion or the sans) in menu rows, HUD lines and headings, both languages, plus the narrow-row stress case that used to wrap one character per line |
 | `04-before-after.html/png` | the same HUD strings in the sample's type recipe and in the new system |
@@ -229,7 +229,7 @@ At tier m every size above is multiplied by m (`calc(12px * var(--ui-scale))`) a
 | A label printed beside a level | `formatHoursFloor(..., 1)` | truncates, never rounds (8.98 h is level 2; printing 9.0 beside Lv 2 looks wrong) | `Math: Drills 8.9 h, Lv 2`, `206.7 h` |
 | To go | `formatHoursCeil(..., 0)`, one decimal where the line already shows one (the mastery slots) | rounds up, never says "done" early | `16 h to Lv 17` (15.97 h), `227 h`, `66 h`; `43.3 h to Practitioner` |
 | XP | `xpMinutes` | whole minutes into the level, thousands separator, spaces around the slash | `1,022 / 1,980 XP` (the sample printed 1,020) |
-| Percent | `formatPercentSpaced(..., 1)` from exact seconds | one decimal, a space before `%` (pips use whole hours, percent uses seconds) | `51.6 %`, `9.2 %`, `2.7 %` (the sample printed 51.5) |
+| Percent | `formatPercentSpaced(..., 1)` from exact seconds | one decimal, no space before `%` (pips use whole hours, percent uses seconds) | `51.6%`, `9.2%`, `2.7%` (the sample printed 51.5) |
 | Dates | `formatDateNumeric` | locale numeric, in `PQ Text` | `10/5/2026` |
 | Level label | `common:level.short` | `Lv 16` in both languages; the `aria-label` spells it out (`Level 16`, `等级 16`) | |
 
@@ -420,7 +420,7 @@ Small window (outline and line, notch 1, no bevel), 1 to 2 lines, tone sprite 16
 
 ### 5.7 Tooltip
 
-`--paper-sunken` fill, 1 art px silver outline, 1 art px arrow, `PQ Text`, padding 2 x 4. New `placement` prop (default `auto`: flips up inside the bottom bar). The spec wants tooltips on the Steam LED and the "one more hour adds +3.0 %" hints (kit sheet shows both).
+`--paper-sunken` fill, 1 art px silver outline, 1 art px arrow, `PQ Text`, padding 2 x 4. New `placement` prop (default `auto`: flips up inside the bottom bar). The spec wants tooltips on the Steam LED and the "one more hour adds +3.0%" hints (kit sheet shows both).
 
 ### 5.8 Segmented meters
 

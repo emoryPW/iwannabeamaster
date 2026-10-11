@@ -75,7 +75,9 @@ describe('SKN-10 shell contract on the pixel frame', () => {
     )
     expect(css).toMatch(/bottom: calc\(var\(--frame-bottom\) \+ 4 \* var\(--px\)\)/)
     expect(css).toMatch(/right: calc\(var\(--frame-right\) \+ 4 \* var\(--px\)\)/)
-    expect(css).toMatch(/top: calc\(var\(--frame-top\) \+ 4 \* var\(--px\)\)/)
+    // G-09: toasts sit bottom-left, the light celebration region bottom-right; both off the title bars
+    expect(css).toMatch(/left: calc\(var\(--frame-left\) \+ 4 \* var\(--px\)\)/)
+    expect(css).not.toMatch(/top: calc\(var\(--frame-top\)/)
   })
 
   it('SHELL-04 Compact bounds the column with a nav scroller; the HUD flame targets its SVG', () => {

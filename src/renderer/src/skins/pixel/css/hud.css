@@ -92,7 +92,7 @@
 
   /* ---- hero line 1: name shrinks first, then the rank name ---- */
   html[data-skin='pixel'] .pq-hud-l14 > .pq-hud-name {
-    flex: 0 1 auto;
+    flex: 0 0.001 auto; /* G-07: the rank (below) gives way first, then the name */
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -109,9 +109,24 @@
     line-height: calc(10 * var(--px));
   }
   html[data-skin='pixel'] .pq-hud-rank {
-    flex: none;
+    flex: 0 1000 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--cyan);
     white-space: nowrap;
+  }
+  /* G-07: the mastery slots grow to their text (whole art px) between the nominal width and a cap; the
+     Steam dot and the free HUD space give the room, the hero window gives it back when the row is full. */
+  html[data-skin='pixel'] .pq-hud-slot {
+    width: auto;
+    min-width: calc(100 * var(--px));
+    max-width: calc(128 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-slot-b {
+    width: auto;
+    min-width: calc(70 * var(--px));
+    max-width: calc(110 * var(--px));
   }
   html[data-skin='pixel'] .pq-hud-lines[data-compact] .pq-hud-rank {
     display: none;

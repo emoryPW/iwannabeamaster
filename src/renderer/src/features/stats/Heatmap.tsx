@@ -51,6 +51,8 @@ export function Heatmap({
   const setTable = onTableChange ?? setOwn
   const tight = useSyncExternalStore(subscribeTier, tierSnapshot, () => '') === 'tight'
   const [fullYear, setFullYear] = useState(false)
+  // Leaving Tight resets "Show the full year", so coming back starts from 26 weeks again.
+  if (!tight && fullYear) setFullYear(false)
   const layout = useMemo(() => gardenLayout(cells, lang), [cells, lang])
   const trimmed = tight && !fullYear && cells.length > TIGHT_WEEKS * 7
   const plot = useMemo(

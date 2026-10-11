@@ -29,6 +29,12 @@ const SPRITE = {
   overdue: 'benchmark.past'
 } as const
 
+/** Whole percent, floored; the epsilon absorbs float error so exactly 29 % never reads 28 %. */
+export function wholePercent(doneSec: number, totalSec: number): number {
+  if (totalSec <= 0) return 0
+  return Math.max(0, Math.min(100, Math.floor((doneSec / totalSec) * 100 + 1e-9)))
+}
+
 export function BenchmarkRow({
   row,
   isRoot,
@@ -43,10 +49,7 @@ export function BenchmarkRow({
   const rung = hoursRungFor(row.thresholdMin, isRoot)
   const counts = row.steamReason === 'counts'
   // Floored, so 99.6 % never reads 100 % before the benchmark is reached.
-  const pct =
-    row.thresholdMin > 0
-      ? Math.min(1, Math.floor((row.rolledSec / (row.thresholdMin * 60)) * 100) / 100)
-      : 0
+  const pct = row.thresholdMin > 0 ? wholePercent(row.rolledSec, row.thresholdMin * 60) / 100 : 0
   return (
     <li data-testid={`benchmark-row-${row.id}`} data-status={row.status} className="pq-bm-item">
       <Panel

@@ -32,6 +32,7 @@ export function LogRow({
   const reason = reasonOf(row, RULES)
   const badge = t(`log:badge.${row.badge}`)
   const reasonText = t(`log:reason.${reason.key}`, { count: reason.count })
+  const fullPath = `${path}${row.nodeDeleted ? ` ${t('log:row.nodeDeleted')}` : ''}`
   const baseline = row.source === 'baseline'
   const note = `${baseline ? `${t('log:row.baseline')} · ` : ''}${row.note}`
   return (
@@ -48,9 +49,9 @@ export function LogRow({
         {baseline ? '--' : formatTime(lang, row.startedAt, offsetMin)}
       </span>
       <span className="pq-log-what">
-        <span className="pq-log-path">
-          {path}
-          {row.nodeDeleted ? ` ${t('log:row.nodeDeleted')}` : ''}
+        <span className="pq-log-path" title={fullPath}>
+          <span aria-hidden="true">{fullPath}</span>
+          <span className="sr-only">{fullPath}</span>
         </span>
         <span className="pq-log-note" title={row.note || undefined}>
           {note}

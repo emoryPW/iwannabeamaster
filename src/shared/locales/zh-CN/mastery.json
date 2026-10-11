@@ -167,7 +167,10 @@
     "slotEmpty": "空着",
     "equivalent_other": "相当于不间断练习 {{count}} 天",
     "why": "为什么：{{why}}",
-    "pctLess": "不到 0.1 %"
+    "pctLess": "不到 0.1%",
+    "collapse": "把角色面板和技能折成一行",
+    "expand": "展开角色面板和技能",
+    "folded": "{{name}}：{{rank}}，Lv {{level}}，{{progress}}。技能合计 {{skills}}。"
   },
   "skills": {
     "title": "技能",

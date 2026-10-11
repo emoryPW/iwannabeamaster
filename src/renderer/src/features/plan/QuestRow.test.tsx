@@ -196,3 +196,24 @@ describe('QRW-02 compact structure', () => {
     expect(within(row).queryByTestId('plan-edit-b1')).toBeNull()
   })
 })
+
+describe('G-33 short planned text keeps the full sentence for screen readers', () => {
+  it.each(['compact', 'page'] as const)(
+    '%s row: sr-only full sentence, short text hidden',
+    (variant) => {
+      const row = mk()
+      render(
+        <ul>
+          <QuestRow
+            row={row}
+            variant={variant}
+            labels={{ ...labels(row), plannedTitle: '30 min planned' }}
+          />
+        </ul>
+      )
+      const el = screen.getByTestId('plan-block-b1').querySelector('.pq-qr-planned') as HTMLElement
+      expect(el.querySelector('.sr-only')).toHaveTextContent('30 min planned')
+      expect(el.querySelector('[aria-hidden="true"]')).toHaveTextContent('30 min')
+    }
+  )
+})

@@ -137,4 +137,36 @@
   html[data-skin='pixel'][data-readable] .pq-hud-practice .pq-hud-alltime {
     display: none;
   }
+
+  /* ---- HUD hero and mastery slots (G-20): same recipe as Practice. The window keeps its 36 art px, so the
+     readable text only fits two lines of 15 art px; the pips (decoration, still in the DOM with their label),
+     the caption and the slot goal line (full text in title and label) drop, the rank shrinks first, and the
+     slots grow to their text. No glyph is cut. ---- */
+  html[data-skin='pixel'][data-readable] .pq-hud-hero .pq-hud-l14,
+  html[data-skin='pixel'][data-readable] .pq-hud-hero p.pq-hud-l10,
+  html[data-skin='pixel'][data-readable] .pq-hud-slot .pq-hud-l10 {
+    height: calc(15 * var(--px));
+    line-height: calc(15 * var(--px));
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-hero .pq-hud-l14 > .pq-hud-name {
+    font-size: calc(14px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(15 * var(--px));
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-hero .pq-hud-l14 > .pq-hud-lv {
+    line-height: calc(15 * var(--px));
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-hero .pq-hud-l6 {
+    position: absolute;
+    width: 1px; /* px-ok */
+    height: 1px; /* px-ok */
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-slot .pq-hud-lines > .pq-hud-l10:nth-child(3) {
+    display: none;
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-slot {
+    max-width: calc(150 * var(--px));
+  }
 } /* @layer skin */

@@ -56,6 +56,8 @@ test('Tight and short zh-CN: the Character face and accessory preview are really
   })
   expect(boxes.side.bottom).toBeLessThanOrEqual(boxes.main.top)
 
+  // G-09: celebration toasts sit bottom-right over the page; let them leave before the hit test.
+  await expect(page.locator('.pq-cel-toast')).toHaveCount(0, { timeout: 20_000 })
   const calm = page.getByTestId('character-face-calm')
   await calm.scrollIntoViewIfNeeded()
   const hit = await calm.evaluate((el) => {

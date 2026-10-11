@@ -39,7 +39,8 @@ export function WhatIfs({
               <span className="pq-st-card-text pq-figs">
                 {t('road.whatIfRow', {
                   hours: formatNumber(lang, w.hoursPerDay),
-                  eta: etaOf(w.etaDays)
+                  // Non-breaking spaces keep "about 26.6 years" together (zh would orphan the unit).
+                  eta: etaOf(w.etaDays).replace(/ /g, '\u00a0')
                 })}
               </span>
             </li>

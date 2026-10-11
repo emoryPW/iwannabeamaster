@@ -35,6 +35,8 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const [selected, setSelected] = useState<Id | null>(null)
   const [open, setOpen] = useState<Record<Id, boolean>>({})
   const [deleting, setDeleting] = useState<Id | null>(null)
+  // Session-only: the sheet and Skills fold into one line so the goal tree gets the screen (G-19).
+  const [folded, setFolded] = useState(false)
   const titleRef = useRef<HTMLInputElement>(null)
   const pendingTitle = useRef<Id | null>(null)
   const pendingRow = useRef<Id | null>(null)
@@ -139,12 +141,18 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
       className="pq-mastery flex flex-col gap-4"
       data-wide={wide ? '' : undefined}
     >
-      <div className="pq-mastery-top" data-slot="mastery-top">
+      <div className="pq-mastery-top" data-slot="mastery-top" data-folded={folded ? '' : undefined}>
         <div data-slot="mastery-sheet" className="pq-mastery-slot">
-          <CharacterSheet view={view} hero={hero} />
+          <CharacterSheet
+            view={view}
+            hero={hero}
+            collapsed={folded}
+            skillsTotal={skills?.total ?? 0}
+            onToggle={() => setFolded((f) => !f)}
+          />
         </div>
-        <div data-slot="mastery-skills" className="pq-mastery-slot">
-          {skills ? (
+        <div data-slot="mastery-skills" className="pq-mastery-slot" hidden={folded}>
+          {skills && !folded ? (
             <SkillsWindow
               skills={skills}
               selectedId={selectedId}
@@ -168,7 +176,7 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
                 {
                   id: 'outline',
                   label: t('tabs.outline'),
-                  icon: <Icon name="ui.dots" size={8} />,
+                  icon: <Icon name="ui.dots" size={12} />,
                   content: (
                     <Outline
                       rows={rows}
@@ -190,13 +198,13 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
                 {
                   id: 'graph',
                   label: t('tabs.graph'),
-                  icon: <Icon name="glyph.tree" size={8} />,
+                  icon: <Icon name="glyph.tree" size={16} />,
                   content: <GraphTab tree={tree} focusId={selectedId} onFocusNode={setSelected} />
                 },
                 {
                   id: 'mosaic',
                   label: t('tabs.mosaic'),
-                  icon: <Icon name="empty.map" size={8} />,
+                  icon: <Icon name="glyph.sun" size={16} />,
                   content: <MosaicTab masteryId={id} />
                 }
               ]}

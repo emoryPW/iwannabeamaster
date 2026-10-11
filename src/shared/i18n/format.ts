@@ -105,10 +105,10 @@ export function formatHoursCeil(
   return `${formatNumber(lang, rounded, { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${units.h}`
 }
 
-/** Percent with a space before the sign: "51.6 %". */
+/** Percent with no space before the sign: "51.6%". */
 export function formatPercentSpaced(lang: Lang, fraction: number, digits = 1): string {
   const pct = fraction * 100
-  return `${formatNumber(lang, pct, { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`
+  return `${formatNumber(lang, pct, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`
 }
 
 /** XP as whole minutes: floor(sec / 60). */

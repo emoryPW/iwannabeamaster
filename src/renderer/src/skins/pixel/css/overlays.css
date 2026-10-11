@@ -117,8 +117,11 @@
   }
 
   /* ---- Toast region and toast window -------------------------------------------------------------- */
+  /* G-09: both regions sit on the bottom edge of the main window area (never over a window title bar):
+     toasts at its left, the light celebration region at its right (below). */
   html[data-skin='pixel'] [data-ui='toast-region'] {
-    right: calc(var(--frame-right) + 4 * var(--px));
+    right: auto;
+    left: calc(var(--frame-left) + 4 * var(--px));
     bottom: calc(var(--frame-bottom) + 4 * var(--px));
     max-width: calc(192 * var(--px));
     gap: calc(2 * var(--px));
@@ -212,8 +215,9 @@
   }
 
   /* ---- Celebration region: offsets from the frame, never over the HUD or the bar ---------------------- */
-  html[data-skin='pixel'] [data-testid='celebration-host'] {
-    top: calc(var(--frame-top) + 4 * var(--px));
+  html[data-skin='pixel'] [data-testid='celebration-host'].pq-cel-region {
+    top: auto;
+    bottom: calc(var(--frame-bottom) + 4 * var(--px));
     right: calc(var(--frame-right) + 4 * var(--px));
     max-width: calc(192 * var(--px));
   }

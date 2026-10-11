@@ -28,7 +28,7 @@ export interface Fmt {
   hoursFloor: (sec: number) => string
   /** "12.2 h": rounded up, printed for "to go". */
   hoursCeil: (sec: number) => string
-  /** "51.6 %": spaced, one decimal. */
+  /** "51.6%": no space, one decimal. */
   pctSpaced: (fraction: number) => string
 }
 

@@ -13,6 +13,8 @@ export interface DialogProps {
   testId?: string
   /** Width class of the pixel frame (default md). */
   size?: 'sm' | 'md' | 'lg'
+  /** `flat` drops the raised window frame in the pixel skin (a form that already has its own panels). */
+  variant?: 'default' | 'flat'
 }
 
 const SIZE_CLASS = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl' } as const
@@ -32,7 +34,8 @@ export function Dialog({
   children,
   footer,
   testId,
-  size = 'md'
+  size = 'md',
+  variant = 'default'
 }: DialogProps): React.JSX.Element | null {
   const { t } = useTranslation('common')
   const titleId = useId()
@@ -97,6 +100,7 @@ export function Dialog({
         data-testid={testId}
         data-ui="dialog"
         data-size={size}
+        data-variant={variant}
         tabIndex={-1}
         onKeyDown={onKeyDown}
         className={`fade-in overlay-shadow pq-dialog flex max-h-[calc(100%-2rem)] w-full flex-col rounded-xl border border-line bg-paper-raised p-5 text-ink ${SIZE_CLASS[size]}`}

@@ -92,6 +92,23 @@ export function QuestRow({
       {row.startMin === null ? labels.anyTime : hhmm(row.startMin)}
     </span>
   )
+  // A short visible form keeps the full sentence for screen readers (G-33).
+  const fullPlanned =
+    labels.plannedTitle != null && labels.plannedTitle !== labels.planned
+      ? labels.plannedTitle
+      : null
+  const plannedEl = (
+    <span className="pq-qr-planned text-sm text-ink-soft" title={labels.plannedTitle}>
+      {fullPlanned ? (
+        <>
+          <span aria-hidden="true">{labels.planned}</span>
+          <span className="sr-only">{fullPlanned}</span>
+        </>
+      ) : (
+        labels.planned
+      )}
+    </span>
+  )
   const series = row.batchId ? (
     <span title={labels.series} aria-label={labels.series} role="img">
       <Icon name="ui.repeat" size={12} />
@@ -164,9 +181,7 @@ export function QuestRow({
           <div className="pq-qr-l1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {status}
             {time}
-            <span className="pq-qr-planned text-sm text-ink-soft" title={labels.plannedTitle}>
-              {labels.planned}
-            </span>
+            {plannedEl}
             {overlap}
           </div>
           <div className="flex min-w-0 items-center gap-2">
@@ -196,9 +211,7 @@ export function QuestRow({
         {time}
         {series}
         {pathEl}
-        <span className="pq-qr-planned text-sm text-ink-soft" title={labels.plannedTitle}>
-          {labels.planned}
-        </span>
+        {plannedEl}
         {overlap}
       </div>
       {meter}

@@ -108,7 +108,7 @@
         "rank": "段位：{{from}}到{{to}}",
         "master": "大师",
         "caption": "{{into}} / {{span}} {{unit}}，{{pct}}",
-        "tiny": "不到 0.1 %"
+        "tiny": "不到 0.1%"
       }
     }
   }

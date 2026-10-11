@@ -37,47 +37,36 @@
     --ic-n: 16;
     position: relative;
     flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     width: calc(var(--ic-n) * var(--px));
     height: calc(var(--ic-n) * var(--px));
-    background: var(--pq-navy);
-    clip-path: polygon(
-      var(--px) 0,
-      calc(100% - var(--px)) 0,
-      100% var(--px),
-      100% calc(100% - var(--px)),
-      calc(100% - var(--px)) 100%,
-      var(--px) 100%,
-      0 calc(100% - var(--px)),
-      0 var(--px)
-    );
   }
   html[data-skin='pixel'] .pq-cel-icon[data-size='24'] {
     --ic-n: 24;
   }
-  html[data-skin='pixel'] .pq-cel-icon::after {
-    content: '';
+  html[data-skin='pixel'] .pq-cel-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  html[data-skin='pixel'] .pq-cel-frame > svg {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-cel-glyph {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    box-shadow: inset 0 0 0 var(--px) var(--ic-ring, var(--pq-t1-base));
+    left: calc(var(--off) * var(--px));
+    top: calc(var(--off) * var(--px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--box) * var(--px));
+    height: calc(var(--box) * var(--px));
+    line-height: 0;
+    overflow: hidden;
   }
-  html[data-skin='pixel'] .pq-cel-icon[data-size='24']::after {
-    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--ic-ring, var(--pq-t1-base));
-  }
-  html[data-skin='pixel'] .pq-cel-icon[data-tier='1'] {
-    --ic-ring: var(--pq-t1-base);
-  }
-  html[data-skin='pixel'] .pq-cel-icon[data-tier='2'] {
-    --ic-ring: var(--pq-t2-base);
-  }
-  html[data-skin='pixel'] .pq-cel-icon[data-tier='3'] {
-    --ic-ring: var(--pq-t3-base);
-  }
-  html[data-skin='pixel'] .pq-cel-icon[data-tier='4'] {
-    --ic-ring: var(--pq-t4-base);
+  html[data-skin='pixel'] .pq-cel-glyph > svg {
+    display: block;
   }
   html[data-skin='pixel'] .pq-cel-icon .pq-icon {
     position: relative;

@@ -7,6 +7,8 @@
 // Also counts requestAnimationFrame calls and reads document.getAnimations() to prove nothing runs per frame and
 // that html[data-hidden] pauses the .pq-anim flame. Budgets (PLAN 10): CPU < 3 %, RSS < 600 MB; exit 1 over.
 // --freeze is a diagnostic: it injects animation:none to show the cost without CSS animations.
+// Extra scenario hidden-fx (not in the default run): the promotion beat's MaterialBadge sheet and the halos must
+// all be paused under html[data-hidden]; any running one exits 1 (the per-element states are in the JSON `fx`).
 // Extra scenario route:<path> measures any route, e.g. route:settings as a static baseline.
 // Windows has no `ps`; run this on macOS or Linux only.
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -18,6 +20,32 @@ import { pathToFileURL } from 'node:url'
 export const BUDGET_CPU_PCT = 3
 export const BUDGET_RSS_MB = 600
 export const SCENARIOS = ['home', 'mastery-graph', 'results', 'hidden']
+/**
+ * Not in the default run. `hidden-fx` opens the real material promotion beat (MaterialBadge sheet and the two
+ * celebration halos), hides the window and checks that Chromium reports every one of those animations as paused.
+ */
+export const EXTRA_SCENARIOS = ['hidden-fx']
+const FX_HASH = '#/achievements?demo=1&celebrate=material:practice-day:5&results=never'
+const FX_SELECTOR = '.pq-mat-fx .pq-mat-sheet, .pq-cel-halo1, .pq-cel-halo2'
+
+/**
+ * The hidden-fx verdict. `fx` is one entry per matched element: { name, play, anims } (computed animation name and
+ * play-state, play states of its Animation objects). Returns messages; empty means every animation is paused.
+ */
+export function fxViolations(fx, dataHidden) {
+  const msgs = []
+  if (!dataHidden) msgs.push('html[data-hidden] is not set')
+  const animated = fx.filter((e) => e.name !== 'none')
+  if (animated.length === 0) msgs.push('no animated MaterialBadge or halo element found')
+  for (const part of ['pq-mat-sheet', 'pq-cel-halo']) {
+    if (!animated.some((e) => e.cls.includes(part))) msgs.push(`no animated ${part} element found`)
+  }
+  for (const e of animated) {
+    if (e.play !== 'paused') msgs.push(`${e.cls}: animation-play-state ${e.play}`)
+    if (e.anims.some((a) => a === 'running')) msgs.push(`${e.cls}: an animation is running`)
+  }
+  return msgs
+}
 
 /** "1:02.34", "12:01:02", "0:00.17" (ps time columns) to seconds. */
 export function parseCpuTime(text) {
@@ -134,9 +162,10 @@ export function parseArgs(argv) {
     }
     if (a === '--scenarios') {
       o.scenarios = val().split(',').filter(Boolean)
-      const bad = o.scenarios.find((s) => !SCENARIOS.includes(s) && !/^route:[^\s,]+$/.test(s))
+      const known = [...SCENARIOS, ...EXTRA_SCENARIOS]
+      const bad = o.scenarios.find((s) => !known.includes(s) && !/^route:[^\s,]+$/.test(s))
       if (bad)
-        throw new Error(`Unknown scenario: ${bad}; known: ${SCENARIOS.join(', ')} or route:<path>`)
+        throw new Error(`Unknown scenario: ${bad}; known: ${known.join(', ')} or route:<path>`)
       if (o.scenarios.length === 0) throw new Error('--scenarios is empty')
     } else if (a === '--seconds' || a === '--settle') {
       const n = Number(val())
@@ -171,9 +200,11 @@ async function measure(scenario, opts, ctxt) {
         IWBAM_START_HASH:
           scenario === 'results'
             ? '#/results?results=always'
-            : scenario.startsWith('route:')
-              ? `#/${scenario.slice(6).replace(/^[#/]+/, '')}`
-              : '#/home'
+            : scenario === 'hidden-fx'
+              ? FX_HASH
+              : scenario.startsWith('route:')
+                ? `#/${scenario.slice(6).replace(/^[#/]+/, '')}`
+                : '#/home'
       })
     })
     const page = await app.firstWindow()
@@ -203,7 +234,21 @@ async function measure(scenario, opts, ctxt) {
       }, id)
       await page.click('[role=tab][id$="-tab-graph"]', { timeout: 10_000 })
     }
-    if (scenario === 'hidden') {
+    if (scenario === 'hidden-fx') {
+      await page.waitForSelector('[role=dialog]', { timeout: 15_000 })
+      // The halos belong to rank-up and gold-tier beats, which a dev hash cannot reach (the material beat has none).
+      // So probe elements with the halos' real class names are mounted: that exercises the stylesheet's pause rule,
+      // not the Stage component (celebration.pixel.test.tsx covers which classes Stage renders).
+      await page.evaluate(() => {
+        for (const c of ['pq-cel-halo1', 'pq-cel-halo2']) {
+          const e = document.createElement('div')
+          e.className = `pq-cel-halo ${c} pq-anim`
+          e.dataset.probe = ''
+          document.body.append(e)
+        }
+      })
+    }
+    if (scenario === 'hidden' || scenario === 'hidden-fx') {
       await bw.evaluate((win) => {
         win.minimize()
         win.hide()
@@ -231,7 +276,7 @@ async function measure(scenario, opts, ctxt) {
         content: '*,*::before,*::after{animation:none!important;transition:none!important}'
       })
     }
-    const state = await page.evaluate(() => {
+    const state = await page.evaluate((fxSel) => {
       const anims = document.getAnimations()
       return {
         hidden: document.hidden,
@@ -250,13 +295,23 @@ async function measure(scenario, opts, ctxt) {
         })),
         running: anims.filter((a) => a.playState === 'running').length,
         paused: anims.filter((a) => a.playState === 'paused').length,
+        fx: [...document.querySelectorAll(fxSel)].map((e) => {
+          const cs = getComputedStyle(e)
+          const c = e.getAttribute('class') ?? ''
+          return {
+            cls: c.split(' ').join('.'),
+            name: cs.animationName,
+            play: cs.animationPlayState,
+            anims: e.getAnimations().map((a) => a.playState)
+          }
+        }),
         pqAnimPlayStates: [...document.querySelectorAll('.pq-anim')].map(
           (e) => getComputedStyle(e).animationPlayState
         ),
         pqAnim: document.querySelectorAll('.pq-anim').length,
         raf: window.__raf
       }
-    })
+    }, FX_SELECTOR)
     const pid = app.process().pid
     const samples = []
     const t0 = Date.now()
@@ -279,7 +334,9 @@ async function measure(scenario, opts, ctxt) {
       runningAnimations: state.running,
       pausedAnimations: state.paused,
       pqAnimElements: state.pqAnim,
-      pqAnimPlayStates: state.pqAnimPlayStates
+      pqAnimPlayStates: state.pqAnimPlayStates,
+      fx: state.fx,
+      fxViolations: scenario === 'hidden-fx' ? fxViolations(state.fx, state.dataHidden) : []
     }
   } finally {
     await app?.close().catch(() => {})
@@ -314,7 +371,10 @@ async function main() {
     removeIso(dir)
   }
   if (opts.json) writeFileSync(opts.json, JSON.stringify(results, null, 2))
-  const failures = results.flatMap((r) => overBudget(r).map((m) => `${r.scenario}: ${m}`))
+  const failures = results.flatMap((r) => [
+    ...overBudget(r).map((m) => `${r.scenario}: ${m}`),
+    ...(r.fxViolations ?? []).map((m) => `${r.scenario}: ${m}`)
+  ])
   for (const f of failures) console.error(`OVER BUDGET ${f}`)
   if (opts.budget && failures.length) process.exit(1)
 }

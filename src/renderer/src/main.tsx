@@ -34,8 +34,10 @@ let pinnedNow: (() => number) | undefined
 
 async function pickTransport(): Promise<ApiTransport | null> {
   if (!__RELEASE__) {
-    const demo = /[?&]demo=1/.test(window.location.hash)
-    if (demo || !hasBridge()) {
+    // Dev/demo only: `empty=1` is an empty save with onboarding done (shot tool, G-10); it wins over `demo=1`.
+    const empty = /[?&]empty=1/.test(window.location.hash)
+    const demo = !empty && /[?&]demo=1/.test(window.location.hash)
+    if (demo || empty || !hasBridge()) {
       const { createDevTransport } = await import('./dev/devTransport')
       const { query } = parseHash(window.location.hash)
       const look = appearanceFromHash(window.location.hash, navigator.language, { dev: true })
@@ -48,6 +50,7 @@ async function pickTransport(): Promise<ApiTransport | null> {
       }
       const transport = createDevTransport({
         demo,
+        ...(empty ? { firstRunDone: true } : {}),
         lang: look.lang,
         theme: look.theme,
         ...(query.lang === 'en' || query.lang === 'zh-CN' ? { language: query.lang } : {}),

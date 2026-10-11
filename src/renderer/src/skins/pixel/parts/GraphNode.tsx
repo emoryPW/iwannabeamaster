@@ -1,6 +1,6 @@
 // Pixel GraphNode: a room, its label and the +N badge, drawn in art px (scr/mastery 5).
 import type { GraphNodeProps } from '../../types'
-import { badgeBox, truncateTitle } from '../../../visuals/graphModel'
+import { badgeBox, nodeLabel } from '../../../visuals/graphModel'
 import { Room } from '../graph/Room'
 
 function GraphNode({
@@ -11,8 +11,9 @@ function GraphNode({
   metrics: m
 }: GraphNodeProps): React.JSX.Element {
   const side = n.r * 2
-  const cut = truncateTitle(n.title, m.labelUnits)
+  const cut = nodeLabel(m, n.title, n.depth)
   const labelX = n.r + 8
+  const stacked = cut.units === 0
   const { x: badgeX, w: badgeW, h: badgeH } = badgeBox(m, n.r, cut.units, badge)
   return (
     <g data-testid="graph-node" data-id={n.id}>
@@ -28,14 +29,17 @@ function GraphNode({
         />
       ) : null}
       <Room side={side} progress={n.progress} selected={selected} />
-      <text
-        x={labelX}
-        y={m.font / 3}
-        fontSize={m.font}
-        className={selected ? 'pq-graph-text pq-graph-on' : 'pq-graph-text'}
-      >
-        {cut.text}
-      </text>
+      {cut.lines.map((line, i) => (
+        <text
+          key={i}
+          x={stacked ? -n.r : labelX}
+          y={stacked ? n.r + 3 + m.font * (i + 1) + i : m.font / 3}
+          fontSize={m.font}
+          className={selected ? 'pq-graph-text pq-graph-on' : 'pq-graph-text'}
+        >
+          {line}
+        </text>
+      ))}
       {badge ? (
         <g transform={`translate(${badgeX} 0)`} aria-hidden="true">
           <rect y={-badgeH / 2} width={badgeW} height={badgeH} className="pq-graph-badge" />

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>冒险手册 · I Wanna Be A Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D98A"/><stop offset=".45" stop-color="#C79A3A"/><stop offset=".7" stop-color="#8a5f16"/><stop offset="1" stop-color="#E3BF68"/></linearGradient>
+ <linearGradient id="gBrassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9A8"/><stop offset=".5" stop-color="#D9A93F"/><stop offset="1" stop-color="#9c6d1c"/></linearGradient>
+ <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F2EE"/><stop offset=".5" stop-color="#A9ADAD"/><stop offset="1" stop-color="#E4E4DF"/></linearGradient>
+ <linearGradient id="gBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0A06A"/><stop offset=".5" stop-color="#8d4f26"/><stop offset="1" stop-color="#C98550"/></linearGradient>
+ <linearGradient id="gEternal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0507A"/><stop offset=".3" stop-color="#E3BF68"/><stop offset=".55" stop-color="#3E9C7A"/><stop offset=".8" stop-color="#7a4fa0"/><stop offset="1" stop-color="#C0507A"/></linearGradient>
+ <filter id="waxy" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1a33"/><stop offset=".45" stop-color="#6b3452"/><stop offset=".72" stop-color="#d98a4a"/><stop offset="1" stop-color="#f0c27a"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#F5B83D" stop-opacity=".6"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient>
+ <!-- menu icons -->
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16zM9 20l3-7 3 7M12 4v3"/></symbol>
+ <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></symbol>
+ <symbol id="i-goals" viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></symbol>
+ <symbol id="i-ach" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L6.5 21 12 18.5 17.5 21 15.5 14M12 6l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 12l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></symbol>
+ <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 21h18M3 19L9 11l4 4 8-9M17 6h4v4"/></symbol>
+ <symbol id="i-miles" viewBox="0 0 24 24"><path d="M12 3v18M12 5h7l2 2-2 2h-7M12 12H5l-2 2 2 2h7"/></symbol>
+ <symbol id="i-log" viewBox="0 0 24 24"><path d="M4 5q4-2 8 0 4-2 8 0v14q-4-2-8 0-4-2-8 0zM12 5v14"/></symbol>
+ <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M5 5l2.4 2.4M16.6 16.6L19 19M5 19l2.4-2.4M16.6 7.4L19 5"/></symbol>
+ <symbol id="i-hour" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></symbol>
+ <!-- badge symbols -->
+ <symbol id="s-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.5M8 17h2M12 17h2"/></symbol>
+ <symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+ <symbol id="s-hour" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></symbol>
+ <symbol id="s-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+ <symbol id="s-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></symbol>
+ <symbol id="s-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4q0 5 3 5M17 6h3q0 5-3 5M12 15v4M8 21h8"/></symbol>
+ <!-- room glyphs -->
+ <symbol id="r-tent" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16zM9 20l3-7 3 7"/></symbol>
+ <symbol id="r-torch" viewBox="0 0 24 24"><path d="M12 21V12M9 12h6l-1-4M10 8c-1-2 1-4 2-6 1 2 3 4 2 6"/></symbol>
+ <symbol id="r-door" viewBox="0 0 24 24"><path d="M6 21V9q0-6 6-6t6 6v12zM14.5 14h.01"/></symbol>
+ <symbol id="r-anvil" viewBox="0 0 24 24"><path d="M3 8h15q3 0 3 3h-7l-1 3v3h4v3H7v-3h4v-3l-1-3H3z"/></symbol>
+ <symbol id="r-lantern" viewBox="0 0 24 24"><path d="M9 4h6M12 4v2M8 8h8l1 10H7zM9 21h6M12 10v5"/></symbol>
+ <symbol id="r-stairs" viewBox="0 0 24 24"><path d="M3 20h6v-5h5v-5h5V5h2"/></symbol>
+ <symbol id="r-chest" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10"/><path d="M4 14h16M4 10q0-6 8-6t8 6M11 14v3h2v-3"/></symbol>
+ <symbol id="r-skull" viewBox="0 0 24 24"><path d="M6 13q-1-9 6-9t6 9v2h-3v4H9v-4H6zM9.5 11.5h.01M14.5 11.5h.01"/></symbol>
+ <symbol id="r-sword" viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l6 6M3 21l3-3M8 16l2 2"/></symbol>
+ <symbol id="r-crown" viewBox="0 0 24 24"><path d="M4 18L3 7l5 5 4-7 4 7 5-5-1 11z"/></symbol>
+ <symbol id="r-star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5 5 1.5 7L12 18l-6.5 3.5L7 14.5 2 9.5 9 9z"/></symbol>
+ <symbol id="r-grail" viewBox="0 0 24 24"><path d="M7 4h10v6q0 5-5 5t-5-5zM12 15v4M8 21h8M7 6H4q0 5 3 5M17 6h3q0 5-3 5"/></symbol>
+</defs>
+</svg>
+
+<main class="home" aria-label="Home">
+ <!-- HUD -->
+ <header class="hud">
+  <div class="card gild portrait" data-sweep>
+   <svg viewBox="0 0 52 52" role="img" aria-label="hero"><rect width="52" height="52" fill="#3a2a38"/><path d="M4 52q2-14 22-14t22 14z" fill="#2F5D3A" stroke="#2B1E16" stroke-width="1.5"/><path d="M20 38h12l-2 6h-8z" fill="#C79A3A" stroke="#2B1E16" stroke-width="1"/><rect x="22" y="31" width="8" height="9" fill="#D6A272"/><ellipse cx="26" cy="22" rx="11" ry="12.5" fill="#E0B48A" stroke="#2B1E16" stroke-width="1.5"/><path d="M14 20q0-14 12-14t12 14q-4-7-12-7t-12 7z" fill="#4a2c18" stroke="#2B1E16" stroke-width="1.5"/><path d="M14.5 17h23" stroke="#C79A3A" stroke-width="2.5"/><circle cx="21.5" cy="23" r="1.5" fill="#2B1E16"/><circle cx="30.5" cy="23" r="1.5" fill="#2B1E16"/><path d="M22 29q4 3 8 0" fill="none" stroke="#7E1F1F" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="card gild hero">
+   <div class="row1"><span class="nm" data-i="name"></span><span class="lv">Lv 16</span><span class="rk" data-i="rankCur"></span></div>
+   <div class="seg" aria-hidden="true"><i style="width:51.6%"></i></div>
+   <div class="xp" data-i="xp"></div>
+  </div>
+  <div class="card gild">
+   <div class="t"><span data-i="pl"></span><span class="lv">Lv 22</span></div>
+   <div class="big"><span data-i="pt" style="font:800 14px var(--body)"></span></div>
+   <div class="small"><span data-i="alltime"></span></div>
+  </div>
+  <div class="card gild">
+   <div class="t"><span data-i="g"></span><span class="lv">Lv 14</span></div>
+   <div class="small ell" style="color:var(--ink);font-weight:800" data-i="gt"></div>
+   <div class="small ell" data-i="gn"></div>
+  </div>
+  <div class="card gild archived">
+   <div class="t"><span data-i="j"></span><span class="lv" style="color:var(--ink2)">Lv 3</span></div>
+   <div class="small ell" style="color:var(--ink);font-weight:800" data-i="jt"></div>
+   <div class="small ell" data-i="arch"></div>
+  </div>
+  <div class="card gild streak">
+   <div class="row">
+    <svg viewBox="0 0 28 34" aria-hidden="true"><rect x="11" y="18" width="6" height="15" fill="#6B4428" stroke="#2B1E16" stroke-width="1.5"/><path d="M14 2c5 6 9 9 9 14a9 9 0 0 1-18 0c0-3 2-5 3-7 1 2 2 3 3 3-1-4 0-8 3-10z" fill="#D98A4A" stroke="#2B1E16" stroke-width="1.5"/><path d="M14 12c3 3 5 5 5 8a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 1.5 1.5-.5-2 0-4 1.5-5.5z" fill="#F5D27A"/></svg>
+    <div><div style="font:800 15px var(--head)" data-i="days"></div><div class="small" data-i="best"></div></div>
+   </div>
+  </div>
+  <div class="card gild rest" role="img" aria-label="rest tokens">
+   <div class="small" data-i="rest" style="font-weight:700"></div>
+   <div class="tents">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21L12 3l10 18z" fill="#A3242A" stroke="#2B1E16" stroke-width="1.8"/><path d="M9 21l3-7 3 7z" fill="#2B1E16"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21L12 3l10 18z" fill="none" stroke="#4A3626" stroke-width="1.8" stroke-dasharray="3 2"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21L12 3l10 18z" fill="none" stroke="#4A3626" stroke-width="1.8" stroke-dasharray="3 2"/></svg>
+   </div>
+  </div>
+  <div class="card gild tools">
+   <div class="seg2 lang" role="group" aria-label="language"><button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">EN</button></div>
+   <button class="flashbtn" id="flash" aria-pressed="false"><span data-i="flash"></span><span class="sw"></span></button>
+  </div>
+ </header>
+
+ <!-- menu -->
+ <div class="menuCol">
+  <nav class="sheet menu gild" data-sweep aria-label="menu">
+   <div class="bar"><span data-i="menuT"></span></div>
+   <div class="body">
+    <button class="item" aria-current="page"><svg><use href="#i-home"/></svg><span data-i="m_home"></span></button>
+    <button class="item"><svg><use href="#i-plan"/></svg><span data-i="m_plan"></span></button>
+    <button class="item"><svg><use href="#i-goals"/></svg><span data-i="m_goals"></span></button>
+    <button class="item"><svg><use href="#i-ach"/></svg><span data-i="m_ach"></span></button>
+    <button class="item"><svg><use href="#i-stats"/></svg><span data-i="m_stats"></span></button>
+    <button class="item"><svg><use href="#i-miles"/></svg><span data-i="m_miles"></span></button>
+    <button class="item"><svg><use href="#i-log"/></svg><span data-i="m_log"></span></button>
+    <button class="item"><svg><use href="#i-set"/></svg><span data-i="m_set"></span></button>
+   </div>
+  </nav>
+  <div class="card gild today">
+   <div class="d"><b data-i="today"></b><span class="num" data-i="date"></span></div>
+   <div class="v" data-i="tmin" style="font-size:17px"></div>
+   <div class="seg g" aria-hidden="true"><i style="width:100%"></i></div>
+   <div><span class="chip" data-i="met"></span></div>
+   <div class="small" style="color:var(--forest-tx);font-weight:800;margin-top:3px" data-i="extra"></div>
+  </div>
+ </div>
+
+ <!-- camp -->
+ <section class="sheet gild scene" data-sweep>
+  <div class="bar"><span data-i="camp"></span><span class="sub" data-i="chain"></span></div>
+  <div class="body">
+   <svg class="art" viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="camp">
+    <rect width="700" height="360" fill="url(#sky)"/>
+    <g fill="#F7E8C4"><circle cx="60" cy="40" r="1.6"/><circle cx="150" cy="70" r="1.2"/><circle cx="260" cy="30" r="1.8"/><circle cx="330" cy="75" r="1.2"/><circle cx="410" cy="40" r="1.6"/><circle cx="520" cy="90" r="1.2"/><circle cx="600" cy="30" r="1.6"/><circle cx="210" cy="110" r="1.1"/><circle cx="470" cy="120" r="1.1"/></g>
+    <circle cx="120" cy="110" r="22" fill="#F7E8C4"/><circle cx="130" cy="104" r="20" fill="#5a2f50"/>
+    <path d="M0 215q90-60 190-12t190-8 180-26 140 24v167H0z" fill="#4a2f58" stroke="#2B1E16" stroke-width="2"/>
+    <path d="M0 250q120-45 240-10t230-8 230 12v116H0z" fill="#24472d" stroke="#2B1E16" stroke-width="2"/>
+    <g fill="#1b3623" stroke="#2B1E16" stroke-width="1.5"><path d="M40 255l14-48 14 48z"/><path d="M80 262l11-38 11 38z"/><path d="M600 248l14-50 14 50z"/><path d="M640 256l11-36 11 36z"/><path d="M560 258l10-30 10 30z"/></g>
+    <path d="M0 282q200-20 400-8t300-10v96H0z" fill="#3d6a3f" stroke="#2B1E16" stroke-width="2"/>
+    <path d="M0 326q250-22 700-4v38H0z" fill="#6B4428" stroke="#2B1E16" stroke-width="2"/>
+    <g stroke="#2B1E16" stroke-width="1.2" opacity=".5"><path d="M60 340l14-4M140 346l14-4M260 338l14-4M380 348l14-4M520 342l14-4M630 346l14-4"/></g>
+    <g stroke="#1f4229" stroke-width="2" fill="none"><path d="M120 300l3-8 3 8M330 296l3-8 3 8M560 300l3-8 3 8M640 292l3-8 3 8"/></g>
+    <!-- tent -->
+    <path d="M395 312l75-118 75 118z" fill="#A3242A" stroke="#2B1E16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M470 194l-18 118h36z" fill="#8a1c22"/>
+    <path d="M423 312l47-74 47 74z" fill="none" stroke="#EAD9B5" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M455 312l15-34 15 34z" fill="#2B1E16" stroke="#2B1E16" stroke-width="2"/>
+    <path d="M470 194V168" stroke="#2B1E16" stroke-width="3"/><path d="M470 168l22 7-22 8z" fill="#C79A3A" stroke="#2B1E16" stroke-width="1.5"/>
+    <!-- fire -->
+    <circle cx="190" cy="300" r="85" fill="url(#glow)"/>
+    <g stroke="#2B1E16" stroke-width="2"><rect x="158" y="302" width="64" height="10" rx="4" fill="#6B4428" transform="rotate(-8 190 307)"/><rect x="158" y="302" width="64" height="10" rx="4" fill="#8a5a34" transform="rotate(8 190 307)"/></g>
+    <g class="flame"><path d="M190 305c-24-6-30-24-14-44 2 10 8 14 12 14-4-16 2-28 10-40 4 18 24 30 18 52-3 11-12 16-26 18z" fill="#E8772E" stroke="#2B1E16" stroke-width="2"/></g>
+    <g class="flame flame2"><path d="M190 304c-12-4-15-14-6-26 2 6 5 8 7 8-1-9 2-15 7-21 3 10 12 17 9 30-2 6-7 8-17 9z" fill="#F5B83D"/></g>
+    <path d="M190 303c-5-2-7-7-2-13 1 3 2 4 3 4 0-4 1-6 3-9 1 5 5 8 3 13-1 3-3 4-7 5z" fill="#FFF1B0"/>
+    <!-- hero -->
+    <ellipse cx="320" cy="316" rx="30" ry="6" fill="#000" opacity=".3"/>
+    <path d="M303 312v-30h10v30zM322 312v-30h10v30z" fill="#4a2c18" stroke="#2B1E16" stroke-width="2"/>
+    <path d="M298 316h18v-6h-18zM320 316h18v-6h-18z" fill="#2B1E16"/>
+    <path d="M296 285l4-34q4-8 20-8t20 8l4 34z" fill="#2F5D3A" stroke="#2B1E16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M300 276h40" stroke="#C79A3A" stroke-width="5"/><rect x="316" y="272" width="8" height="9" fill="#EAD9B5" stroke="#2B1E16" stroke-width="1.5"/>
+    <path d="M338 258l14 18" stroke="#2B1E16" stroke-width="9" stroke-linecap="round"/><path d="M338 258l14 18" stroke="#D6A272" stroke-width="5" stroke-linecap="round"/>
+    <path d="M352 220v62" stroke="#EAD9B5" stroke-width="4" stroke-linecap="round"/><path d="M352 220v62" stroke="#2B1E16" stroke-width="1" stroke-linecap="round"/><path d="M346 252h12" stroke="#C79A3A" stroke-width="4"/>
+    <circle cx="320" cy="226" r="17" fill="#E0B48A" stroke="#2B1E16" stroke-width="2.5"/>
+    <path d="M302 226q-2-24 18-24t18 24q-4-10-18-10t-18 10z" fill="#4a2c18" stroke="#2B1E16" stroke-width="2"/>
+    <path d="M303 218h34" stroke="#C79A3A" stroke-width="3"/>
+    <circle cx="314" cy="228" r="1.8" fill="#2B1E16"/><circle cx="326" cy="228" r="1.8" fill="#2B1E16"/><path d="M314 236q6 4 12 0" fill="none" stroke="#7E1F1F" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="292" cy="272" r="22" fill="#7E1F1F" stroke="#2B1E16" stroke-width="3"/><circle cx="292" cy="272" r="15" fill="none" stroke="#C79A3A" stroke-width="2.5"/><circle cx="292" cy="272" r="5" fill="#E3BF68" stroke="#2B1E16" stroke-width="1.5"/>
+    <path d="M285 281l-8 26" stroke="#2B1E16" stroke-width="0"/>
+    <!-- d20 -->
+    <g transform="translate(552 62)"><path d="M0-30l26 15v30L0 30-26 15v-30z" fill="#7E1F1F" stroke="#C79A3A" stroke-width="3" stroke-linejoin="round"/><path d="M0-30L-12 6h24zM-26-15L-12 6M26-15L12 6M-26 15L-12 6M26 15L12 6M-12 6L0 30M12 6L0 30" fill="none" stroke="#C79A3A" stroke-width="1.5"/><text x="0" y="2" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#F3D98A">20</text></g>
+    <!-- compass -->
+    <g transform="translate(628 66)"><circle r="30" fill="#EAD9B5" stroke="#2B1E16" stroke-width="2.5"/><circle r="24" fill="none" stroke="#6B4428" stroke-width="1" stroke-dasharray="2 3"/><path d="M0-26L5 0 0 26-5 0z" fill="#7E1F1F" stroke="#2B1E16" stroke-width="1.2"/><path d="M-26 0L0-5 26 0 0 5z" fill="#2F5D3A" stroke="#2B1E16" stroke-width="1.2"/><circle r="3" fill="#C79A3A" stroke="#2B1E16" stroke-width="1"/></g>
+   </svg>
+   <div class="fireplus">+13</div>
+   <div class="sign"><div class="board"><div data-i="signN"></div><span data-i="signH"></span></div><div class="post"></div></div>
+   <div class="cap"><span data-i="cap1"></span><em data-i="cap2"></em></div>
+  </div>
+ </section>
+
+ <!-- plan -->
+ <section class="sheet gild plan" data-sweep>
+  <div class="bar"><span data-i="planT"></span><button class="btn" data-i="add"></button></div>
+  <div class="body">
+   <div class="prow done"><div class="l1"><span class="st" data-i="sDone"></span><span class="time">08:00</span><span data-i="m30"></span></div><div class="path" data-i="p1"></div>
+    <div class="btns"><button class="btn ghost" data-i="start"></button></div>
+    <div class="pg"><div class="seg g"><i style="width:100%"></i></div><span data-i="pg1"></span></div></div>
+   <div class="prow prog"><div class="l1"><span class="st" data-i="sProg"></span><span class="time">14:00</span><span data-i="m30"></span></div><div class="path" data-i="p2"></div>
+    <div class="btns"><button class="btn ghost" data-i="start"></button></div>
+    <div class="pg"><div class="seg b"><i style="width:50%"></i></div><span data-i="pg2"></span></div></div>
+   <div class="prow todo"><div class="l1"><span class="st" data-i="sTodo"></span><span class="time">20:00</span><span data-i="m30"></span></div><div class="path" data-i="p3"></div>
+    <div class="btns"><button class="btn ghost" data-i="start"></button></div>
+    <div class="pg"><div class="seg"><i style="width:0"></i></div><span data-i="pg3"></span></div></div>
+   <div class="sum">
+    <svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26" fill="#EAD9B5" stroke="#2B1E16" stroke-width="2.5"/><circle cx="31" cy="31" r="22" fill="none" stroke="#2F5D3A" stroke-width="5"/><circle cx="31" cy="31" r="14" fill="none" stroke="#C79A3A" stroke-width="3" stroke-dasharray="3 3"/><path d="M31 11v6M31 45v6M11 31h6M45 31h6" stroke="#2B1E16" stroke-width="2"/><path d="M31 31l7-9" stroke="#7E1F1F" stroke-width="3" stroke-linecap="round"/></svg>
+    <p><span data-i="sum1"></span><br><span data-i="sum2"></span><br><span class="x" data-i="sum3"></span></p>
+   </div>
+   <div class="cnt" data-i="cnt"></div>
+  </div>
+ </section>
+
+ <!-- route -->
+ <section class="sheet gild route" data-sweep>
+  <div class="bar"><span data-i="routeT"></span><span class="sub" data-i="routeS"></span><button class="btn" data-i="table"></button></div>
+  <div class="body">
+   <div class="rooms" id="rooms"></div>
+   <div class="meters">
+    <div><div class="k" data-i="mLv"></div><div class="seg"><i style="width:51.6%"></i></div><div class="v" data-i="mLvV"></div></div>
+    <div><div class="k" data-i="mRk"></div><div class="seg g"><i style="width:9.2%"></i></div><div class="v" data-i="mRkV"></div></div>
+    <div><div class="k" data-i="mMs"></div><div class="seg b"><i style="width:2.7%"></i></div><div class="v" data-i="mMsV"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- timer -->
+ <footer class="timer gild" data-sweep>
+  <button class="start"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hour"/></svg><span data-i="startB"></span></button>
+  <div class="what"><small data-i="what"></small><div class="in" data-i="path"></div></div>
+  <div class="el"><small data-i="el"></small><span class="num">00:00</span></div>
+  <div class="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span data-i="mode"></span></div>
+  <button class="sq" disabled><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span data-i="pause"></span></div></button>
+  <button class="sq" disabled><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span data-i="stop"></span></div></button>
+  <div class="plq"><small data-i="nLv"></small><span class="num" data-i="h16"></span></div>
+  <div class="plq"><small data-i="nRk"></small><span class="num" data-i="h227"></span></div>
+  <div class="plq"><small data-i="nIt"></small><span class="num" data-i="h66"></span></div>
+ </footer>
+</main>
+
+<!-- below the fold: achievements -->
+<div class="fold">
+ <section class="sheet gild" data-sweep>
+  <div class="bar"><span data-i="pbT"></span><button class="btn ghost" data-i="ladder"></button></div>
+  <p class="intro" data-i="pbI"></p>
+  <div class="seals" id="seals"></div>
+  <div class="ladder" id="ladder"></div>
+ </section>
+ <section class="sheet gild" data-sweep>
+  <div class="bar"><span data-i="achT"></span><span class="sub" data-i="achN"></span></div>
+  <div class="achgrid">
+   <div>
+    <div class="progress"><span data-i="achN"></span><div class="seg" style="max-width:420px"><i style="width:30.6%"></i></div><span class="num">30.6 %</span></div>
+    <div class="tabs"><span class="on" data-tab></span><span data-tab></span><span data-tab></span><span data-tab></span></div>
+    <div class="coins" id="coins"></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <aside class="detail">
+    <b class="small" data-i="itemT"></b>
+    <div id="detail-art"></div>
+    <h3 data-i="itemSel"></h3>
+    <p data-i="dtl"></p>
+   </aside>
+  </div>
+ </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

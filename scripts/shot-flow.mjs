@@ -1,12 +1,18 @@
-/* global window */
+/* global window, document, getComputedStyle */
 // node scripts/shot-flow.mjs <flow.json> [--out <dir>]
 // Scripted screenshots from a JSON step list (R10 builds the review pack on this).
 // The file holds one flow object, an array of flows, or { "defaults": {...}, "flows": [...] }.
-// A flow: { name, route, size, lang, theme, skin, grain, readable, now, tz, results, dpr, demo, steps }.
+// A flow: { name, route, size, lang, theme, skin, grain, readable, now, tz, results, dpr, demo, timeScale, steps }.
 //   route   start route, like `shot`: "home", "mastery/@first", "settings?x=1" (default "home")
 //   demo    true starts with the demo world (IWBAM_DEMO=1) instead of an empty profile
+//   timeScale  1 to 100: the app clock (IWBAM_TIME_SCALE, unpackaged only) runs that many times faster
 //   steps   in order: { route } | { click } | { fill, text } | { press } | { wait: ms } | { waitFor }
-//           | { shot: "name" }; a route step may use @first (first live root mastery) or @title:<Title>
+//           | { scroll: { selector?, by?, to? } } | { time: virtualMs } | { shot: "name" }
+//           a route step may use @first (first live root mastery) or @title:<Title>
+//   scroll  sets scrollTop of the container (by = relative px, to = absolute px, one of them); without a selector it
+//           takes the largest element that scrolls vertically, else the document, so no key presses are needed
+//   time    advances the app clock by that many ms by waiting ms / timeScale real ms (a plain wait without timeScale);
+//           the app's own timers tick once per real second, so a time step is only exact to about that
 // One isolated build per run, one fresh Electron launch per flow, PNGs in
 // .shots/<IWBAM_TASK>/<flow name>/<shot>.png (or <out>/<flow name>/ with --out).
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -29,14 +35,16 @@ const FLOW_KEYS = [
   'results',
   'dpr',
   'demo',
+  'timeScale',
   'steps'
 ]
-const STEP_KEYS = ['route', 'click', 'fill', 'press', 'wait', 'waitFor', 'shot']
+const STEP_KEYS = ['route', 'click', 'fill', 'press', 'wait', 'waitFor', 'scroll', 'time', 'shot']
 
 /**
  * @typedef {{ type: 'route', route: string } | { type: 'click', selector: string }
  *   | { type: 'fill', selector: string, text: string } | { type: 'press', key: string }
  *   | { type: 'wait', ms: number } | { type: 'waitFor', selector: string }
+ *   | { type: 'scroll', selector?: string, by?: number, to?: number } | { type: 'time', ms: number }
  *   | { type: 'shot', name: string }} FlowStep
  */
 
@@ -81,6 +89,35 @@ export function parseStep(raw, where) {
       return { type: 'wait', ms: v }
     case 'waitFor':
       return { type: 'waitFor', selector: str('waitFor') }
+    case 'scroll': {
+      if (v === null || typeof v !== 'object' || Array.isArray(v)) {
+        throw new Error(`${where}: scroll must be an object { selector?, by?, to? }`)
+      }
+      const sc = /** @type {Record<string, unknown>} */ (v)
+      const extra = Object.keys(sc).filter((k) => !['selector', 'by', 'to'].includes(k))
+      if (extra.length) throw new Error(`${where}: unknown scroll key ${extra[0]}`)
+      if (sc.selector !== undefined && (typeof sc.selector !== 'string' || sc.selector === '')) {
+        throw new Error(`${where}: scroll selector must be a non-empty string`)
+      }
+      if ((sc.by === undefined) === (sc.to === undefined)) {
+        throw new Error(`${where}: scroll needs exactly one of by, to`)
+      }
+      const n = sc.by ?? sc.to
+      if (typeof n !== 'number' || !Number.isFinite(n)) {
+        throw new Error(`${where}: scroll by/to must be a number of px`)
+      }
+      if (sc.to !== undefined && n < 0) throw new Error(`${where}: scroll to must not be negative`)
+      return {
+        type: 'scroll',
+        ...(sc.selector === undefined ? {} : { selector: sc.selector }),
+        ...(sc.by === undefined ? { to: n } : { by: n })
+      }
+    }
+    case 'time':
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) {
+        throw new Error(`${where}: time must be a non-negative number of virtual ms`)
+      }
+      return { type: 'time', ms: v }
     default: {
       const name = str('shot')
       if (!/^[A-Za-z0-9._-]+$/.test(name)) {
@@ -134,6 +171,12 @@ export function parseFlows(json, knownSkins) {
     if (f.demo !== undefined && typeof f.demo !== 'boolean') {
       throw new Error(`${where}: demo must be true or false`)
     }
+    if (
+      f.timeScale !== undefined &&
+      (typeof f.timeScale !== 'number' || !(f.timeScale >= 1 && f.timeScale <= 100))
+    ) {
+      throw new Error(`${where}: timeScale must be a number from 1 to 100`)
+    }
     let shot
     try {
       shot = parseShotArgs(argv, knownSkins)
@@ -157,9 +200,33 @@ export function parseFlows(json, knownSkins) {
       theme: shot.theme,
       hash: shot.hash,
       demo: f.demo === true,
+      timeScale: f.timeScale ?? 1,
       steps
     }
   })
+}
+
+/**
+ * Scroll one container. Runs in the page; exported only as text for page.evaluate, so it is self-contained.
+ * @param {{ selector?: string, by?: number, to?: number }} a
+ */
+function scrollInPage(a) {
+  let el = a.selector ? document.querySelector(a.selector) : null
+  if (a.selector && !el) throw new Error(`scroll: no element matches ${a.selector}`)
+  if (!el) {
+    let best = 0
+    for (const e of document.querySelectorAll('*')) {
+      const oy = getComputedStyle(e).overflowY
+      const room = e.scrollHeight - e.clientHeight
+      if ((oy === 'auto' || oy === 'scroll') && room > best && e.clientHeight > 0) {
+        best = room
+        el = e
+      }
+    }
+    el = el ?? document.scrollingElement ?? document.documentElement
+  }
+  el.scrollTop = a.to ?? el.scrollTop + (a.by ?? 0)
+  return el.scrollTop
 }
 
 /** Resolve @first and @title:<Title> in a route step against the live document. */
@@ -215,7 +282,8 @@ async function main() {
             IWBAM_USER_DATA: userData,
             IWBAM_STEAM: 'mock',
             IWBAM_START_HASH: flow.hash,
-            ...(flow.demo ? { IWBAM_DEMO: '1' } : {})
+            ...(flow.demo ? { IWBAM_DEMO: '1' } : {}),
+            ...(flow.timeScale > 1 ? { IWBAM_TIME_SCALE: String(flow.timeScale) } : {})
           })
         })
         const page = await app.firstWindow()
@@ -262,6 +330,16 @@ async function main() {
               break
             case 'wait':
               await page.waitForTimeout(step.ms)
+              break
+            case 'scroll':
+              await page.evaluate(scrollInPage, {
+                selector: step.selector,
+                by: step.by,
+                to: step.to
+              })
+              break
+            case 'time':
+              await page.waitForTimeout(step.ms / flow.timeScale)
               break
             case 'waitFor':
               await page.waitForSelector(step.selector, { timeout: 10_000 })

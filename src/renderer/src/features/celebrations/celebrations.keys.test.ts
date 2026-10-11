@@ -5,6 +5,17 @@ import en from '@shared/locales/en/materials.json'
 import zh from '@shared/locales/zh-CN/materials.json'
 import enCel from '@shared/locales/en/celebrations.json'
 import zhCel from '@shared/locales/zh-CN/celebrations.json'
+import { ERROR_CODES } from '@shared/result'
+import enErr from '@shared/locales/en/errors.json'
+import zhErr from '@shared/locales/zh-CN/errors.json'
+import enPlan from '@shared/locales/en/plan.json'
+import zhPlan from '@shared/locales/zh-CN/plan.json'
+import enHome from '@shared/locales/en/home.json'
+import zhHome from '@shared/locales/zh-CN/home.json'
+import enMastery from '@shared/locales/en/mastery.json'
+import zhMastery from '@shared/locales/zh-CN/mastery.json'
+import enBench from '@shared/locales/en/benchmarks.json'
+import zhBench from '@shared/locales/zh-CN/benchmarks.json'
 import enRes from '@shared/locales/en/results.json'
 import zhRes from '@shared/locales/zh-CN/results.json'
 
@@ -24,4 +35,30 @@ describe('dynamic key families', () => {
       for (const k of ['level', 'rank', 'master']) expect(typeof get(r, `zoom.${k}`)).toBe('string')
     })
   }
+})
+
+describe('status.* and errors.* key families (G-36)', () => {
+  const langs = {
+    en: { err: enErr, plan: enPlan, home: enHome, mastery: enMastery, bench: enBench },
+    'zh-CN': { err: zhErr, plan: zhPlan, home: zhHome, mastery: zhMastery, bench: zhBench }
+  }
+  for (const [lang, d] of Object.entries(langs)) {
+    it(`${lang}: every error code and plan or benchmark status resolves`, () => {
+      for (const code of ERROR_CODES) {
+        expect(typeof get(d.err, `errors.${code}`), code).toBe('string')
+      }
+      for (const st of ['done', 'inProgress', 'planned', 'notDone']) {
+        expect(typeof get(d.plan, `status.${st}`), st).toBe('string')
+        expect(typeof get(d.home, `home.plan.status.${st}`), st).toBe('string')
+        expect(typeof get(d.mastery, `plan.status.${st}`), st).toBe('string')
+      }
+      for (const st of ['reached', 'upcoming', 'overdue']) {
+        expect(typeof get(d.bench, `status.${st}`), st).toBe('string')
+      }
+    })
+  }
+  it('the tiny delta reads without a plus sign', () => {
+    expect(String(get(enRes, 'zoom.deltaTiny'))).not.toContain('+')
+    expect(String(get(zhRes, 'zoom.deltaTiny'))).not.toContain('+')
+  })
 })

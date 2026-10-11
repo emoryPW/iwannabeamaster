@@ -25,13 +25,13 @@ describe('MSH-01 sheet numbers', () => {
     expect(screen.getByTestId('mastery-sheet')).toHaveTextContent('234.5 h count for Steam.')
     const pct = (id: string): HTMLElement =>
       within(screen.getByTestId(id)).getByText(/%$/, { selector: 'span' })
-    expect(pct('sheet-bar-level')).toHaveTextContent('51.6 %')
-    expect(pct('sheet-bar-rank')).toHaveTextContent('9.2 %')
-    expect(pct('sheet-bar-master')).toHaveTextContent('2.7 %')
+    expect(pct('sheet-bar-level')).toHaveTextContent('51.6%')
+    expect(pct('sheet-bar-rank')).toHaveTextContent('9.2%')
+    expect(pct('sheet-bar-master')).toHaveTextContent('2.7%')
     expect(screen.getByText('= 11.4 days of nonstop practice')).toBeInTheDocument()
     expect(screen.getByTestId('mastery-rank')).toHaveTextContent('Practitioner')
     expect(
-      screen.getByRole('progressbar', { name: /^Level 16 to 17: 51\.6 % \(/ })
+      screen.getByRole('progressbar', { name: /^Level 16 to 17: 51\.6% \(/ })
     ).toBeInTheDocument()
   })
 })
@@ -126,5 +126,26 @@ describe('MSH-05 layout', () => {
     expect(screen.getByTestId('node-panel')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('AI')
     h.unmount()
+  })
+})
+
+describe('MSH-G19 fold the sheet', () => {
+  it('folds the sheet and Skills into one line and back, with aria-expanded', async () => {
+    renderDemo('demo-m1')
+    await settle()
+    const user = userEvent.setup()
+    const toggle = screen.getByTestId('sheet-toggle')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    toggle.focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByTestId('sheet-toggle')).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('skills-window')).toBeNull()
+    expect(screen.getByTestId('sheet-summary')).toHaveTextContent(
+      'Artificial Intelligence: Practitioner, Lv 16, 273.0 h of 10,000 h. Skill total 38.'
+    )
+    expect(screen.getByTestId('node-row-demo-m1')).toBeInTheDocument()
+    await user.click(screen.getByTestId('sheet-toggle'))
+    expect(screen.getByTestId('sheet-toggle')).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByTestId('skills-window')).toBeInTheDocument()
   })
 })

@@ -10,7 +10,7 @@ import { formatDuration } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import { useDoc, useDomainEvents, usePrefs, useTimerView, useToday } from '@renderer/data'
 import { useReducedMotion } from '@renderer/feel'
-import { navigate } from '@renderer/app/router'
+import { navigate, parseHash } from '@renderer/app/router'
 import { ErrorBoundary } from '@renderer/ui/ErrorBoundary'
 import { useAnnounce } from '@renderer/ui/LiveAnnouncer'
 import { useToast } from '@renderer/ui/Toast'
@@ -57,6 +57,8 @@ function mergeSummary(a: ChangeSummary, b: ChangeSummary): ChangeSummary {
         : b.plan
   }
 }
+
+declare const __RELEASE__: boolean
 
 export function CelebrationHost(): React.JSX.Element {
   const { t, i18n } = useTranslation(['celebrations', 'common'])
@@ -254,6 +256,22 @@ export function CelebrationHost(): React.JSX.Element {
     [present]
   )
   useDomainEvents(onEvents)
+  // Dev and demo only: `light=daily,bench,node,rest,level,ach:<KEY>` in the hash plays those beats once (capture aid).
+  useEffect(() => {
+    if (__RELEASE__) return undefined
+    const spec = parseHash(window.location.hash).query.light
+    if (!spec) return undefined
+    const events: DomainEvent[] = []
+    for (const k of spec.split(',')) {
+      if (k === 'daily') events.push({ t: 'DailyTargetMet', day: '2026-10-05' })
+      else if (k === 'bench') events.push({ t: 'BenchmarkReached', benchmarkIds: ['demo'] })
+      else if (k === 'node') events.push({ t: 'NodeCompleted', nodeId: 'demo' })
+      else if (k === 'rest') events.push({ t: 'RestToken', kind: 'earned', tokens: 1 })
+      else if (k.startsWith('ach:')) events.push({ t: 'AchievementUnlocked', key: k.slice(4) })
+    }
+    const id = window.setTimeout(() => present(events, undefined), 800)
+    return () => window.clearTimeout(id)
+  }, [present])
   useEffect(() => {
     if (timerKind !== 'idle' || pending.current.length === 0) return undefined
     const id = setTimeout(() => {

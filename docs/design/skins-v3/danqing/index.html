@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>丹青 · I Wanna Be A Master skin mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="home" aria-label="home">
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="win hud-portrait"><svg id="portrait" viewBox="0 0 56 56" aria-hidden="true"></svg></div>
+    <div class="win hud-main">
+      <div class="hm-top"><span class="hm-name" data-i="m1">人工智能</span><span class="lv">Lv 16</span><span class="rk" data-i="rank5">登堂入室</span></div>
+      <div class="bar" style="--p:51.5"><i></i></div>
+      <div class="hm-sub" data-i="hudXp"></div>
+    </div>
+    <div class="win hud-cell">
+      <div class="hc-top"><span data-i="practiceLv">练习等级</span><span class="num gold">22</span></div>
+      <div class="hc-big"><b>492</b> <span data-i="hUnit">小时</span> <b>17</b> <span data-i="minUnit">分钟</span></div>
+      <div class="hc-sub"><span data-i="allTime">累计</span> <svg class="rings" viewBox="0 0 40 14" aria-hidden="true"><circle cx="8" cy="7" r="5.5"/><circle cx="20" cy="7" r="5.5"/></svg></div>
+    </div>
+    <div class="win hud-cell">
+      <div class="hc-top"><span data-i="m2">吉他</span><span class="num gold">Lv 14</span></div>
+      <div class="hc-big"><b>206.7</b> <span data-i="hUnit">小时</span> <span class="rk2" data-i="rank3">小有所成</span></div>
+      <div class="hc-sub" data-i="guitarTo"></div>
+    </div>
+    <div class="win hud-cell dim">
+      <div class="hc-top"><span data-i="m3">日语</span><span class="num">Lv 3</span></div>
+      <div class="hc-big"><b>12.5</b> <span data-i="hUnit">小时</span> <span class="rk2" data-i="rank1">初窥门径</span></div>
+      <div class="hc-sub" data-i="archived">已归档</div>
+    </div>
+    <div class="win hud-streak">
+      <svg viewBox="0 0 32 40" aria-hidden="true" id="flame"></svg>
+      <div><div class="hs-big" data-i="streak">7 天</div><div class="hs-sub" data-i="best">最长：24 天</div></div>
+    </div>
+    <div class="win hud-rest" role="img" data-ia="restAria"><svg viewBox="0 0 84 30" id="tokens" aria-hidden="true"></svg><span class="hs-sub" data-i="rest">休息令牌</span></div>
+    <div class="win hud-ctl">
+      <button class="tg" id="langBtn" type="button" aria-pressed="false"><span class="tg-k">文/EN</span><span class="tg-v" id="langV">中</span></button>
+      <button class="tg" id="flashBtn" type="button" aria-pressed="false"><span class="tg-k" data-i="flash">炫彩模式</span><span class="tg-v" id="flashV" data-i="off">关</span></button>
+    </div>
+  </header>
+
+  <!-- left: menu + today -->
+  <div class="left">
+    <nav class="win menu" aria-label="menu">
+      <div class="wt"><span data-i="menu">菜单</span></div>
+      <ul id="menuList"></ul>
+    </nav>
+    <section class="win today">
+      <div class="td-top"><span data-i="today">今天</span><span class="td-date" data-i="date">10月5日周一</span></div>
+      <div class="td-big"><b>45</b> / 30 <span data-i="minUnit">分钟</span></div>
+      <div class="bar gold-bar" style="--p:100"><i></i></div>
+      <div class="chip-ok" data-i="goalMet">今日目标达成</div>
+      <div class="td-extra"><span data-i="extra">多练</span> <b>15</b> <span data-i="minUnit">分钟</span></div>
+    </section>
+  </div>
+
+  <!-- camp scene -->
+  <section class="win scene">
+    <div class="wt"><span data-i="camp">山亭</span><span class="wt-sub" data-i="campSub">连续练习第 7 天</span></div>
+    <div class="sc-art"><svg id="sceneSvg" viewBox="0 0 704 346" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="plaque"><span data-i="nextRankSign">下一段位：驾轻就熟</span><span data-i="nextRankTo">还差 227 小时</span></div>
+      <div class="plus">+13</div>
+      <div class="cap"><span data-i="lanterns">灯笼：点亮了 7 盏，再点 17 盏就追平最佳（24）</span><b data-i="lit">今天已经算数，灯火亮着。</b></div>
+    </div>
+  </section>
+
+  <!-- plan -->
+  <section class="win plan">
+    <div class="wt"><span data-i="plan">今日计划</span><button class="btn mini" type="button"><span aria-hidden="true">＋</span> <span data-i="addBlock">添加计划块</span></button></div>
+    <ul class="blocks">
+      <li class="blk done"><div class="b1"><span class="st" data-i="stDone">已完成</span><span class="tm">08:00</span><span class="pl" data-i="plan30">计划 30 分钟</span><button class="btn mini go" type="button" data-i="start">开始</button></div>
+        <div class="b2" data-i="path4"></div>
+        <div class="b3"><div class="bar" style="--p:100"><i></i></div><span class="bt" data-i="p3030">30 分钟 / 30 分钟</span><button class="btn mini ok" type="button" data-i="doneBtn">✓ 已完成</button></div></li>
+      <li class="blk now"><div class="b1"><span class="st" data-i="stNow">进行中</span><span class="tm">14:00</span><span class="pl" data-i="plan30">计划 30 分钟</span><button class="btn mini go" type="button" data-i="start">开始</button></div>
+        <div class="b2" data-i="path3"></div>
+        <div class="b3"><div class="bar" style="--p:50"><i></i></div><span class="bt" data-i="p1530">15 分钟 / 30 分钟</span><button class="btn mini ok" type="button" data-i="doneBtn">✓ 已完成</button></div></li>
+      <li class="blk"><div class="b1"><span class="st" data-i="stPlan">已计划</span><span class="tm">20:00</span><span class="pl" data-i="plan30">计划 30 分钟</span><button class="btn mini go" type="button" data-i="start">开始</button></div>
+        <div class="b2" data-i="path3"></div>
+        <div class="b3"><div class="bar" style="--p:0"><i></i></div><span class="bt" data-i="p030">0 分钟 / 30 分钟</span><button class="btn mini ok" type="button" data-i="doneBtn">✓ 已完成</button></div></li>
+    </ul>
+    <div class="pl-sum"><svg id="sun" viewBox="0 0 60 60" aria-hidden="true"></svg>
+      <div><div class="ps1" data-i="min45"></div><div class="ps2" data-i="goalNote">今日目标达成。多练的都是额外收获。</div><div class="ps3" data-i="extra15">额外 +15 分钟</div></div></div>
+    <div class="pl-foot" data-i="blocks13">已完成 1 / 3 个计划块</div>
+  </section>
+
+  <!-- rank route -->
+  <section class="win route">
+    <div class="wt"><span data-i="route">山路</span><span class="wt-sub" data-i="routeSub"></span><button class="btn mini" type="button" data-i="asTable">以表格查看</button></div>
+    <svg id="routeSvg" viewBox="0 0 1036 114" aria-hidden="true"></svg>
+    <div class="prog">
+      <div><div class="pg-l" data-i="pgLv">等级 16 到 17</div><div class="bar" style="--p:51.6"><i></i></div><div class="pg-v" data-i="pgLvV"></div></div>
+      <div><div class="pg-l" data-i="pgRk">段位：登堂入室到驾轻就熟</div><div class="bar" style="--p:9.2"><i></i></div><div class="pg-v" data-i="pgRkV"></div></div>
+      <div><div class="pg-l" data-i="pgMs">大师</div><div class="bar" style="--p:2.7"><i></i></div><div class="pg-v" data-i="pgMsV"></div></div>
+    </div>
+  </section>
+
+  <!-- timer bar -->
+  <footer class="win timer">
+    <button class="startBtn" type="button"><svg viewBox="0 0 28 32" id="glass" aria-hidden="true"></svg><span data-i="startPractice">开始<br>练习</span></button>
+    <div class="tm-what"><label data-i="whatQ">你在练习什么？</label><div class="field" data-i="fieldPath">人工智能 &gt; 数学 &gt; 数学: 复习 &gt; 练习 3</div></div>
+    <div class="tm-el"><span data-i="elapsed">已用</span><b>00:00</b></div>
+    <div class="mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11V7M8 2h4" stroke="currentColor" stroke-width="2"/></svg><span data-i="fwd">正向计时</span></div>
+    <button class="sq" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z" fill="currentColor"/></svg><span data-i="pause">暂停</span></button>
+    <button class="sq" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z" fill="currentColor"/></svg><span data-i="stop">停止</span></button>
+    <div class="stat win2"><span data-i="nLevel">下一等级</span><b>16 <small data-i="hUnit">小时</small></b></div>
+    <div class="stat win2"><span data-i="nRank">下一段位</span><b>227 <small data-i="hUnit">小时</small></b></div>
+    <div class="stat win2"><span data-i="nItem">下一件成就</span><b>66 <small data-i="hUnit">小时</small></b></div>
+  </footer>
+</main>
+
+<!-- below the fold: achievements -->
+<section class="fold" id="ach" aria-label="achievements">
+  <div class="fold-inner">
+    <section class="win">
+      <div class="wt"><span data-i="badgeTitle">练习徽章</span></div>
+      <p class="lede" data-i="badgeLede">六枚徽章，拿得越多，材质越高。</p>
+      <div class="badges" id="badges"></div>
+      <div class="ladder"><div class="ld-t" data-i="ladderT">材质阶梯</div><div id="ladder" class="ld-row"></div></div>
+    </section>
+    <div class="ach-row">
+      <section class="win items">
+        <div class="wt"><span data-i="achTitle">已获得 34 / 111</span><span class="pct">30.6 %</span></div>
+        <div class="tabs" role="tablist"><span class="tab on" data-i="tabH">小时 5/12</span><span class="tab" data-i="tabS">流水 6/12</span><span class="tab" data-i="tabF">火焰 12/65</span><span class="tab" data-i="tabD">日常与特别 11/22</span></div>
+        <div class="grid" id="items"></div>
+      </section>
+      <section class="win detail" id="detail"></section>
+    </div>
+    <p class="note" data-i="note"></p>
+  </div>
+</section>
+<script src="art.js"></script>
+</body>
+</html>

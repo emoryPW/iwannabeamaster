@@ -172,7 +172,10 @@
     "equivalent_one": "= {{count}} day of nonstop practice",
     "equivalent_other": "= {{count}} days of nonstop practice",
     "why": "Why: {{why}}",
-    "pctLess": "less than 0.1 %"
+    "pctLess": "less than 0.1%",
+    "collapse": "Fold the character sheet and skills into one line",
+    "expand": "Show the character sheet and skills",
+    "folded": "{{name}}: {{rank}}, Lv {{level}}, {{progress}}. Skill total {{skills}}."
   },
   "skills": {
     "title": "Skills",

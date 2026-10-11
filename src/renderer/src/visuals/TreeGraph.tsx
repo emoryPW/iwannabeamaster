@@ -15,7 +15,7 @@ import {
   stepZoom,
   wheelNotch,
   badgeText,
-  truncateTitle,
+  nodeLabel,
   zoomAt,
   type TreeMetrics,
   type View
@@ -330,7 +330,7 @@ export function TreeGraph({
             const selected = n.id === focusId
             const hidden = model.hidden.get(n.id)
             const r = radiusFor(m, n, credited)
-            const cut = truncateTitle(n.title, m.labelUnits)
+            const cut = nodeLabel(m, n.title, n.depth)
             const expanded = hidden === 0
             const badge = badgeText(hidden, n.depth, openDepth)
             const { x: badgeX, w: badgeW } = badgeBox(m, r, cut.units, badge)

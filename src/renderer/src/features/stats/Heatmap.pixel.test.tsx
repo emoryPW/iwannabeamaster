@@ -1,6 +1,6 @@
 // The real Stats heatmap routes through the HeatmapPainter facade: classic fallback and pixel garden.
 import { describe, expect, it } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { StatsView } from '@shared/views'
 import { SkinProvider } from '@renderer/skins'
@@ -152,5 +152,30 @@ describe('STA-PX heatmap through the facade', () => {
   it('other tiers have no full-year button', () => {
     pixel()
     expect(screen.queryByTestId('heatmap-full-year')).toBeNull()
+  })
+})
+
+describe('STA-PX Tight full year (G-14)', () => {
+  it('forgets "Show the full year" once the tier leaves Tight', async () => {
+    const root = document.documentElement
+    root.dataset.tier = 'tight'
+    try {
+      pixel()
+      expect(screen.getAllByTestId('heat-cell').length).toBeLessThan(371)
+      await userEvent.click(screen.getByTestId('heatmap-full-year'))
+      expect(screen.getAllByTestId('heat-cell')).toHaveLength(371)
+      await act(async () => {
+        root.dataset.tier = 'medium'
+        await new Promise((r) => setTimeout(r, 0))
+      })
+      await act(async () => {
+        root.dataset.tier = 'tight'
+        await new Promise((r) => setTimeout(r, 0))
+      })
+      expect(screen.getAllByTestId('heat-cell').length).toBeLessThan(371)
+      expect(screen.getByTestId('heatmap-full-year')).toBeTruthy()
+    } finally {
+      delete root.dataset.tier
+    }
   })
 })
