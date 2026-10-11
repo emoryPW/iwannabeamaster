@@ -1,0 +1,74 @@
+/* Pixel Quest HD: flashy outlines (skins-v3 K0, SKINS.md "Flashy outlines"). Only under html[data-flashy].
+   Static: windows get a polished-metal rim, 1 art px on the frame edge: light top and left, base bottom and right,
+   a dark stop pixel where the two meet (top right, bottom left). Badges are left as baked (no filter: it cost idle CPU).
+   Sweep: the scheduler (skins/_kit/sheen.ts) puts data-sheen on ONE window for 1.0 s; a 4 art px bright segment
+   steps along its top edge (a double-width transparent pseudo-element, only the frame-edge strip high (2 art px), whose 4 art px left
+   border is the segment; only `transform` moves, on its own compositor layer (will-change scoped to [data-sheen]), no clip-path or mask, no gradient, no opacity). Everything is pointer-events none and sits on the frame, not on text.
+   --sh-o is the rim inset: the outer frame edge, or the padding edge for windows that clip their content. */
+@layer skin {
+  html[data-skin='pixel'][data-flashy] [data-ui='panel']:not([data-tone='plain']) {
+    --sh-o: calc(-3 * var(--px));
+    --sh-hi: var(--pq-t4-hi);
+    --sh-base: var(--pq-t4-base);
+    --sh-stop: var(--pq-t3-shade);
+  }
+  html[data-skin='pixel'][data-flashy] [data-ui='panel'][data-win='hud'] {
+    --sh-hi: var(--pq-t2-hi);
+    --sh-base: var(--pq-t2-base);
+    --sh-stop: var(--pq-t2-shade);
+  }
+  html[data-skin='pixel'][data-flashy] [data-ui='panel'].pq-hudwin:not([data-tone='plain']) {
+    --sh-o: 0px; /* px-ok */
+  }
+  html[data-skin='pixel'][data-flashy] [data-ui='panel']:not([data-tone='plain'])::before {
+    content: '';
+    position: absolute;
+    inset: var(--sh-o);
+    pointer-events: none;
+    box-shadow:
+      inset var(--px) var(--px) 0 0 var(--sh-hi),
+      inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 0 var(--sh-base),
+      inset 0 0 0 var(--px) var(--sh-stop);
+  }
+
+  /* badges: no rim of their own. A drop-shadow filter on .pq-mat forced an offscreen surface that re-ran on every
+     steps() sprite frame (measured +0.8 pt idle CPU); the baked art already carries its metal. */
+
+  /* the sweep: only on the one window the scheduler marked */
+  html[data-skin='pixel'][data-flashy]
+    [data-ui='panel'][data-sheen]:not([data-tone='plain'])::after {
+    content: '';
+    position: absolute;
+    top: var(--sh-o);
+    left: var(--sh-o);
+    width: calc(2 * (100% - 2 * var(--sh-o)));
+    height: calc(2 * var(--px));
+    border-left: calc(4 * var(--px)) solid var(--pq-t4-hi);
+    pointer-events: none;
+    will-change: transform;
+    animation: pq-sheen 1s steps(12, end) 1 both;
+  }
+  @keyframes pq-sheen {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(50% - 4 * var(--px)));
+    }
+  }
+
+  /* no sweep while hidden or under Reduce Motion (frame 1 is the static rim) */
+  html[data-hidden][data-skin='pixel'][data-flashy] [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  html[data-reduce-motion='on'][data-skin='pixel'][data-flashy]
+    [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-reduce-motion='off'])[data-skin='pixel'][data-flashy]
+      [data-ui='panel'][data-sheen]::after {
+      display: none;
+    }
+  }
+}

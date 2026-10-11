@@ -119,4 +119,17 @@ describe('cosmetic prefs', () => {
     expect(parseCommand({ t: 'prefs.update', patch: { avatarHeadwear: 'crown' } }).ok).toBe(false)
     expect(parseCommand({ t: 'prefs.update', patch: { avatarHeadwear: 'none' } }).ok).toBe(true)
   })
+  it('flashyOutline: old file defaults to false, patches persist and never reset it, non-boolean is rejected', async () => {
+    const fs = new MemFs()
+    const old: Record<string, unknown> = { ...defaultPrefs('dev-a', 'T'), volume: 0.2 }
+    delete old.flashyOutline
+    seed(fs, old)
+    expect((await open(fs)).loaded.prefs).toMatchObject({ volume: 0.2, flashyOutline: false })
+    const { repo } = await open(new MemFs())
+    expect((await repo.updatePrefs({ flashyOutline: true })).ok).toBe(true)
+    await repo.updatePrefs({ theme: 'dark' })
+    expect(repo.getPrefs().flashyOutline).toBe(true)
+    expect(parseCommand({ t: 'prefs.update', patch: { flashyOutline: 'yes' } }).ok).toBe(false)
+    expect(parseCommand({ t: 'prefs.update', patch: { flashyOutline: true } }).ok).toBe(true)
+  })
 })

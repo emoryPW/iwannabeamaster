@@ -1,14 +1,17 @@
 // Skin picker: the native select is the control of record; the cards are the showcase.
 import { useTranslation } from 'react-i18next'
-import { SKINS, SKIN_PREVIEW, resolveSkin, zoomFor, type Skin } from '@shared/skins'
+import { PICKER_SKINS, SKIN_PREVIEW, resolveSkin, zoomFor, type Skin } from '@shared/skins'
 import { Select } from '@renderer/ui'
 import { useCore, usePrefs } from '@renderer/data'
 import { Icon, availableSkins } from '@renderer/skins'
 
 type Listed = Exclude<Skin, 'classic'>
-const LISTED = SKINS.filter((s): s is Listed => s !== 'classic')
+const LISTED = PICKER_SKINS.filter((s): s is Listed => s !== 'classic')
 const NAME_KEY: Record<Skin, string> = {
   pixel: 'skinPixel',
+  ukiyoe: 'skinUkiyoe',
+  danqing: 'skinDanqing',
+  tabletop: 'skinTabletop',
   summit: 'skinSummit',
   'card-album': 'skinCardAlbum',
   'guild-forge': 'skinGuildForge',

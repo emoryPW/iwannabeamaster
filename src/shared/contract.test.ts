@@ -320,6 +320,7 @@ describe('PLAN 5.9 type-level shapes', () => {
       lastNodeId: string | null
       skin: import('./skins').Skin
       readableText: boolean
+      flashyOutline: boolean
       avatarFace: import('./cosmetics').FaceId
       avatarHair: import('./cosmetics').HairId
       avatarSkin: import('./cosmetics').SkinId

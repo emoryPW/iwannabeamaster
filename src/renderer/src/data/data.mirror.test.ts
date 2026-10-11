@@ -60,6 +60,7 @@ function stub(): Stub {
             lastNodeId: null,
             skin: 'pixel',
             readableText: false,
+            flashyOutline: false,
             avatarFace: 'soft',
             avatarHair: 'side',
             avatarSkin: 'warm',

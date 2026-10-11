@@ -26,7 +26,14 @@ import type { Command, StoreCommand } from './contract'
 import { ID_MAX_LEN, isId } from './ids'
 import type { Result } from './result'
 import { err, ok } from './result'
-import { ACCESSORY_IDS, DEFAULT_COSMETICS, FACE_IDS, HAIR_IDS, HEADWEAR_IDS, SKIN_IDS } from './cosmetics'
+import {
+  ACCESSORY_IDS,
+  DEFAULT_COSMETICS,
+  FACE_IDS,
+  HAIR_IDS,
+  HEADWEAR_IDS,
+  SKIN_IDS
+} from './cosmetics'
 import { DEFAULT_SKIN, SKINS } from './skins'
 import type {
   Benchmark,
@@ -208,6 +215,7 @@ const prefsShape = {
   lastNodeId: id.nullable(),
   skin: z.enum(SKINS),
   readableText: z.boolean(),
+  flashyOutline: z.boolean(),
   avatarFace: z.enum(FACE_IDS),
   avatarHair: z.enum(HAIR_IDS),
   avatarSkin: z.enum(SKIN_IDS),
@@ -219,6 +227,7 @@ export const DevicePrefsSchema: z.ZodType<DevicePrefs> = z.strictObject({
   ...prefsShape,
   skin: z.enum(SKINS).default(DEFAULT_SKIN),
   readableText: z.boolean().default(false),
+  flashyOutline: z.boolean().default(false),
   avatarFace: z.enum(FACE_IDS).default(DEFAULT_COSMETICS.face),
   avatarHair: z.enum(HAIR_IDS).default(DEFAULT_COSMETICS.hair),
   avatarSkin: z.enum(SKIN_IDS).default(DEFAULT_COSMETICS.skin),

@@ -42,6 +42,7 @@ export function defaultMemoryPrefs(deviceId: string): DevicePrefs {
     lastNodeId: null,
     skin: DEFAULT_SKIN,
     readableText: false,
+    flashyOutline: false,
     avatarFace: DEFAULT_COSMETICS.face,
     avatarHair: DEFAULT_COSMETICS.hair,
     avatarSkin: DEFAULT_COSMETICS.skin,

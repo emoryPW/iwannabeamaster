@@ -56,3 +56,10 @@ On a clean Mac and a Windows 11 PC:
 ## 7. Later
 
 - [ ] Lift the achievement cap once Steamworks allows more than 100 (docs/release/STEAMWORKS.md section 4).
+
+## Idle CPU on a quiet machine (added 2026-10-11)
+
+The automated idle numbers on the development Mac were taken while other apps ran (load 2-4), so they are upper bounds.
+On a quiet machine (no browser or editor busy, load under 1): run `node scripts/measure-idle.mjs --scenarios home,route:home?demo=1,flashy` three times
+and confirm the median of `home` is under 3 % CPU and `flashy` (opt-in flashy outlines) is at most about 0.5 points above
+its matched baseline `route:home?demo=1`. Repeat with each built skin selected.

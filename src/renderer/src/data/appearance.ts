@@ -15,6 +15,7 @@ export function appearanceFromPrefs(
     reduceMotion: prefs.reduceMotion,
     uiScale: prefs.uiScale,
     skin: resolveSkin(prefs.skin),
-    readableText: prefs.readableText
+    readableText: prefs.readableText,
+    flashyOutline: prefs.flashyOutline
   }
 }

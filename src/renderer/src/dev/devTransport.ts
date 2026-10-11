@@ -24,6 +24,8 @@ export interface DevTransportOptions {
   skin?: Skin
   /** Readable text mode for the dev prefs. */
   readableText?: boolean
+  /** Flashy outlines for the dev prefs. */
+  flashyOutline?: boolean
   /** ISO timestamp for the demo clock start (e.g. `2026-10-05T14:20:00Z`). */
   now?: string
   /** Timezone offset in minutes east of UTC. */
@@ -62,6 +64,7 @@ export function createDevTransport(o: DevTransportOptions): MemoryTransport {
       ...(o.theme ? { theme: o.theme } : {}),
       ...(o.skin ? { skin: o.skin } : {}),
       ...(o.readableText != null ? { readableText: o.readableText } : {}),
+      ...(o.flashyOutline != null ? { flashyOutline: o.flashyOutline } : {}),
       deviceName: o.demo ? 'Demo' : 'Dev'
     },
     autoTickMs: 1000

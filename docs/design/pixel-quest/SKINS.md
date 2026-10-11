@@ -450,3 +450,31 @@ Common to B, E and F: grain `smooth`; `Icon` renders the vendored game-icons as 
 6. **Frozen files.** `package.json`, lockfile, aliases and ESLint config stay untouched; `tokens.css` regex tests and the 450-line cap shape every file listed in 5.1.
 7. **Token specificity.** The pixel blocks are unlayered and dark twice; a skin that copies the old `html[data-skin]` form silently keeps pixel colours. Mitigation: 5.2 item 3 and SKN-12b.
 8. **Copy.** Every skin adds vocabulary in both languages under the zh glossary and ban lists; the Pixel Quest sample's RPG nouns are window titles only (`DESIGN-SYSTEM.md` 5.16).
+
+## 11. 炫彩模式 / flashy outlines
+
+An optional device preference ("炫彩模式 / Flashy outlines", Settings, General) that makes frames shine. It is a skin-styled effect, not a skin: every skin may implement it, none must.
+
+**DOM contract (two attributes, two owners)**
+
+| Attribute | Set by | Meaning |
+| --- | --- | --- |
+| `html[data-flashy]` | `app/appearance.ts`, from the device pref (or the `flashy=1` demo hash) | present exactly when the pref is on |
+| `[data-sheen]` | `skins/_kit/sheen.ts`, mounted once by `SkinProvider` | the ONE `[data-ui='panel']` currently sweeping |
+
+**The shared scheduler** (`skins/_kit/sheen.ts`, `startSheen()`) is skin-agnostic. It is active only while `html[data-flashy]` is present, the document is visible (`document.hidden` false, no `html[data-hidden]`) and Reduce Motion is off (`html[data-reduce-motion='on']`, or `system` with `prefers-reduced-motion: reduce`). Every 10 s it marks the next panel that intersects the viewport (IntersectionObserver, document order, wrapping) with `data-sheen` for 1.0 s. One `setTimeout` chain, no `requestAnimationFrame`; when it becomes inactive it clears the timer, disconnects the observer and removes every `data-sheen`. A skin never sets or removes either attribute.
+
+**What a skin may style**
+
+1. Static, under `html[data-skin='<id>'][data-flashy]`: metallic outlines on frames, windows and HUD windows. Stateless, no animation; this is the look under Reduce Motion and while hidden.
+2. The sweep, only under `[data-sheen]`: one bright highlight moving along a window edge for 1.0 s.
+
+**Motion and CPU rules**
+
+1. Animate `transform` only, inside an element clipped by the skin (an `overflow: hidden` or `clip-path` pseudo-element); no layout, paint or filter properties in keyframes. One animation, at most 1.0 s, run once (`1`, never `infinite`).
+2. Under Reduce Motion and `html[data-hidden]` nothing moves (`display: none` on the sweep). Frame 1 is the static outline.
+3. `pointer-events: none`, never above text, never changes layout or hit targets, no new focusable element, no extra DOM (pseudo-elements and filters only), and the accessibility tree is unchanged.
+4. Idle CPU with flashy on stays inside the 3 % budget (`node scripts/measure-idle.mjs --scenarios flashy`).
+5. Pixel Quest: `skins/pixel/css/flashy.css`, SKN-15 legal (no gradient, no opacity, lengths in `--px`): a 1 art px rim in the gold ramp (silver on HUD windows) with dark stop pixels at two corners, badges left as baked (a `drop-shadow` rim cost +0.8 pt idle CPU and was removed), and a 4 art px highlight stepping along the top edge with `steps(12)` over 1.0 s (the pseudo-element is only the 2 art px edge strip, promoted to its own layer with `will-change: transform` only under `[data-sheen]`).
+
+**Tests:** `skins/_kit/sheen.test.ts` (rotation, pause on hidden, stop on Reduce Motion and when flashy is removed, no rAF), `e2e/flashy.spec.ts`, and the `flashy` scenario of `scripts/measure-idle.mjs`.

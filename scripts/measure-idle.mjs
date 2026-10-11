@@ -9,6 +9,8 @@
 // --freeze is a diagnostic: it injects animation:none to show the cost without CSS animations.
 // Extra scenario hidden-fx (not in the default run): the promotion beat's MaterialBadge sheet and the halos must
 // all be paused under html[data-hidden]; any running one exits 1 (the per-element states are in the JSON `fx`).
+// Extra scenario flashy: home with html[data-flashy] (the sheen scheduler runs; budget CPU < 3 %).
+// Its matched baseline is route:home?demo=1 (same in-memory demo transport), NOT home (real bridge).
 // Extra scenario route:<path> measures any route, e.g. route:settings as a static baseline.
 // Windows has no `ps`; run this on macOS or Linux only.
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -24,7 +26,7 @@ export const SCENARIOS = ['home', 'mastery-graph', 'results', 'hidden']
  * Not in the default run. `hidden-fx` opens the real material promotion beat (MaterialBadge sheet and the two
  * celebration halos), hides the window and checks that Chromium reports every one of those animations as paused.
  */
-export const EXTRA_SCENARIOS = ['hidden-fx']
+export const EXTRA_SCENARIOS = ['hidden-fx', 'flashy']
 const FX_HASH = '#/achievements?demo=1&celebrate=material:practice-day:5&results=never'
 const FX_SELECTOR = '.pq-mat-fx .pq-mat-sheet, .pq-cel-halo1, .pq-cel-halo2'
 
@@ -202,9 +204,11 @@ async function measure(scenario, opts, ctxt) {
             ? '#/results?results=always'
             : scenario === 'hidden-fx'
               ? FX_HASH
-              : scenario.startsWith('route:')
-                ? `#/${scenario.slice(6).replace(/^[#/]+/, '')}`
-                : '#/home'
+              : scenario === 'flashy'
+                ? '#/home?demo=1&flashy=1'
+                : scenario.startsWith('route:')
+                  ? `#/${scenario.slice(6).replace(/^[#/]+/, '')}`
+                  : '#/home'
       })
     })
     const page = await app.firstWindow()
@@ -281,6 +285,7 @@ async function measure(scenario, opts, ctxt) {
       return {
         hidden: document.hidden,
         dataHidden: 'hidden' in document.documentElement.dataset,
+        dataFlashy: 'flashy' in document.documentElement.dataset,
         skin: document.documentElement.dataset.skin ?? null,
         route: window.location.hash,
         list: anims.map((a) => ({
@@ -312,6 +317,8 @@ async function measure(scenario, opts, ctxt) {
         raf: window.__raf
       }
     }, FX_SELECTOR)
+    if (scenario === 'flashy' && !state.dataFlashy)
+      throw new Error('flashy: html[data-flashy] is not set (the flashy=1 hash was not honoured)')
     const pid = app.process().pid
     const samples = []
     const t0 = Date.now()

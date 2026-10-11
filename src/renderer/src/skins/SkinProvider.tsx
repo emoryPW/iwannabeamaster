@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { DEFAULT_SKIN, resolveSkin, type Skin } from '@shared/skins'
 import type { CosmeticsSelection } from '@shared/cosmetics'
 import { baseParts } from './_fallback'
+import { startSheen } from './_kit/sheen'
 import { SkinContext } from './context'
 import { defaultSkinDefinition as pixel, loadSkin } from './registry'
 import type { SkinContextValue, SkinDefinition } from './types'
@@ -43,6 +44,9 @@ export function SkinProvider({
       live = false
     }
   }, [target])
+
+  // Flashy outlines: one shared scheduler marks a window with data-sheen (inert unless html[data-flashy]).
+  useEffect(() => startSheen(), [])
 
   // version: bump on every data-skin or data-theme change (and on every new definition, above).
   useEffect(() => {

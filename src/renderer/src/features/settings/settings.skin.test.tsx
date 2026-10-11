@@ -81,23 +81,37 @@ describe('SET-08 readable switch', () => {
   })
 })
 
+describe('SET-08b flashy switch', () => {
+  it('toggles the flashyOutline pref that drives html[data-flashy]', async () => {
+    const view = page()
+    const sw = screen.getByTestId('settings-flashy')
+    expect(sw).toHaveAttribute('aria-checked', 'false')
+    expect(sw).not.toBeDisabled()
+    await userEvent.setup().click(sw)
+    expect(view.core.transport.prefs().flashyOutline).toBe(true)
+    expect(screen.getByTestId('settings-flashy')).toHaveAttribute('aria-checked', 'true')
+  })
+})
+
 describe('SET-09 skin cards', () => {
   it('marks the active card and keeps unbuilt ones inert', async () => {
     page()
     const list = screen.getByRole('list', { name: 'Skins' })
-    expect(within(list).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(list).getAllByRole('listitem')).toHaveLength(5)
     expect(screen.queryByTestId('settings-skin-classic')).toBeNull()
+    expect(screen.queryByTestId('settings-skin-summit')).toBeNull()
+    expect(screen.queryByTestId('settings-skin-guild-forge')).toBeNull()
     const pixel = screen.getByTestId('settings-skin-pixel')
     expect(pixel).toHaveAttribute('aria-current', 'true')
     expect(pixel).toHaveTextContent('In use')
-    for (const id of ['summit', 'card-album', 'guild-forge']) {
+    for (const id of ['ukiyoe', 'danqing', 'tabletop', 'card-album']) {
       const card = screen.getByTestId(`settings-skin-${id}`)
       expect(card).toHaveAttribute('aria-disabled', 'true')
       expect(card).toHaveAttribute('data-state', 'soon')
       expect(card).toHaveTextContent('Not available yet')
       expect(within(card).queryByRole('button')).toBeNull()
     }
-    await userEvent.setup().click(screen.getByTestId('settings-skin-summit'))
+    await userEvent.setup().click(screen.getByTestId('settings-skin-ukiyoe'))
     expect(screen.getByTestId('settings-skin')).toHaveValue('pixel')
   })
 

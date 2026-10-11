@@ -143,6 +143,16 @@ export function GeneralSection(): React.JSX.Element {
           <span aria-hidden="true">{t('settings.general.readable')}</span>
         </label>
         <p className="pq-set-hint pq-read">{t('settings.general.readableHint')}</p>
+        <label className="pq-set-switch">
+          <Switch
+            label={t('settings.general.flashy')}
+            testId="settings-flashy"
+            checked={prefs.flashyOutline}
+            onChange={(v) => set({ flashyOutline: v })}
+          />
+          <span aria-hidden="true">{t('settings.general.flashy')}</span>
+        </label>
+        <p className="pq-set-hint pq-read">{t('settings.general.flashyHint')}</p>
       </div>
       <CharacterSection />
     </Panel>

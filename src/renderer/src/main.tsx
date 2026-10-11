@@ -56,6 +56,7 @@ async function pickTransport(): Promise<ApiTransport | null> {
         ...(query.lang === 'en' || query.lang === 'zh-CN' ? { language: query.lang } : {}),
         skin: look.skin,
         readableText: look.readableText,
+        flashyOutline: look.flashyOutline,
         now: Number.isFinite(parsedNow) ? query.now : undefined,
         tz: Number.isFinite(parsedTz) && Number.isInteger(parsedTz) ? parsedTz : undefined
       })
@@ -82,7 +83,8 @@ function Root(): React.JSX.Element {
       ...base,
       ...(devHashLook.grainOverride != null ? { grainOverride: devHashLook.grainOverride } : {}),
       ...(devHashLook.skin != null ? { skin: devHashLook.skin } : {}),
-      ...(devHashLook.readableText != null ? { readableText: devHashLook.readableText } : {})
+      ...(devHashLook.readableText != null ? { readableText: devHashLook.readableText } : {}),
+      ...(devHashLook.flashyOutline != null ? { flashyOutline: devHashLook.flashyOutline } : {})
     }
   }, [prefs, steamLanguage])
   const cosmetics = useEffectiveCosmetics()

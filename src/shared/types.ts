@@ -100,6 +100,7 @@ export interface DevicePrefs {
   lastNodeId: Id | null
   skin: Skin
   readableText: boolean
+  flashyOutline: boolean
   avatarFace: FaceId
   avatarHair: HairId
   avatarSkin: SkinId

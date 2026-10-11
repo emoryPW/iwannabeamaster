@@ -6,7 +6,9 @@ import {
   DEFAULT_SKIN,
   isSkin,
   resolveSkin,
+  PICKER_SKINS,
   SKIN_META,
+  SKIN_PREVIEW,
   SKINS,
   themeSelectable,
   zoomFor
@@ -32,6 +34,20 @@ describe('skins.ts', () => {
       expect(SKIN_META[id].themes.length).toBeGreaterThanOrEqual(1)
       expect(SKIN_META[id].background).toMatch(/^#[0-9A-Fa-f]{6}$/)
     }
+  })
+
+  it('v3 ids are known; the picker lists the lineup without summit and guild-forge', () => {
+    for (const id of ['ukiyoe', 'danqing', 'tabletop', 'summit', 'guild-forge']) {
+      expect(isSkin(id)).toBe(true)
+      expect(resolveSkin(id)).toBe('pixel')
+    }
+    expect(PICKER_SKINS).toEqual(['pixel', 'ukiyoe', 'danqing', 'tabletop', 'card-album'])
+    expect(SKIN_META.ukiyoe).toEqual({ grain: 'smooth', themes: ['light'], background: '#F3E9D2' })
+    expect(SKIN_META.danqing.background).toBe('#1A1210')
+    expect(SKIN_META.tabletop.background).toBe('#2A1D14')
+    expect(SKIN_META['card-album'].background).toBe('#0F3D35')
+    for (const id of PICKER_SKINS)
+      expect(SKIN_PREVIEW[id as keyof typeof SKIN_PREVIEW]).toHaveLength(3)
   })
 
   it('BUILT_SKINS is [pixel]', () => {

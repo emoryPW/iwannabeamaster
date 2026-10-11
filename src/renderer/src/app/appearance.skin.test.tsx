@@ -340,6 +340,23 @@ describe('APP-02 appearance without skin still clamps --ui-scale', () => {
   })
 })
 
+describe('flashy outlines attribute', () => {
+  it('sets and removes html[data-flashy]', () => {
+    const root = document.createElement('html')
+    const on = applyAppearance(root, pixelAppearance({ flashyOutline: true }))
+    expect(root.dataset.flashy).toBe('')
+    on()
+    const off = applyAppearance(root, pixelAppearance({ flashyOutline: false }))
+    expect(root.dataset.flashy).toBeUndefined()
+    off()
+  })
+
+  it('the flashy hash param is honoured in dev mode only', () => {
+    expect(appearanceFromHash('#/home?flashy=1', 'en', { dev: true }).flashyOutline).toBe(true)
+    expect(appearanceFromHash('#/home?flashy=1', 'en').flashyOutline).toBeUndefined()
+  })
+})
+
 describe('DAT-08 prefs to appearance includes the skin', () => {
   it('appearanceFromHash accepts skin only in dev mode', () => {
     const a = appearanceFromHash('#/home?skin=pixel&readable=1', 'en', { dev: true })

@@ -14,6 +14,8 @@ export interface Appearance {
   skin?: Skin
   /** Readable text mode; behaviour added in R1e. */
   readableText?: boolean
+  /** Flashy outlines (html[data-flashy]). */
+  flashyOutline?: boolean
   /** Force a grain tier (1-4) from the hash (dev/demo only). */
   grainOverride?: number
 }
@@ -37,6 +39,7 @@ export function appearanceFromHash(
   if (options.dev) {
     if (isSkin(query.skin)) result.skin = resolveSkin(query.skin)
     if (query.readable === '1') result.readableText = true
+    if (query.flashy === '1') result.flashyOutline = true
     const grain = Number(query.grain)
     if (grain >= 1 && grain <= 3 && Number.isInteger(grain)) result.grainOverride = grain
   }
@@ -67,6 +70,10 @@ export function applyAppearance(root: HTMLElement, a: Appearance): () => void {
   // Readable text
   if (a.readableText) root.dataset.readable = ''
   else delete root.dataset.readable
+
+  // Flashy outlines
+  if (a.flashyOutline) root.dataset.flashy = ''
+  else delete root.dataset.flashy
 
   // UI scale: pixel skins use the grain engine, others clamp
   const isPixel = resolved != null && SKIN_META[resolved].grain === 'pixel'

@@ -25,6 +25,7 @@ export const EMPTY_PREFS: DevicePrefs = {
   lastNodeId: null,
   skin: DEFAULT_SKIN,
   readableText: false,
+  flashyOutline: false,
   avatarFace: DEFAULT_COSMETICS.face,
   avatarHair: DEFAULT_COSMETICS.hair,
   avatarSkin: DEFAULT_COSMETICS.skin,
