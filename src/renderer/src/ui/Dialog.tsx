@@ -11,7 +11,11 @@ export interface DialogProps {
   footer?: React.ReactNode
   /** Test id of the dialog element. */
   testId?: string
+  /** Width class of the pixel frame (default md). */
+  size?: 'sm' | 'md' | 'lg'
 }
+
+const SIZE_CLASS = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl' } as const
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
@@ -27,7 +31,8 @@ export function Dialog({
   title,
   children,
   footer,
-  testId
+  testId,
+  size = 'md'
 }: DialogProps): React.JSX.Element | null {
   const { t } = useTranslation('common')
   const titleId = useId()
@@ -77,6 +82,7 @@ export function Dialog({
 
   return createPortal(
     <div
+      data-ui="scrim"
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: 'var(--scrim)' }}
       onMouseDown={(e) => {
@@ -89,26 +95,37 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         data-testid={testId}
+        data-ui="dialog"
+        data-size={size}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className="fade-in w-full max-w-md rounded-xl border border-line bg-paper-raised p-5 text-ink"
-        style={{ boxShadow: 'var(--shadow)' }}
+        className={`fade-in overlay-shadow pq-dialog flex max-h-[calc(100%-2rem)] w-full flex-col rounded-xl border border-line bg-paper-raised p-5 text-ink ${SIZE_CLASS[size]}`}
       >
-        <div className="mb-3 flex items-start justify-between gap-3">
+        <div
+          data-ui="dialog-title"
+          className="mb-3 flex shrink-0 items-start justify-between gap-3"
+        >
           <h2 id={titleId} className="text-lg font-semibold">
             {title}
           </h2>
           <button
             type="button"
             aria-label={t('dialog.close')}
+            data-ui="close"
             onClick={onClose}
             className="rounded p-1 text-ink-soft hover:bg-paper-sunken"
           >
             ×
           </button>
         </div>
-        <div>{children}</div>
-        {footer ? <div className="mt-4 flex justify-end gap-2">{footer}</div> : null}
+        <div data-ui="dialog-body" className="min-h-0 flex-1 overflow-y-auto">
+          {children}
+        </div>
+        {footer ? (
+          <div data-ui="dialog-footer" className="mt-4 flex shrink-0 justify-end gap-2">
+            {footer}
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body

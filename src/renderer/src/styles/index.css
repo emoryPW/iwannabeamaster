@@ -1,3 +1,4 @@
+@layer theme, base, components, utilities, skin;
 @import 'tailwindcss';
 @import './tokens.css';
 @import './base.css';

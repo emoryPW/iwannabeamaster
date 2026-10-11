@@ -8,48 +8,183 @@ import {
   Sprout,
   Trophy
 } from 'lucide-react'
-import type { ComponentType } from 'react'
+import {
+  useCallback,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType
+} from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import type { IconName } from '@shared/iconNames'
 import { CelebrationHost } from '@renderer/features/celebrations/CelebrationHost'
 import { TimerBar } from '@renderer/features/timer/TimerBar'
 import { ErrorBoundary } from '@renderer/ui/ErrorBoundary'
 import { DialogHosts, HeaderSlots, type SlotModules } from './hosts'
+import { Icon, ShellFrame, useFrameLayout } from '@renderer/skins'
+import { useMenuKeys } from './menuKeys'
+import { useHud } from './useHud'
 import { buildHash, useRoute, type Router } from './router'
 
 export const NAV_ITEMS = [
-  { route: 'home', Icon: House },
-  { route: 'plan', Icon: CalendarDays },
-  { route: 'masteries', Icon: Sprout },
-  { route: 'achievements', Icon: Trophy },
-  { route: 'stats', Icon: ChartColumn },
-  { route: 'benchmarks', Icon: Flag },
-  { route: 'log', Icon: ScrollText },
-  { route: 'settings', Icon: Settings }
-] as const satisfies readonly { route: string; Icon: ComponentType<{ size?: number }> }[]
+  { route: 'home', Icon: House, icon: 'nav.home' },
+  { route: 'plan', Icon: CalendarDays, icon: 'nav.plan' },
+  { route: 'masteries', Icon: Sprout, icon: 'nav.masteries' },
+  { route: 'achievements', Icon: Trophy, icon: 'nav.achievements' },
+  { route: 'stats', Icon: ChartColumn, icon: 'nav.stats' },
+  { route: 'benchmarks', Icon: Flag, icon: 'nav.benchmarks' },
+  { route: 'log', Icon: ScrollText, icon: 'nav.log' },
+  { route: 'settings', Icon: Settings, icon: 'nav.settings' }
+] as const satisfies readonly {
+  route: string
+  Icon: ComponentType<{ size?: number }>
+  icon: IconName
+}[]
 
-function Sidebar(): React.JSX.Element {
+function subscribeTier(cb: () => void): () => void {
+  const mo = new MutationObserver(cb)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tier'] })
+  return () => mo.disconnect()
+}
+const tierSnapshot = (): string => document.documentElement.dataset.tier ?? ''
+
+function useEffectiveTier(): string {
+  const domTier = useSyncExternalStore(subscribeTier, tierSnapshot, () => '')
+  const { tier: frameTier } = useFrameLayout()
+  return domTier || frameTier || ''
+}
+
+/** Menu icon size: 24 at the Full tier, 20 otherwise (Appendix B). */
+export function useMenuIconSize(): 20 | 24 {
+  return useEffectiveTier() === 'full' ? 24 : 20
+}
+
+interface ActiveNavTip {
+  route: string
+  label: string
+  anchor: HTMLElement
+  left: number
+  top: number
+}
+
+function computeTipCoords(anchor: HTMLElement, tier: string): { left: number; top: number } {
+  const r = anchor.getBoundingClientRect()
+  if (tier === 'tight') {
+    return { left: Math.round(r.left + r.width / 2), top: Math.round(r.bottom + 4) }
+  }
+  return { left: Math.round(r.right + 4), top: Math.round(r.top + r.height / 2) }
+}
+
+function NavMenu(): React.JSX.Element {
+  const tier = useEffectiveTier()
+  const iconSize: 20 | 24 = tier === 'full' ? 24 : 20
+  const isRail = tier === 'compact' || tier === 'tight'
   const { t } = useTranslation(['common', 'nav'])
   const current = useRoute()
+  const ref = useRef<HTMLElement>(null)
+  const tipId = useId()
+  const [tip, setTip] = useState<ActiveNavTip | null>(null)
+  // A tier change invalidates any open tip: its coords and placement belong to the old tier.
+  const [tipTier, setTipTier] = useState(tier)
+  if (tipTier !== tier) {
+    setTipTier(tier)
+    setTip(null)
+  }
+
+  useMenuKeys(
+    ref,
+    NAV_ITEMS.map((i) => i.route)
+  )
+
+  const openTip = useCallback(
+    (route: string, label: string, anchor: HTMLElement) => {
+      if (!isRail) return
+      const coords = computeTipCoords(anchor, tier)
+      setTip({ route, label, anchor, ...coords })
+    },
+    [isRail, tier]
+  )
+
+  useLayoutEffect(() => {
+    if (!isRail || !tip) return
+    const onMove = (): void => {
+      const coords = computeTipCoords(tip.anchor, tier)
+      setTip((prev) => (prev ? { ...prev, ...coords } : null))
+    }
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') setTip(null)
+    }
+    window.addEventListener('scroll', onMove, true)
+    window.addEventListener('resize', onMove)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('scroll', onMove, true)
+      window.removeEventListener('resize', onMove)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isRail, tip, tier])
+
   // A mastery page belongs to the Masteries entry.
   const active = current.name === 'mastery' ? 'masteries' : current.name
+  const showTip = isRail && tip !== null && tipTier === tier
   return (
-    <aside className="flex w-52 shrink-0 flex-col gap-4 border-r border-line bg-paper-raised p-3">
-      <h1 className="px-2 pt-1 text-base font-semibold">{t('common:app.title')}</h1>
-      <nav aria-label={t('nav:nav.label')} className="flex flex-col gap-0.5">
-        {NAV_ITEMS.map(({ route, Icon }) => (
-          <a
-            key={route}
-            href={buildHash(route)}
-            data-testid={`nav-${route}`}
-            aria-current={active === route ? 'page' : undefined}
-            className={`flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paper-sunken ${active === route ? 'bg-paper-sunken font-semibold' : 'text-ink-soft'}`}
-          >
-            <Icon size={18} />
-            <span>{t(`nav:nav.${route}`)}</span>
-          </a>
-        ))}
+    <>
+      <nav
+        ref={ref}
+        aria-label={t('nav:nav.label')}
+        data-nav-tooltip="managed"
+        className="flex flex-col gap-0.5"
+      >
+        {NAV_ITEMS.map(({ route, icon }) => {
+          const label = t(`nav:nav.${route}`)
+          const describedBy = showTip && tip.route === route ? tipId : undefined
+          return (
+            <a
+              key={route}
+              href={buildHash(route)}
+              data-testid={`nav-${route}`}
+              data-label={label}
+              aria-current={active === route ? 'page' : undefined}
+              aria-describedby={describedBy}
+              onMouseEnter={(e) => openTip(route, label, e.currentTarget)}
+              onMouseLeave={() => setTip((prev) => (prev?.route === route ? null : prev))}
+              onFocus={(e) => openTip(route, label, e.currentTarget)}
+              onBlur={() => setTip((prev) => (prev?.route === route ? null : prev))}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setTip(null)
+              }}
+              className={`flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paper-sunken ${active === route ? 'bg-paper-sunken font-semibold' : 'text-ink-soft'}`}
+            >
+              <Icon name={icon} size={iconSize} />
+              <span>{label}</span>
+            </a>
+          )
+        })}
       </nav>
-    </aside>
+      {showTip && typeof document !== 'undefined'
+        ? createPortal(
+            <span
+              id={tipId}
+              role="tooltip"
+              data-ui="tooltip"
+              data-testid="nav-tooltip"
+              data-placement={tier === 'tight' ? 'down' : 'right'}
+              className="pq-nav-tooltip pointer-events-none fixed z-40 rounded bg-ink px-2 py-1 text-xs whitespace-nowrap text-paper"
+              style={{
+                left: `${String(tip.left)}px`,
+                top: `${String(tip.top)}px`,
+                transform: tier === 'tight' ? 'translateX(-50%)' : 'translateY(-50%)'
+              }}
+            >
+              {t(`nav:nav.${tip.route}`)}
+            </span>,
+            document.body
+          )
+        : null}
+    </>
   )
 }
 
@@ -61,7 +196,7 @@ export interface ShellProps {
   hostModules?: SlotModules
 }
 
-/** Sidebar, header (timer bar, celebrations, feature slots), page outlet, dialog hosts. */
+/** Builds the pieces (nav, timer, celebrations, status, overlays, HUD data); the skin's frame places them. */
 export function Shell({
   router,
   onRouteRendered,
@@ -71,28 +206,37 @@ export function Shell({
   const { Provider, Outlet } = router
   return (
     <Provider onRouteRendered={onRouteRendered}>
-      <div className="flex h-full bg-paper text-ink">
-        <Sidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header
-            className="flex items-center gap-4 border-b border-line px-4 py-2"
-            data-testid="app-header"
-          >
-            <TimerBar />
-            <CelebrationHost />
-            <div className="ml-auto">
-              <HeaderSlots modules={headerModules} />
-            </div>
-          </header>
-          <main className="min-h-0 flex-1 overflow-auto p-6">
-            <ErrorBoundaryByRoute>
-              <Outlet />
-            </ErrorBoundaryByRoute>
-          </main>
-        </div>
-      </div>
-      <DialogHosts modules={hostModules} />
+      <Frame headerModules={headerModules} hostModules={hostModules}>
+        <Outlet />
+      </Frame>
     </Provider>
+  )
+}
+
+function Frame({
+  headerModules,
+  hostModules,
+  children
+}: {
+  headerModules?: SlotModules
+  hostModules?: SlotModules
+  children: React.ReactNode
+}): React.JSX.Element {
+  const { t } = useTranslation(['common', 'hud'])
+  const hud = useHud()
+  return (
+    <ShellFrame
+      title={t('common:app.title')}
+      hud={hud}
+      nav={<NavMenu />}
+      timer={<TimerBar />}
+      celebrations={<CelebrationHost />}
+      status={<HeaderSlots modules={headerModules} />}
+      overlays={<DialogHosts modules={hostModules} />}
+      skipLabel={t('hud:skip')}
+    >
+      <ErrorBoundaryByRoute>{children}</ErrorBoundaryByRoute>
+    </ShellFrame>
   )
 }
 

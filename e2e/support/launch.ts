@@ -17,6 +17,8 @@ export interface LaunchOptions {
   /** Reuse this user-data directory (a relaunch); it is not removed by `close`. */
   userData?: string
   env?: Record<string, string>
+  /** The device scale factor the window starts with (Chromium `--force-device-scale-factor`), so a DPR test boots at its DPR. */
+  dpr?: number
 }
 
 /** Dismisses every app notice dialog (recovered / slept / missing time) until none is left. */
@@ -78,7 +80,7 @@ export async function launchApp(opts: LaunchOptions = {}): Promise<Launched> {
   let app: ElectronApplication | undefined
   try {
     app = await electron.launch({
-      args: [appDir],
+      args: [...(opts.dpr ? [`--force-device-scale-factor=${opts.dpr}`] : []), appDir],
       env: {
         ...env,
         IWBAM_USER_DATA: userData,

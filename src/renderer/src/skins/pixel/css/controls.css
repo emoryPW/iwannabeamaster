@@ -1,0 +1,351 @@
+/* Pixel Quest HD: control primitives (DS 5.2 to 5.4, 5.12; R2f).
+   Button, Field, Select, Switch, Tabs through the additive hooks data-ui, data-variant,
+   data-size and data-active. Frames come from the generated --pq-frame-* tokens.
+   Every interactive selector sets min-width and min-height to var(--target) (SKN-16).
+   Square corners use the four logical longhands (the Tailwind rounded-* utilities lose). */
+
+@layer skin {
+  /* ---- Shared: square corners, no Tailwind transition fade -------------------------------------------- */
+  html[data-skin='pixel'] [data-ui='button'],
+  html[data-skin='pixel'] [data-ui='field'],
+  html[data-skin='pixel'] [data-ui='select'],
+  html[data-skin='pixel'] [data-ui='switch'],
+  html[data-skin='pixel'] [data-ui='tab'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    transition: none;
+    opacity: 1;
+  }
+
+  /* ---- Button ----------------------------------------------------------------------------------------- */
+  html[data-skin='pixel'] [data-ui='button'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    height: calc(14 * var(--px));
+    padding: 0 calc(4 * var(--px));
+    border-style: solid;
+    border-width: var(--pq-frame-button-secondary-width);
+    border-color: transparent;
+    border-image: var(--pq-frame-button-secondary) var(--pq-frame-button-secondary-slice);
+    background-clip: padding-box;
+    background-color: var(--band);
+    color: var(--pq-white);
+    font-family: var(--font-text);
+    font-weight: 500;
+    gap: calc(2 * var(--px));
+    line-height: 1;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-size='sm'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    height: calc(12 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='secondary']:hover:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    background-color: var(--band-hover);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='primary'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-primary) var(--pq-frame-button-primary-slice);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='primary']:hover:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    background-color: var(--yellow-hi);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='ghost'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-ghost) var(--pq-frame-button-ghost-slice);
+    background-color: transparent;
+    color: var(--pq-white);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='ghost']:hover:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    background-color: var(--track);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='danger'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-danger) var(--pq-frame-button-danger-slice);
+    background-color: var(--paper-sunken);
+    color: var(--rose);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='danger']:hover:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    background-color: var(--track);
+  }
+  /* Pressed: shift 1 art px, invert the bevel where a pressed frame exists. */
+  html[data-skin='pixel'] [data-ui='button']:active:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    transform: translate(var(--px), var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='secondary']:active:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    background-color: var(--band-pressed);
+  }
+  html[data-skin='pixel'] [data-ui='button'][data-variant='primary']:active:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-primary-pressed)
+      var(--pq-frame-button-primary-pressed-slice);
+  }
+  /* Disabled: slate frame, checker dither over the fill, slate text; no opacity. */
+  html[data-skin='pixel'] [data-ui='button']:disabled {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-disabled) var(--pq-frame-button-disabled-slice);
+    background-color: var(--paper-sunken);
+    background-image: conic-gradient(
+      var(--track) 25%,
+      transparent 0 50%,
+      var(--track) 0 75%,
+      transparent 0
+    );
+    background-size: calc(2 * var(--px)) calc(2 * var(--px));
+    color: var(--pq-slate);
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  /* ---- Field (input, textarea) ------------------------------------------------------------------------ */
+  html[data-skin='pixel'] [data-ui='field'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: var(--pq-frame-input-width);
+    border-color: transparent;
+    border-image: var(--pq-frame-input) var(--pq-frame-input-slice);
+    background-clip: padding-box;
+    background-color: var(--paper-sunken);
+    padding: 0 calc(3 * var(--px));
+    color: var(--ink);
+    font-family: var(--font-text);
+    caret-color: var(--accent);
+    color-scheme: dark;
+  }
+  html[data-skin='pixel'] input[data-ui='field'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    height: calc(14 * var(--px));
+  }
+  html[data-skin='pixel'] textarea[data-ui='field'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    padding-block: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='field']::placeholder {
+    color: var(--pq-silver);
+  }
+  html[data-skin='pixel'] [data-ui='field']:disabled {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-disabled) var(--pq-frame-button-disabled-slice);
+    color: var(--pq-slate);
+    background-image: conic-gradient(
+      var(--track) 25%,
+      transparent 0 50%,
+      var(--track) 0 75%,
+      transparent 0
+    );
+    background-size: calc(2 * var(--px)) calc(2 * var(--px));
+    cursor: not-allowed;
+  }
+  /* Invalid: rose frame and a 7 x 7 art px "!" sprite at the right, drawn with gradients. */
+  html[data-skin='pixel'] [data-ui='field'][aria-invalid='true'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-input-invalid) var(--pq-frame-input-invalid-slice);
+    padding-right: calc(12 * var(--px));
+    background-image:
+      linear-gradient(var(--paper-sunken), var(--paper-sunken)),
+      linear-gradient(var(--paper-sunken), var(--paper-sunken)),
+      linear-gradient(var(--rose), var(--rose));
+    background-repeat: no-repeat;
+    background-size:
+      var(--px) calc(3 * var(--px)),
+      var(--px) var(--px),
+      calc(7 * var(--px)) calc(7 * var(--px));
+    background-position:
+      right calc(6 * var(--px)) top calc(2 * var(--px)),
+      right calc(6 * var(--px)) top calc(6 * var(--px)),
+      right calc(3 * var(--px)) top var(--px);
+  }
+
+  /* ---- Select (native, appearance none, 5 x 3 art px triangle) ---------------------------------------- */
+  html[data-skin='pixel'] [data-ui='select'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    height: calc(14 * var(--px));
+    appearance: none;
+    border-style: solid;
+    border-width: var(--pq-frame-input-width);
+    border-color: transparent;
+    border-image: var(--pq-frame-input) var(--pq-frame-input-slice);
+    background-clip: padding-box;
+    background-color: var(--paper-sunken);
+    padding: 0 calc(10 * var(--px)) 0 calc(3 * var(--px));
+    color: var(--ink);
+    font-family: var(--font-text);
+    color-scheme: dark;
+    background-image:
+      linear-gradient(var(--pq-silver), var(--pq-silver)),
+      linear-gradient(var(--pq-silver), var(--pq-silver)),
+      linear-gradient(var(--pq-silver), var(--pq-silver));
+    background-repeat: no-repeat;
+    background-size:
+      calc(5 * var(--px)) var(--px),
+      calc(3 * var(--px)) var(--px),
+      var(--px) var(--px);
+    background-position:
+      right calc(3 * var(--px)) top calc(5 * var(--px)),
+      right calc(4 * var(--px)) top calc(6 * var(--px)),
+      right calc(5 * var(--px)) top calc(7 * var(--px));
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] [data-ui='select']:disabled {
+    min-width: var(--target);
+    min-height: var(--target);
+    border-image: var(--pq-frame-button-disabled) var(--pq-frame-button-disabled-slice);
+    color: var(--pq-slate);
+    background-image:
+      linear-gradient(var(--pq-slate), var(--pq-slate)),
+      linear-gradient(var(--pq-slate), var(--pq-slate)),
+      linear-gradient(var(--pq-slate), var(--pq-slate)),
+      conic-gradient(var(--track) 25%, transparent 0 50%, var(--track) 0 75%, transparent 0);
+    background-size:
+      calc(5 * var(--px)) var(--px),
+      calc(3 * var(--px)) var(--px),
+      var(--px) var(--px),
+      calc(2 * var(--px)) calc(2 * var(--px));
+    background-position:
+      right calc(3 * var(--px)) top calc(5 * var(--px)),
+      right calc(4 * var(--px)) top calc(6 * var(--px)),
+      right calc(5 * var(--px)) top calc(7 * var(--px)),
+      0 0;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    cursor: not-allowed;
+  }
+
+  /* ---- Switch: 18 x 10 art px track, 6 x 6 knob (DS 5.4) on whole art pixels, with a 2 x 2 check centred in its 4 x 4 interior; the hit area is the button ---------------------------- */
+  html[data-skin='pixel'] [data-ui='switch'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: calc(18 * var(--px));
+    height: var(--target);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] [data-ui='switch'] > span {
+    display: none;
+  }
+  html[data-skin='pixel'] [data-ui='switch']::before {
+    content: '';
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: calc(18 * var(--px));
+    height: calc(10 * var(--px));
+    border: var(--px) solid var(--pq-silver);
+    background: var(--deep);
+  }
+  html[data-skin='pixel'] [data-ui='switch'][data-active='true']::before {
+    background: var(--lime);
+    border-color: var(--pq-void);
+  }
+  /* Knob: hollow at the left when OFF; solid at the right with a 3 x 3 check pixel when ON. */
+  html[data-skin='pixel'] [data-ui='switch']::after {
+    content: '';
+    grid-area: 1 / 1;
+    justify-self: start;
+    box-sizing: border-box;
+    align-self: center;
+    width: calc(6 * var(--px));
+    height: calc(6 * var(--px));
+    margin-left: calc(2 * var(--px));
+    border: var(--px) solid var(--pq-silver);
+    background: none;
+  }
+  html[data-skin='pixel'] [data-ui='switch'][data-active='true']::after {
+    justify-self: end;
+    margin-left: 0;
+    margin-right: calc(2 * var(--px));
+    border-color: var(--pq-void);
+    background-color: var(--pq-white);
+    background-image: linear-gradient(var(--pq-green), var(--pq-green));
+    background-repeat: no-repeat;
+    background-position: var(--px) var(--px);
+    background-size: calc(2 * var(--px)) calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='switch']:disabled {
+    min-width: var(--target);
+    min-height: var(--target);
+    cursor: not-allowed;
+  }
+  html[data-skin='pixel'] [data-ui='switch']:disabled::before {
+    border-color: var(--pq-slate);
+    background-image: conic-gradient(
+      var(--track) 25%,
+      transparent 0 50%,
+      var(--track) 0 75%,
+      transparent 0
+    );
+    background-size: calc(2 * var(--px)) calc(2 * var(--px));
+  }
+
+  /* ---- Tabs: inactive 12 art px, active 14 and filled (a different shape) ------------------------------ */
+  html[data-skin='pixel'] [data-ui='tablist'] {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--px);
+    border-bottom: 0;
+  }
+  html[data-skin='pixel'] [data-ui='tab'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    height: calc(12 * var(--px));
+    margin-bottom: 0;
+    padding: 0 calc(4 * var(--px));
+    border: var(--px) solid var(--pq-silver);
+    border-bottom: 0;
+    background-color: var(--paper-sunken);
+    color: var(--pq-silver);
+    font-family: var(--font-text);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] [data-ui='tab'][data-active='true'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    height: calc(14 * var(--px));
+    border-color: var(--pq-void);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  html[data-skin='pixel'] [data-ui='tab'][data-active='false']:hover:not(:disabled) {
+    min-width: var(--target);
+    min-height: var(--target);
+    color: var(--pq-white);
+  }
+}

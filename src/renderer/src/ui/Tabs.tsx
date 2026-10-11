@@ -3,6 +3,8 @@ import { useId, useRef } from 'react'
 export interface TabItem {
   id: string
   label: string
+  /** Optional data-testid for the tab button (e.g. `inv-tab-<id>`). */
+  testId?: string
   content: React.ReactNode
 }
 
@@ -40,7 +42,12 @@ export function Tabs({ tabs, value, onChange, label }: TabsProps): React.JSX.Ele
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line">
+      <div
+        role="tablist"
+        data-ui="tablist"
+        aria-label={label}
+        className="flex gap-1 border-b border-line"
+      >
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -50,6 +57,9 @@ export function Tabs({ tabs, value, onChange, label }: TabsProps): React.JSX.Ele
             }}
             type="button"
             role="tab"
+            data-ui="tab"
+            data-testid={tab.testId}
+            data-active={tab.id === active?.id ? 'true' : 'false'}
             id={`${base}-tab-${tab.id}`}
             aria-selected={tab.id === active?.id}
             aria-controls={`${base}-panel`}

@@ -318,6 +318,13 @@ describe('PLAN 5.9 type-level shapes', () => {
       quiet: boolean
       resultsMode: 'events' | 'always' | 'never'
       lastNodeId: string | null
+      skin: import('./skins').Skin
+      readableText: boolean
+      avatarFace: import('./cosmetics').FaceId
+      avatarHair: import('./cosmetics').HairId
+      avatarSkin: import('./cosmetics').SkinId
+      avatarAccessory: import('./cosmetics').AccessoryId
+      avatarHeadwear: import('./cosmetics').HeadwearId
     }>()
     expectTypeOf<UnlockRecord>().toEqualTypeOf<{
       key: string

@@ -47,6 +47,15 @@
   "error": {
     "boundaryTitle": "Something went wrong on this page.",
     "boundaryBody": "Your time is safe. Try again, or head back home.",
-    "boundaryHome": "Back to Home"
+    "boundaryHome": "Back to Home",
+    "details": "Technical details"
+  },
+  "level": {
+    "short": "Lv {{level}}",
+    "long": "Level {{level}}"
+  },
+  "xp": {
+    "unit": "XP",
+    "hint": "1 XP is 1 minute of practice."
   }
 }

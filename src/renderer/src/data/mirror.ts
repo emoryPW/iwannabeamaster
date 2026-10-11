@@ -4,6 +4,8 @@ import { createStore, type StoreApi } from 'zustand'
 import type { AppNotice, DocPatch, Snapshot, TimerView } from '@shared/contract'
 import type { ChangePayload } from '@shared/ipc'
 import type { SteamStatus } from '@shared/steam'
+import { DEFAULT_COSMETICS } from '@shared/cosmetics'
+import { DEFAULT_SKIN } from '@shared/skins'
 import type { DayKey, DevicePrefs, DocState, Id } from '@shared/types'
 import { fromSaveData } from '@core/store'
 
@@ -20,7 +22,14 @@ export const EMPTY_PREFS: DevicePrefs = {
   volume: 0.8,
   quiet: false,
   resultsMode: 'events',
-  lastNodeId: null
+  lastNodeId: null,
+  skin: DEFAULT_SKIN,
+  readableText: false,
+  avatarFace: DEFAULT_COSMETICS.face,
+  avatarHair: DEFAULT_COSMETICS.hair,
+  avatarSkin: DEFAULT_COSMETICS.skin,
+  avatarAccessory: DEFAULT_COSMETICS.accessory,
+  avatarHeadwear: 'rank'
 }
 
 export const EMPTY_STEAM: SteamStatus = {

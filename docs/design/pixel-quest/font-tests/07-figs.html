@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 07: the .pq-figs digits trick</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pixel-fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/noto-sans-sc/wght.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --blue:#3B5DC9; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  * { box-sizing: border-box; }
+  body { margin:0; width:1280px; background:var(--void); color:var(--white); font:12px monospace; -webkit-font-smoothing:antialiased; font-synthesis:none; }
+  h1 { font:13px/16px monospace; margin:8px 12px 6px; color:var(--silver); font-weight:400; }
+  h2 { font:12px monospace; color:var(--yellow); margin:8px 0 3px; font-weight:400; }
+  .tiers { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:0 12px 12px; align-items:start; }
+  .tier { background:var(--navy); padding:8px; }
+  .tier > h3 { font:11px monospace; color:var(--silver); margin:0 0 4px; font-weight:400; }
+  .case { display:grid; grid-template-columns: 78px 1fr; gap:6px; align-items:start; margin-bottom:5px; }
+  .lab { color:var(--silver); font:10px/12px monospace; padding-top:2px; }
+  .box { outline:1px solid rgba(255,80,80,.9); background:rgba(0,0,0,.28); }    /* red outline = the box the ink must stay inside */
+  .clip { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .y { color:var(--yellow); } .s { color:var(--silver); }
+  /* "first written": the digits family on an element that inherits the 16 px Text line (shell.md 0.2 before the review) */
+  .old-figs { font-family: var(--font-num); }
+  table { border-collapse:collapse; } td { padding:0 calc(3px * var(--ui-scale)); border-bottom:1px dotted #566C86; }
+  .noto { font-family:'Noto Sans SC Variable'; }
+</style></head>
+<body>
+<h1>.pq-figs test, measured in Chromium. Red outline = the box the ink must stay inside. plain = PQ Text. first written = digits family, 16 px line inherited (digits overhang the top by 2 px at tier 1 and 4 px at tier 2: clipped in B and C, colliding in A and E). fixed = .pq-figs of pixel-fonts.css (Num line 20 px). Left tier 1, right tier 2 (--ui-scale 2).</h1>
+<div class="tiers" id="tiers"></div>
+<script>
+const tiers = [[1, 'tier 1: 1 CSS px per font pixel (R = 1, S = 100%)'], [2, 'tier 2: 2 CSS px per font pixel (R = 1, S = 150%; at R = 2 the same pixels are sharper, not bigger)']]
+const V = [['plain', 'pq-text', 16], ['first written', 'pq-text old-figs', 16], ['fixed', 'pq-text pq-figs', 20]]
+const root = document.getElementById('tiers')
+for (const [m, title] of tiers) {
+  const t = document.createElement('div'); t.className = 'tier'; t.style.setProperty('--ui-scale', m)
+  const px = (n) => `calc(${n}px * var(--ui-scale))`
+  let h = `<h3>${title}</h3>`
+  h += `<h2>A. wrapped, two lines (element 64 art px wide)</h2>`
+  for (const [n, c] of V) h += `<div class="case"><div class="lab">${n}</div><div class="${c} box" style="width:${px(64)}">492 h 17 min today, 273.0 h in total</div></div>`
+  h += `<h2>B. HUD line 3 in its clip box (8 art px for plain and first written, 10 art px for fixed: the HUD windows lose their vertical padding)</h2>`
+  for (const [n, c, lh] of V) h += `<div class="case"><div class="lab">${n}</div><div class="${c} box clip" style="height:${px(lh === 20 ? 20 : 16)};width:${px(190)}">17/33 h to Lv 17: 16 h (1,022 / 1,980 XP)</div></div>`
+  h += `<h2>C. ellipsis chip</h2>`
+  for (const [n, c, lh] of V) h += `<div class="case"><div class="lab">${n}</div><div class="${c} box clip" style="height:${px(lh === 20 ? 20 : 16)};width:${px(110)}">273.0 / 10,000 h of practice</div></div>`
+  h += `<h2>D. table cells (row 28 px)</h2>`
+  for (const [n, c] of V) h += `<div class="case"><div class="lab">${n}</div><table class="${c}"><tr style="height:${px(28)}"><td>AI</td><td class="y">Lv 16</td><td>273.0 / 10,000 h</td><td>1,022 XP</td></tr></table></div>`
+  h += `<h2>E. three stacked lines, each its own element</h2>`
+  for (const [n, c] of V) h += `<div class="case"><div class="lab">${n}</div><div style="width:${px(120)}"><div class="${c} box">Level 16 to 17</div><div class="${c} box">17/33 h  51.6 %</div><div class="${c} box">23/250 h  9.2 %</div></div></div>`
+  h += `<h2>F. a Chinese sentence in chrome (plain keeps Jersey 10 digits; fixed enlarges them)</h2>`
+  for (const [n, c] of [V[0], V[2]]) h += `<div class="case" lang="zh-CN"><div class="lab">${n}</div><div><div class="${c} box" style="width:${px(190)}">连续练习 7 天 · 最长 24 天</div><div class="${c} box" style="width:${px(190)}">输入“钢琴”以确认。1 / 3 个</div></div></div>`
+  h += `<h2>G. .pq-figs inside Head and Display must be a no-op (digits are already Jersey 20 and 25; the line must not shrink)</h2>`
+  h += `<div class="case"><div class="lab">Head, no class</div><div class="pq-head box" style="width:${px(190)}">AI <span class="y">Lv 16</span> 273.0 h</div></div>`
+  h += `<div class="case"><div class="lab">Head + figs</div><div class="pq-head box" style="width:${px(190)}">AI <span class="pq-figs y">Lv 16</span> <span class="pq-figs">273.0 h</span></div></div>`
+  h += `<div class="case"><div class="lab">Display, no class</div><div class="pq-display box" style="width:${px(190)}">Lv 16</div></div>`
+  h += `<div class="case"><div class="lab">Display + figs</div><div class="pq-display box" style="width:${px(190)}"><span class="pq-figs">Lv 16</span></div></div>`
+  h += `<h2>H. look-alikes: Il1 O0 AI Al (Jersey draws capital I and lowercase l with the same outline; Fusion's Latin does not)</h2>`
+  for (const [n, f] of [['Jersey 10', 'PQ Text'], ['Jersey 15', 'PQ Num'], ['Jersey 20 (Head)', 'PQ Head'], ['Jersey 25 (Display)', 'PQ Display']]) {
+    const fs = n.includes('15') ? 12 : n.includes('20') ? 20 : n.includes('25') ? 28 : 12
+    h += `<div class="case"><div class="lab">${n}</div><div class="box" style="font-family:'${f}','PQ Text';font-size:${px(fs)};line-height:${px(fs === 28 ? 40 : fs === 20 ? 32 : 20)}">Il1 O0 AI Al ILl</div></div>`
+  }
+  h += `<div class="case"><div class="lab">Fusion Latin 12</div><div class="box" style="font-family:'PQ Fusion12';font-size:${px(12)};line-height:${px(20)}">Il1 O0 AI Al ILl</div></div>`
+  t.innerHTML = h
+  root.appendChild(t)
+}
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

@@ -1,0 +1,726 @@
+{
+  "repoDir": "/Users/qaxlaptop567423/Documents/iwannabeamaster",
+  "outDir": "/tmp/iwbam-r5x-shots.eN41sc",
+  "captures": [
+    {
+      "name": "matrix-home-1280x800-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-1280x800-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-achievements-1280x800-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-settings-1280x800-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-home-960x640-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g1-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-960x640-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g1-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-achievements-960x640-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g1-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-settings-960x640-g1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g1-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-home-1280x800-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g2-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-1280x800-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g2-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-achievements-1280x800-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g2-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-settings-1280x800-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g2-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-nav-tooltip-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-nav-tooltip-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-nav-tooltip-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-options-open-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-options-open-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-options-open-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-timer-running-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-running-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-running-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-timer-paused-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-paused-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-paused-en.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-home-960x640-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g2-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-960x640-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g2-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-achievements-960x640-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g2-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-settings-960x640-g2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g2-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-options-open-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-options-open-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-options-open-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-timer-running-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-running-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-running-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-timer-paused-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-paused-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-paused-en.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "dpr-home-1280x800-dpr1_25-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_25-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_25-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "dpr-achievements-1280x800-dpr1_25-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_25-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_25-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "dpr-home-1280x800-dpr1_5-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_5-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_5-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 1920,
+        "height": 1200
+      }
+    },
+    {
+      "name": "dpr-achievements-1280x800-dpr1_5-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_5-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_5-en.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 1920,
+        "height": 1200
+      }
+    },
+    {
+      "name": "extra-readable-home-1280x800-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-readable-home-1280x800-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-readable-home-1280x800-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1272,
+        "height": 80
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1288,
+        "height": 96
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1_25-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_25-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_25-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1588,
+        "height": 98
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1_25-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_25-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_25-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1608,
+        "height": 118
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1_5-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_5-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_5-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1904,
+        "height": 116
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1_5-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_5-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_5-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1928,
+        "height": 140
+      }
+    },
+    {
+      "name": "kit-scale-hud-s2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s2-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 2536,
+        "height": 152
+      }
+    },
+    {
+      "name": "kit-scale-bar-s2-en",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s2-en.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s2-en.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 2568,
+        "height": 184
+      }
+    },
+    {
+      "name": "matrix-home-1280x800-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-1280x800-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-achievements-1280x800-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-settings-1280x800-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-home-960x640-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g1-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-960x640-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g1-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-achievements-960x640-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g1-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-settings-960x640-g1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g1-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-home-1280x800-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-1280x800-g2-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-1280x800-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-1280x800-g2-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-achievements-1280x800-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-1280x800-g2-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-settings-1280x800-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-1280x800-g2-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-nav-tooltip-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-nav-tooltip-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-nav-tooltip-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-options-open-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-options-open-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-options-open-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-timer-running-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-running-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-running-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "extra-compact-timer-paused-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-paused-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-compact-timer-paused-zh-CN.json",
+      "tier": "compact",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "matrix-home-960x640-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-home-960x640-g2-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-mastery-demo-m1-960x640-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-mastery-demo-m1-960x640-g2-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-achievements-960x640-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-achievements-960x640-g2-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "matrix-settings-960x640-g2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/matrix-settings-960x640-g2-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-options-open-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-options-open-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-options-open-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-timer-running-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-running-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-running-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "extra-tight-timer-paused-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-paused-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-tight-timer-paused-zh-CN.json",
+      "tier": "tight",
+      "pngSize": {
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "name": "dpr-home-1280x800-dpr1_25-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_25-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_25-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "dpr-achievements-1280x800-dpr1_25-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_25-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_25-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "dpr-home-1280x800-dpr1_5-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_5-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-home-1280x800-dpr1_5-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 1920,
+        "height": 1200
+      }
+    },
+    {
+      "name": "dpr-achievements-1280x800-dpr1_5-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_5-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/dpr-achievements-1280x800-dpr1_5-zh-CN.json",
+      "tier": "medium",
+      "pngSize": {
+        "width": 1920,
+        "height": 1200
+      }
+    },
+    {
+      "name": "extra-readable-home-1280x800-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-readable-home-1280x800-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/extra-readable-home-1280x800-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1272,
+        "height": 80
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1288,
+        "height": 96
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1_25-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_25-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_25-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1588,
+        "height": 98
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1_25-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_25-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_25-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1608,
+        "height": 118
+      }
+    },
+    {
+      "name": "kit-scale-hud-s1_5-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_5-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s1_5-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1904,
+        "height": 116
+      }
+    },
+    {
+      "name": "kit-scale-bar-s1_5-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_5-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s1_5-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 1928,
+        "height": 140
+      }
+    },
+    {
+      "name": "kit-scale-hud-s2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-hud-s2-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 2536,
+        "height": 152
+      }
+    },
+    {
+      "name": "kit-scale-bar-s2-zh-CN",
+      "pngPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s2-zh-CN.png",
+      "jsonPath": "/tmp/iwbam-r5x-shots.eN41sc/kit-scale-bar-s2-zh-CN.json",
+      "tier": "full",
+      "pngSize": {
+        "width": 2568,
+        "height": 184
+      }
+    }
+  ]
+}

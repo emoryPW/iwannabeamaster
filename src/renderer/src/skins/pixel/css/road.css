@@ -1,0 +1,148 @@
+/* Pixel Quest HD: overworld road (RankTrack) and day ring (scr/home 1.1, 1.2, 2). Sizes are art px.
+   Rows (Full): signs A 0, B 9, tiles 18 (36 high), road band 31, hour labels 56, strip 66. Compact: no signs, tiles at 0. */
+@layer skin {
+  html[data-skin='pixel'] .pq-road {
+    position: relative;
+    flex: none;
+    width: calc(var(--rw) * var(--px));
+    height: calc(var(--rh) * var(--px));
+  }
+  /* A window onto the unchanged road: fits at Full, scrolls when narrower (D22). */
+  html[data-skin='pixel'] .pq-road-scroll {
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  html[data-skin='pixel'] .pq-road-scroll:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--pq-cyan);
+    outline-offset: calc(-2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-road-pic {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-road[data-compact] .pq-road-signs {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-road-band {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: calc((var(--top) + var(--band)) * var(--px));
+    height: calc(8 * var(--px));
+    box-sizing: border-box;
+    background: var(--pq-orange);
+    border-block: var(--px) solid var(--pq-red);
+  }
+  html[data-skin='pixel'] .pq-road-tile {
+    position: absolute;
+    left: calc(var(--n) * var(--px));
+    top: calc(var(--top) * var(--px));
+    width: calc(var(--rt) * var(--px));
+    height: calc(var(--rt) * var(--px));
+  }
+  html[data-skin='pixel'] .pq-road-tile > svg,
+  html[data-skin='pixel'] .pq-road-landmark {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  html[data-skin='pixel'] .pq-road-landmark {
+    left: calc(var(--lm) * var(--px));
+    top: calc(var(--lm) * var(--px));
+    display: block;
+    line-height: 0;
+  }
+  html[data-skin='pixel'] .pq-road-token {
+    position: absolute;
+    left: calc(var(--n) * var(--px));
+    top: calc((var(--top) + var(--tk)) * var(--px));
+    line-height: 0;
+  }
+  html[data-skin='pixel'] .pq-road-sign {
+    position: absolute;
+    left: calc(var(--sl) * var(--px));
+    width: calc(var(--sw) * var(--px));
+    text-align: center;
+    overflow: hidden;
+    top: 0;
+    box-sizing: border-box;
+    height: calc(8 * var(--px));
+    padding-inline: calc(2 * var(--px));
+    white-space: nowrap;
+    background: var(--pq-void);
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-road-sign[data-row='b'] {
+    top: calc(9 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-road-sign[data-state='current'] {
+    background: var(--pq-cyan);
+    color: var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-road-sign[data-state='next'] {
+    background: var(--pq-yellow);
+    color: var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-road-hours {
+    position: absolute;
+    left: calc((var(--n) - var(--pitch) / 2) * var(--px));
+    top: calc(var(--hr) * var(--px));
+    width: calc(var(--pitch) * var(--px));
+    text-align: center;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-road-hours[data-edge='start'] {
+    text-align: start;
+  }
+  html[data-skin='pixel'] .pq-road-hours[data-edge='end'] {
+    text-align: end;
+  }
+  html[data-skin='pixel'] .pq-road-strip {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: calc(var(--st) * var(--px));
+    height: calc(var(--sth) * var(--px));
+    background: var(--track);
+  }
+  html[data-skin='pixel'] .pq-road-strip > span {
+    display: block;
+    height: 100%;
+    width: calc(var(--n) * var(--px));
+    background: var(--pq-yellow);
+  }
+  html[data-skin='pixel'] .pq-road-table {
+    width: 100%;
+    max-height: calc(var(--rh) * var(--px));
+    overflow: auto;
+  }
+  html[data-skin='pixel'] .pq-road-table table {
+    width: auto;
+    min-width: 60%;
+    border-collapse: collapse;
+    font-size: calc(12 * var(--tpx));
+  }
+  html[data-skin='pixel'] .pq-road-table th,
+  html[data-skin='pixel'] .pq-road-table td {
+    padding: 0 calc(2 * var(--px));
+    text-align: start;
+    font-weight: normal;
+    line-height: calc(8 * var(--px));
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-road-table thead th {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-road-table tr[data-state='current'] {
+    background: var(--pq-cyan);
+    color: var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-day-ring {
+    display: block;
+    flex: none;
+  }
+}

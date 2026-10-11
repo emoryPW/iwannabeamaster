@@ -1,0 +1,51 @@
+{
+  "skip": "跳到页面内容",
+  "menu": {
+    "title": "菜单"
+  },
+  "group": "状态",
+  "hero": {
+    "open": "打开{{title}}：{{level}}，{{rank}}",
+    "none": "还没有目标",
+    "noneHint": "开始一个目标，你的等级就会显示在这里。",
+    "line": "{{into}}/{{span}} {{unit}}，距 Lv {{next}} 还差 {{left}} {{unit}}",
+    "xp": "（{{done}} / {{total}} {{xp}}）",
+    "xpBar": "等级 {{level}}：{{done}} / {{total}} 点经验",
+    "pip_other": "1 格 = {{count}} {{unit}}",
+    "label": "{{title}}，{{level}}，{{rank}}。{{line}}"
+  },
+  "practice": {
+    "title": "练习等级 {{level}}",
+    "allTime": "累计",
+    "help": "你全部的练习小时加在一起，含已有经验。等级是小时数的平方根，向下取整。"
+  },
+  "others": {
+    "more": "更多目标",
+    "moreCount_other": "另有 {{count}} 个目标",
+    "toRank": "距{{rank}}还差 {{time}}"
+  },
+  "streak": {
+    "best": "最长 {{count}} 天"
+  },
+  "today": {
+    "title": "今天",
+    "of": "{{done}} / {{target}}",
+    "met": "今日目标达成",
+    "left": "还差 {{left}}",
+    "bonus": "多练 {{bonus}}"
+  },
+  "goals": {
+    "label": "接下来的目标",
+    "level": "下一等级",
+    "rank": "下一段位",
+    "item": "下一件成就",
+    "levelTip": "再练 {{time}}，升到 Lv {{next}}",
+    "rankTip": "再练 {{time}}，到达{{rank}}",
+    "itemTip": "{{name}}：还差 {{time}}",
+    "top": "已到最高段位",
+    "none": "暂时没有下一件"
+  },
+  "options": {
+    "open": "练习选项"
+  }
+}

@@ -10,7 +10,10 @@
     "heading": "新段位",
     "mastery": "{{title}}",
     "why": "你的初衷：{{why}}",
-    "sigil": "段位徽记：{{rank}}"
+    "sigil": "段位徽记：{{rank}}",
+    "alsoLevel": "同时你升到了 {{level}} 级。",
+    "region": "区域：{{region}}",
+    "outfit": "新装备：{{outfit}}"
   },
   "streak": {
     "heading": "你的连续练习",
@@ -46,10 +49,23 @@
   "grand": {
     "heading": "一万小时",
     "bonsai": "金色的盆景",
-    "body": "这是无数个小而诚实的练习累积起来的。它属于你。"
+    "body": "这是无数个小而诚实的练习累积起来的。它属于你。",
+    "hero": "金色的英雄"
   },
   "compact": {
     "added": "+{{duration}}",
     "addedPlan": "+{{duration}}。计划：已完成 {{done}} / {{total}} 个计划块"
+  },
+  "level": {
+    "heading": "新等级",
+    "title": "你升到了 {{level}} 级。",
+    "detail": "距离 {{next}} 级还差 {{left}}。",
+    "sigil": "{{level}} 级"
+  },
+  "outfit": {
+    "0": "布衣",
+    "1": "皮甲",
+    "2": "板甲",
+    "3": "金辉"
   }
 }

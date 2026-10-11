@@ -42,10 +42,11 @@ export function NodePicker({ items, value, onChange }: NodePickerProps): React.J
   const { t } = useTranslation('timer')
   const options = useMemo(() => items.map((i) => ({ value: i.id, label: i.pathText })), [items])
   return (
-    <div className="min-w-0 flex-1" style={{ maxWidth: 360 }}>
+    <div className="pq-node min-w-0 flex-1">
       <ComboBox
         label={t('bar.node')}
-        placeholder={t('bar.nodePlaceholder')}
+        placeholder={items.length === 0 ? t('bar.nodeNone') : t('bar.nodePlaceholder')}
+        placement="up"
         options={options}
         value={value}
         onChange={onChange}

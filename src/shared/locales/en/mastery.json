@@ -8,7 +8,8 @@
     "label": "Views",
     "outline": "Outline",
     "graph": "Graph",
-    "mosaic": "Mosaic"
+    "mosaic": "Mosaic",
+    "title": "Goal tree"
   },
   "header": {
     "bonsai": "Bonsai for {{title}}",
@@ -56,7 +57,9 @@
     "addBenchmark": "Add benchmark",
     "archive": "Archive",
     "unarchive": "Unarchive",
-    "delete": "Delete"
+    "delete": "Delete",
+    "windowTitle": "Edit goal",
+    "colorShape": "{{color}}, {{shape}}"
   },
   "move": {
     "label": "Move under",
@@ -71,7 +74,8 @@
     "over": "Sub-goals add up to {{over}} more than this goal",
     "fill": "Fill unplanned",
     "distribute": "Distribute evenly",
-    "distributed": "Sub-goal targets spread evenly."
+    "distributed": "Sub-goal targets spread evenly.",
+    "block": "1 block = {{time}}"
   },
   "flags": {
     "title": "Benchmarks",
@@ -116,7 +120,10 @@
     "reset": "Reset view",
     "more_one": "Show {{count}} more goal under {{title}}",
     "more_other": "Show {{count}} more goals under {{title}}",
-    "table": "Goals with practice and target"
+    "table": "Goals with practice and target",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoom": "Zoom {{level}}x"
   },
   "table": {
     "goal": "Goal",
@@ -126,11 +133,52 @@
   },
   "mosaic": {
     "baseline": "Prior experience",
-    "empty": "No credited hours yet. Each one you log becomes a cell here.",
-    "label": "Hour mosaic, {{hours}} credited hours",
-    "table": "Credited hours by top-level goal",
+    "empty": "No hours yet. Each hour you log reveals a tile here.",
+    "label": "Hour mosaic, {{hours}} hours",
+    "table": "Hours by top-level goal",
     "legend": "Legend",
     "legendItem": "{{label}}: {{hours}} h",
     "overflow": "{{hours}} more hours than the mosaic can show."
+  },
+  "sheet": {
+    "title": "Character sheet",
+    "since": "{{rank}}, since {{hours}}",
+    "rolled": "Rank and level use every hour.",
+    "credited": "{{hours}} count for Steam.",
+    "barLevel": "Level {{from}} to {{to}}",
+    "barRank": "Rank to {{rank}}",
+    "barMaster": "Master",
+    "barLabel": "{{scale}}: {{pct}} ({{detail}})",
+    "outfit": "{{name}}",
+    "outfitNext": "Next: {{name}} at {{hours}}",
+    "outfitTop": "The finest outfit",
+    "slot": {
+      "head": "Head",
+      "body": "Body",
+      "hand": "Hand"
+    },
+    "slotLabel": "{{slot}}: {{item}}. Next: {{next}}",
+    "slotLast": "{{slot}}: {{item}}. This is the finest.",
+    "slotEmpty": "Empty",
+    "equivalent_one": "= {{count}} day of nonstop practice",
+    "equivalent_other": "= {{count}} days of nonstop practice",
+    "why": "Why: {{why}}"
+  },
+  "skills": {
+    "title": "Skills",
+    "formula": "Level is the square root of the hours, rounded down.",
+    "toLevel": "{{time}} to Lv {{next}}",
+    "total": "Skill total",
+    "totalHelp": "The levels of your top-level goals added up.",
+    "unsorted": "On the mastery itself",
+    "row": "Select {{title}} in the goal tree",
+    "empty": "Add a sub-goal and it shows up here as a skill.",
+    "label": "Skills"
+  },
+  "fog": {
+    "caption": "Explored {{done}} of {{total}} tiles ({{pct}})",
+    "level": "The outlined square is your level: {{level}} x {{level}}",
+    "next": "The yellow tile is the one your next hour reveals.",
+    "empty": "No hours yet. Each hour you log reveals a tile here."
   }
 }

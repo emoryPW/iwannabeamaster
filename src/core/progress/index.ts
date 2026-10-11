@@ -1,5 +1,6 @@
 export * from './benchmarks'
 export * from './evaluate'
+export * from './levels'
 export * from './metrics'
 export * from './ranks'
 export * from './stats'

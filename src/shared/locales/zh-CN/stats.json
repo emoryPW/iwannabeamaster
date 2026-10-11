@@ -1,9 +1,23 @@
 {
   "title": "统计",
-  "unit": { "h": "小时", "min": "分钟" },
-  "scope": { "label": "目标", "auto": "练习时间最多的那个" },
-  "totals": { "today": "今天", "week": "本周", "month": "本月", "all": "累计" },
-  "averages": { "d7": "7 天日均", "d30": "30 天日均" },
+  "unit": {
+    "h": "小时",
+    "min": "分钟"
+  },
+  "scope": {
+    "label": "目标",
+    "auto": "练习时间最多的那个"
+  },
+  "totals": {
+    "today": "今天",
+    "week": "本周",
+    "month": "本月",
+    "all": "累计"
+  },
+  "averages": {
+    "d7": "7 天日均",
+    "d30": "30 天日均"
+  },
   "heatmap": {
     "title": "过去一年",
     "label": "过去 371 天的练习热力图：有 {{days}} 天练习。",
@@ -14,7 +28,9 @@
   "bars": {
     "title": "过去 28 天",
     "label": "过去 28 天练习时间的柱状图：共 {{time}}。",
-    "caption": "过去 28 天每天的练习时间"
+    "caption": "过去 28 天每天的练习时间",
+    "max": "最长的一天：{{time}}",
+    "target": "每日目标：{{time}}"
   },
   "table": {
     "show": "以表格查看",
@@ -33,7 +49,16 @@
     "master": "按这个节奏，{{eta}}后成为大师，约在 {{date}}。",
     "masterFar": "按这个节奏，成为大师还要 50 年以上。下面的假设展示了更稳的节奏会怎样。",
     "whatIf": "如果每天练习",
-    "whatIfRow": "每天 {{hours}} 小时：{{eta}}后成为大师"
+    "whatIfRow": "每天 {{hours}} 小时：{{eta}}后成为大师",
+    "explore": "试试不同的节奏",
+    "equiv": "{{hours}}相当于连续 {{days}} 天不停，或 {{weeks}} 个每周 40 小时的工作周。",
+    "mode": {
+      "walk": "步行",
+      "horse": "骑马",
+      "ship": "乘船",
+      "train": "坐火车",
+      "airship": "乘飞艇"
+    }
   },
   "eta": {
     "days_other": "约 {{count}} 天",
@@ -43,5 +68,18 @@
   "breakdown": {
     "title": "时间花在哪里",
     "progress": "“{{title}}”的进度"
+  },
+  "heat": {
+    "relative": "相对热度 {{percent}}%",
+    "capped": "远超平常的一天，按满格显示；显示的时长是精确值",
+    "column": "相对热度"
+  },
+  "garden": {
+    "rule": "每个方块是一天。亮度是相对热度（0 到 100），以你最长的一个正常练习日为满格，按对数刻度显示；远超平常的日子按满格显示并带缺口标记，不会把其他天压暗。精确时长始终会显示。",
+    "best": "最长的一天：{{date}}，{{time}}",
+    "readout": "{{date}}：{{time}}",
+    "readoutNone": "{{date}}：没有练习",
+    "empty": "还没有可画的内容。第一次练习会种下第一株作物。",
+    "showAll": "显示完整一年"
   }
 }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 06: reading text, pixel face versus bundled sans</title>
+<link rel="stylesheet" href="pixel-fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/inter/wght.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/noto-sans-sc/wght.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; }
+  * { box-sizing:border-box; margin:0 }
+  body { width:1280px; background:var(--void); color:var(--white); padding:10px 12px; font:11px monospace; -webkit-font-smoothing:none; }
+  h1 { font:12px monospace; color:var(--silver); font-weight:400; margin-bottom:8px }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+  .box { background:var(--navy); padding:10px 12px; outline:2px solid #94B0C2; outline-offset:-2px }
+  .box h2 { font:11px monospace; color:var(--yellow); font-weight:400; margin-bottom:6px }
+  .px { font:12px/16px 'PQ Text'; font-synthesis:none }
+  .px16 { font:12px/20px 'PQ Text'; font-synthesis:none }
+  .sans { font:500 14px/20px 'Inter Variable','Noto Sans SC Variable' }
+  .sansz { font:500 14px/24px 'Inter Variable','Noto Sans SC Variable' }
+  p + p { margin-top:8px }
+  .s { color:var(--silver) }
+</style></head>
+<body>
+<h1>Reading text. Left column: the pixel face (PQ Text, 12 px, line-height 16 and 20). Right column: the bundled sans (Inter / Noto Sans SC 500, 14 px). Real strings from honest.json and settings.json, both languages.</h1>
+<div class="grid">
+ <div class="box"><h2>PIXEL, English paragraph (honest page)</h2><p class="px">The number comes from a 1993 study by Ericsson and colleagues of violin students. It reported an average of about ten thousand hours for the best group, not a threshold. Half of that group had not reached it by the time they were studied.</p><p class="px s">Practice after midnight but before this hour counts for the day before.</p></div>
+ <div class="box"><h2>SANS, English paragraph</h2><p class="sans">The number comes from a 1993 study by Ericsson and colleagues of violin students. It reported an average of about ten thousand hours for the best group, not a threshold. Half of that group had not reached it by the time they were studied.</p><p class="sans s">Practice after midnight but before this hour counts for the day before.</p></div>
+ <div class="box"><h2 lang="zh-CN">PIXEL, 中文 (Fusion Pixel 12 px, line-height 20)</h2><p class="px16" lang="zh-CN">这个数字出自艾利克森等人 1993 年对小提琴学生的研究。研究报告的是最好那组的平均值，约一万小时，并不是门槛。那一组里有一半人在被研究时还没到这个数。</p><p class="px16 s" lang="zh-CN">格拉德威尔的《异类》把平均值讲成了定律。艾利克森自己的《刻意练习》说的恰恰相反：怎么练，比练了多少更要紧。</p></div>
+ <div class="box"><h2 lang="zh-CN">SANS, 中文 (Noto Sans SC 500, 14 px)</h2><p class="sansz" lang="zh-CN">这个数字出自艾利克森等人 1993 年对小提琴学生的研究。研究报告的是最好那组的平均值，约一万小时，并不是门槛。那一组里有一半人在被研究时还没到这个数。</p><p class="sansz s" lang="zh-CN">格拉德威尔的《异类》把平均值讲成了定律。艾利克森自己的《刻意练习》说的恰恰相反：怎么练，比练了多少更要紧。</p></div>
+</div>
+<script>document.fonts.ready.then(() => { window.__ready = true })</script>
+</body></html>

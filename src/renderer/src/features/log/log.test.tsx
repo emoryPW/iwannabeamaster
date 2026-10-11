@@ -201,7 +201,7 @@ describe('LOG-04 prior experience', () => {
     )
     await userEvent.click(screen.getByTestId('baseline-open'))
     expect(screen.getByTestId('baseline-caption')).toHaveTextContent(
-      'raise your rank, nothing else'
+      'They raise your rank and level, nothing else.'
     )
     setField('baseline-duration', '5')
     await userEvent.click(screen.getByTestId('baseline-save'))

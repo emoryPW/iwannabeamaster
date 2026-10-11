@@ -44,9 +44,9 @@ function ToastView({
   return (
     <div
       data-testid="toast"
+      data-ui="toast"
       data-tone={item.tone ?? 'info'}
-      className="fade-in flex items-center gap-3 rounded-lg border border-line bg-paper-raised px-4 py-3 text-ink"
-      style={{ boxShadow: 'var(--shadow)' }}
+      className="fade-in overlay-shadow flex items-center gap-3 rounded-lg border border-line bg-paper-raised px-4 py-3 text-ink"
     >
       <span className="flex-1">{item.message}</span>
       {item.onUndo ? (
@@ -65,6 +65,7 @@ function ToastView({
       <button
         type="button"
         aria-label={t('toast.dismiss')}
+        data-ui="close"
         className="text-ink-soft"
         onClick={() => onDismiss(item.id)}
       >
@@ -94,6 +95,7 @@ export function ToastProvider({ children }: { children?: React.ReactNode }): Rea
         aria-label={t('toast.region')}
         aria-live="polite"
         data-testid="toast-region"
+        data-ui="toast-region"
         className="pointer-events-none fixed right-4 bottom-4 z-[60] flex max-w-sm flex-col gap-2 [&>*]:pointer-events-auto"
       >
         {items.map((item) => (

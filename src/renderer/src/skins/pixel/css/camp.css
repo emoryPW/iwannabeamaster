@@ -1,0 +1,202 @@
+/* Pixel Quest HD: the camp scene, emblems and tents (scr/home 1.1, 7; scr/shell 2.2). */
+@layer skin {
+  html[data-skin='pixel'] .pq-camp {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--pq-void);
+  }
+  html[data-skin='pixel'] .pq-camp-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-camp-obj {
+    position: absolute;
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-camp-obj svg {
+    display: block;
+  }
+
+  /* ---- fire: logs at the pit centre, the flame stands on it ---- */
+  html[data-skin='pixel'] .pq-fire-site {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+  }
+  html[data-skin='pixel'] .pq-log {
+    pointer-events: none;
+    position: absolute;
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-log svg {
+    display: block;
+  }
+  /* the decorative site ignores the pointer, but the flame's title (scr/home 4) must hover */
+  html[data-skin='pixel'] .pq-fire-site .pq-emblem {
+    pointer-events: auto;
+  }
+  /* overflow count: the chain's logs that found no slot */
+  html[data-skin='pixel'] .pq-fire-more {
+    position: absolute;
+    left: calc(14 * var(--px));
+    top: calc(-14 * var(--px));
+    display: block;
+    padding-inline: calc(2 * var(--px));
+    background: var(--pq-void);
+    color: var(--ink);
+    font-family: var(--font-num);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-fire-flame {
+    position: absolute;
+    left: calc(-11 * var(--px));
+    top: calc(-34 * var(--px));
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-flame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-flame-sheet {
+    display: block;
+    max-width: none;
+  }
+  html[data-skin='pixel'] .pq-flame-sheet.pq-anim {
+    animation: pq-flame 1.5s steps(3) infinite;
+  }
+  /* the sheet is 3 frames of 22 art px; steps(3) jumps to 0, 1/3, 2/3 of the end value, so the end is -100% */
+  @keyframes pq-flame {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  html[data-hidden] .pq-anim {
+    animation-play-state: paused;
+  }
+
+  /* ---- hero, tent, signpost ---- */
+  html[data-skin='pixel'] .pq-camp-hero {
+    position: absolute;
+    display: block;
+    width: calc(48 * var(--px));
+    height: calc(72 * var(--px));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-camp-hero:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--focus);
+    outline-offset: var(--px);
+  }
+  html[data-skin='pixel'] .pq-camp-tent {
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-camp-bedrolls {
+    position: absolute;
+    left: calc(10 * var(--px));
+    top: calc(27 * var(--px));
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-camp-bedrolls .pq-rest {
+    display: flex;
+  }
+  html[data-skin='pixel'] .pq-camp-tent svg {
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-camp-post {
+    pointer-events: none;
+    width: calc(3 * var(--px));
+    height: calc(24 * var(--px));
+    background: var(--pq-plum);
+    box-shadow: inset calc(1 * var(--px)) 0 0 var(--pq-orange);
+  }
+
+  /* ---- chips: solid fills, text from the labels ---- */
+  html[data-skin='pixel'] .pq-chip-camp {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding-inline: calc(2 * var(--px));
+    margin: 0;
+    background: var(--pq-void);
+    width: max-content;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='pixel'] .pq-chip-camp[data-tone='sign'] {
+    justify-content: center;
+    min-width: calc(56 * var(--px));
+    min-height: calc(18 * var(--px));
+    padding-block: var(--px);
+    box-sizing: border-box;
+    background: var(--accent);
+    box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--pq-orange);
+  }
+  html[data-skin='pixel'] .pq-chip-line {
+    display: block;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-text);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    font-weight: 400;
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-chip-line[data-tone='silver'] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-chip-line[data-tone='ink'] {
+    color: var(--accent-ink);
+  }
+  html[data-skin='pixel'] .pq-chip-line[data-tone='lime'] {
+    color: var(--pq-lime);
+  }
+
+  /* ---- emblems and rest tokens ---- */
+  html[data-skin='pixel'] .pq-emblem {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-emblem-flame {
+    display: block;
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-emblem-text {
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-skin='pixel'] .pq-emblem-best {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-rest {
+    display: inline-flex;
+    line-height: 0;
+    align-items: flex-end;
+    gap: var(--px);
+  }
+  html[data-skin='pixel'] .pq-rest-pip {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-rest-pip svg {
+    display: block;
+  }
+}

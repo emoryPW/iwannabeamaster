@@ -1,0 +1,41 @@
+/* Fixture: a dark-only skin token block using the prescribed selectors (SK 5.2 item 3). */
+html:root[data-skin='fixture-dark'] {
+  --paper: #112233;
+  --ink: #eeddcc;
+  color-scheme: dark;
+}
+
+html:root[data-skin='fixture-dark'][data-theme='dark'] {
+  --paper: #112233;
+  --ink: #eeddcc;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root[data-skin='fixture-dark']:not([data-theme='light']) {
+    --paper: #112233;
+    --ink: #eeddcc;
+    color-scheme: dark;
+  }
+}
+
+/* Fixture: a light-only skin token block using the prescribed selectors. */
+html:root[data-skin='fixture-light'] {
+  --paper: #fafafa;
+  --ink: #222222;
+  color-scheme: light;
+}
+
+html:root[data-skin='fixture-light'][data-theme='dark'] {
+  --paper: #fafafa;
+  --ink: #222222;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root[data-skin='fixture-light']:not([data-theme='light']) {
+    --paper: #fafafa;
+    --ink: #222222;
+    color-scheme: light;
+  }
+}

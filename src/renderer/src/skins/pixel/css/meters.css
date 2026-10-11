@@ -1,0 +1,193 @@
+/* Pixel Quest HD: segmented meters (DS 5.8). Masks over the unchanged ProgressBar and HatchedBar DOM.
+   The fill keeps its inline percentage width; the mask clips it, so partial progress is honest. */
+@layer skin {
+  html[data-skin='pixel'] [role='progressbar'][data-variant] {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    height: calc(6 * var(--px));
+    --bw: calc(13 * var(--px));
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant] > [data-testid='progress-fill'] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    transition: none;
+    background: var(--meter-color, var(--accent));
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* ---- pips: 4 x 6, pitch 5 ---- */
+  html[data-skin='pixel'] [role='progressbar'][data-variant='pips'] {
+    width: calc(var(--pips, 33) * 5 * var(--px));
+    max-width: 100%;
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='pips']::before,
+  html[data-skin='pixel'] [role='progressbar'][data-variant='pips']::after {
+    content: '';
+    position: absolute;
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='pips']::before {
+    inset: 0;
+    background: var(--ink-soft);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(4 * var(--px)),
+      transparent 0 calc(5 * var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(4 * var(--px)),
+      transparent 0 calc(5 * var(--px))
+    );
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='pips']::after {
+    left: 0;
+    right: 0;
+    top: var(--px);
+    bottom: var(--px);
+    background: var(--track);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      transparent 0 var(--px),
+      var(--pq-void) var(--px) calc(3 * var(--px)),
+      transparent calc(3 * var(--px)) calc(5 * var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      transparent 0 var(--px),
+      var(--pq-void) var(--px) calc(3 * var(--px)),
+      transparent calc(3 * var(--px)) calc(5 * var(--px))
+    );
+  }
+  html[data-skin='pixel']
+    [role='progressbar'][data-variant='pips']
+    > [data-testid='progress-fill'] {
+    z-index: 1;
+    background: linear-gradient(var(--yellow-hi) 0 var(--px), var(--meter-color, var(--accent)) 0);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(4 * var(--px)),
+      transparent 0 calc(5 * var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(4 * var(--px)),
+      transparent 0 calc(5 * var(--px))
+    );
+  }
+
+  /* ---- blocks: 10, S / M / L = 9 / 13 / 15 art px wide, 8 high, gap 1 ---- */
+  html[data-skin='pixel'] [role='progressbar'][data-variant='blocks'] {
+    --segments: 10;
+    height: calc(8 * var(--px));
+    width: calc((var(--segments) * (var(--bw) + var(--px))) - var(--px));
+    max-width: 100%;
+    background: var(--track);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='blocks'][data-size='S'] {
+    --bw: calc(9 * var(--px));
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='blocks'][data-size='M'] {
+    --bw: calc(13 * var(--px));
+  }
+  html[data-skin='pixel'] [role='progressbar'][data-variant='blocks'][data-size='L'] {
+    --bw: calc(15 * var(--px));
+  }
+
+  /* ---- strip: 10 blocks of 3 art px, gap 1, 39 wide, 2 high (scr/shell 1.1) ---- */
+  html[data-skin='pixel'] [role='progressbar'][data-variant='strip'] {
+    height: calc(2 * var(--px));
+    width: calc(39 * var(--px));
+    max-width: 100%;
+    background: var(--track);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(3 * var(--px)),
+      transparent 0 calc(4 * var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 calc(3 * var(--px)),
+      transparent 0 calc(4 * var(--px))
+    );
+  }
+
+  /* ---- alloc: 40 blocks, open blocks show the checker ---- */
+  html[data-skin='pixel'] [role='progressbar'][data-variant='alloc'] {
+    --segments: 40;
+    --bw: calc(4 * var(--px));
+    height: calc(8 * var(--px));
+    width: calc(var(--segments) * (var(--bw) + var(--px)) - var(--px));
+    max-width: 100%;
+    background: repeating-conic-gradient(var(--track) 0 25%, var(--deep) 0 50%) 0 0 /
+      calc(2 * var(--px)) calc(2 * var(--px));
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+  }
+
+  /* ---- HatchedBar: 40 blocks, hatched segments are the checker ---- */
+  html[data-skin='pixel'] [data-ui='hatched'] {
+    display: flex;
+    overflow: hidden;
+    --bw: calc(4 * var(--px));
+    width: calc(40 * (var(--bw) + var(--px)) - var(--px));
+    max-width: 100%;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    background: var(--deep);
+    -webkit-mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+    mask: repeating-linear-gradient(
+      90deg,
+      var(--pq-void) 0 var(--bw),
+      transparent 0 calc(var(--bw) + var(--px))
+    );
+  }
+  html[data-skin='pixel'] [data-ui='hatched'] > .hatched {
+    background-image: repeating-conic-gradient(
+      var(--ink-soft) 0 25%,
+      var(--track) 0 50%
+    ) !important;
+    background-size: calc(2 * var(--px)) calc(2 * var(--px)) !important;
+    background-position: 0 0 !important;
+  }
+}
+
+@layer skin {
+  html[data-skin='pixel'] [data-ui='hatched'] {
+    height: calc(8 * var(--px)) !important;
+  }
+}

@@ -113,3 +113,22 @@ describe('HON-04 accessibility', () => {
     await expectNoAxeViolations(view.container)
   })
 })
+
+describe('ABT-03b art credit lists every vendored icon author', () => {
+  it('about.artCredit names every author of AUTHORS.json in both languages', async () => {
+    const authors: string[] = (
+      await import('../../skins/pixel/assets/game-icons/AUTHORS.json', { with: { type: 'json' } })
+    ).default
+    const en = (await import('@shared/locales/en/about.json')).default.about.artCredit
+    const zh = (await import('@shared/locales/zh-CN/about.json')).default.about.artCredit
+    expect(authors.length).toBeGreaterThan(0)
+    for (const slug of [...authors].sort()) {
+      const name = slug
+        .split('-')
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join(' ')
+      expect(en).toContain(name)
+      expect(zh).toContain(name)
+    }
+  })
+})

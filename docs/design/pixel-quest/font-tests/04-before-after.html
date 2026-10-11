@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 04: before and after</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pixel-fonts.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --blue:#3B5DC9; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; --lime:#A7F070; }
+  * { box-sizing:border-box; }
+  body { margin:0; width:1280px; background:var(--void); color:var(--white); font:12px monospace; -webkit-font-smoothing:none; font-synthesis:none; }
+  h1 { font:13px monospace; margin:8px 12px 6px; color:var(--silver); font-weight:400; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:0 12px 12px; }
+  .col > h2 { font:12px monospace; color:var(--yellow); margin:0 0 6px; font-weight:400; }
+  .win { background:var(--navy); border:2px solid #94B0C2; outline:2px solid var(--void); padding:8px 10px; margin-bottom:10px; }
+  .hud { display:flex; flex-direction:column; gap:4px; }
+  .l1 { display:flex; align-items:baseline; gap:12px; }
+  .pips { display:flex; gap:2px; margin:2px 0; } .pips i { width:8px; height:12px; background:#333C57; outline:1px solid var(--silver); display:block }
+  .pips i.on { background:var(--yellow); outline-color:var(--yellow) }
+  .tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; }
+  .tile { background:var(--void); padding:6px 8px; }
+  /* BEFORE: recipe from D-pixel-quest/notes.md */
+  .before .name { font:600 28px 'PQ Pixelify'; }
+  .before .lv { font:16px 'PQ PressStart'; color:var(--yellow); }
+  .before .rank { font:600 16px 'PQ Pixelify'; color:var(--cyan); }
+  .before .cap { font:12px 'PQ Silkscreen'; color:var(--silver); text-transform:uppercase; letter-spacing:0; }
+  .before .num { font:20px 'PQ Jersey10'; color:var(--white); }
+  .before .big { font:600 28px 'PQ Pixelify'; }
+  .before .body { font:20px 'PQ Jersey10'; }
+  /* AFTER: the Pixel Quest HD type system (1 CSS px per font pixel at tier 1) */
+  .after .name { font:600 20px/32px 'PQ Head','Noto Sans SC Variable'; }
+  .after .lv { font:12px/20px 'PQ Num','PQ Text'; color:var(--yellow); }
+  .after .rank { font:12px/16px 'PQ Text'; color:var(--cyan); }
+  .after .cap { font:12px/16px 'PQ Text'; color:var(--silver); }
+  .after .num { font:12px/20px 'PQ Num','PQ Text'; color:var(--white); }
+  .after .big { font:600 20px/28px 'PQ Head','Noto Sans SC Variable'; }   /* goal chips of the bottom bar are PQ Head */
+  .after .body { font:12px/16px 'PQ Text'; }
+  .after .u { font:12px/16px 'PQ Text'; color:var(--silver); }
+  .tabnum { font-feature-settings:'tnum' 1; }
+  .y { color:var(--yellow) } .c { color:var(--cyan) } .s { color:var(--silver) } .g { color:var(--lime) }
+</style></head>
+<body>
+<h1>Before (sample recipe: Pixelify 28/16, Press Start 2P 16, Silkscreen 12 caps, Jersey 10 at 20 px) and after (production pixel-fonts.css: Jersey 10/15/20/25 + Fusion Pixel 12, mixed case, tabular numbers, units set small). Same strings (the demo numbers of DESIGN-SYSTEM 3.3: 1,022 XP, 206.7 h, 43.3 h, 51.6 %, 273.0 / 10,000 h), same navy.</h1>
+<div class="cols">
+ <div class="col before"><h2>BEFORE (sample)</h2>
+  <div class="win hud">
+    <div class="l1"><span class="name">AI</span><span class="lv">LV 16</span><span class="rank">Practitioner</span></div>
+    <div class="pips" id="pb"></div>
+    <div class="num" style="font-size:16px">17/33 h - 16 h to LV 17 (1,022 / 1,980 XP)</div>
+  </div>
+  <div class="win"><div class="tiles">
+    <div class="tile"><div class="cap">PRACTICE LV 22</div><div class="big y">492 h 17 min</div></div>
+    <div class="tile"><div class="cap">Guitar LV 14</div><div class="num">206.7 h Apprentice</div><div class="cap">43.3 H TO PRACTITIONER</div></div>
+    <div class="tile"><div class="cap">NEXT LV</div><div class="big y">16 h</div></div>
+    <div class="tile"><div class="cap">NEXT RANK</div><div class="big y">227 h</div></div>
+  </div></div>
+  <div class="win"><div class="cap">LEVEL 16 &gt; 17</div><div class="num">17 / 33 h - 51.6 %</div><div class="cap" style="margin-top:6px">RANK PRACTITIONER &gt; JOURNEYMAN</div><div class="num">23 / 250 h - 9.2 %</div><div class="cap" style="margin-top:6px">MASTER</div><div class="num">273.0 / 10,000 h - 2.7 %</div></div>
+  <div class="win"><div class="body">Practice 200 hours on a single mastery</div><div class="body s">Earned 10/5/2026 &nbsp; 45 / 30 min &nbsp; 34/111 &nbsp; 30.6 %</div></div>
+ </div>
+ <div class="col after"><h2>AFTER (Pixel Quest HD)</h2>
+  <div class="win hud">
+    <div class="l1"><span class="name">AI</span><span class="lv tabnum">Lv 16</span><span class="rank">Practitioner</span></div>
+    <div class="pips" id="pa"></div>
+    <div class="body"><span class="num tabnum">17/33</span> <span class="u">h</span> <span class="s">to Lv 17:</span> <span class="num tabnum">16</span> <span class="u">h</span> <span class="s">(</span><span class="num tabnum">1,022 / 1,980</span> <span class="u">XP</span><span class="s">)</span></div>
+  </div>
+  <div class="win"><div class="tiles">
+    <div class="tile"><div class="cap">Practice level 22</div><div class="y pq-figs" style="white-space:nowrap">492 h 17 min</div></div>
+    <div class="tile"><div class="cap">Guitar Lv 14</div><div class="body"><span class="num tabnum">206.7</span> <span class="u">h</span> Apprentice</div><div class="cap">43.3 h to Practitioner</div></div>
+    <div class="tile"><div class="cap">Next level</div><div class="big y tabnum">16<span class="u"> h</span></div></div>
+    <div class="tile"><div class="cap">Next rank</div><div class="big y tabnum">227<span class="u"> h</span></div></div>
+  </div></div>
+  <div class="win"><div class="cap">Level 16 to 17</div><div class="body"><span class="num tabnum">17 / 33</span> <span class="u">h</span> <span class="y">51.6 %</span></div><div class="cap" style="margin-top:6px">Rank Practitioner to Journeyman</div><div class="body"><span class="num tabnum">23 / 250</span> <span class="u">h</span> <span class="y">9.2 %</span></div><div class="cap" style="margin-top:6px">Master</div><div class="body"><span class="num tabnum">273.0 / 10,000</span> <span class="u">h</span> <span class="y">2.7 %</span></div></div>
+  <div class="win"><div class="body">Practice 200 hours on a single mastery</div><div class="body s">Earned 10/5/2026 &nbsp; <span class="num tabnum">45 / 30</span> min &nbsp; <span class="num tabnum">34/111</span> &nbsp; <span class="num tabnum">30.6 %</span></div></div>
+ </div>
+</div>
+<script>
+for (const [id, n] of [['pb', 33], ['pa', 33]]) { const el = document.getElementById(id); for (let i = 0; i < n; i++) { const p = document.createElement('i'); if (i < 17) p.className = 'on'; el.appendChild(p) } }
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

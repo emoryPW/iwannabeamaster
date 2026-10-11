@@ -11,7 +11,8 @@ import {
   type BeatKind,
   type BeatPresentation,
   type BeatTier,
-  type CelebrationCtx
+  type CelebrationCtx,
+  type PlanOpts
 } from './types'
 
 const DURATION: Record<BeatTier, number> = { 1: 5000, 2: 2500, 3: 4000, 4: 10000 }
@@ -36,6 +37,8 @@ interface Draft {
   cue: BeatCue | null
   family?: AchievementDef['family']
   n?: number | null
+  level?: number | null
+  levelAlso?: number | null
 }
 
 let defCache: Map<string, AchievementDef> | null = null
@@ -161,6 +164,23 @@ function rankDraft(e: Extract<DomainEvent, { t: 'RankUp' }>, pool: Draft[]): Dra
   }
 }
 
+/** Levels 10, 50 and 100 coincide with the rank-ups at 100 h, 2,500 h and 10,000 h. */
+const RANK_LEVELS: readonly number[] = [10, 50, 100]
+
+function levelDraft(masteryId: string, level: number): Draft {
+  const t3 = level % 10 === 0 && level < 100
+  return {
+    ...simple(
+      `levelUp:${masteryId}:${level}`,
+      'levelUp',
+      t3 ? 3 : 2,
+      t3 ? 'rankUp' : 'achievement',
+      masteryId
+    ),
+    level
+  }
+}
+
 function toBeat(d: Draft, ctx: CelebrationCtx, startMs: number): Beat {
   const tier = d.tier
   const text = ctx.quiet
@@ -176,6 +196,8 @@ function toBeat(d: Draft, ctx: CelebrationCtx, startMs: number): Beat {
     keys: d.keys,
     masteryId: d.masteryId,
     rank: d.rank,
+    level: d.level ?? null,
+    levelAlso: d.levelAlso ?? null,
     count: d.count,
     startMs,
     durationMs: DURATION[tier],
@@ -192,7 +214,17 @@ function demote(d: Draft): Draft {
   return { ...d, tier: 2 }
 }
 
-export function planCelebration(events: readonly DomainEvent[], ctx: CelebrationCtx): Beat[] {
+export function planCelebration(
+  events: readonly DomainEvent[],
+  ctx: CelebrationCtx,
+  opts: PlanOpts = {}
+): Beat[] {
+  const levelUps = (opts.levelUps ?? []).filter((l) => !RANK_LEVELS.includes(l.level))
+  const rankedMasteries = new Set(events.flatMap((e) => (e.t === 'RankUp' ? [e.masteryId] : [])))
+  const topLevel = new Map<string, number>()
+  for (const l of opts.levelUps ?? []) {
+    topLevel.set(l.masteryId, Math.max(topLevel.get(l.masteryId) ?? 0, l.level))
+  }
   const achievements = achievementDrafts(
     events.flatMap((e) => (e.t === 'AchievementUnlocked' ? [e.key] : []))
   )
@@ -207,7 +239,7 @@ export function planCelebration(events: readonly DomainEvent[], ctx: Celebration
   for (const e of events) {
     switch (e.t) {
       case 'RankUp':
-        push(rankDraft(e, achievements))
+        push({ ...rankDraft(e, achievements), levelAlso: topLevel.get(e.masteryId) ?? null })
         break
       case 'DailyTargetMet':
         push(simple(`dailyTarget:${e.day}`, 'dailyTarget', 2, 'dailyTarget'))
@@ -232,11 +264,17 @@ export function planCelebration(events: readonly DomainEvent[], ctx: Celebration
         break
     }
   }
+  for (const l of levelUps) {
+    if (!rankedMasteries.has(l.masteryId)) push(levelDraft(l.masteryId, l.level))
+  }
   // Absorbed achievement drafts are gone from `achievements`; the rest join the list in event order.
   for (const a of achievements) push(a)
 
+  // Same tier: achievements and rank-ups outrank level ceremonies when the cap bites.
   // Rank-ups were pushed in event order, achievements after: order heavy beats by tier, highest first.
-  const heavyAll = drafts.filter((d) => d.tier >= 3).sort((a, b) => b.tier - a.tier)
+  const heavyAll = drafts
+    .filter((d) => d.tier >= 3)
+    .sort((a, b) => b.tier - a.tier || Number(a.kind === 'levelUp') - Number(b.kind === 'levelUp'))
   const heavy = heavyAll.slice(0, MAX_HEAVY)
   const overflow = new Set(heavyAll.slice(MAX_HEAVY))
   let light = drafts

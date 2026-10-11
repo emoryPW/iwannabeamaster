@@ -7,15 +7,20 @@ import type { Router } from './app/router'
 import { Shell } from './app/Shell'
 import { ErrorBoundary } from './ui/ErrorBoundary'
 import { LiveAnnouncer } from './ui/LiveAnnouncer'
+import { SkinProvider } from '@renderer/skins'
+import { DEFAULT_SKIN } from '@shared/skins'
+import type { CosmeticsSelection } from '@shared/cosmetics'
 import { ToastProvider } from './ui/Toast'
 
 export interface AppProps {
   router?: Router
   /** Overrides the hash-derived appearance (the Settings store passes the player's choices). */
   appearance?: Partial<Appearance>
+  /** The effective (credit-resolved) character look; absent keeps the legacy look. */
+  cosmetics?: CosmeticsSelection | null
 }
 
-export function App({ router = defaultRouter, appearance }: AppProps): React.JSX.Element {
+export function App({ router = defaultRouter, appearance, cosmetics = null }: AppProps): React.JSX.Element {
   const [routeRendered, setRouteRendered] = useState(false)
   const resolved = useMemo<Appearance>(
     () => ({ ...appearanceFromHash(window.location.hash, navigator.language), ...appearance }),
@@ -41,11 +46,13 @@ export function App({ router = defaultRouter, appearance }: AppProps): React.JSX
   return (
     <I18nextProvider i18n={i18n}>
       <ErrorBoundary>
-        <ToastProvider>
-          <LiveAnnouncer>
-            <Shell router={router} onRouteRendered={() => setRouteRendered(true)} />
-          </LiveAnnouncer>
-        </ToastProvider>
+        <SkinProvider skin={resolved.skin ?? DEFAULT_SKIN} cosmetics={cosmetics}>
+          <ToastProvider>
+            <LiveAnnouncer>
+              <Shell router={router} onRouteRendered={() => setRouteRendered(true)} />
+            </LiveAnnouncer>
+          </ToastProvider>
+        </SkinProvider>
       </ErrorBoundary>
     </I18nextProvider>
   )

@@ -86,11 +86,12 @@ describe('SET-01 general prefs', () => {
     ])
   })
 
-  it('the scale goes to system:setZoom and prefs', async () => {
+  it('the scale goes to system:setZoom and prefs (SET-01 c: pixel skin sends factor 1)', async () => {
     const view = page()
     const spy = vi.spyOn(view.core.transport, 'invoke')
     await userEvent.setup().selectOptions(screen.getByTestId('settings-scale'), '150')
-    expect(spy).toHaveBeenCalledWith('system:setZoom', { factor: 1.5 })
+    // Under the default pixel prefs, zoomFor('pixel', 1.5) === 1: the grain engine is the only scaler.
+    expect(spy).toHaveBeenCalledWith('system:setZoom', { factor: 1 })
     expect(view.core.transport.prefs().uiScale).toBe(1.5)
   })
 })

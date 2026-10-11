@@ -1,0 +1,32 @@
+/* Pixel Quest HD: goal-tree rooms (scr/mastery 5). SVG units are art px; strokes are 1 unit or fills. */
+@layer skin {
+  html[data-skin='pixel'] .pq-room {
+    fill: var(--paper-raised);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  html[data-skin='pixel'] .pq-room-on {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  html[data-skin='pixel'] .pq-room-fill {
+    fill: var(--jade);
+  }
+  html[data-skin='pixel'] .pq-room-focus {
+    fill: none;
+    stroke: var(--focus);
+    stroke-width: 2;
+  }
+  html[data-skin='pixel'] .pq-graph-text {
+    fill: var(--ink);
+    font-family: var(--font-text, inherit);
+  }
+  html[data-skin='pixel'] .pq-graph-on {
+    fill: var(--focus);
+  }
+  html[data-skin='pixel'] .pq-graph-badge {
+    fill: var(--paper-raised);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+}

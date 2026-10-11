@@ -67,7 +67,14 @@ export async function seedSave(opts) {
     volume: 0.7,
     quiet: false,
     resultsMode: 'events',
-    lastNodeId: null
+    lastNodeId: null,
+    skin: 'pixel',
+    readableText: false,
+    avatarFace: 'soft',
+    avatarHair: 'side',
+    avatarSkin: 'warm',
+    avatarAccessory: 'none',
+    avatarHeadwear: 'rank'
   }
   writeFileSync(join(opts.out, 'device.json'), JSON.stringify(prefs))
   return { saveFile, deviceId }

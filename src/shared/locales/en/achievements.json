@@ -29,6 +29,96 @@
       "hours": "{{value}} of {{target}} credited hours",
       "streak": "best chain {{value}} of {{target}} days",
       "days": "{{value}} of {{target}} practice days"
+    },
+    "inv": {
+      "meter": "Achievements earned",
+      "view": {
+        "label": "View",
+        "grid": "Grid",
+        "list": "List"
+      },
+      "tabs": {
+        "label": "Sets of achievements"
+      },
+      "set": {
+        "hours": "Hours",
+        "water": "Water",
+        "flame": "Flame",
+        "days": "Days and specials",
+        "count": "{{earned}}/{{total}}"
+      },
+      "setCount": "{{earned}} of {{total}} earned",
+      "setSteam": "{{steam}} on Steam, {{game}} in-game only",
+      "grid": {
+        "label": "{{set}}, page {{page}} of {{pages}}"
+      },
+      "pager": {
+        "prev": "Previous page",
+        "next": "Next page",
+        "page": "Page {{page}} of {{pages}}"
+      },
+      "map": {
+        "label": "Collection map: all {{total}} slots"
+      },
+      "cell": "{{name}}, {{set}}, {{tier}}, {{state}}",
+      "cellHidden": "???, {{set}}, hidden",
+      "state": {
+        "earned": "earned",
+        "next": "next up",
+        "locked": "not yet",
+        "hidden": "hidden"
+      },
+      "tier": "Tier {{tier}}",
+      "metal": {
+        "1": "Bronze",
+        "2": "Silver",
+        "3": "Gold",
+        "4": "Red-gold"
+      },
+      "tierLine": "{{tier}}, {{metal}}",
+      "threshold": {
+        "hours": "{{value}} h",
+        "days_one": "{{count}} day",
+        "days_other": "{{count}} days"
+      },
+      "detail": {
+        "title": "Item"
+      },
+      "next": {
+        "title": "Next item"
+      },
+      "toGo": {
+        "hours": "{{value}} h to go",
+        "minutes": "{{value}} min to go",
+        "days_one": "{{count}} day to go",
+        "days_other": "{{count}} days to go"
+      },
+      "recent": {
+        "title": "Recently found",
+        "none": "Nothing found yet."
+      },
+      "new": "New",
+      "hidden": {
+        "title": "Hidden item",
+        "body": "You will see what it is when you find it."
+      },
+      "hiddenLeft_one": "{{count}} hidden one still to find",
+      "hiddenLeft_other": "{{count}} hidden ones still to find",
+      "flameNote": "Best chain {{best}} days. Next at {{next}}.",
+      "legend": {
+        "notYet": "Not yet",
+        "hidden": "Hidden"
+      },
+      "table": {
+        "caption": "Achievements in {{set}}",
+        "item": "Item",
+        "set": "Set",
+        "tier": "Tier",
+        "status": "Status",
+        "progress": "Progress",
+        "earned": "Earned",
+        "steam": "Steam"
+      }
     }
   }
 }

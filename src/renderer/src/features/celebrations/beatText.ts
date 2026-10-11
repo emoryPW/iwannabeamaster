@@ -38,6 +38,15 @@ export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): 
         detail: null
       }
     }
+    case 'levelUp':
+      // Interim text until R7g.
+      return {
+        title: t('celebrations:level.title', {
+          level: beat.level ?? 0,
+          defaultValue: `Level ${beat.level ?? 0}`
+        }),
+        detail: null
+      }
     case 'dailyTarget': {
       const day = beat.id.startsWith('dailyTarget:') ? beat.id.slice('dailyTarget:'.length) : null
       if (day && today && day !== today) {

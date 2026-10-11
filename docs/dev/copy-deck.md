@@ -8,6 +8,19 @@ Rules: PLAN 8.2 (tone, ban lists), PLAN 9 (glossary), `tests/copy-lint.test.ts` 
 - Numbers and durations go through `src/shared/i18n/format.ts`, never string concatenation. `{{x}}` marks a placeholder.
 - An unmet plan block reads "Not done" / 未完成, never anything harsher. A broken chain is a fresh start, not a loss.
 
+## Glossary (Pixel Quest additions)
+
+| EN        | ZH     |
+| --------- | ------ |
+| Level     | 等级   |
+| XP        | 点经验 |
+| Region    | 区域   |
+| Outfit    | 装备   |
+| Camp      | 营地   |
+| Overworld | 大地图 |
+| Skills    | 技能   |
+| Items     | 物品   |
+
 ## Identity
 
 | Moment          | EN                                               | ZH                             |
@@ -19,15 +32,15 @@ Rules: PLAN 8.2 (tone, ban lists), PLAN 9 (glossary), `tests/copy-lint.test.ts` 
 
 ## Onboarding
 
-| Moment                 | EN                                                          | ZH                                             |
-| ---------------------- | ----------------------------------------------------------- | ---------------------------------------------- |
-| The sentence           | I wanna be a master of ____                                 | 我想成为____大师                               |
-| Placeholder examples   | piano, Go, watercolour, Rust                                | 钢琴、围棋、水彩、Rust                         |
-| Trailing word stripped | Typed "piano master"? We'll keep "piano".                   | 输入“钢琴大师”？我们只留“钢琴”。               |
-| More options           | More options                                                | 更多选项                                       |
-| Prior experience       | Hours you already have. They raise your rank, nothing else. | 你已有的练习小时数。只会提高段位，不影响别的。 |
-| First action           | Start your first 15 minutes                                 | 开始你的第一个 15 分钟                         |
-| Planting               | Planting your bonsai                                        | 正在种下你的盆景                               |
+| Moment                 | EN                                                                    | ZH                                                   |
+| ---------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| The sentence           | I wanna be a master of ____                                           | 我想成为____大师                                     |
+| Placeholder examples   | piano, Go, watercolour, Rust                                          | 钢琴、围棋、水彩、Rust                               |
+| Trailing word stripped | Typed "piano master"? We'll keep "piano".                             | 输入“钢琴大师”？我们只留“钢琴”。                     |
+| More options           | More options                                                          | 更多选项                                             |
+| Prior experience       | Hours you already have. They raise your rank and level, nothing else. | 你已有的练习小时数。只会提高段位和等级，不影响别的。 |
+| First action           | Start your first 15 minutes                                           | 开始你的第一个 15 分钟                               |
+| Planting               | Planting your bonsai                                                  | 正在种下你的盆景                                     |
 
 ## Empty states
 

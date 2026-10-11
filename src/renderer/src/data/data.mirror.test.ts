@@ -57,7 +57,14 @@ function stub(): Stub {
             volume: 0.5,
             quiet: false,
             resultsMode: 'events',
-            lastNodeId: null
+            lastNodeId: null,
+            skin: 'pixel',
+            readableText: false,
+            avatarFace: 'soft',
+            avatarHair: 'side',
+            avatarSkin: 'warm',
+            avatarAccessory: 'none',
+            avatarHeadwear: 'rank'
           },
           timer: { kind: 'idle' },
           steam: {

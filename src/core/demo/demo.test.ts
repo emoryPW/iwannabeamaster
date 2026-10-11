@@ -5,6 +5,21 @@ import { at } from '@shared/testing'
 import { allocatePlanDay, blockDaySupply, planStatus } from '../time/plan'
 import { validateTree } from '../tree'
 import { DEMO_SENTINEL, createDemoWorld } from './index'
+import {
+  BENCHMARK_LABELS,
+  MASTERY_TITLES,
+  AREAS,
+  SUBS,
+  EXERCISE,
+  DEMO_NOTE
+} from './titles'
+import {
+  BAN_EN,
+  BAN_ZH,
+  STRICT_EN,
+  STRICT_ZH,
+  GLOSSARY_ZH_FORBIDDEN
+} from '../../../tests/i18n/copyLint'
 
 const NOW = at('2026-03-05T12:00')
 const world = createDemoWorld({ lang: 'en', now: NOW, scale: 'normal' })
@@ -229,5 +244,26 @@ describe('createDemoWorld', () => {
   it('stamps the archived mastery update with its archive time', () => {
     const m = world.nodes.get('demo-m3')
     expect(m?.updatedAt).toBe(m?.archivedAt)
+  })
+
+  it('no title or note matches the ban lists', () => {
+    const pairs = [
+      ...MASTERY_TITLES,
+      ...AREAS.flat(),
+      ...SUBS,
+      EXERCISE,
+      ...BENCHMARK_LABELS,
+      DEMO_NOTE
+    ]
+    const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    for (const [en, zh] of pairs) {
+      for (const term of [...BAN_EN, ...STRICT_EN]) {
+        const hit = new RegExp(`\\b${escape(term)}`, 'i').test(en)
+        expect(hit, `EN "${en}" contains banned term "${term}"`).toBe(false)
+      }
+      for (const term of [...BAN_ZH, ...STRICT_ZH, ...GLOSSARY_ZH_FORBIDDEN]) {
+        expect(zh.includes(term), `ZH "${zh}" contains banned term "${term}"`).toBe(false)
+      }
+    }
   })
 })

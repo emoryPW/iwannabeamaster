@@ -62,10 +62,10 @@ function streakText(n: number, rules: Rules): Bi {
   return {
     en:
       `Practice ${pl(n, 'day', 'days')} in a row (${m}+ min each).` +
-      (token ? ' A Rest Token can cover one missed day, but covered days do not count.' : ''),
+      (token ? ' A Rest Token can cover one day off, but covered days do not count.' : ''),
     'zh-CN':
       `连续练习 ${fmt(n)} 天，每天至少 ${m} 分钟。` +
-      (token ? '休息券能顶掉漏掉的一天，但被顶掉的那天不计入天数。' : '')
+      (token ? '休息券能补上休息的那一天，但被补上的那天不计入天数。' : '')
   }
 }
 

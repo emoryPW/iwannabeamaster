@@ -7,6 +7,7 @@ import { useToday } from '@renderer/data'
 import { Confetti } from '@renderer/feel'
 import { Dialog } from '@renderer/ui/Dialog'
 import { Button } from '@renderer/ui/Button'
+import { CelebrationArt } from '@renderer/skins'
 import { Bonsai, Flame, Medal, RankSigil } from '@renderer/visuals'
 import { beatText, definitionOf } from './beatText'
 
@@ -89,6 +90,19 @@ function Visual({
   masteryId: string | null
 }): React.JSX.Element | null {
   const { t } = useTranslation('celebrations')
+  const def = definitionOf(beat.keys[0])
+  if (beat.kind === 'rankUp' && beat.rank !== null) {
+    return (
+      <CelebrationArt
+        kind={beat.rank >= 11 ? 'master' : 'rankUp'}
+        tier={beat.tier}
+        label={t('rankUp.sigil', { rank: beat.rank })}
+        rankIndex={beat.rank}
+        reduceMotion={beat.fadeMs > 0}
+        quiet={false}
+      />
+    )
+  }
   if (beat.tier === 4 && beat.gold) {
     return (
       <Bonsai
@@ -99,10 +113,6 @@ function Visual({
         className="text-gold"
       />
     )
-  }
-  const def = definitionOf(beat.keys[0])
-  if (beat.kind === 'rankUp' && beat.rank !== null) {
-    return <RankSigil rank={beat.rank} size={120} label={t('rankUp.sigil', { rank: beat.rank })} />
   }
   if (!def) return null
   if (def.family === 'STREAK' && def.n !== null) {

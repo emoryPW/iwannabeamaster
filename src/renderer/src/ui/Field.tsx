@@ -42,6 +42,7 @@ export function Field({
     placeholder,
     maxLength,
     disabled,
+    'data-ui': 'field',
     'data-testid': testId,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': describedBy,

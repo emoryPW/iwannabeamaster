@@ -13,6 +13,8 @@ import {
   DEFAULT_DAY_START_HOUR,
   DEFAULT_PROMPT_AFTER_HOURS
 } from '@shared/constants'
+import { DEFAULT_COSMETICS } from '@shared/cosmetics'
+import { DEFAULT_SKIN } from '@shared/skins'
 import type { DevicePrefs, EpochMs, Id, SaveData } from '@shared/types'
 import { joinPath, sha256Hex } from '../platform/atomic'
 import { errorCode, type FsPort } from '../platform/fsPort'
@@ -76,7 +78,14 @@ export function defaultPrefs(deviceId: Id, deviceName: string): DevicePrefs {
     volume: 0.7,
     quiet: false,
     resultsMode: 'events',
-    lastNodeId: null
+    lastNodeId: null,
+    skin: DEFAULT_SKIN,
+    readableText: false,
+    avatarFace: DEFAULT_COSMETICS.face,
+    avatarHair: DEFAULT_COSMETICS.hair,
+    avatarSkin: DEFAULT_COSMETICS.skin,
+    avatarAccessory: DEFAULT_COSMETICS.accessory,
+    avatarHeadwear: 'rank'
   }
 }
 

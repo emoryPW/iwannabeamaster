@@ -37,7 +37,7 @@
     "manualTimerOnly": "Only timer sessions count for Steam.",
     "manualTooLong_one": "Longer than {{count}} hour.",
     "manualTooLong_other": "Longer than {{count}} hours.",
-    "baseline": "Prior experience raises your rank only.",
+    "baseline": "Prior experience raises your rank and level only.",
     "import": "Imported time never counts for Steam.",
     "clockSkew": "The clock looked off when this was saved.",
     "overlap": "It overlapped other logged time.",
@@ -63,7 +63,7 @@
   },
   "baseline": {
     "title": "Prior experience",
-    "caption": "Hours you already have. They raise your rank, nothing else.",
+    "caption": "Hours you already have. They raise your rank and level, nothing else.",
     "goal": "Goal",
     "duration": "How much",
     "note": "Note",
@@ -72,5 +72,16 @@
     "added": "Prior experience added.",
     "edited": "Prior experience updated.",
     "editTitle": "Edit prior experience"
-  }
+  },
+  "paging": {
+    "showing_one": "Showing {{shown}} of {{count}} session",
+    "showing_other": "Showing {{shown}} of {{count}} sessions"
+  },
+  "source": {
+    "timer": "Timer",
+    "manual": "Added by hand",
+    "baseline": "Prior experience",
+    "import": "Imported"
+  },
+  "readonly": "This save is read-only, so the log cannot change."
 }

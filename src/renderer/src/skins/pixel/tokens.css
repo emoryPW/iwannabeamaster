@@ -1,0 +1,111 @@
+/* Pixel Quest skin tokens (DS 4, unlayered, under html[data-skin='pixel']).
+   Band, track, sprite palette, tier ramps and the px/tpx/target units.
+   The main palette is in styles/tokens.css (the three :root blocks). */
+html[data-skin='pixel'] {
+  /* Band (selected/hovered rows, secondary button states) */
+  --band: #3b5dc9;
+  --band-hover: #4262cf;
+  --band-pressed: #2b469c;
+  --band-hi: #6c8be6;
+  --track: #333c57;
+
+  /* Sprite palette (16 colours, DS 4.1; painters read by name) */
+  --pq-void: #1a1c2c;
+  --pq-navy: #29366f;
+  --pq-silver: #94b0c2;
+  --pq-yellow: #ffcd75;
+  --pq-cyan: #73eff7;
+  --pq-orange: #ef7d57;
+  --pq-red: #b13e53;
+  --pq-lime: #a7f070;
+  --pq-green: #38b764;
+  --pq-blue: #3b5dc9;
+  --pq-plum: #5d275d;
+  --pq-slate: #566c86;
+  --pq-ink-blue: #333c57;
+  --pq-sky: #41a6f6;
+  --pq-teal: #257179;
+  --pq-white: #f4f4f4;
+
+  /* Character roles: natural skin, iris, hair and the amethyst accessory gem. Defaults are the warm
+     skin and side hair; a character container overrides them (see sprites/cosmetics.ts). */
+  --pq-face-skin: #e0a878;
+  --pq-face-light: #f2c8a0;
+  --pq-face-shade: #b97a55;
+  --pq-face-lip: #b4574b;
+  --pq-face-blush: #d9806a;
+  --pq-face-iris: #5a3a2a;
+  --pq-hair-base: #3b2a22;
+  --pq-hair-shade: #241913;
+  --pq-hair-light: #5a4234;
+  --pq-acc-amethyst: #b07ce8;
+
+  /* Tier ramps (DS 4.5): highlight, light, base, shade */
+  --pq-t1-hi: #ffb38a;
+  --pq-t1-lt: #ef7d57;
+  --pq-t1-base: #b13e53;
+  --pq-t1-shade: #5d275d;
+  --pq-t2-hi: #ffffff;
+  --pq-t2-lt: #d3e1ea;
+  --pq-t2-base: #94b0c2;
+  --pq-t2-shade: #566c86;
+  --pq-t3-hi: #ffebb5;
+  --pq-t3-lt: #ffcd75;
+  --pq-t3-base: #ef7d57;
+  --pq-t3-shade: #b13e53;
+  --pq-t4-hi: #fff6d8;
+  --pq-t4-lt: #ffd98a;
+  --pq-t4-base: #ffb84d;
+  --pq-t4-shade: #b13e53;
+
+  /* UI ramp (white icons) */
+  --pq-ui-hi: #ffffff;
+  --pq-ui-lt: #d3e1ea;
+  --pq-ui-base: #94b0c2;
+  --pq-ui-shade: #566c86;
+
+  /* Green ramp (done) */
+  --pq-green-hi: #d8ffb0;
+  --pq-green-lt: #a7f070;
+  --pq-green-base: #38b764;
+  --pq-green-shade: #257179;
+
+  /* Art pixel, font pixel and hit target (DS 2.1) */
+  --px: calc(2px * var(--ui-scale));
+  --tpx: calc(1px * var(--ui-scale));
+  --target: max(calc(12 * var(--px)), 24px);
+
+  /* Non-gated tokens (DS 4.1): not contrast-checked, used in parts only */
+  --cyan: #73eff7;
+  --lime: #a7f070;
+  --rose: #ff8fa3;
+  --yellow-hi: #ffebb5;
+  --deep: #12131f;
+
+  /* --shadow and --scrim are defined on :root in styles/tokens.css;
+     the :root blocks (0,2,0) out-rank html[data-skin='pixel'] (0,1,1),
+     so these values would be dead code. Do not redeclare them here. */
+
+  /* Frame insets (scr/shell 32): Full layout art px values.
+     ShellFrame overrides per tier; overlays read these for positioning. */
+  --frame-top: calc(52 * var(--px));
+  --frame-right: calc(4 * var(--px));
+  --frame-bottom: calc(52 * var(--px));
+  --frame-left: calc(112 * var(--px));
+
+  /* Shell geometry aliases (scr/shell 32: --hud-h and --bar-h are aliases of top and bottom) */
+  --hud-h: var(--frame-top);
+  --bar-h: var(--frame-bottom);
+}
+
+/* Activity garden heat (Stats): one blue hue, continuous. A day's tile is a straight sRGB blend of
+   low and high by its relative heat (0..1), never a bucket; the zero well is neutral. Lightness rises
+   monotonically over 101 samples and both ends pass 3:1 against the well (3.47 and 14.1). */
+html[data-skin='pixel'] {
+  --pq-heat-well: #101120;
+  --pq-heat-shade: #0a0b14;
+  --pq-heat-lip: #262b44;
+  --pq-heat-low: #256abf;
+  --pq-heat-high: #cde2fb;
+  --pq-heat-cap: #101120;
+}

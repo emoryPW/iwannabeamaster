@@ -1,0 +1,106 @@
+/* Pixel Quest HD: character looks. A closed-eye frame sits over the open one and shows for a short blink. */
+@layer skin {
+  html[data-skin='pixel'] .pq-figure {
+    position: relative;
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-blink {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    animation: pq-blink 6s infinite;
+  }
+  @keyframes pq-blink {
+    0%,
+    95% {
+      visibility: hidden;
+    }
+    95.1%,
+    97.5% {
+      visibility: visible;
+    }
+    97.6%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  /* hidden window or reduced motion: the still open-eye frame only */
+  html[data-skin='pixel'][data-hidden] .pq-blink,
+  html[data-skin='pixel'][data-reduce-motion='on'] .pq-blink {
+    animation: none;
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='pixel']:not([data-reduce-motion='off']) .pq-blink {
+      animation: none;
+      visibility: hidden;
+    }
+  }
+
+  /* settings preview and choosers */
+  html[data-skin='pixel'] .pq-char-stage {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: calc(4 * var(--px));
+    padding: calc(4 * var(--px));
+    background: var(--deep);
+    box-shadow: inset 0 0 0 var(--px) var(--ink-soft);
+  }
+
+  html[data-skin='pixel'] .pq-char-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-char-faces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(40 * var(--px)), 1fr));
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-char-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--px);
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    padding: calc(2 * var(--px));
+    background: var(--band);
+    color: var(--pq-white);
+    border: 0;
+    box-shadow: inset 0 0 0 var(--px) var(--ink-soft);
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-char-card[data-active] {
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--pq-yellow);
+  }
+  html[data-skin='pixel'] .pq-char-card:disabled {
+    cursor: not-allowed;
+  }
+  html[data-skin='pixel'] .pq-char-list {
+    display: grid;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='pixel'] .pq-char-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(3 * var(--px));
+    min-width: 0;
+    padding: calc(2 * var(--px));
+    box-shadow: inset 0 0 0 var(--px) var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-char-row-text {
+    display: flex;
+    flex: 1 1 calc(60 * var(--px));
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

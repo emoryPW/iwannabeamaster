@@ -1,5 +1,38 @@
 // Pure model of the goal-tree graph (PLAN 8.1): which nodes are visible, what is collapsed, keyboard order, fit-to-view.
-import type { TreeNodeIn } from './treeLayout'
+import type { GraphMetrics } from '../skins/types'
+import type { LaidNode, TreeNodeIn } from './treeLayout'
+
+/**
+ * GraphMetrics plus the optional fields TreeGraph understands (an additive extension of the skin type).
+ * `unit` is CSS px per drawing unit at zoom 1 (2 for art px), `zoom` picks smooth or integer steps,
+ * `radiusOf` gives one node's radius from its credited minutes (default: `radius`).
+ */
+export interface TreeMetrics extends GraphMetrics {
+  zoom?: 'smooth' | 'steps'
+  unit?: number
+  margin?: number
+  badgeH?: number
+  radiusOf?: (creditedMin: number) => number
+}
+
+/** Today's drawing constants (PLAN 8.1); the pins of treeGraph.test.tsx. */
+export const CLASSIC_GRAPH_METRICS: TreeMetrics = {
+  row: 32,
+  col: 230,
+  radius: 12,
+  font: 20,
+  labelUnits: 21,
+  unitPx: 11.5,
+  badgeChar: 10,
+  badgeFont: 15,
+  zoom: 'smooth',
+  unit: 1,
+  margin: 16,
+  badgeH: 20
+}
+
+export const STEP_MIN = 1
+export const STEP_MAX = 3
 
 /** Nodes at depth <= OPEN_DEPTH are visible; deeper subtrees sit behind a "+N" badge. */
 export const OPEN_DEPTH = 2
@@ -126,4 +159,155 @@ export function truncateTitle(title: string, maxUnits: number): { text: string; 
     units += unitsOf(ch)
   }
   return { text: `${out}\u2026`, units: units + 1 }
+}
+
+const snap = (n: number, unit: number): number => Math.round(n / unit) * unit
+
+/** One integer zoom step (clamped to 1..3) keeping the screen point (px, py) fixed; the offset snaps to whole units. */
+export function stepZoom(v: View, dir: 1 | -1, px: number, py: number, unit = 1): View {
+  const k = Math.min(STEP_MAX, Math.max(STEP_MIN, Math.round(v.k) + dir))
+  const r = k / v.k
+  return { k, x: snap(px - (px - v.x) * r, unit), y: snap(py - (py - v.y) * r, unit) }
+}
+
+/** Pan by whole units. */
+export function panBy(v: View, dx: number, dy: number, unit = 1): View {
+  return { ...v, x: snap(v.x + dx, unit), y: snap(v.y + dy, unit) }
+}
+
+/** The smallest shift that brings `box` (drawing units) inside the viewport (CSS px); the left and top edge win when it cannot all fit. */
+export function bringIntoView(
+  v: View,
+  box: { x: number; y: number; w: number; h: number },
+  viewport: { w: number; h: number },
+  unit = 1
+): View {
+  const s = v.k * unit
+  const shift = (lo: number, hi: number, size: number, off: number): number => {
+    const a = off + lo * s
+    const b = off + hi * s
+    if (a < 0) return snap(off - a, unit)
+    if (b > size) return snap(Math.max(off - (b - size), off - a), unit)
+    return off
+  }
+  if (viewport.w <= 0 || viewport.h <= 0) return v
+  return {
+    k: v.k,
+    x: shift(box.x, box.x + box.w, viewport.w, v.x),
+    y: shift(box.y, box.y + box.h, viewport.h, v.y)
+  }
+}
+
+export const radiusFor = (
+  m: TreeMetrics,
+  q: LaidNode,
+  credited: ReadonlyMap<string, number>
+): number => m.radiusOf?.(credited.get(q.id) ?? 0) ?? q.r
+
+/** Right edge of a node's label and badge, in drawing units. */
+export function labelEnd(
+  m: TreeMetrics,
+  q: LaidNode,
+  hidden: number | undefined,
+  openDepth: number,
+  credited: ReadonlyMap<string, number>
+): number {
+  const cut = truncateTitle(q.title, m.labelUnits)
+  const hasBadge = hidden !== undefined && (hidden > 0 || q.depth >= openDepth)
+  const badgeLen = hidden !== undefined && hidden > 0 ? `+${hidden}`.length : 1
+  const badge = hasBadge ? 8 + badgeLen * m.badgeChar + 14 : 0
+  return q.x + radiusFor(m, q, credited) + 8 + cut.units * m.unitPx + badge
+}
+
+/** Shift plus an arrow pans by 8 units toward the arrow (the picture moves the other way). */
+export const PAN: Record<string, readonly [number, number]> = {
+  ArrowLeft: [1, 0],
+  ArrowRight: [-1, 0],
+  ArrowUp: [0, 1],
+  ArrowDown: [0, -1]
+}
+
+/** The +N badge box beside a label, in drawing units: one formula for the picture and the hit area. */
+export function badgeBox(
+  m: TreeMetrics,
+  r: number,
+  units: number,
+  badge: string | null
+): { x: number; w: number; h: number } {
+  return {
+    x: r + 8 + units * m.unitPx + 8,
+    w: (badge?.length ?? 0) * m.badgeChar + 14,
+    h: m.badgeH ?? 20
+  }
+}
+
+/** Orthogonal corridor from a parent room's edge to a child room's edge (centres define the lines). */
+export function corridor(
+  a: { x: number; y: number },
+  ra: number,
+  b: { x: number; y: number },
+  rb: number
+): string {
+  const mx = Math.round((a.x + ra + b.x - rb) / 2)
+  return `M${a.x + ra} ${a.y}H${mx}V${b.y}H${b.x - rb}`
+}
+
+/** Wheel input in integer-zoom mode: deltas add up and one notch fires past 50 px (a mouse click is 100). */
+export function wheelNotch(
+  acc: number,
+  e: { deltaY: number; deltaMode: number }
+): [1 | -1 | 0, number] {
+  const total = acc + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1)
+  return Math.abs(total) < 50 ? [0, total] : [total < 0 ? 1 : -1, 0]
+}
+
+/** The +N (or minus) badge text of a node, or null. */
+export function badgeText(
+  hidden: number | undefined,
+  depth: number,
+  openDepth: number
+): string | null {
+  if (hidden !== undefined && hidden > 0) return `+${hidden}`
+  return hidden === 0 && depth >= openDepth ? '−' : null
+}
+
+/** The view TreeGraph shows until the person moves it: smooth skins fit everything, integer skins start at 1x and scroll the selected room into view. */
+export function computeFit(
+  m: TreeMetrics,
+  layout: { nodes: readonly LaidNode[]; width: number; height: number },
+  model: GraphModel,
+  size: { w: number; h: number; u: number },
+  focusId: string | null | undefined,
+  openDepth: number,
+  credited: ReadonlyMap<string, number>
+): View {
+  const end = (q: LaidNode): number => labelEnd(m, q, model.hidden.get(q.id), openDepth, credited)
+  if (m.zoom === 'steps') {
+    const u = size.u
+    const s1: View = {
+      k: 1,
+      x: 0,
+      y: Math.max(0, Math.round((size.h - layout.height * u) / 2 / u) * u)
+    }
+    const f = layout.nodes.find((q) => q.id === focusId)
+    if (!f) return s1
+    const r = radiusFor(m, f, credited)
+    return bringIntoView(s1, { x: f.x - r, y: f.y - r, w: end(f) - f.x + r, h: 2 * r }, size, u)
+  }
+  // Content width must include each label and its badge, which extend right of the node circle.
+  let right = layout.width
+  for (const q of layout.nodes) right = Math.max(right, end(q) + (m.margin ?? 16))
+  return fitView({ width: right, height: layout.height }, size)
+}
+
+/** Path of one link: an orthogonal corridor between room edges in integer-zoom skins, else the layout's curve. */
+export function linkPath(
+  m: TreeMetrics,
+  l: { from: string; to: string; d: string },
+  nodeAt: ReadonlyMap<string, LaidNode>,
+  credited: ReadonlyMap<string, number>
+): string {
+  const [a, b] = [nodeAt.get(l.from), nodeAt.get(l.to)]
+  if (m.zoom !== 'steps' || !a || !b) return l.d
+  return corridor(a, radiusFor(m, a, credited), b, radiusFor(m, b, credited))
 }

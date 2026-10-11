@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { zoomFor } from '@shared/skins'
 import type { DevicePrefs } from '@shared/types'
 import { Select, Switch } from '@renderer/ui'
 import { useCore, usePrefs } from '@renderer/data'
+import { CharacterSection } from './newCharacter'
 import { scaleOptions } from './model'
 
 export function GeneralSection(): React.JSX.Element {
@@ -12,7 +14,7 @@ export function GeneralSection(): React.JSX.Element {
   const setScale = (value: string): void => {
     const factor = Number(value) / 100
     void update({ uiScale: factor })
-    void core.transport.invoke('system:setZoom', { factor })
+    void core.transport.invoke('system:setZoom', { factor: zoomFor(prefs.skin, factor) })
   }
   return (
     <section
@@ -99,6 +101,7 @@ export function GeneralSection(): React.JSX.Element {
           <span aria-hidden="true">{t('settings.general.sound')}</span>
         </label>
       </div>
+      <CharacterSection />
     </section>
   )
 }

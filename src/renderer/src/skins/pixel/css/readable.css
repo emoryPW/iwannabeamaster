@@ -1,0 +1,123 @@
+/* Pixel Quest HD: Readable text override (DS 3.4).
+   When html[data-readable] is set, every pixel family becomes Inter / Noto Sans SC
+   at smooth sizes scaled by --text-scale (clamp(S, 0.8, 2)). Art and layout stay on
+   the integer tier. Rules inside @layer skin (SK 5.2 item 4).
+
+   Sizes at tier 1:
+     Text    14 / 20  (zh 14 / 24)
+     Num     16 / 20  weight 600
+     Head    20 / 28  weight 600
+     Display 28 / 32  weight 600
+   Weights restore (500, 600); font-synthesis is allowed again. */
+
+@layer skin {
+  html[data-skin='pixel'][data-readable] {
+    --font-text: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-num: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-head: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-display: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    font-synthesis: weight style small-caps;
+  }
+  /* zh-CN: the pixel zh stacks (0,2,1) must lose to Readable whatever the file order. */
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) {
+    --font-text: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-num: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  }
+
+  /* ---- Body: plain text without a text-* class (counterpart of the type.css body rule) ----------------- */
+  html[data-skin='pixel'][data-readable] body {
+    font-family: var(--font-text);
+    font-size: calc(14px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(20px * var(--text-scale, var(--ui-scale)));
+  }
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) body {
+    line-height: calc(24px * var(--text-scale, var(--ui-scale)));
+  }
+
+  /* ---- Text role: text-xs, text-sm, text-base -------------------------------------------------------- */
+  html[data-skin='pixel'][data-readable] .text-xs,
+  html[data-skin='pixel'][data-readable] .text-sm,
+  html[data-skin='pixel'][data-readable] .text-base,
+  html[data-skin='pixel'][data-readable] .text-lg,
+  html[data-skin='pixel'][data-readable] .pq-text {
+    font-family: var(--font-text);
+    font-size: calc(14px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(20px * var(--text-scale, var(--ui-scale)));
+    --font-figs: var(--font-num);
+    --fs-figs: calc(16px * var(--text-scale, var(--ui-scale)));
+    --lh-figs: calc(20px * var(--text-scale, var(--ui-scale)));
+  }
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .text-xs,
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .text-sm,
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .text-base,
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .text-lg,
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .pq-text {
+    line-height: calc(24px * var(--text-scale, var(--ui-scale)));
+  }
+
+  /* ---- Num role (through .pq-figs): reads --font-figs, --fs-figs, --lh-figs so it is a no-op
+        inside Head and Display (they redeclare those variables to their own sizes). ------------------- */
+  html[data-skin='pixel'][data-readable] .pq-figs {
+    font-family: var(--font-figs, var(--font-num));
+    font-size: var(--fs-figs, calc(16px * var(--text-scale, var(--ui-scale))));
+    line-height: var(--lh-figs, calc(20px * var(--text-scale, var(--ui-scale))));
+    font-weight: 600;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* ---- Head role: text-xl ---------------------------------------------------------------------------- */
+  html[data-skin='pixel'][data-readable] .text-xl,
+  html[data-skin='pixel'][data-readable] .pq-head {
+    font-family: var(--font-head);
+    font-size: calc(20px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(28px * var(--text-scale, var(--ui-scale)));
+    font-weight: 600;
+    --font-figs: var(--font-head);
+    --fs-figs: calc(20px * var(--text-scale, var(--ui-scale)));
+    --lh-figs: calc(28px * var(--text-scale, var(--ui-scale)));
+  }
+
+  /* ---- Display role: text-2xl ------------------------------------------------------------------------ */
+  html[data-skin='pixel'][data-readable] .text-2xl,
+  html[data-skin='pixel'][data-readable] .pq-display {
+    font-family: var(--font-display);
+    font-size: calc(28px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(32px * var(--text-scale, var(--ui-scale)));
+    font-weight: 600;
+    --font-figs: var(--font-display);
+    --fs-figs: calc(28px * var(--text-scale, var(--ui-scale)));
+    --lh-figs: calc(32px * var(--text-scale, var(--ui-scale)));
+  }
+
+  /* ---- Weight: restore 500 and 600 ------------------------------------------------------------------- */
+  html[data-skin='pixel'][data-readable]
+    .font-medium:not(.text-xl, .text-2xl, .pq-head, .pq-display) {
+    font-weight: 500;
+  }
+  html[data-skin='pixel'][data-readable] .font-semibold {
+    font-weight: 600;
+  }
+
+  /* ---- .pq-read stays the same sans stack (it is already Inter / Noto Sans SC) ----------------------- */
+  html[data-skin='pixel'][data-readable] .pq-read {
+    font-family: var(--font-read);
+    font-size: calc(14px * var(--text-scale, var(--ui-scale)));
+    line-height: calc(20px * var(--text-scale, var(--ui-scale)));
+  }
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) .pq-read {
+    line-height: calc(24px * var(--text-scale, var(--ui-scale)));
+  }
+
+  /* ---- HUD Practice: the compact hours figure replaces the exact duration (it never fits) ------------- */
+  html[data-skin='pixel'][data-readable] .pq-hud-exact {
+    display: none;
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-compact {
+    display: block;
+  }
+  /* Medium: the window is too narrow for figure and rings; the rings are decoration, so they drop. */
+  html[data-skin='pixel'][data-readable][data-tier='medium'] .pq-hud-rings {
+    display: none;
+  }
+} /* @layer skin */

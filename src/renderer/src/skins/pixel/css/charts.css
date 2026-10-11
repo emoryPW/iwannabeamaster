@@ -1,0 +1,96 @@
+/* Pixel Quest HD: Stats garden and bars (scr/stats 1.1). Sizes are art px. */
+@layer skin {
+  html[data-skin='pixel'] .pq-garden {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-garden-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-garden-plot:focus-visible {
+    outline: var(--px) solid var(--pq-yellow);
+    outline-offset: var(--px);
+  }
+  html[data-skin='pixel'] .pq-garden-plot,
+  html[data-skin='pixel'] .pq-bars {
+    position: relative;
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-chart-label {
+    position: absolute;
+    font-family: var(--font-text, inherit);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    color: var(--ink-soft);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-garden-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(4 * var(--px)) calc(8 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-garden-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--px);
+  }
+  html[data-skin='pixel'] .pq-garden-legend .pq-chart-label {
+    position: static;
+  }
+  html[data-skin='pixel'] .pq-garden-gradient {
+    display: block;
+    flex: none;
+    width: calc(40 * var(--px));
+    height: calc(4 * var(--px));
+    border: var(--px) solid var(--pq-heat-lip);
+    background-color: var(--pq-heat-well);
+  }
+  html[data-skin='pixel'] .pq-garden-readout {
+    margin: 0 0 0 auto;
+    padding: calc(2 * var(--px)) calc(4 * var(--px));
+    min-width: calc(64 * var(--px));
+    background: var(--pq-heat-well);
+    border: var(--px) solid var(--pq-heat-lip);
+    border-left: calc(2 * var(--px)) solid var(--pq-heat-low);
+    font-size: calc(14 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-bars-svg {
+    position: absolute;
+    top: 0;
+  }
+  html[data-skin='pixel'] .pq-bars-wd {
+    text-align: center;
+  }
+}
+@layer skin {
+  html[data-skin='pixel'] .pq-garden-rule {
+    margin: 0;
+    font-family: var(--font-read, var(--font-text, inherit));
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(10 * var(--px));
+    color: var(--ink-soft);
+  }
+}
+/* Forced colours: tiles are drawn with currentColor (CanvasText), wells and the cap notch take system
+   colours, so empty, practiced and capped stay apart without hue. */
+@media (forced-colors: active) {
+  html[data-skin='pixel'] {
+    --pq-heat-well: Canvas;
+    --pq-heat-shade: GrayText;
+    --pq-heat-lip: GrayText;
+    --pq-heat-cap: Canvas;
+  }
+  html[data-skin='pixel'] .pq-garden-gradient {
+    forced-color-adjust: none;
+    background: linear-gradient(to right, Canvas, CanvasText) !important;
+    border-color: CanvasText;
+  }
+}

@@ -1,6 +1,8 @@
 // device.json: DevicePrefs, never synced (PLAN 6.1).
 import { isId } from '@shared/ids'
 import { DevicePrefsSchema } from '@shared/schema'
+import { isAccessoryId, isFaceId, isHairId, isHeadwearId, isSkinId } from '@shared/cosmetics'
+import { isSkin } from '@shared/skins'
 import type { DevicePrefs, Id } from '@shared/types'
 import { writeFileAtomic, type AtomicOpts } from '../platform/atomic'
 import { errorCode, type FsPort } from '../platform/fsPort'
@@ -28,6 +30,23 @@ async function saveFiles(
   } catch (e) {
     // -1: the directory could not be listed, so the number of devices is unknown.
     return { count: errorCode(e) === 'ENOENT' ? 0 : -1, sole: null }
+  }
+}
+
+const COSMETIC_GUARDS: Record<string, (v: unknown) => boolean> = {
+  avatarFace: isFaceId,
+  avatarHair: isHairId,
+  avatarSkin: isSkinId,
+  avatarAccessory: isAccessoryId,
+  avatarHeadwear: isHeadwearId
+}
+
+/** Delete each unknown stored cosmetic id individually so the rest of the prefs survive (the default applies). */
+function dropUnknownCosmetics(raw: unknown): void {
+  if (raw === null || typeof raw !== 'object') return
+  const rec = raw as Record<string, unknown>
+  for (const [key, ok] of Object.entries(COSMETIC_GUARDS)) {
+    if (key in rec && !ok(rec[key])) delete rec[key]
   }
 }
 
@@ -71,6 +90,12 @@ export async function loadPrefs(
   if (bytes !== null) {
     try {
       const raw: unknown = JSON.parse(new TextDecoder().decode(bytes))
+      // Drop an unknown stored skin before parsing so the rest of the prefs survive a downgrade (SK 2.3).
+      if (raw !== null && typeof raw === 'object' && 'skin' in raw) {
+        const rec = raw as Record<string, unknown>
+        if (!isSkin(rec.skin)) delete rec.skin
+      }
+      dropUnknownCosmetics(raw)
       const parsed = DevicePrefsSchema.safeParse(raw)
       if (parsed.success) return { prefs: parsed.data, volatile: false, ambiguous: false }
       warn('device.json invalid; using defaults', { path })

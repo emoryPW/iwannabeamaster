@@ -10,9 +10,16 @@ export const BAN_NAMESPACES = [
   'celebrations',
   'achievements',
   'onboarding',
-  'plan'
+  'plan',
+  'hud',
+  'stats',
+  'benchmarks',
+  'log',
+  'settings',
+  'honest',
+  'about'
 ] as const
-export const STRICT_NAMESPACES = ['home', 'results', 'plan'] as const
+export const STRICT_NAMESPACES = ['home', 'results', 'plan', 'hud'] as const
 
 export const BAN_EN = [
   'streak lost',

@@ -138,7 +138,8 @@ describe('ACH-UI-05 page', () => {
     for (const f of ['HOURS', 'TOTAL_HOURS', 'STREAK'])
       await user.click(screen.getByTestId(`ladder-${f}-toggle`))
     await expectNoAxeViolations(container)
-  })
+    // About 0.9 s alone; axe over every open rung exceeds the 5 s default under a full parallel run.
+  }, 15_000)
 })
 
 describe('ACH-UI-06 zh-CN', () => {

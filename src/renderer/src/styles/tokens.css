@@ -1,23 +1,27 @@
-/* Design tokens (PLAN 8.3): "paper and ink". Light is the default; dark follows the system unless
-   html[data-theme] says otherwise. Goal colours are the Okabe-Ito palette. */
+/* Design tokens (PLAN 8.3, DS 4): "paper and ink". Pixel Quest is dark-only: all three blocks
+   are identical, 6-digit hex, color-scheme: dark. The contrast tests regex-parse these blocks
+   and require selectors exactly as written. Goal colours are the Okabe-Ito palette. */
 :root {
-  --paper: #f6f1e7;
-  --paper-raised: #fbf8f1;
-  --paper-sunken: #ece5d6;
-  --ink: #1f1b16;
-  --ink-soft: #5a5247;
-  --line: #d9d0bd;
-  --line-strong: #857a66;
-  --vermilion: #c8402b;
-  --accent: #b63a26;
-  --accent-ink: #fffaf0;
-  --jade: #2f7d6b;
-  --jade-ink: #276b5b;
-  --gold: #c9a227;
-  --focus: #0072b2;
-  --danger: #a82f1e;
-  --shadow: 0 8px 30px rgb(31 27 22 / 0.14);
-  --scrim: rgb(31 27 22 / 0.45);
+  --paper: #1a1c2c;
+  --paper-raised: #29366f;
+  --paper-sunken: #12131f;
+  --ink: #f4f4f4;
+  --ink-soft: #94b0c2;
+  --line: #333c57;
+  --line-strong: #94b0c2;
+  --vermilion: #ef7d57;
+  --accent: #ffcd75;
+  --accent-ink: #1a1c2c;
+  --jade: #38b764;
+  --jade-ink: #a7f070;
+  --gold: #ffcd75;
+  --focus: #73eff7;
+  --danger: #ff8fa3;
+  --shadow: calc(var(--px, 2px) * 2) calc(var(--px, 2px) * 2) 0 #1a1c2c;
+  /* Checker scrim (DS 2.4): 1 art px checkerboard of solid Void for dialog backdrop.
+     Consumers set background: var(--scrim); background-size: calc(2 * var(--px, 2px)) calc(2 * var(--px, 2px)); */
+  --scrim: repeating-conic-gradient(#1a1c2c 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px, 2px))
+    calc(2 * var(--px, 2px));
 
   /* Okabe-Ito, in the order goals take colours. */
   --goal-1: #e69f00;
@@ -27,7 +31,7 @@
   --goal-5: #0072b2;
   --goal-6: #d55e00;
   --goal-7: #cc79a7;
-  --goal-8: #4a4a4a;
+  --goal-8: #b8b8b8;
 
   --font-sans: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -35,50 +39,52 @@
   --ui-scale: 1;
   --motion-fast: 120ms;
   --motion-base: 200ms;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 :root[data-theme='dark'] {
-  --paper: #15171c;
-  --paper-raised: #1d2027;
-  --paper-sunken: #101217;
-  --ink: #ece6d8;
-  --ink-soft: #a8a291;
-  --line: #333845;
-  --line-strong: #6b7182;
-  --vermilion: #e0674f;
-  --accent: #e0674f;
-  --accent-ink: #15171c;
-  --jade: #5fb59f;
-  --jade-ink: #5fb59f;
-  --gold: #e0be4a;
-  --focus: #6cb6f0;
-  --danger: #f08a78;
-  --shadow: 0 8px 30px rgb(0 0 0 / 0.5);
-  --scrim: rgb(0 0 0 / 0.6);
+  --paper: #1a1c2c;
+  --paper-raised: #29366f;
+  --paper-sunken: #12131f;
+  --ink: #f4f4f4;
+  --ink-soft: #94b0c2;
+  --line: #333c57;
+  --line-strong: #94b0c2;
+  --vermilion: #ef7d57;
+  --accent: #ffcd75;
+  --accent-ink: #1a1c2c;
+  --jade: #38b764;
+  --jade-ink: #a7f070;
+  --gold: #ffcd75;
+  --focus: #73eff7;
+  --danger: #ff8fa3;
+  --shadow: calc(var(--px, 2px) * 2) calc(var(--px, 2px) * 2) 0 #1a1c2c;
+  --scrim: repeating-conic-gradient(#1a1c2c 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--px, 2px))
+    calc(2 * var(--px, 2px));
   --goal-8: #b8b8b8;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #15171c;
-    --paper-raised: #1d2027;
-    --paper-sunken: #101217;
-    --ink: #ece6d8;
-    --ink-soft: #a8a291;
-    --line: #333845;
-    --line-strong: #6b7182;
-    --vermilion: #e0674f;
-    --accent: #e0674f;
-    --accent-ink: #15171c;
-    --jade: #5fb59f;
-    --jade-ink: #5fb59f;
-    --gold: #e0be4a;
-    --focus: #6cb6f0;
-    --danger: #f08a78;
-    --shadow: 0 8px 30px rgb(0 0 0 / 0.5);
-    --scrim: rgb(0 0 0 / 0.6);
+    --paper: #1a1c2c;
+    --paper-raised: #29366f;
+    --paper-sunken: #12131f;
+    --ink: #f4f4f4;
+    --ink-soft: #94b0c2;
+    --line: #333c57;
+    --line-strong: #94b0c2;
+    --vermilion: #ef7d57;
+    --accent: #ffcd75;
+    --accent-ink: #1a1c2c;
+    --jade: #38b764;
+    --jade-ink: #a7f070;
+    --gold: #ffcd75;
+    --focus: #73eff7;
+    --danger: #ff8fa3;
+    --shadow: calc(var(--px, 2px) * 2) calc(var(--px, 2px) * 2) 0 #1a1c2c;
+    --scrim: repeating-conic-gradient(#1a1c2c 0 25%, transparent 0 50%) 0 0 /
+      calc(2 * var(--px, 2px)) calc(2 * var(--px, 2px));
     --goal-8: #b8b8b8;
     color-scheme: dark;
   }

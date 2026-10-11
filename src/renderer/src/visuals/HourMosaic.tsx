@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
-import { drawMosaic, mosaicSize, mosaicTotals, type MosaicData } from './mosaic'
-import { usePalette } from './usePalette'
+import { useMemo } from 'react'
+import type { MosaicBranchView, MosaicCellView } from '@shared/views'
+import { MosaicPainter } from '../skins/parts'
+import { mosaicTotals, type MosaicData } from './mosaic'
 
 export interface HourMosaicProps {
   data: MosaicData
@@ -8,27 +9,44 @@ export interface HourMosaicProps {
   label: string
   /** Table text, already translated. */
   table: { caption: string; goal: string; hours: string }
+  /** The painter's own view model (cells, branches, level); derived from `data` when absent. */
+  view?: { cells: readonly MosaicCellView[]; branches: readonly MosaicBranchView[]; level: number }
 }
 
-/** Canvas mosaic with a visually hidden table as its text alternative. */
-export function HourMosaic({ data, label, table }: HourMosaicProps): React.JSX.Element {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const palette = usePalette()
-  const { width, height } = mosaicSize(data)
-  useEffect(() => {
-    const ctx = ref.current?.getContext('2d')
-    if (ctx) drawMosaic(ctx, data, palette)
-  }, [data, palette])
+/**
+ * Mosaic with a visually hidden table as its text alternative. Painting goes through the
+ * `MosaicPainter` facade (the skin decides: classic canvas or fog map); the painter's own text
+ * alternative is hidden from assistive tech here because this component supplies the label and table.
+ */
+export function HourMosaic({ data, label, table, view }: HourMosaicProps): React.JSX.Element {
+  const derived = useMemo(
+    () => ({
+      cells: data.cells.map((branch) => ({ branch, fraction: 1 })),
+      branches: data.goals.map((g, i) => ({
+        id: null,
+        title: g.label,
+        color: null,
+        index: i,
+        hours: g.hours
+      })),
+      level: Math.floor(Math.sqrt(data.cells.length))
+    }),
+    [data]
+  )
+  const v = view ?? derived
   return (
     <figure className="m-0">
-      <canvas
-        ref={ref}
-        width={width}
-        height={height}
-        role="img"
-        aria-label={label}
-        style={{ maxWidth: '100%', height: 'auto' }}
-      />
+      <div role="img" aria-label={label} style={{ maxWidth: '100%' }}>
+        <div aria-hidden="true">
+          <MosaicPainter
+            cells={v.cells}
+            branches={v.branches}
+            level={v.level}
+            order="square"
+            label={label}
+          />
+        </div>
+      </div>
       <table className="sr-only">
         <caption>{table.caption}</caption>
         <thead>

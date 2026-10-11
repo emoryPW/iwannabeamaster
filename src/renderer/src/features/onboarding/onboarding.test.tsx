@@ -215,7 +215,7 @@ describe('ONB-05 prior experience is progress-only', () => {
     await user.type(await screen.findByTestId('onboarding-name'), 'AI')
     await user.click(screen.getByTestId('onboarding-more'))
     expect(
-      screen.getByText('Hours you already have. They raise your rank, nothing else.')
+      screen.getByText('Hours you already have. They raise your rank and level, nothing else.')
     ).toBeInTheDocument()
     await user.type(screen.getByTestId('onboarding-prior'), '200')
     await user.click(screen.getByTestId('onboarding-plant'))

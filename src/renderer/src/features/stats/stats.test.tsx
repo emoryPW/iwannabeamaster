@@ -40,7 +40,7 @@ const mount = (core: TestCore) =>
   )
 
 describe('STA-UI-01 charts', () => {
-  it('draws 371 heatmap cells whose levels follow the minutes', async () => {
+  it('draws 371 heatmap cells whose continuous heat follows the minutes', async () => {
     const core = await practice([5, 30, 90, 240, 0])
     mount(core)
     const cells = screen.getAllByTestId('heat-cell')
@@ -48,15 +48,15 @@ describe('STA-UI-01 charts', () => {
     const level = (ago: number): number => {
       const day = new Date(TEST_NOW - ago * DAY).toISOString().slice(0, 10)
       return Number(
-        cells.find((c) => c.getAttribute('data-day') === day)?.getAttribute('data-level')
+        cells.find((c) => c.getAttribute('data-day') === day)?.getAttribute('data-heat')
       )
     }
     expect(level(5)).toBe(0)
-    expect(level(1)).toBeGreaterThanOrEqual(1)
+    expect(level(1)).toBeGreaterThan(0)
     expect(level(1)).toBeLessThanOrEqual(level(2))
     expect(level(2)).toBeLessThanOrEqual(level(3))
     expect(level(3)).toBeLessThanOrEqual(level(4))
-    expect(level(4)).toBe(4)
+    expect(level(4)).toBe(1)
   })
 
   it('draws 28 bars and lists them in a table', async () => {

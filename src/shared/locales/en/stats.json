@@ -1,9 +1,23 @@
 {
   "title": "Stats",
-  "unit": { "h": "h", "min": "min" },
-  "scope": { "label": "Mastery", "auto": "The one with the most time" },
-  "totals": { "today": "Today", "week": "This week", "month": "This month", "all": "All time" },
-  "averages": { "d7": "Daily average, 7 days", "d30": "Daily average, 30 days" },
+  "unit": {
+    "h": "h",
+    "min": "min"
+  },
+  "scope": {
+    "label": "Mastery",
+    "auto": "The one with the most time"
+  },
+  "totals": {
+    "today": "Today",
+    "week": "This week",
+    "month": "This month",
+    "all": "All time"
+  },
+  "averages": {
+    "d7": "Daily average, 7 days",
+    "d30": "Daily average, 30 days"
+  },
   "heatmap": {
     "title": "The past year",
     "label": "Practice heatmap of the past 371 days: {{days}} days with practice.",
@@ -14,7 +28,9 @@
   "bars": {
     "title": "The past 28 days",
     "label": "Bar chart of practice time over the past 28 days: {{time}} in total.",
-    "caption": "Practice time per day over the past 28 days"
+    "caption": "Practice time per day over the past 28 days",
+    "max": "Tallest day: {{time}}",
+    "target": "Daily target: {{time}}"
   },
   "table": {
     "show": "Show as table",
@@ -33,7 +49,16 @@
     "master": "Master in {{eta}}, around {{date}}, at that pace.",
     "masterFar": "At this pace Master is more than 50 years away. These what-ifs show what a steadier pace could do.",
     "whatIf": "What if you practiced",
-    "whatIfRow": "{{hours}} h a day: Master in {{eta}}"
+    "whatIfRow": "{{hours}} h a day: Master in {{eta}}",
+    "explore": "Explore a pace",
+    "equiv": "{{hours}} is {{days}} days nonstop, or {{weeks}} forty-hour work weeks.",
+    "mode": {
+      "walk": "On foot",
+      "horse": "On horseback",
+      "ship": "By ship",
+      "train": "By train",
+      "airship": "By airship"
+    }
   },
   "eta": {
     "days_one": "about {{count}} day",
@@ -46,5 +71,18 @@
   "breakdown": {
     "title": "Where the time went",
     "progress": "Progress of {{title}}"
+  },
+  "heat": {
+    "relative": "relative heat {{percent}}%",
+    "capped": "far beyond your usual days, drawn at full heat; the time shown is exact",
+    "column": "Relative heat"
+  },
+  "garden": {
+    "rule": "Each square is one day. Its brightness is relative heat, 0 to 100, on a log scale where your longest ordinary day is full. A day far beyond your usual range is drawn full with a notch and does not darken the rest. Exact time is always shown.",
+    "best": "Best day: {{date}}, {{time}}",
+    "readout": "{{date}}: {{time}}",
+    "readoutNone": "{{date}}: no practice",
+    "empty": "Nothing to chart yet. Your first session plants the first crop.",
+    "showAll": "Show the full year"
   }
 }

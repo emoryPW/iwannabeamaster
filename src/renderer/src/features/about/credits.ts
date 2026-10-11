@@ -1,4 +1,6 @@
-// Third-party notices shown on the About page (PLAN 8.3). No third-party art, music or samples ship.
+// Third-party notices shown on the About page (PLAN 8.3).
+// Pictures are drawn in code; icons from game-icons.net are redrawn as pixel art.
+// No third-party music or samples ship.
 export type CreditRole = 'font' | 'icons' | 'library' | 'runtime'
 
 export interface Credit {
@@ -6,6 +8,7 @@ export interface Credit {
   role: CreditRole
   license: string
   url: string
+  note?: string
 }
 
 export const CREDITS: readonly Credit[] = [
@@ -22,7 +25,27 @@ export const CREDITS: readonly Credit[] = [
     license: 'SIL OFL-1.1',
     url: 'https://www.jetbrains.com/lp/mono/'
   },
+  {
+    name: 'Jersey',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Jersey+10'
+  },
+  {
+    name: 'Fusion Pixel Font',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://github.com/TakWolf/fusion-pixel-font',
+    note: 'Includes Ark Pixel, Cubic 11, Galmuri and Boutique Bitmap 9x9 (SIL OFL-1.1).'
+  },
   { name: 'Lucide', role: 'icons', license: 'ISC', url: 'https://lucide.dev' },
+  {
+    name: 'game-icons.net',
+    role: 'icons',
+    license: 'CC BY 3.0',
+    url: 'https://game-icons.net',
+    note: 'By Lorc, Delapouite, Skoll, Carl Olsen and Lord Berandas; changed: pixelated.'
+  },
   { name: 'Electron', role: 'runtime', license: 'MIT', url: 'https://www.electronjs.org' },
   {
     name: 'steamworks.js',

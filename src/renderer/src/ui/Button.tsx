@@ -25,6 +25,9 @@ export function Button({
   return (
     <button
       type={type}
+      data-ui="button"
+      data-variant={variant}
+      data-size={size}
       className={`inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${pad} ${VARIANTS[variant]} ${className}`}
       {...rest}
     />

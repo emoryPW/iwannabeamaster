@@ -45,6 +45,15 @@
   "error": {
     "boundaryTitle": "这个页面出了点问题。",
     "boundaryBody": "你的练习时间是安全的。再试一次，或者回到首页。",
-    "boundaryHome": "回到首页"
+    "boundaryHome": "回到首页",
+    "details": "技术细节"
+  },
+  "level": {
+    "short": "Lv {{level}}",
+    "long": "等级 {{level}}"
+  },
+  "xp": {
+    "unit": "点经验",
+    "hint": "1 点经验就是 1 分钟的练习。"
   }
 }

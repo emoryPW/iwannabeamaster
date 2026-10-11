@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 03: the production roles in menu rows, HUD lines and headings</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pixel-fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/noto-sans-sc/wght.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --blue:#3B5DC9; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  * { box-sizing: border-box; }
+  body { margin:0; width:1280px; background:var(--void); color:var(--white); font:12px monospace; -webkit-font-smoothing:antialiased; font-synthesis:none; }
+  h1 { font:13px/16px monospace; margin:8px 12px 6px; color:var(--silver); font-weight:400; }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; padding:0 12px 12px; }
+  .box { background:var(--navy); padding:8px 10px; min-width:0; }
+  .box h2 { font:11px/14px monospace; color:var(--silver); margin:0 0 6px; font-weight:400; }
+  .row { display:flex; align-items:center; gap:10px; height:44px; padding:0 8px; }
+  .row.sel { background:var(--blue); }
+  .ico { width:24px; height:24px; background:var(--yellow); flex:none; }
+  .row .lbl { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .num { margin-left:auto; color:var(--yellow); flex:none; white-space:nowrap; }
+  /* HUD lines: Head and Display text never wraps inside a flex row (flex:none + nowrap); the container clips instead */
+  .hud { display:flex; align-items:baseline; gap:10px; padding:6px 8px; background:var(--void); margin-top:6px; overflow:hidden; white-space:nowrap; }
+  .hud > * { flex:none; }
+  .y { color:var(--yellow); } .c { color:var(--cyan); } .s { color:var(--silver); }
+  .stress { width:220px; overflow:hidden; }
+</style></head>
+<body>
+<h1>Pairing test, production roles at tier 1: each cell is one role (PQ Text 12 / Head 20 / Display 28) with its Latin face (Jersey 10, 20, 25) and its CJK face (Text: Fusion Pixel 12; Head and Display: the bundled Noto Sans SC 600). English on top, Simplified Chinese below; numbers carry .pq-figs (a no-op inside Head and Display). The bottom line of each cell is the narrow-row stress case that used to wrap one character per line: now nowrap and clipped, never broken.</h1>
+<div class="grid" id="g"></div>
+<script>
+const cells = [['PQ Text, font-size 12 px, line 16 (menu, labels, buttons, table cells)', 'pq-text'], ['PQ Head, font-size 20 px, line 32 (names, headlines, the clock, goal chips)', 'pq-head'], ['PQ Display, font-size 28 px, line 40 (the level numeral, the Results stamp)', 'pq-display']]
+const en = [['Home', '1,022'], ['Achievements', '34/111'], ['Benchmarks', '273.0 h']]
+const zh = [['首页', '1,022'], ['成就', '34/111'], ['里程碑', '273.0 小时']]
+const g = document.getElementById('g')
+for (const [title, cls] of cells) {
+  const box = document.createElement('div'); box.className = 'box'
+  const rows = (arr, lang) => arr.map(([t, n], i) => `<div class="row ${i === 1 ? 'sel' : ''}" lang="${lang}"><span class="ico"></span><span class="lbl">${t}</span><span class="num pq-figs">${n}</span></div>`).join('')
+  box.innerHTML = `<h2>${title}</h2><div class="${cls}">${rows(en, 'en')}${rows(zh, 'zh-CN')}
+    <div class="hud" lang="en"><span class="y">AI</span><span class="pq-figs">Lv 16</span><span class="c pq-text">Practitioner</span></div>
+    <div class="hud" lang="zh-CN"><span class="y">AI</span><span class="pq-figs">16 级</span><span class="c pq-text">登堂入室</span><span class="s pq-figs">273.0 小时</span></div>
+    <div class="hud stress" lang="zh-CN"><span class="y">AI</span><span class="pq-figs">16 级</span><span class="c">登堂入室</span><span class="s pq-figs">273.0 小时</span></div></div>`
+  g.appendChild(box)
+}
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

@@ -98,6 +98,7 @@ export function GoalReached({ timer, onKeep, onStop }: GoalReachedProps): React.
     <Dialog
       open
       testId="timer-goal"
+      size="sm"
       title={t('goal.title')}
       onClose={onKeep}
       footer={

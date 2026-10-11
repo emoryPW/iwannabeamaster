@@ -1,69 +1,38 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDuration } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { StatsView } from '@shared/views'
+import { heatPercent } from '@renderer/skins'
+import { HeatmapPainter } from '@renderer/skins/parts'
 import { dayLabel } from '../benchmarks/dates'
+import { gardenLayout } from './garden'
 import { TableToggle } from './TableToggle'
 
-const CELL = 11
-const GAP = 2
-const STEP = CELL + GAP
-const MIX = [0, 28, 52, 76, 100]
-
-export const levelFill = (level: number): string =>
-  level <= 0
-    ? 'var(--paper-sunken)'
-    : `color-mix(in srgb, var(--jade) ${MIX[level] ?? 100}%, var(--paper-sunken))`
+const weekdayNames = (lang: Lang): string[] => {
+  const fmt = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' })
+  // 2024-01-01 was a Monday.
+  return Array.from({ length: 7 }, (_, i) => fmt.format(Date.UTC(2024, 0, 1 + i)))
+}
 
 export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.Element {
   const { t, i18n } = useTranslation('stats')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const units = { h: t('unit.h'), min: t('unit.min') }
   const [table, setTable] = useState(false)
-  const offset = (cells[0]?.weekday ?? 1) - 1
-  const cols = Math.ceil((cells.length + offset) / 7)
+  const layout = useMemo(() => gardenLayout(cells, lang), [cells, lang])
+  const weekdays = useMemo(() => weekdayNames(lang), [lang])
   const active = cells.filter((c) => c.sec > 0).length
   return (
     <div className="flex flex-col gap-2">
-      <div className="overflow-x-auto">
-        <svg
-          role="img"
-          data-testid="stats-heatmap"
-          aria-label={t('heatmap.label', { days: active })}
-          width={cols * STEP}
-          height={7 * STEP}
-          viewBox={`0 0 ${cols * STEP} ${7 * STEP}`}
-        >
-          {cells.map((c, i) => (
-            <rect
-              key={c.day}
-              data-testid="heat-cell"
-              data-day={c.day}
-              data-level={c.level}
-              x={Math.floor((i + offset) / 7) * STEP}
-              y={(c.weekday - 1) * STEP}
-              width={CELL}
-              height={CELL}
-              rx={2}
-              fill={levelFill(c.level)}
-            >
-              <title>
-                {`${dayLabel(lang, c.day)}: ${formatDuration(lang, c.sec / 60, units)}`}
-              </title>
-            </rect>
-          ))}
-        </svg>
-      </div>
-      <div className="flex items-center gap-1 text-sm text-ink-soft" aria-hidden="true">
-        {t('heatmap.less')}
-        {[0, 1, 2, 3, 4].map((l) => (
-          <svg key={l} width={CELL} height={CELL}>
-            <rect width={CELL} height={CELL} rx={2} fill={levelFill(l)} />
-          </svg>
-        ))}
-        {t('heatmap.more')}
-      </div>
+      <HeatmapPainter
+        cells={layout.cells}
+        cols={layout.cols}
+        months={layout.months}
+        weekdays={weekdays}
+        label={t('heatmap.label', { days: active })}
+        labels={{ less: t('heatmap.less'), more: t('heatmap.more'), rule: t('garden.rule'), units }}
+      />
       <TableToggle
         open={table}
         onToggle={setTable}
@@ -76,16 +45,20 @@ export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.E
             <tr>
               <th scope="col">{t('table.day')}</th>
               <th scope="col">{t('table.time')}</th>
+              <th scope="col">{t('heat.column')}</th>
             </tr>
           </thead>
           <tbody>
-            {[...cells]
+            {[...layout.cells]
               .reverse()
               .filter((c) => c.sec > 0)
               .map((c) => (
                 <tr key={c.day}>
                   <td>{dayLabel(lang, c.day)}</td>
                   <td>{formatDuration(lang, c.sec / 60, units)}</td>
+                  <td>
+                    {heatPercent(c.intensity)}%{c.clipped ? ` · ${t('heat.capped')}` : ''}
+                  </td>
                 </tr>
               ))}
           </tbody>

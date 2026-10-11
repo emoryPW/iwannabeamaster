@@ -34,7 +34,8 @@
     "deleteLabel": "删除 {{path}} 的计划块",
     "moveToToday": "移到今天",
     "moveLabel": "把 {{path}} 的计划块移到今天",
-    "logged": "{{logged}} / {{planned}}"
+    "logged": "{{logged}} / {{planned}}",
+    "series": "属于一个重复系列"
   },
   "status": {
     "done": "已完成",
@@ -94,5 +95,14 @@
     "5": "星期五",
     "6": "星期六",
     "7": "星期日"
-  }
+  },
+  "board": {
+    "title": "任务板",
+    "week": "本周的每一天",
+    "summary_other": "本周已完成 {{done}} / {{count}} 个计划块",
+    "pin_other": "{{date}}：{{count}} 个计划块，已完成 {{done}} 个",
+    "pinEmpty": "{{date}}：还没有安排",
+    "empty": "还没有计划块。添加一个，它就会出现在这块板上。"
+  },
+  "readonly": "这份存档是只读的，所以不能修改计划。"
 }

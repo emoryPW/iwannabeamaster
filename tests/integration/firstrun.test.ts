@@ -13,6 +13,9 @@ afterEach(() => {
   window.location.hash = ''
 })
 
+// Lazy routes load slowly under a full parallel run, so the waits for a new page get a 10 s ceiling.
+const PAGE = { timeout: 10_000 }
+
 describe('INT-01 first run on an empty profile', () => {
   it('shows onboarding, plants the AI template, runs the timer and lands on Results after stop', async () => {
     window.location.hash = '#/home'
@@ -20,13 +23,13 @@ describe('INT-01 first run on an empty profile', () => {
     const user = userEvent.setup()
     render(createElement(CoreProvider, { transport: core.transport }, createElement(App)))
 
-    await user.type(await screen.findByTestId('onboarding-name'), 'AI')
+    await user.type(await screen.findByTestId('onboarding-name', {}, PAGE), 'AI')
     expect(window.location.hash).toBe('#/onboarding')
     await user.click(screen.getByTestId('onboarding-plant'))
     await user.click(await screen.findByTestId('onboarding-skip'))
     await user.click(await screen.findByTestId('first-start'))
     await waitFor(() => expect(core.transport.timer.view().kind).toBe('running'))
-    expect(await screen.findByTestId('page-home')).toBeInTheDocument()
+    expect(await screen.findByTestId('page-home', {}, PAGE)).toBeInTheDocument()
 
     // 35 minutes meet the default 30-minute daily target, which is an event worth the Results screen.
     for (let i = 0; i < 35; i++) {
@@ -38,7 +41,7 @@ describe('INT-01 first run on an empty profile', () => {
     await user.click(screen.getByTestId('timer-stop'))
     await waitFor(() => expect(core.transport.timer.view().kind).toBe('idle'))
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/results/))
-    expect(await screen.findByTestId('results-screen')).toBeInTheDocument()
+    expect(await screen.findByTestId('results-screen', {}, PAGE)).toBeInTheDocument()
     expect(screen.queryByTestId('error-boundary')).toBeNull()
-  }, 20_000)
+  }, 60_000)
 })

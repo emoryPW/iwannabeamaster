@@ -17,9 +17,9 @@
       "manualTimerOnly": "Manual entries are progress only. Only timer time counts for Steam.",
       "manualAll": "Manual entries count whenever you add them, if they are {{max}} h or shorter.",
       "practiceDay": "A practice day needs {{minutes}} minutes of credited time.",
-      "restTokens": "Rest Tokens: you earn one every {{every}} practice days and can hold {{cap}}. A token covers one missed day in your chain.",
+      "restTokens": "Rest Tokens: you earn one every {{every}} practice days and can hold {{cap}}. A token covers one day off in your chain.",
       "noRestTokens": "There are no Rest Tokens in this build: a chain is strictly consecutive practice days.",
-      "progressOnly": "Progress only, never counted for Steam: imported sessions, prior-experience hours, overlapping sessions, sessions dated in the future and sessions logged while the system clock disagrees with Steam. They still move your hours and rank.",
+      "progressOnly": "Progress only, never counted for Steam: imported sessions, prior-experience hours, overlapping sessions, sessions dated in the future and sessions logged while the system clock disagrees with Steam. They still move your hours, level and rank.",
       "plan": "Plan progress counts timer and manual time. The plan achievement counts credited time only."
     },
     "inGame": {
@@ -36,6 +36,20 @@
     "steamHours": {
       "heading": "Steam hours are not practice hours",
       "p1": "The play time Steam shows is how long this app was open. Practice hours here are only the time you logged. Leaving the game open earns nothing."
+    },
+    "level": {
+      "heading": "How levels and ranks work",
+      "p1": "Your level is the square root of your hours, rounded down. Level 16 runs from 256 to 289 hours, so each level takes two hours more than the last: level L is 2L + 1 hours long.",
+      "p2": "Ranks start at fixed hour marks: {{marks}}. Outfits, regions and the campfire are pictures of those numbers and nothing else. Nothing in the game can be bought or boosted.",
+      "p3": "Level and rank count every hour you log, prior experience included. Only credited time can unlock a Steam achievement."
+    },
+    "glance": {
+      "title": "At a glance",
+      "counts": "Counts for Steam: credited time. It moves your hours, level and rank, and it can unlock Steam achievements.",
+      "progress": "Progress only: it moves your hours, level and rank, but never unlocks a Steam achievement."
+    },
+    "nav": {
+      "label": "On this page"
     }
   }
 }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 01: numbers</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/inter/wght.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  body { margin:0; width:1280px; background:var(--navy); color:var(--white); font:12px/1.2 monospace; -webkit-font-smoothing:none; }
+  h1 { font:13px monospace; margin:8px 12px 4px; color:var(--silver); font-weight:400; }
+  .row { display:grid; grid-template-columns: 200px 1fr; align-items:center; border-top:1px solid #3B5DC9; padding:3px 12px; }
+  .lab { color:var(--silver); font:11px/1.3 monospace; }
+  .lab b { color:var(--yellow); font-weight:400; }
+  .samples { display:flex; flex-wrap:wrap; gap:4px 22px; align-items:center; max-width:1030px; }
+  .a { color:var(--white); } .b { color:var(--yellow); background:var(--void); padding:2px 6px; } .c { color:var(--silver); }
+  .sep { height:6px }
+</style></head>
+<body>
+<h1>Numbers shootout. Left: font and size (1:1 = one font pixel is one CSS px; 2:1 = one font pixel is one art pixel). Strings: digits, look-alikes, real UI numbers.</h1>
+<div id="root"></div>
+<script>
+const SAMPLE_A = '0123456789'
+const SAMPLE_B = '5S 0O 1Il 2Z 6G 8B 3E'
+const SAMPLE_C = '273.0 h   1,022 / 1,980 XP   17/33   492 h 17 min   10/5/2026   LV 16   00:00   45/30   51.6 %'
+const fonts = [
+  ['Jersey 10', "'PQ Jersey10'", 1400/75, 'cap 10, tnum'],
+  ['Jersey 15', "'PQ Jersey15'", 1350/50, 'cap 15, tnum'],
+  ['Jersey 20', "'PQ Jersey20'", 1292/38, 'cap 20, tnum'],
+  ['Departure Mono', "'PQ Departure'", 11, 'cap 8, mono'],
+  ['Fusion Pixel 12 (Latin part)', "'PQ Fusion12'", 12, 'zh_hans file'],
+  ['Fusion Pixel 10 (Latin part)', "'PQ Fusion10'", 10, ''],
+  ['Ark Pixel 12', "'PQ Ark12'", 12, ''],
+  ['Tiny5', "'PQ Tiny5'", 8, 'cap 5'],
+  ['Micro 5', "'PQ Micro5'", 11, 'cap 5, tnum'],
+  ['Press Start 2P', "'PQ PressStart'", 8, '8x8 cell'],
+  ['Silkscreen', "'PQ Silkscreen'", 8, 'caps only'],
+  ['DotGothic16', "'PQ DotGothic'", 16, ''],
+  ['VT323', "'PQ VT323'", 16, 'no strict grid'],
+  ['Pixelify Sans (sample font)', "'PQ Pixelify'", 16, 'weights smear'],
+  ['Inter (v1 body, reference)', "'Inter Variable'", 14, '']
+]
+const root = document.getElementById('root')
+for (const [name, fam, px, note] of fonts) {
+  for (const k of [1, 2]) {
+    if (k === 2 && (px >= 16 && name.indexOf('Jersey') === -1 && name.indexOf('Dot') === -1)) { /* big enough already */ }
+    const size = px * k
+    const row = document.createElement('div'); row.className = 'row'
+    row.innerHTML = `<div class="lab"><b>${name}</b> ${k}:1 ${size.toFixed(2).replace(/\.00$/,'')}px<br>${note}</div>
+      <div class="samples" style="font-family:${fam};font-size:${size}px;line-height:1.15;font-feature-settings:'tnum' 1;font-synthesis:none">
+        <span class="a">${SAMPLE_A}</span><span class="b">${SAMPLE_B}</span><span class="c">${SAMPLE_C}</span></div>`
+    root.appendChild(row)
+  }
+}
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

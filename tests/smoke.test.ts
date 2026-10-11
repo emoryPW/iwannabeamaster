@@ -124,5 +124,6 @@ describe('minimal app', () => {
     const { problems } = parseSelftest(lines.join('\n'))
     expect(problems).toEqual([])
     expect(code).toBe(0)
-  })
+    // The in-process selftest runs all 18 scenarios (about 5 s alone); under a full parallel run the 5 s default is too tight.
+  }, 30_000)
 })

@@ -7,6 +7,18 @@ export function realClock(): Clock {
   return { wallNow: () => Date.now(), monoNow: () => performance.now() }
 }
 
+/**
+ * A clock whose wall time starts at `startAt` and advances in real time from there.
+ * Used by the demo transport when `now=<ISO>` is in the hash.
+ */
+export function shiftedClock(base: Clock, startAt: number): Clock {
+  const offset = startAt - base.wallNow()
+  return {
+    wallNow: () => base.wallNow() + offset,
+    monoNow: () => base.monoNow()
+  }
+}
+
 export interface ClockCtxOptions {
   deviceId?: Id
   /** Minutes east of UTC (a number or a function of the instant); 0 by default. */

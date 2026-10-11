@@ -1,0 +1,24 @@
+/* Local @font-face rules for the Pixel Quest HD font tests.
+   Sources live in /tmp/iwbam-assets/fonts (restore with: node fetch-fonts.mjs). */
+@font-face { font-family: 'PQ Pixelify'; src: url('file:///tmp/iwbam-assets/fonts/pixelifysans/PixelifySans-VF.ttf'); font-weight: 400 700; }
+@font-face { font-family: 'PQ Silkscreen'; src: url('file:///tmp/iwbam-assets/fonts/silkscreen/Silkscreen-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'PQ Silkscreen'; src: url('file:///tmp/iwbam-assets/fonts/silkscreen/Silkscreen-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'PQ Jersey10'; src: url('file:///tmp/iwbam-assets/fonts/jersey10/Jersey10-Regular.ttf'); }
+@font-face { font-family: 'PQ Jersey15'; src: url('file:///tmp/iwbam-assets/fonts/jersey15/Jersey15-Regular.ttf'); }
+@font-face { font-family: 'PQ Jersey20'; src: url('file:///tmp/iwbam-assets/fonts/jersey20/Jersey20-Regular.ttf'); }
+@font-face { font-family: 'PQ Jersey25'; src: url('file:///tmp/iwbam-assets/fonts/jersey25/Jersey25-Regular.ttf'); }
+@font-face { font-family: 'PQ Tiny5'; src: url('file:///tmp/iwbam-assets/fonts/tiny5/Tiny5-Regular.ttf'); }
+@font-face { font-family: 'PQ Micro5'; src: url('file:///tmp/iwbam-assets/fonts/micro5/Micro5-Regular.ttf'); }
+@font-face { font-family: 'PQ VT323'; src: url('file:///tmp/iwbam-assets/fonts/vt323/VT323-Regular.ttf'); }
+@font-face { font-family: 'PQ PressStart'; src: url('file:///tmp/iwbam-assets/fonts/pressstart2p/PressStart2P-Regular.ttf'); }
+@font-face { font-family: 'PQ DotGothic'; src: url('file:///tmp/iwbam-assets/fonts/dotgothic16/DotGothic16-Regular.ttf'); }
+@font-face { font-family: 'PQ Departure'; src: url('file:///tmp/iwbam-assets/fonts/departure-mono/DepartureMono-1.500/DepartureMono-Regular.woff2'); }
+@font-face { font-family: 'PQ Handjet'; src: url('file:///tmp/iwbam-assets/fonts/handjet/Handjet-VF.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'PQ Fusion12'; src: url('file:///tmp/iwbam-assets/fonts/fusion-pixel-12/fusion-pixel-12px-proportional-zh_hans.ttf.woff2'); }
+@font-face { font-family: 'PQ Fusion10'; src: url('file:///tmp/iwbam-assets/fonts/fusion-pixel-10/fusion-pixel-10px-proportional-zh_hans.ttf.woff2'); }
+@font-face { font-family: 'PQ Ark12'; src: url('file:///tmp/iwbam-assets/fonts/ark-pixel-12/ark-pixel-12px-proportional-zh_hans.ttf.woff2'); }
+@font-face { font-family: 'PQ Ark10'; src: url('file:///tmp/iwbam-assets/fonts/ark-pixel-10/ark-pixel-10px-proportional-zh_hans.ttf.woff2'); }
+
+/* The exploratory composite families of the first pass (PQ Body, PQ Title12, PQ Title24 and the first PQ Head and PQ Display) were
+   removed in the review pass: they collided with the production families of pixel-fonts.css (same family names, an unrestricted
+   Fusion face that captured the Chinese glyphs of Head and Display). The production composites live ONLY in pixel-fonts.css. */

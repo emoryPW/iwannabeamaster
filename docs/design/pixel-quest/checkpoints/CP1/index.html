@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Quest HD 检查点 1</title>
+<style>
+  :root { --bg: #161826; --panel: #23263a; --ink: #e8e6f0; --soft: #a9a7b8; --gold: #ffcd75; --line: #3a3e58; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 40px 0 8px; color: var(--gold); }
+  p, li { color: var(--soft); max-width: 76ch; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-top: 12px; overflow-x: auto; }
+  .card img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+  .tall img { max-height: 900px; width: auto; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .note { color: var(--ink); }
+  .ok { color: #8fe3a2; } .fix { color: #ffb38a; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-weight: 600; }
+  code { background: #1b1d2c; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pixel Quest HD 检查点 1：美术和字体</h1>
+  <p>R3 之后的样张。图片都是代码生成、用 Chromium 渲染的真实组件（2 档，即每个美术像素 4 个屏幕像素，方便看细节）。这一步还没有装进页面，页面会在检查点 2、3 看到。</p>
+
+  <h2>1. 需要你决定的三件事</h2>
+  <table>
+    <tr><th>决定</th><th>默认（你不回复就按这个继续）</th><th>看哪张图</th></tr>
+    <tr><td>中文标题和大字用平滑黑体，还是像素字放大</td><td>平滑黑体 Noto Sans SC 600（更清楚）</td><td>第 2 节字体样张最后两行；<code>../../font-tests/08-chinese-display.png</code></td></tr>
+    <tr><td>英雄美术是否通过（可要求返工一轮）</td><td>通过；小问题已排进修复波次</td><td>第 3 节</td></tr>
+    <tr><td>Jersey 字体里 <code>AI</code> 和 <code>Al</code> 长得一样，能否接受</td><td>接受；在意的话以后只给你自己输入的标题换西文字体</td><td>第 2 节 look-alikes 一行</td></tr>
+  </table>
+
+  <h2>2. 字体样张（1 档和 2 档）</h2>
+  <p>数字比单位大一号，大小写混排；中文小字是缝合像素字体 12px。</p>
+  <div class="row">
+    <div class="card"><img src="R1a-specimen-scale1.png" alt="字体样张，1 档"></div>
+    <div class="card"><img src="R1a-specimen-scale2.png" alt="字体样张，2 档"></div>
+  </div>
+
+  <h2>3. 英雄（四套服装）</h2>
+  <p class="note"><span class="ok">好：</span>48 x 72 美术像素，金色第四套有王冠、光环、带十字的盾和披风，读得出是 JRPG 主角。<span class="fix">待修：</span>部分装备小图的描边有缺口，第四套右手旁少一条描边。</p>
+  <div class="card tall"><img src="R3-HeroGallery.png" alt="英雄四套服装和装备"></div>
+
+  <h2>4. 头像（状态栏和大地图用）</h2>
+  <p class="note"><span class="fix">待修：</span>第四套的光环被画成了两只“角”；服装颜色没有跟英雄的段位配色一致（第一套应是铜色、第三套金色）。</p>
+  <div class="card"><img src="R3-BustGallery.png" alt="四个段位的头像"></div>
+
+  <h2>5. 世界：地形、营火、帐篷、背景</h2>
+  <p class="note"><span class="ok">好：</span>营火三帧火焰。<span class="fix">待看：</span>五种地形（草地、村庄沙地、石地、湖、天空）的纹理偏“噪点”，要在检查点 2 的大地图里放上地标后再判断；背景山丘有一段透明的空带，已排修复。</p>
+  <div class="card tall"><img src="R3-WorldGallery.png" alt="地形、营火和背景"></div>
+
+  <h2>6. 物品边框、段位徽章、手绘小图标</h2>
+  <p class="note"><span class="ok">好：</span>小图标清楚（路牌、沙漏、日历、旗、火、钥匙、星、树、箱子、帐篷……）。<span class="fix">待修：</span>两个 12 像素的图标只用了描边色，在深色背景上看不见。</p>
+  <div class="card tall"><img src="R3-UiGallery.png" alt="物品边框和图标"></div>
+
+  <h2>7. 统计图：一年的“菜园”热力图和柱状图</h2>
+  <p>每一天是一株作物，练得越久长得越高。</p>
+  <div class="card"><img src="R3-HeatmapGallery.png" alt="热力图"></div>
+  <div class="card"><img src="R3-BarsGallery.png" alt="柱状图"></div>
+
+  <h2>8. 生成图标总览（R1）</h2>
+  <div class="row">
+    <div class="card tall"><img src="icons-contact-m2.png" alt="生成图标总览"></div>
+  </div>
+</main>
+</body>
+</html>

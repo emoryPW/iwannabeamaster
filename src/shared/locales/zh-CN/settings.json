@@ -22,7 +22,22 @@
       "resultsMode": "本次成果页面",
       "resultsEvents": "有事发生时显示",
       "resultsAlways": "总是显示",
-      "resultsNever": "不显示"
+      "resultsNever": "不显示",
+      "skin": "皮肤",
+      "skinList": "皮肤列表",
+      "skinHint": "更多外观正在准备中，做好后会出现在这里。",
+      "skinPixel": "像素远征",
+      "skinSummit": "登顶",
+      "skinCardAlbum": "卡册",
+      "skinGuildForge": "锻造行会",
+      "skinClassic": "经典（纸与墨）",
+      "skinInUse": "使用中",
+      "skinSoon": "暂未开放",
+      "readable": "易读文字",
+      "readableHint": "把像素字体换成朴素易读的字体。",
+      "themeLocked": "像素远征是夜色风格，使用期间主题保持固定。",
+      "scaleHint": "像素皮肤按 1 倍、2 倍或 3 倍像素绘制，所以这里会选择最接近的大小。",
+      "scaleCompact": "80% 和 90% 使用紧凑布局。"
     },
     "practice": {
       "heading": "练习",
@@ -99,6 +114,74 @@
         "mock": "Steam：练习模式",
         "down": "Steam：未连接"
       }
+    },
+    "nav": {
+      "label": "设置分区",
+      "title": "分区"
+    },
+    "character": {
+      "heading": "角色",
+      "intro": "为你的角色选择脸型、发型和肤色。练习得越多，解锁的挂件越高级。",
+      "previewNow": "当前的角色",
+      "previewTry": "试戴：{{name}}",
+      "face": {
+        "label": "脸型",
+        "soft": "柔和",
+        "bright": "明亮",
+        "calm": "平静",
+        "focused": "专注",
+        "playful": "俏皮",
+        "masked": "蒙面"
+      },
+      "hair": {
+        "label": "发型",
+        "side": "侧分",
+        "short": "短发",
+        "curly": "卷发",
+        "tied": "束发"
+      },
+      "skin": {
+        "label": "肤色",
+        "warm": "暖色",
+        "light": "浅色",
+        "deep": "深色"
+      },
+      "headwear": {
+        "label": "头饰",
+        "rank": "装束头饰",
+        "none": "不佩戴头饰"
+      },
+      "accessory": {
+        "label": "挂件",
+        "none": "无",
+        "cloth-knot": "布结",
+        "leaf-pin": "叶针",
+        "bell-tassel": "铃穗",
+        "sky-tassel": "天穗",
+        "silver-moon": "银月",
+        "crystal-star": "晶星",
+        "amethyst-orbit": "紫晶环"
+      },
+      "removeAll": "全部卸下",
+      "removeAllHint": "卸下头饰和挂件，脸型、发型和肤色不变。",
+      "free": "免费",
+      "cost_other": "累计练习 {{count}} 天解锁",
+      "equipped": "已佩戴",
+      "owned": "已解锁",
+      "locked": "未解锁",
+      "preview": "预览",
+      "previewAria": "预览{{name}}",
+      "equip": "佩戴",
+      "equipAria": "佩戴{{name}}",
+      "credits_other": "目前已累计 {{count}} 个练习日",
+      "next_other": "下一个：{{name}}，还差 {{count}} 个练习日",
+      "nextBar": "距离下一个挂件的进度",
+      "allUnlocked": "所有挂件都已解锁。",
+      "rule": "一个游戏练习日内，已保存并计入的练习时间（所有精通合计，多次较短的练习可以累加）达到 15 分钟，就算一个练习日，每天最多计一次。解锁按累计天数进行，不会扣除任何东西。天数按你当前的记录重新计算，所以删除、导入或重算记录可能改变它。外观只保存在这台设备上。",
+      "lockedKept": "你选的挂件目前未解锁，所以不会显示。选择仍然保留，重新解锁后会恢复。",
+      "saved": "已保存在这台设备上。",
+      "saveFailed": "保存失败，外观没有改变。",
+      "readonly": "存档目前是只读的，所以无法更改外观。"
     }
   }
 }

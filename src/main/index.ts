@@ -15,6 +15,7 @@ import {
   shell
 } from 'electron'
 import { getEdition, getSteamAppId, isRelease } from '@shared/buildInfo'
+import { resolveSkin, SKIN_META, zoomFor } from '@shared/skins'
 import { createClock } from './timer'
 import { boot } from './app/boot'
 import { createMainI18n } from './app/i18n'
@@ -175,6 +176,7 @@ function openWindow(w: WiredApp): void {
       logger.error('could not read index.html for the CSP check', e)
     }
   }
+  const prefs = w.repo.getPrefs()
   main = createMainWindow({
     create: (opts) => new BrowserWindow(opts),
     preloadPath: join(__dirname, '../preload/index.js'),
@@ -187,7 +189,8 @@ function openWindow(w: WiredApp): void {
       const u = isAllowedExternal(url)
       if (u !== null) void shell.openExternal(u.href)
     },
-    zoom: w.repo.getPrefs().uiScale,
+    zoom: zoomFor(prefs.skin, prefs.uiScale),
+    background: SKIN_META[resolveSkin(prefs.skin)].background,
     // A running timer keeps the window open until the quit guard's question is answered.
     onClose: (preventDefault) => {
       if (guard && (wired?.timer.view().kind ?? 'idle') !== 'idle') {

@@ -1,5 +1,25 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { buildModel, fitView, OPEN_DEPTH, truncateTitle, zoomAt, type View } from './graphModel'
+import { Button } from '../ui/Button'
+import { GraphNode } from '../skins/parts'
+import { useSkin } from '../skins/context'
+import {
+  badgeBox,
+  buildModel,
+  linkPath,
+  CLASSIC_GRAPH_METRICS,
+  computeFit,
+  radiusFor,
+  PAN,
+  OPEN_DEPTH,
+  panBy,
+  stepZoom,
+  wheelNotch,
+  badgeText,
+  truncateTitle,
+  zoomAt,
+  type TreeMetrics,
+  type View
+} from './graphModel'
 import { layoutTree, type LaidNode, type TreeNodeIn } from './treeLayout'
 
 export interface TreeGraphProps {
@@ -12,6 +32,12 @@ export interface TreeGraphProps {
   height?: number
   /** Name of the "Reset view" button. */
   resetLabel?: string
+  zoomInLabel?: string
+  zoomOutLabel?: string
+  /** Readout beside the buttons in integer-zoom skins, for example `(n) => `Zoom ${n}x``. */
+  zoomLabel?: (level: number) => string
+  /** Drawing constants; default: the skin's `graph` metrics, else the classic ones. */
+  metrics?: TreeMetrics
   /** Accessible name of the +N badge of a collapsed node (or of the collapse control when `hidden` is 0). */
   toggleLabel?: (n: LaidNode, hidden: number, expanded: boolean) => string
   /** Expansion is remembered under this key for the rest of the session (for example the mastery id). */
@@ -20,14 +46,16 @@ export interface TreeGraphProps {
   openDepth?: number
 }
 
-const ROW = 32
-const COL = 230
-const RADIUS = 12
-const FONT = 20
-const LABEL_UNITS = 21
-const UNIT_PX = 11.5
-const BADGE_CHAR = 10
-const BADGE_FONT = 15
+interface Drag {
+  px: number
+  py: number
+  sx: number
+  sy: number
+  moved: boolean
+  ax: number
+  ay: number
+}
+
 /** Expansion overrides per session key; lives as long as the renderer. */
 const SESSION = new Map<string, Record<string, boolean>>()
 
@@ -40,10 +68,18 @@ export function TreeGraph({
   onFocusNode,
   height = 360,
   resetLabel = 'Reset view',
+  zoomInLabel = 'Zoom in',
+  zoomOutLabel = 'Zoom out',
+  zoomLabel,
+  metrics: metricsProp,
   toggleLabel,
   sessionKey,
   openDepth = OPEN_DEPTH
 }: TreeGraphProps): React.JSX.Element {
+  const skinMetrics = useSkin().def.graph
+  const m: TreeMetrics = metricsProp ?? skinMetrics ?? CLASSIC_GRAPH_METRICS
+  const [margin, badgeH] = [m.margin ?? 16, m.badgeH ?? 20]
+  const steps = m.zoom === 'steps'
   const [overrides, setOverrides] = useState<Record<string, boolean>>(
     () => (sessionKey ? SESSION.get(sessionKey) : undefined) ?? {}
   )
@@ -54,52 +90,58 @@ export function TreeGraph({
     () => buildModel(nodes, overrides, focusId, openDepth),
     [nodes, overrides, focusId, openDepth]
   )
-  const layout = useMemo(
-    () => layoutTree(model.visible, { dx: COL, dy: ROW, radius: RADIUS, margin: 16 }),
-    [model]
-  )
+  const layout = useMemo(() => {
+    const l = layoutTree(model.visible, { dx: m.col, dy: m.row, radius: m.radius, margin })
+    if (m.zoom !== 'steps') return l
+    // Whole art pixels: a parent centred between two children never lands on a half unit.
+    const nodes = l.nodes.map((q) => ({ ...q, x: Math.round(q.x), y: Math.round(q.y) }))
+    return { ...l, nodes, width: Math.ceil(l.width), height: Math.ceil(l.height) }
+  }, [model, m, margin])
   const svgRef = useRef<SVGSVGElement>(null)
   const items = useRef(new Map<string, SVGGElement>())
-  const [size, setSize] = useState({ w: 0, h: height })
+  const [size, setSize] = useState({ w: 0, h: height, u: m.unit ?? 1 })
+  const unit = size.u // CSS px per drawing unit: follows `--ui-scale`; `m.unit` is the fallback
   useLayoutEffect(() => {
     const el = svgRef.current
     if (!el) return
     const measure = (): void => {
       const w = el.getBoundingClientRect().width
-      setSize((s) => (s.w === w ? s : { w, h: height }))
+      const sc = parseFloat(getComputedStyle(el).getPropertyValue('--ui-scale'))
+      const u = steps && sc > 0 ? (m.unit ?? 1) * sc : (m.unit ?? 1)
+      setSize((s) => (s.w === w && s.u === u ? s : { w, h: height, u }))
     }
     measure()
     if (typeof ResizeObserver === 'undefined') return
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [height])
+  }, [height, steps, m.unit])
   /** null = follow the fit of the expanded tree; set once the person pans, zooms or toggles. */
   const [custom, setCustom] = useState<View | null>(null)
-  const fit = useMemo(() => {
-    // Content width must include each label and its badge, which extend right of the node circle.
-    let right = layout.width
-    for (const n of layout.nodes) {
-      const h = model.hidden.get(n.id)
-      const cut = truncateTitle(n.title, LABEL_UNITS)
-      const hasBadge = h !== undefined && (h > 0 || n.depth >= openDepth)
-      const badgeLen = h !== undefined && h > 0 ? `+${h}`.length : 1
-      const end =
-        n.x + n.r + 8 + cut.units * UNIT_PX + (hasBadge ? 8 + badgeLen * BADGE_CHAR + 14 : 0) + 16
-      if (end > right) right = end
-    }
-    return fitView({ width: right, height: layout.height }, size)
-  }, [layout, model, size, openDepth])
+  const credited = useMemo(() => new Map(nodes.map((q) => [q.id, q.creditedMin])), [nodes])
+  const fit = useMemo(
+    () => computeFit(m, layout, model, size, focusId, openDepth, credited),
+    [m, layout, model, size, focusId, openDepth, credited]
+  )
   const view = custom ?? fit
+  /** One zoom notch toward `dir` about a screen point: integer steps or a smooth ratio. */
+  const zoomBy = (dir: 1 | -1, ratio: number, px: number, py: number): void => {
+    setCustom((c) => {
+      const v = c ?? fit
+      return steps ? stepZoom(v, dir, px, py, unit) : zoomAt(v, ratio, px, py)
+    })
+  }
+  const zoomCentre = (dir: 1 | -1): void => {
+    zoomBy(dir, dir === 1 ? 1.25 : 0.8, size.w / 2, size.h / 2)
+  }
   const [tabStop, setTabStop] = useState<string | null>(null)
   const [ringId, setRingId] = useState<string | null>(null)
   const [grabbing, setGrabbing] = useState(false)
-  const drag = useRef<{ px: number; py: number; sx: number; sy: number; moved: boolean } | null>(
-    null
-  )
+  const drag = useRef<Drag | null>(null)
+  const wheelAcc = useRef(0)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const pinch = useRef(0)
-  /** Survives pointerup so the click that follows a pan can be swallowed. */
+  // Survives pointerup so the click that follows a pan can be swallowed.
   const panned = useRef(false)
   /** When the last pan ended; a touch pan may never be followed by a click, so the swallow expires. */
   const panEndAt = useRef(Number.NEGATIVE_INFINITY)
@@ -126,7 +168,12 @@ export function TreeGraph({
     const i = model.order.indexOf(id)
     const hidden = model.hidden.get(id)
     let handled = true
-    if (e.key === 'Enter' || e.key === ' ') onFocusNode?.(id)
+    const pan = e.shiftKey ? PAN[e.key] : undefined
+    if (pan) setCustom((c) => panBy(c ?? fit, pan[0] * 8 * unit, pan[1] * 8 * unit, unit))
+    else if (e.key === '+' || e.key === '=') zoomCentre(1)
+    else if (e.key === '-' || e.key === '_') zoomCentre(-1)
+    else if (e.key === '0') setCustom(null)
+    else if (e.key === 'Enter' || e.key === ' ') onFocusNode?.(id)
     else if (e.key === 'ArrowDown') focusItem(model.order[i + 1])
     else if (e.key === 'ArrowUp') focusItem(model.order[i - 1])
     else if (e.key === 'Home') focusItem(model.order[0])
@@ -143,8 +190,27 @@ export function TreeGraph({
   }
   const stop = tabStop !== null && model.order.includes(tabStop) ? tabStop : (focusId ?? null)
   const tabbable = stop !== null && model.order.includes(stop) ? stop : model.order[0]
+  const nodeAt = new Map(layout.nodes.map((q) => [q.id, q]))
   return (
     <div className="relative">
+      <div className="absolute left-2 top-2 z-10 flex items-center gap-1">
+        {(
+          [
+            ['graph-zoom-out', zoomOutLabel, () => zoomCentre(-1)],
+            ['graph-zoom-in', zoomInLabel, () => zoomCentre(1)],
+            ['graph-reset', resetLabel, () => setCustom(null)]
+          ] as const
+        ).map(([id, text, run]) => (
+          <Button key={id} size="sm" data-testid={id} onClick={run}>
+            {text}
+          </Button>
+        ))}
+        {steps && zoomLabel ? (
+          <span data-testid="graph-zoom-label" className="px-1 text-sm">
+            {zoomLabel(Math.round(view.k))}
+          </span>
+        ) : null}
+      </div>
       <svg
         ref={svgRef}
         role="tree"
@@ -154,8 +220,13 @@ export function TreeGraph({
         style={{ touchAction: 'none', cursor: grabbing ? 'grabbing' : 'grab' }}
         onWheel={(e) => {
           const p = local(e.clientX, e.clientY)
-          const ratio = e.deltaY < 0 ? 1.1 : 1 / 1.1
-          setCustom((c) => zoomAt(c ?? fit, ratio, p.x, p.y))
+          if (steps) {
+            const [dir, acc] = wheelNotch(wheelAcc.current, e)
+            wheelAcc.current = acc
+            if (dir) zoomBy(dir, 1, p.x, p.y)
+            return
+          }
+          zoomBy(e.deltaY < 0 ? 1 : -1, e.deltaY < 0 ? 1.1 : 1 / 1.1, p.x, p.y)
         }}
         onPointerDown={(e) => {
           pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
@@ -164,7 +235,9 @@ export function TreeGraph({
             py: e.clientY,
             sx: e.clientX,
             sy: e.clientY,
-            moved: false
+            moved: false,
+            ax: view.x,
+            ay: view.y
           }
           panned.current = false
           pinch.current = 0
@@ -178,11 +251,11 @@ export function TreeGraph({
             if (!a || !b) return
             const dist = Math.hypot(a.x - b.x, a.y - b.y)
             const mid = local((a.x + b.x) / 2, (a.y + b.y) / 2)
-            if (pinch.current > 0 && dist > 0) {
-              const ratio = dist / pinch.current
-              setCustom((c) => zoomAt(c ?? fit, ratio, mid.x, mid.y))
-            }
-            pinch.current = dist
+            const ratio = pinch.current > 0 && dist > 0 ? dist / pinch.current : 1
+            // Integer steps need a clear change before one notch; smooth zoom follows every move.
+            const moved = steps ? ratio >= 1.25 || ratio <= 0.8 : ratio !== 1
+            if (moved) zoomBy(ratio > 1 ? 1 : -1, ratio, mid.x, mid.y)
+            if (moved || pinch.current === 0) pinch.current = dist
             drag.current = null
             panned.current = true
             return
@@ -208,10 +281,11 @@ export function TreeGraph({
           }
           d.px = e.clientX
           d.py = e.clientY
-          setCustom((c) => {
-            const v = c ?? fit
-            return { ...v, x: v.x + dx, y: v.y + dy }
-          })
+          // Keep the raw offset so slow drags still move; steps mode stores whole art px only.
+          d.ax += dx
+          d.ay += dy
+          const v = { ...view, x: d.ax, y: d.ay }
+          setCustom(steps ? panBy(v, 0, 0, unit) : v)
         }}
         onPointerUp={(e) => {
           pointers.current.delete(e.pointerId)
@@ -225,10 +299,8 @@ export function TreeGraph({
           panned.current = false
           endDrag()
         }}
-        onLostPointerCapture={(e) => {
-          // Capture handoff from a pressed child bubbles up; only the svg itself losing it ends the drag.
-          if (e.target === e.currentTarget) endDrag()
-        }}
+        // Capture handoff from a pressed child bubbles up; only the svg itself losing it ends the drag.
+        onLostPointerCapture={(e) => e.target === e.currentTarget && endDrag()}
         onClickCapture={(e) => {
           // Swallow the click that follows a pan, whichever element receives it, so the flag is always consumed.
           const swallow = panned.current && e.timeStamp - panEndAt.current < 500
@@ -236,25 +308,25 @@ export function TreeGraph({
           if (swallow) e.stopPropagation()
         }}
       >
-        <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+        <g transform={`translate(${view.x} ${view.y}) scale(${view.k * unit})`}>
           {layout.links.map((l) => (
-            <path key={l.to} d={l.d} fill="none" stroke="var(--line)" strokeWidth={2} />
+            <path
+              key={l.to}
+              d={linkPath(m, l, nodeAt, credited)}
+              fill="none"
+              stroke="var(--line)"
+              strokeWidth={steps ? 1 : 2}
+              shapeRendering={steps ? 'crispEdges' : undefined}
+            />
           ))}
           {layout.nodes.map((n) => {
-            const c = 2 * Math.PI * (n.r - 1.5)
             const selected = n.id === focusId
             const hidden = model.hidden.get(n.id)
-            const cut = truncateTitle(n.title, LABEL_UNITS)
-            const labelX = n.r + 8
+            const r = radiusFor(m, n, credited)
+            const cut = truncateTitle(n.title, m.labelUnits)
             const expanded = hidden === 0
-            const badge =
-              hidden !== undefined && hidden > 0
-                ? `+${hidden}`
-                : expanded && n.depth >= openDepth
-                  ? '\u2212'
-                  : null
-            const badgeX = labelX + cut.units * UNIT_PX + 8
-            const badgeW = (badge?.length ?? 0) * BADGE_CHAR + 14
+            const badge = badgeText(hidden, n.depth, openDepth)
+            const { x: badgeX, w: badgeW } = badgeBox(m, r, cut.units, badge)
             return (
               <g
                 key={n.id}
@@ -270,56 +342,22 @@ export function TreeGraph({
                 tabIndex={n.id === tabbable ? 0 : -1}
                 transform={`translate(${n.x} ${n.y})`}
                 style={{ cursor: 'pointer', outline: 'none' }}
-                onClick={() => {
-                  setTabStop(n.id)
-                  onFocusNode?.(n.id)
-                }}
-                onKeyDown={(e) => {
-                  onItemKey(e, n.id)
-                }}
-                onFocus={(e) => {
-                  if (e.target === e.currentTarget) setRingId(n.id)
-                }}
-                onBlur={(e) => {
-                  if (e.target === e.currentTarget) setRingId((r) => (r === n.id ? null : r))
-                }}
+                onClick={() => (setTabStop(n.id), onFocusNode?.(n.id))}
+                onKeyDown={(e) => onItemKey(e, n.id)}
+                onFocus={(e) => e.target === e.currentTarget && setRingId(n.id)}
+                onBlur={(e) =>
+                  e.target === e.currentTarget && setRingId((r) => (r === n.id ? null : r))
+                }
               >
-                <title>{n.title}</title>
-                {ringId === n.id ? (
-                  <circle
-                    data-testid="tree-focus"
-                    r={n.r + 5}
-                    fill="none"
-                    stroke="var(--focus)"
-                    strokeWidth={3}
-                  />
-                ) : null}
-                <circle
-                  r={n.r}
-                  fill={selected ? 'var(--focus)' : 'var(--paper-raised)'}
-                  fillOpacity={selected ? 0.18 : 1}
-                  stroke={selected ? 'var(--focus)' : 'var(--line)'}
-                  strokeWidth={selected ? 3 : 2}
+                <GraphNode
+                  // TreeNodeIn carries no archived flag yet, so rooms are never drawn archived.
+                  node={{ ...n, r, archived: false }}
+                  selected={selected}
+                  focused={ringId === n.id}
+                  hiddenChildren={hidden}
+                  badge={badge}
+                  metrics={m}
                 />
-                <circle
-                  data-testid="tree-ring"
-                  r={n.r - 1.5}
-                  fill="none"
-                  stroke="var(--jade)"
-                  strokeWidth={3}
-                  strokeDasharray={c}
-                  strokeDashoffset={c * (1 - n.progress)}
-                  transform="rotate(-90)"
-                />
-                <text
-                  x={labelX}
-                  y={FONT / 3}
-                  fontSize={FONT}
-                  fontWeight={selected ? 700 : 400}
-                  fill="var(--ink)"
-                >
-                  {cut.text}
-                </text>
                 {badge ? (
                   <g
                     role="button"
@@ -331,10 +369,8 @@ export function TreeGraph({
                     }
                     transform={`translate(${badgeX} 0)`}
                     style={{ cursor: 'pointer', outline: 'none' }}
-                    onPointerDown={(e) => {
-                      // Keep focus on the parent treeitem so arrow keys keep working after a click.
-                      e.preventDefault()
-                    }}
+                    // Keep focus on the parent treeitem so arrow keys keep working after a click.
+                    onPointerDown={(e) => e.preventDefault()}
                     onClick={(e) => {
                       e.stopPropagation()
                       focusItem(n.id)
@@ -348,24 +384,8 @@ export function TreeGraph({
                       }
                     }}
                   >
-                    <rect
-                      y={-10}
-                      width={badgeW}
-                      height={20}
-                      rx={10}
-                      fill="var(--paper-raised)"
-                      stroke="var(--line-strong)"
-                      strokeWidth={1.5}
-                    />
-                    <text
-                      x={badgeW / 2}
-                      y={4}
-                      fontSize={BADGE_FONT}
-                      textAnchor="middle"
-                      fill="var(--ink)"
-                    >
-                      {badge}
-                    </text>
+                    <desc>{badge}</desc>
+                    <rect y={-badgeH / 2} width={badgeW} height={badgeH} fill="transparent" />
                   </g>
                 ) : null}
               </g>
@@ -373,16 +393,6 @@ export function TreeGraph({
           })}
         </g>
       </svg>
-      <button
-        type="button"
-        className="absolute left-2 top-2 rounded border border-line-strong bg-paper-raised px-2 py-1 text-sm"
-        data-testid="graph-reset"
-        onClick={() => {
-          setCustom(null)
-        }}
-      >
-        {resetLabel}
-      </button>
     </div>
   )
 }

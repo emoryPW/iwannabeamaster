@@ -20,7 +20,8 @@
       "label": "今天 {{done}} / {{target}}",
       "title": "今天",
       "met": "今日目标达成。多练的都是额外收获。",
-      "left": "离今日目标还差 {{left}}"
+      "left": "离今日目标还差 {{left}}",
+      "legend": "内圈是每日目标，外圈是额外练习的时间。"
     },
     "continue": {
       "title": "继续练习",
@@ -43,7 +44,7 @@
       "barLabel": "{{name}}：已完成 {{pct}}"
     },
     "first": {
-      "title": "你的盆景已经种下",
+      "title": "你的营地搭好了",
       "body": "十五分钟，足够迈出第一步。",
       "start": "开始你的第一个 15 分钟"
     },
@@ -67,6 +68,45 @@
         "inProgress": "进行中",
         "planned": "已计划",
         "notDone": "未完成"
+      },
+      "listLabel": "今天的计划块"
+    },
+    "camp": {
+      "title": "营地",
+      "day_other": "连续练习第 {{count}} 天",
+      "fire_other": "营火：点燃了 {{count}} 根木柴，再点 {{more}} 根就追平最佳（{{best}}）",
+      "fireBest_other": "营火：点燃了 {{count}} 根木柴，目前最佳",
+      "fireNone": "营火：还没有点燃木柴",
+      "perLog_other": "1 根木柴 = {{count}} 天",
+      "signNext": "下一段位：{{rank}}",
+      "signLeft": "还差 {{time}}"
+    },
+    "road": {
+      "title": "大地图",
+      "here": "你在：{{region}}（{{rank}}）",
+      "none": "开始一个目标，就能在这张地图上前进。",
+      "list": "路上的各个段位",
+      "tile": "{{rank}}，{{region}}，{{hours}} 起",
+      "current": "你在这里",
+      "table": {
+        "caption": "12 个段位和对应的区域",
+        "region": "区域",
+        "rank": "段位",
+        "from": "起点",
+        "state": "状态"
+      },
+      "state": {
+        "reached": "已到达",
+        "current": "你在这里",
+        "ahead": "前方"
+      },
+      "scale": "整条路按真实比例",
+      "bar": {
+        "level": "等级 {{from}} 到 {{to}}",
+        "rank": "段位：{{from}}到{{to}}",
+        "master": "大师",
+        "caption": "{{into}} / {{span}} {{unit}}，{{pct}}",
+        "tiny": "不到 0.1 %"
       }
     }
   }

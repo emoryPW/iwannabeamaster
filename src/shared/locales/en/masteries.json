@@ -19,5 +19,16 @@
     "message": "This deletes the mastery with all of its practice. Archive it instead to keep the hours. A backup is kept and Undo works for a few seconds.",
     "confirm": "Delete mastery",
     "done": "Deleted {{title}}."
+  },
+  "summary": "{{live}} active, {{archived}} archived",
+  "summaryOnly_one": "{{count}} mastery",
+  "summaryOnly_other": "{{count}} masteries",
+  "list": {
+    "live": "Your masteries",
+    "archived": "Archived masteries"
+  },
+  "announce": {
+    "archived": "Archived {{title}}.",
+    "unarchived": "Restored {{title}}."
   }
 }
