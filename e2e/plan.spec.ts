@@ -1,6 +1,15 @@
 // E2E-09: a plan block for today is started from the Today strip; Results shows the plan line.
 import { invoke } from './support/bridge'
-import { createAi, expect, go, nodeId, practiceDay, resultsAlways, test } from './support/fixture'
+import {
+  createAi,
+  expect,
+  go,
+  nodeId,
+  pinDayStart,
+  practiceDay,
+  resultsAlways,
+  test
+} from './support/fixture'
 
 test('a plan block starts from the Today strip and Results shows the plan line', async ({
   run
@@ -8,6 +17,7 @@ test('a plan block starts from the Today strip and Results shows the plan line',
   const { page } = await run.launch()
   await createAi(page)
   await resultsAlways(page)
+  await pinDayStart(page) // a 16 s run is ~16 app minutes: keep it clear of the day boundary
   const leaf = await nodeId(page, 'Linear algebra')
   const day = await practiceDay(page)
   const created = await invoke(page, 'core:dispatch', {

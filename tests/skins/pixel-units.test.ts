@@ -230,7 +230,7 @@ describe('SKN-15 pixel unit discipline', () => {
       'border-radius : 0px ;',
       'border-radius: 0 0 0 0;',
       'border-radius:   0   !important;',
-      'border-radius: 0px 0px !important',
+      'border-radius: 0px 0px !important'
     ]) {
       const errors = checkPixelDiscipline(`div { ${decl} }`, join(PIXEL_DIR, 'planted.css'))
       expect(errors, decl).toEqual([])
@@ -243,7 +243,7 @@ describe('SKN-15 pixel unit discipline', () => {
       'border-radius: calc(2 * var(--px));',
       'border-radius: 50%;',
       'border-radius: 0 2px;',
-      'border-radius: 0 !important 2px;',
+      'border-radius: 0 !important 2px;'
     ]) {
       const errors = checkPixelDiscipline(`div { ${decl} }`, join(PIXEL_DIR, 'planted.css'))
       expect(
