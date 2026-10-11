@@ -1,0 +1,19 @@
+/* Sprite-strip animation. Every effect is a CSS stepped background walk over a pre-drawn strip; no script drives frames. */
+.stack { position: relative; width: calc(var(--cells) * var(--u)); height: calc(var(--cells) * var(--u)); overflow: hidden; image-rendering: pixelated; flex: none; }
+.stack > canvas, .stack > .fx { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.fx { background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: 0 0;
+  animation: fx-run var(--dur, 1s) steps(var(--n), jump-none) infinite; }
+.burst { visibility: hidden; animation: none; }
+.burst.play { visibility: visible; animation: fx-run var(--dur, 0.8s) steps(var(--n), jump-none) 1 forwards; }
+@keyframes fx-run { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+/* the one place the page pauses motion: bar toggle, hidden window, OS preference */
+:root[data-anim="paused"] .fx, :root[data-anim="paused"] .burst.play, :root[data-anim="paused"] .twinkle::after { animation-play-state: paused; }
+:root[data-hidden] .fx, :root[data-hidden] .burst.play, :root[data-hidden] .twinkle::after, :root[data-hidden] * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .fx, .burst.play, .twinkle::after, .meter i { animation: none !important; transition: none !important; }
+  .burst, .burst.play { visibility: hidden; }
+  .btn:active:not(:disabled) { transform: none; }
+}
+.twinkle::after { animation: tw 2.4s steps(1, end) infinite; animation-delay: var(--d, 0s); }
+@keyframes tw { 0% { opacity: 1; } 55% { opacity: 0.25; } 70% { opacity: 1; } }

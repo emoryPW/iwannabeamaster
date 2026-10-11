@@ -1,0 +1,45 @@
+/* Character chooser, real hero sprite, blink and accessory demo. Art pixels are drawn at integer CSS multiples only (2 or 3). */
+:root { --ok: #a7f070; --lock-line: #6f87a0; --blink-dur: 7s; }
+[hidden] { display: none !important; }
+
+.lookfig { position: relative; flex: none; width: calc(var(--w) * var(--s, 2) * 1px); height: calc(var(--h) * var(--s, 2) * 1px); image-rendering: pixelated; }
+.lookfig canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.stack > .lookfig.hero { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lookfig.closeup { --s: 3; }
+.lookfig.big { --s: 2; }
+.lookfig.worn { --s: 2; }
+.lookfig.gicon { --s: 3; }
+@media (min-width: 900px) { .lookfig.big { --s: 3; } }
+
+/* two-frame blink: the closed-eyes layer shows for a short moment; steps only, no fades */
+.lookfig .ec { visibility: hidden; animation: blink var(--blink-dur) steps(1, end) infinite; }
+@keyframes blink { 0%, 95% { visibility: hidden; } 95.01%, 97.5% { visibility: visible; } 97.51%, 100% { visibility: hidden; } }
+:root[data-anim="paused"] .lookfig .ec, :root[data-hidden] .lookfig .ec { animation: none !important; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .lookfig .ec { animation: none !important; visibility: hidden; } }
+
+.chooser { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+.close-col { display: grid; gap: 10px; justify-items: start; min-width: 0; max-width: 220px; }
+.closeup-box { display: grid; place-items: center; padding: 16px; background: var(--paper-sunken); outline: 2px solid var(--line); }
+.opts-col { display: grid; gap: 12px; min-width: 0; }
+.opt-group { display: grid; gap: 6px; min-width: 0; }
+.opt-group h4, .opt-h { margin: 0; font-size: 15px; letter-spacing: 0.06em; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; min-width: 0; }
+.opt { appearance: none; cursor: pointer; display: grid; gap: 4px; justify-items: center; align-content: start; min-width: 0; padding: 8px 4px; min-height: 44px;
+  background: var(--paper-sunken); border: 2px solid var(--line); font-weight: 700; font-size: 13px; }
+.opt canvas { width: calc(var(--w) * 3px); height: calc(var(--h) * 3px); image-rendering: pixelated; max-width: 100%; }
+.opt:hover { border-color: var(--line-strong); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-hi); box-shadow: inset 0 -4px 0 var(--accent); }
+@media (max-width: 640px) { .chooser { grid-template-columns: minmax(0, 1fr); } .close-col { max-width: none; } }
+
+.field.range { display: flex; flex-wrap: wrap; }
+.field.range input { width: min(100%, 360px); min-width: 0; accent-color: var(--accent); }
+.acc-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fig { margin: 0; display: grid; gap: 10px; justify-items: center; align-content: start; }
+.fig > div { max-width: 100%; display: grid; justify-items: center; background: var(--paper-sunken); padding: 8px; }
+.fig figcaption { display: grid; gap: 4px; text-align: center; min-width: 0; }
+.matgrid.accgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+@media (min-width: 900px) { .matgrid.accgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.acc-media { display: flex; gap: 12px; align-items: flex-end; justify-content: center; background: var(--paper-sunken); padding: 8px; min-width: 0; }
+.acc .row .btn { padding: 6px 10px; }
+.card[data-state="locked"] { border-style: dashed; border-color: var(--lock-line); }
+.card[data-state="earned"] .chip { border-color: var(--ok); color: var(--ok); }

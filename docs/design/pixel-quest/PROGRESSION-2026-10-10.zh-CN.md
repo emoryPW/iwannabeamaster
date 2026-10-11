@@ -1,5 +1,7 @@
 # 高段位仪式、材质成就与活动日历：技术与设计方案
 
+> 2026-10-11 更新：材质阶梯已扩展为十一档（银到永恒，门槛 1 到 10000 次，紫水晶改名晶钻），以 `MATERIAL-LADDER.zh-CN.md` 为准；本文中五档与 1/5/20/50/100 的描述是旧方案。
+
 日期：2026-10-10。状态：设计提案、第一版可视原型，以及第一批已编码并测试的生产视觉切片；方案整体尚未获得批准。本文不声明全部 R6/R7 已完成，也不声明 CP2 或 D6 已明确批准，不改写既有历史。证据见 `progression-evidence-2026-10-10/README.zh-CN.md`。
 
 ## 1. 原始反馈
@@ -106,7 +108,7 @@
 
 ## 10. 预览文件清单
 
-`progression-preview/` 下：`index.html`（页面片段，不含 html/head/body 骨架）、`pq.css`、`pq-parts.css`、`pq-fx.css`、`model.js`、`pix.js`、`art-mat1.js`、`art-mat2.js`、`art-hero.js`、`calendar.js`、`app.js`。全部为手写源码，没有引入外部库、字体或图片；中文使用系统字体回退，因此没有字体授权需求。
+`progression-preview/` 下：`index.html`（页面片段，不含 html/head/body 骨架）、`pq.css`、`pq-parts.css`、`pq-fx.css`、`model.js`、`pix.js`、`art-mat1.js`、`art-mat2.js`、`art-mat3.js`、`art-mat4.js`、`art-hero.js`、`calendar.js`、`app.js`。全部为手写源码，没有引入外部库、字体或图片；中文使用系统字体回退，因此没有字体授权需求。
 
 ## 11. 主会话最终验证记录
 
