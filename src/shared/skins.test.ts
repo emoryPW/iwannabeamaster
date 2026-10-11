@@ -37,7 +37,7 @@ describe('skins.ts', () => {
   })
 
   it('v3 ids are known; the picker lists the lineup without summit and guild-forge', () => {
-    for (const id of ['ukiyoe', 'danqing', 'tabletop', 'summit', 'guild-forge']) {
+    for (const id of ['danqing', 'tabletop', 'summit', 'guild-forge']) {
       expect(isSkin(id)).toBe(true)
       expect(resolveSkin(id)).toBe('pixel')
     }
@@ -50,8 +50,8 @@ describe('skins.ts', () => {
       expect(SKIN_PREVIEW[id as keyof typeof SKIN_PREVIEW]).toHaveLength(3)
   })
 
-  it('BUILT_SKINS is [pixel]', () => {
-    expect(BUILT_SKINS).toEqual(['pixel'])
+  it('BUILT_SKINS is [pixel, ukiyoe]', () => {
+    expect(BUILT_SKINS).toEqual(['pixel', 'ukiyoe'])
   })
 
   it('resolveSkin: summit and zzz resolve to pixel', () => {

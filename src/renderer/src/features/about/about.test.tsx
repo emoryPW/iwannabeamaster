@@ -4,6 +4,8 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { getAppVersion } from '@shared/buildInfo'
 import { createTestCore, expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
+import en from '@shared/locales/en/about.json'
+import zh from '@shared/locales/zh-CN/about.json'
 import AboutPage from './index'
 import { CREDITS } from './credits'
 
@@ -44,5 +46,16 @@ describe('ABT-04 credit notes and art credit', () => {
     expect(screen.getByTestId('about-art-credit')).toHaveTextContent('CC BY 3.0')
     expect(screen.getByTestId('about-camp')).toHaveAttribute('aria-hidden', 'true')
     expect(container.querySelector('[data-testid="about-credits"] a')).toBeNull()
+  })
+})
+
+describe('ABT-04b the art credit is skin neutral', () => {
+  it('does not claim pixel art in either language', () => {
+    for (const j of [en.about, zh.about]) {
+      expect(j.artCredit).not.toMatch(/pixel|像素/i)
+      expect(j.creditsIntro).not.toMatch(/pixel|像素/i)
+    }
+    const icons = CREDITS.find((c) => c.role === 'icons')
+    expect(icons?.note ?? '').not.toMatch(/pixel/i)
   })
 })

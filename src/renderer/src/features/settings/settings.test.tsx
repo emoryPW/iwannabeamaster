@@ -73,7 +73,7 @@ describe('SET-01 general prefs', () => {
     const user = userEvent.setup()
     expect(screen.getByTestId('settings-theme')).toBeDisabled()
     expect(screen.getByTestId('settings-theme')).toHaveAccessibleDescription(
-      /night-time look, so the theme stays fixed/
+      /Pixel Quest has a single theme, so the theme stays fixed/
     )
     await user.selectOptions(screen.getByTestId('settings-motion'), 'on')
     await user.selectOptions(screen.getByTestId('settings-results-mode'), 'never')

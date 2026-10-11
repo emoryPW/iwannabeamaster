@@ -1,6 +1,6 @@
 /* global window, document, getComputedStyle */
 // node scripts/measure-idle.mjs [--scenarios home,mastery-graph,results,hidden] [--seconds 30] [--settle 10]
-//   [--json <file>] [--no-budget] [--freeze]
+//   [--json <file>] [--no-budget] [--freeze] [--skin <id>]
 // Idle CPU and memory of the real app (isolated build, demo world, mock Steam). Per scenario the app is launched
 // fresh, settled, then `ps` samples the main process and its descendants (GPU, network, renderer) for --seconds:
 // CPU = delta of cumulative CPU time / seconds (percent of one core), RSS = sum over the processes per second.
@@ -152,7 +152,8 @@ export function parseArgs(argv) {
     settle: 10,
     json: undefined,
     budget: true,
-    freeze: false
+    freeze: false,
+    skin: undefined
   }
   const args = argv.filter((a) => a !== '--')
   for (let i = 0; i < args.length; i++) {
@@ -176,10 +177,15 @@ export function parseArgs(argv) {
     } else if (a === '--json') o.json = val()
     else if (a === '--no-budget') o.budget = false
     else if (a === '--freeze') o.freeze = true
+    else if (a === '--skin') o.skin = val()
     else throw new Error(`Unknown argument: ${a}`)
   }
   return o
 }
+
+/** Appends &skin=<id> to a start hash (the --skin option). */
+const withSkin = (hash, skin) =>
+  skin ? `${hash}${hash.includes('?') ? '&' : '?'}skin=${skin}` : hash
 
 const psSnapshot = () =>
   parsePs(execFileSync('ps', ['-A', '-o', 'pid=,ppid=,rss=,time='], { encoding: 'utf8' }))
@@ -199,7 +205,7 @@ async function measure(scenario, opts, ctxt) {
         IWBAM_USER_DATA: userData,
         IWBAM_STEAM: 'mock',
         IWBAM_DEMO: '1',
-        IWBAM_START_HASH:
+        IWBAM_START_HASH: withSkin(
           scenario === 'results'
             ? '#/results?results=always'
             : scenario === 'hidden-fx'
@@ -208,7 +214,9 @@ async function measure(scenario, opts, ctxt) {
                 ? '#/home?demo=1&flashy=1'
                 : scenario.startsWith('route:')
                   ? `#/${scenario.slice(6).replace(/^[#/]+/, '')}`
-                  : '#/home'
+                  : '#/home',
+          opts.skin
+        )
       })
     })
     const page = await app.firstWindow()

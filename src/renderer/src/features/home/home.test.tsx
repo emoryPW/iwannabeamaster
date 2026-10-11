@@ -109,7 +109,7 @@ describe('HOM-01 home content', () => {
     }
     renderWithCore(<HomePage />, { core })
     expect(screen.getByTestId('at-risk-hint')).toHaveTextContent(
-      'Practise 15 minutes today and the flame stays lit'
+      'Practise 15 minutes today and your chain stays secure'
     )
   })
 })

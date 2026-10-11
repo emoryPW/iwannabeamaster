@@ -1,6 +1,6 @@
 /* global process, console, document, window, getComputedStyle, SVGElement, axe */
 // node tests/a11y/run-target-sweep.mjs [--routes a,b] [--langs en,zh-CN] [--dprs 1,1.25,1.5]
-//   [--scales 80,100] [--no-states] [--json <file>]
+//   [--scales 80,100] [--skin pixel|ukiyoe] [--no-states] [--json <file>]
 // SKN-16 real-Chromium target sweep (WCAG 2.5.8): at deviceScaleFactor 1, 1.25 and 1.5 with the UI-scale
 // presets 80 and 100 %, every visible a, button, input, select, textarea and [role=tab|switch|gridcell|
 // radio|menuitem|checkbox|button] that is not an inline link inside a sentence measures at least 24 x 24
@@ -24,6 +24,13 @@ const LANGS = listArg('langs', ['en', 'zh-CN'])
 const DPRS = listArg('dprs', ['1', '1.25', '1.5']).map(Number)
 const SCALES = listArg('scales', ['80', '100']).map(Number)
 const STATES = !flag('no-states') && listArg('routes', null) === null
+const SKIN = listArg('skin', ['pixel'])[0]
+if (!['pixel', 'ukiyoe'].includes(SKIN)) {
+  console.log(`unknown or unbuilt skin "${SKIN}" (built: pixel, ukiyoe)`)
+  process.exit(2)
+}
+// Pixel is a dark skin with a cyan focus ring; ukiyoe is light with an ink or vermilion ring (any colour, 2 px).
+const THEME = SKIN === 'ukiyoe' ? 'light' : 'dark'
 const jsonOut = listArg('json', [null])[0]
 const axeSource = readFileSync(join(root, 'node_modules/axe-core/axe.min.js'), 'utf8')
 
@@ -44,6 +51,7 @@ const STATE_LIST = [
     name: 'hud-more',
     route: 'home',
     tier: 'medium',
+    width: { ukiyoe: 1000 },
     click: '[data-testid=hud-more]',
     wait: '[data-testid=hud-more-panel]'
   },
@@ -51,6 +59,7 @@ const STATE_LIST = [
     name: 'bar-options',
     route: 'home',
     tier: 'compact',
+    only: ['pixel'],
     click: '[aria-controls=bar-options-panel]',
     wait: '#bar-options-panel'
   },
@@ -187,7 +196,7 @@ async function axeTargetSize(page) {
 }
 
 /** Tabs through the page and reports stops whose focus indicator is missing, thin or not cyan. */
-async function focusRingFails(page) {
+async function focusRingFails(page, anyColour) {
   await page.evaluate(() => {
     document.activeElement?.blur?.()
     document.body.focus()
@@ -196,7 +205,7 @@ async function focusRingFails(page) {
   const seen = new Set()
   for (let i = 0; i < 25; i++) {
     await page.keyboard.press('Tab')
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((anyColour) => {
       const el = document.activeElement
       if (!el || el === document.body) return null
       // SVG tree nodes draw their own ring (GRF tests); only HTML controls use the CSS outline.
@@ -206,12 +215,12 @@ async function focusRingFails(page) {
       const sel = id
         ? `[data-testid=${id}]`
         : `${el.tagName.toLowerCase()}.${(el.getAttribute('class') ?? '').split(/\s+/).slice(0, 2).join('.')}`
-      const cyan = (c) => /rgb\(115, 239, 247\)/.test(c)
+      const cyan = (c) => anyColour || /rgb\(115, 239, 247\)/.test(c)
       const ow = parseFloat(cs.outlineWidth)
       const outline = cs.outlineStyle !== 'none' && ow >= 2 && cyan(cs.outlineColor)
       const shadow = cyan(cs.boxShadow)
       return { sel, outline, shadow, ow, os: cs.outlineStyle, oc: cs.outlineColor }
-    })
+    }, anyColour)
     if (!r || seen.has(r.sel)) continue
     seen.add(r.sel)
     if (!r.outline && !r.shadow)
@@ -237,14 +246,14 @@ try {
           hash: startHash({
             route: ROUTE_LIST[0],
             lang,
-            theme: 'dark',
-            skin: 'pixel',
+            theme: THEME,
+            skin: SKIN,
             extra: `&grain=${m}`
           })
         })
         const { page } = run
         firstRun ??= run
-        await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+        await page.emulateMedia({ colorScheme: THEME, reducedMotion: 'reduce' })
         if (run === firstRun) {
           const running = () =>
             page.evaluate(() =>
@@ -257,7 +266,7 @@ try {
                 )
             )
           for (const mode of ['reduce', 'no-preference']) {
-            await page.emulateMedia({ colorScheme: 'dark', reducedMotion: mode })
+            await page.emulateMedia({ colorScheme: THEME, reducedMotion: mode })
             for (const route of ROUTE_LIST) {
               try {
                 await goRoute(page, route)
@@ -282,7 +291,7 @@ try {
               } else console.log(`ok   ${tag} ${route}: no animation running under reduce`)
             }
           }
-          await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+          await page.emulateMedia({ colorScheme: THEME, reducedMotion: 'reduce' })
           await goRoute(page, ROUTE_LIST[0])
         }
         // Measure the settled ring, not a frame of a colour transition (the sweep reads computed styles).
@@ -294,7 +303,7 @@ try {
           const res = await page.evaluate(sweepInPage)
           const ax = await axeTargetSize(page)
           measured++
-          const ring = await focusRingFails(page)
+          const ring = await focusRingFails(page, SKIN !== 'pixel')
           for (const f of ring) {
             bad++
             failures.push({ label, sel: f, kind: 'focus' })
@@ -327,8 +336,11 @@ try {
         }
         if (STATES)
           for (const st of STATE_LIST) {
+            if (st.only && !st.only.includes(SKIN)) continue
             const label = `${tag} state:${st.name}`
+            const w = st.width?.[SKIN]
             try {
+              if (w) await page.setViewportSize({ width: w, height: 800 })
               await goRoute(page, st.route)
               if (st.tier) {
                 await page.evaluate((t) => {
@@ -344,6 +356,7 @@ try {
               await page.evaluate(() => {
                 delete document.documentElement.dataset.tier
               })
+              if (w) await page.setViewportSize({ width: 1280, height: 800 })
             } catch (err) {
               bad++
               console.log(`FAIL ${label}: ${err instanceof Error ? err.message : err}`)

@@ -60,3 +60,28 @@ fine-tuning. Art direction: `SKIN-LINEUP.zh-CN.md`. Approved look: the mockups `
 | S5 data pictures | `MosaicPainter`, `GraphNode` (+ graph metrics), `BranchMark`, `HeatmapPainter`, `BarsPainter` | the skin's idiom for mosaic, graph, heatmap (continuous heat via `withHeat`), bars, with tables |
 | S6 celebration art | `CelebrationArt` (all kinds incl. material, light toast/banner), `feel.Confetti` | ukiyoe: falling sakura and gold leaf; danqing: flying ribbons and lanterns; tabletop: d20 roll and sparks; card-album: card flip and holo burst; CEL-04 |
 | S7 polish and shots | `docs/design/skins-v3/<id>/production/**` | standard shot set, run-axe --skins, target sweep, measure-idle, E2E with the skin, a findings list; the lead reviews by eye before commit |
+
+## Page CSS port (`scripts/port-page-css.mjs`)
+
+The host pages style themselves with pixel's `pq-*` layout CSS (`skins/pixel/css/page-*.css`, `quest-row.css`, `empty.css`), so a
+new smooth skin without it renders every page as an unstyled stack (the ukiyoe S7 finding). The tool reproduces the ukiyoe
+port for any skin, so the layouts start working in S1 and S7 only hand-tunes.
+
+- **S1 runs it**: add a preset to `PRESETS` in the script (or write a JSON file of the same shape and pass `--config`):
+  `skin`, `label`, `shellClass` (the shell root class, e.g. `uk-shell`; the shell must add `--<tier>` classes), `tiers`
+  (pixel tier -> class suffix; tiers the skin lacks are dropped together with the rules that need them), `classRenames`
+  (`pq-window`/`pq-title` -> the skin's panel classes, also their `-body`/`-actions`/`-text` children), `dropDecls`
+  (`image-rendering`), `skip` (pages the skin styles itself, e.g. the achievements wall), `extra`, and the alias `tokens`
+  (`--px` is the smooth unit for every `calc(N * var(--px))`, 2px for ukiyoe; plus the pixel palette names mapped onto the
+  skin's tokens). Then `node scripts/port-page-css.mjs --skin <id>` writes `css/page-*.css`, `page-quest-row.css`,
+  `page-empty.css`, `page-0-tokens.css` and, with a `spacing` block, `page-z-spacing.css` (glob-ordered: tokens first,
+  spacing last). `--out <dir>` writes elsewhere; `--check` exits 1 if the files differ from a fresh port.
+- **S7 hand-tunes**: the output is a starting point, not a final layout. Edit the ported files directly afterwards and do
+  not re-run the tool over them (it overwrites); re-run into a temp folder and diff when pixel's CSS changes. Typical
+  tunings (ukiyoe): the Home grid, text colours that must stay readable (`--pq-yellow`/`--gold` text -> accent), a title tab
+  that overhangs the window (16 px gaps, `position: relative` instead of `static` for the sticky navigators, no
+  `content-visibility` on windows with a tab), extra spacing rules.
+- Proof (ukiyoe, regenerated into a temp folder and diffed with the committed files): the generated files are identical for
+  `page-0-tokens`, `about`, `empty`, `masteries`, `plan`, `quest-row` and identical apart from blank lines for `benchmarks`,
+  `celebrations`, `mastery-edit`, `stats`; the rest differ by the S7 hand-tuning listed above (`home`, `honest`, `log`,
+  `mastery`, `mastery-tree`, `onboarding`, `results`, `settings`, `z-spacing`).

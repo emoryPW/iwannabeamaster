@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { resolveSkin, themeSelectable, zoomFor } from '@shared/skins'
+import { SKIN_META, resolveSkin, themeSelectable, zoomFor } from '@shared/skins'
 import type { DevicePrefs } from '@shared/types'
 import { Select, Switch } from '@renderer/ui'
 import { useCore, usePrefs } from '@renderer/data'
 import { Panel } from '@renderer/skins/parts'
 import { CharacterSection } from './newCharacter'
 import { scaleOptions, showReadableHint } from './model'
-import { SkinPicker } from './Skins'
+import { SkinPicker, SKIN_NAME_KEY } from './Skins'
 
 export function GeneralSection(): React.JSX.Element {
   const { t } = useTranslation('settings')
@@ -20,6 +20,7 @@ export function GeneralSection(): React.JSX.Element {
   }
   const skin = resolveSkin(prefs.skin)
   const themeLocked = !themeSelectable(skin)
+  const grainPixel = SKIN_META[skin].grain === 'pixel'
   const smallText = showReadableHint(skin, window.devicePixelRatio, prefs.uiScale)
   return (
     <Panel
@@ -61,7 +62,9 @@ export function GeneralSection(): React.JSX.Element {
               data-testid="settings-theme-hint"
               className="pq-set-hint pq-read"
             >
-              {t('settings.general.themeLocked')}
+              {t('settings.general.themeLocked', {
+                skin: t(`settings.general.${SKIN_NAME_KEY[skin]}`)
+              })}
             </p>
           ) : null}
         </div>
@@ -77,7 +80,8 @@ export function GeneralSection(): React.JSX.Element {
             }))}
           />
           <p data-testid="settings-scale-hint" className="pq-set-hint pq-read">
-            {t('settings.general.scaleHint')} {t('settings.general.scaleCompact')}
+            {t(grainPixel ? 'settings.general.scaleHint' : 'settings.general.scaleHintSmooth')}{' '}
+            {t('settings.general.scaleCompact')}
           </p>
           {smallText ? (
             <div data-testid="settings-scale-small" className="pq-set-small">

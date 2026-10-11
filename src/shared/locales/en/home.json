@@ -7,9 +7,9 @@
       "days_other": "{{count}} days",
       "none": "No chain yet",
       "best": "Best: {{count}}",
-      "flame_one": "Chain flame, {{count}} day",
-      "flame_other": "Chain flame, {{count}} days",
-      "secured": "Today counts. The flame is lit."
+      "flame_one": "Chain, {{count}} day",
+      "flame_other": "Chain, {{count}} days",
+      "secured": "Today counts. Your chain is secure."
     },
     "tokens": {
       "label": "Rest Tokens",
@@ -17,7 +17,7 @@
       "pipFull": "Rest Token ready",
       "pipEmpty": "Rest Token slot, empty"
     },
-    "atRisk": "Practise {{minutes}} minutes today and the flame stays lit",
+    "atRisk": "Practise {{minutes}} minutes today and your chain stays secure",
     "ring": {
       "label": "{{done}} of {{target}} today",
       "title": "Today",

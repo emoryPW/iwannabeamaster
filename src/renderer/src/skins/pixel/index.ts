@@ -60,7 +60,9 @@ const pixel = defineSkin({
   ],
   parts: collectParts(partModules),
   graph: PIXEL_GRAPH_METRICS,
+  celebration: { lightIcons: true, heroLabel: true },
   feel: {
+    confettiBox: { banner: { w: 192, h: 72 }, dialog: { w: 210, h: 100 } },
     Confetti: PixelConfetti,
     confetti: [
       SPRITE_PALETTE.Y,

@@ -73,6 +73,15 @@ export interface SkinDefinition {
   feel?: {
     confetti?: readonly string[]
     Confetti?: ComponentType<ConfettiProps>
+    /** Canvas size per placement (the skin's own px). Absent: the base sizes (banner 320x120, dialog 360x240). */
+    confettiBox?: { banner: { w: number; h: number }; dialog: { w: number; h: number } }
+  }
+  /** Celebration capabilities; absent fields mean off. */
+  celebration?: {
+    /** Draw the achievement/level icon in light toasts and banners. */
+    lightIcons?: boolean
+    /** Name the grand (master) celebration art "hero" (`celebrations:grand.hero`) instead of "bonsai". */
+    heroLabel?: boolean
   }
   graph?: GraphMetrics
 }

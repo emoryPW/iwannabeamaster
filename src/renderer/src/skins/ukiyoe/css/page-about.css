@@ -1,0 +1,95 @@
+/* Ukiyo-e (ported from pixel layout): About page (scr/about): title window with a camp picture, Credits window with a flat list.
+   Sizes are art px (var(--px)). */
+@layer skin {
+  html[data-skin='ukiyoe'] .pq-ab-page {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-head-body {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--px));
+    flex-wrap: wrap;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-camp {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: calc(96 * var(--px));
+    min-height: calc(48 * var(--px));
+    flex: none;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(3 * var(--px));
+    min-width: 0;
+    flex: 1;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-head-text p {
+    margin: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-tagline {
+    font-family: var(--font-head);
+    font-size: calc(12 * var(--px));
+    line-height: 1;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-ab-link {
+    color: var(--ink);
+    text-decoration: underline;
+    padding: calc(2 * var(--px)) calc(4 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-ab-link:focus-visible {
+    outline: calc(1 * var(--px)) solid var(--ink);
+    outline-offset: calc(1 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-ab-intro {
+    margin: 0 0 calc(3 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-ab-credits {
+    list-style: none;
+    margin: calc(2 * var(--px)) 0 0;
+    padding: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(2 * var(--px)) calc(4 * var(--px));
+    padding: calc(3 * var(--px)) 0;
+    border-top: calc(1 * var(--px)) dotted var(--ink-soft);
+  }
+  html[data-skin='ukiyoe'] .pq-ab-row:first-child {
+    border-top: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-row[data-role]:not(:first-child) {
+    border-top-style: dotted;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-chip {
+    min-width: calc(36 * var(--px));
+    padding: 0 calc(2 * var(--px));
+    text-align: center;
+    background: var(--ink-soft);
+    color: var(--deep);
+  }
+  html[data-skin='ukiyoe'] .pq-ab-name {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-license {
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+  html[data-skin='ukiyoe'] .pq-ab-note {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+  }
+}

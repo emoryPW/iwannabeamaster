@@ -34,6 +34,19 @@ extraResources:
     to: licenses/fonts/jetbrains-mono
     filter:
       - LICENSE
+  # The ukiyoe skin: its Noto Serif SC subset (licence next to the files) and the fontsource Mincho faces.
+  - from: src/renderer/src/skins/ukiyoe/assets/fonts
+    to: licenses/fonts/noto-serif-sc
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/shippori-mincho
+    to: licenses/fonts/shippori-mincho
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource/zen-old-mincho
+    to: licenses/fonts/zen-old-mincho
+    filter:
+      - LICENSE
   - from: src/renderer/src/skins/pixel/assets/game-icons
     to: licenses/game-icons
     filter:

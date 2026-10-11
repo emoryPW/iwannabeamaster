@@ -1,0 +1,99 @@
+/* Ukiyo-e flashy outlines for frames, windows and the HUD (html[data-flashy], SKINS.md section 11).
+   Static: a gold-leaf ring (a border-image gradient: no mask layer, no per-window offscreen surface) around every
+   window, the Start plate, the goal cells and the portrait. The sweep runs only under [data-sheen], one window at a time: a highlight crossing the top edge,
+   transform only, once, 1.0 s, inside the panel edge. Nothing moves under Reduce Motion or html[data-hidden].
+   Pseudo-elements only, pointer-events: none, below the title tabs and never over text (the ring sits on the border). */
+@layer skin {
+  /* The ring: 6 CSS px wide, from 5 outside the border box to 1 inside it. A border-image paints in the same pass as
+     the window; the earlier mask-cut gradient with flecks cost a masked layer per window (idle CPU +1.3 points). */
+  html[data-skin='ukiyoe'][data-flashy] [data-ui='panel']:not([data-tone='plain'])::before,
+  html[data-skin='ukiyoe'][data-flashy] .uk-bar .pq-bar-start::before,
+  html[data-skin='ukiyoe'][data-flashy] .uk-goal::before,
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud-portrait::before,
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud [data-testid='header-slots']::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    z-index: 5;
+    box-sizing: border-box;
+    border: 6px solid transparent;
+    border-image: linear-gradient(
+        115deg,
+        #8a5a14,
+        #e9c15a 10%,
+        #fff3b8 18%,
+        #c99a3b 28%,
+        #7a4e10 38%,
+        #f0cd6c 48%,
+        #fff0b0 56%,
+        #b8862c 64%,
+        #7a4e10 74%,
+        #f0cd6c 86%,
+        #fff0b0 92%,
+        #a8741f
+      )
+      1;
+    pointer-events: none;
+  }
+  /* The portrait clips its content; keep the ring outside that clip. */
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud-portrait {
+    position: relative;
+    overflow: visible;
+  }
+  html[data-skin='ukiyoe'][data-flashy] .uk-bar .pq-bar-start {
+    position: relative;
+  }
+  /* The key line gives way to the leaf: the ring replaces the ink border. */
+  html[data-skin='ukiyoe'][data-flashy] [data-ui='panel']:not([data-tone='plain']),
+  html[data-skin='ukiyoe'][data-flashy] .uk-bar .pq-bar-start,
+  html[data-skin='ukiyoe'][data-flashy] .uk-goal,
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud-portrait,
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud [data-testid='header-slots'] {
+    border-color: transparent;
+  }
+  html[data-skin='ukiyoe'][data-flashy] .uk-hud [data-testid='header-slots'] {
+    position: relative;
+  }
+
+  /* The sweep: the scheduler marks one panel with data-sheen for 1.0 s. The highlight is 45% of the panel wide and
+     travels 122% of its own width, so it stays inside the panel edge and needs no clip (a clip-path on the panel
+     costs a masked layer per sweep). Its gradient ends are transparent. */
+  html[data-skin='ukiyoe'][data-flashy]
+    [data-ui='panel'][data-sheen]:not([data-tone='plain'])::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    z-index: 6;
+    width: 45%;
+    height: 6px;
+    pointer-events: none;
+    background: linear-gradient(
+      80deg,
+      transparent,
+      rgb(255 255 255 / 0.55) 35%,
+      #fff 50%,
+      rgb(255 255 255 / 0.55) 65%,
+      transparent
+    );
+    transform: translateX(0);
+    will-change: transform;
+    animation: uk-sheen 1s ease-in-out 1 forwards;
+  }
+  @keyframes uk-sheen {
+    to {
+      transform: translateX(122%);
+    }
+  }
+
+  /* Reduce Motion and a hidden window: the static ring only. */
+  html[data-skin='ukiyoe'][data-reduce-motion='on'] [data-ui='panel'][data-sheen]::after,
+  html[data-skin='ukiyoe'][data-hidden] [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='ukiyoe']:not([data-reduce-motion='off']) [data-ui='panel'][data-sheen]::after {
+      display: none;
+    }
+  }
+}

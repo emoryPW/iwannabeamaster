@@ -46,7 +46,6 @@ export function MosaicTab({ masteryId }: { masteryId: Id }): React.JSX.Element {
         data={data}
         view={{ cells: view.cells, branches: view.branches, level }}
         label={t('mosaic.label', { hours: fmt.number(view.cells.length) })}
-        table={{ caption: t('mosaic.table'), goal: t('table.goal'), hours: t('table.hours') }}
       />
       <div className="pq-fog-notes pq-text text-sm">
         <p className="pq-fog-caption m-0" data-testid="fog-caption">

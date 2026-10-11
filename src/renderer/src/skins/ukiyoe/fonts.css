@@ -1,0 +1,46 @@
+/* Ukiyo-e fonts (OFL, all vendored; licences ship through extraResources, see docs/dev/DEPENDENCIES.md).
+     Shippori Mincho   Latin headings and text   @fontsource/shippori-mincho (latin, 400 700 800)
+     Zen Old Mincho    figures                   @fontsource/zen-old-mincho (latin, 400 700 900)
+     Noto Serif SC     Chinese                   assets/fonts/noto-serif-sc-{400,700}.woff2, subset to the characters
+                       the app uses (168 KB + 173 KB; the full chinese-simplified files are 1.5 MB each). The
+                       script is assets/fonts/subset-noto-serif-sc.py; tests/skins/ukiyoe.fonts.test.ts fails when a
+                       zh-CN string uses a character outside serif-charset.txt (re-run the script then).
+   The Japanese slices of the Mincho families are not loaded: only the Latin files are imported. */
+@import '@fontsource/shippori-mincho/latin-400.css';
+@import '@fontsource/shippori-mincho/latin-700.css';
+@import '@fontsource/shippori-mincho/latin-800.css';
+@import '@fontsource/zen-old-mincho/latin-400.css';
+@import '@fontsource/zen-old-mincho/latin-700.css';
+@import '@fontsource/zen-old-mincho/latin-900.css';
+
+@font-face {
+  font-family: 'Noto Serif SC Ukiyoe';
+  src: url('./assets/fonts/noto-serif-sc-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC Ukiyoe';
+  src: url('./assets/fonts/noto-serif-sc-700.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Role variables. --font-sans is what the body and Tailwind's font-sans read, so the whole app follows.
+   Readable text swaps every role to the bundled sans stack. */
+html[data-skin='ukiyoe'] {
+  --font-serif:
+    'Shippori Mincho', 'Zen Old Mincho', 'Noto Serif SC Ukiyoe', 'Songti SC', 'STSong',
+    'Source Han Serif SC', serif;
+  --font-num: 'Zen Old Mincho', 'Shippori Mincho', 'Noto Serif SC Ukiyoe', 'Songti SC', serif;
+  --font-sans: var(--font-serif);
+  --font-head: var(--font-serif);
+  --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+html[data-skin='ukiyoe'][data-readable] {
+  --font-sans: var(--font-read);
+  --font-head: var(--font-read);
+  --font-num: var(--font-read);
+}

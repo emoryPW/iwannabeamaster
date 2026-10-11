@@ -29,7 +29,6 @@ describe('visual components', () => {
     render(
       <HourMosaic
         label="Mosaic"
-        table={{ caption: 'Hours', goal: 'Goal', hours: 'Hours' }}
         data={{
           cells: [0, 0, 1],
           total: 10,

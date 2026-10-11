@@ -1,0 +1,861 @@
+/* Ukiyo-e achievements (task S4): the seal wall (AchievementItem, AchievementWall) and the practice-badge section
+   of the Achievements page. Layout tiers come from data-tier on .uk-wall (measured in script, CSS px), not from
+   media queries. Seals are vermilion lacquer by grade; a locked item is a blind-embossed paper outline. */
+
+/* ---- seals (shared by all item sizes) ---- */
+html[data-skin='ukiyoe'] .uk-seal {
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  min-width: 4rem;
+  max-width: none;
+  overflow: visible;
+}
+html[data-skin='ukiyoe'] .uk-item[data-size='detail'] .uk-seal {
+  width: 5.5rem;
+  height: 5.5rem;
+  min-width: 5.5rem;
+}
+html[data-skin='ukiyoe'] .uk-item[data-size='mini'] .uk-seal {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+}
+html[data-skin='ukiyoe'] .uk-seal-body {
+  fill: var(--shu);
+  stroke: var(--sumi);
+  stroke-width: 3;
+}
+html[data-skin='ukiyoe'] .uk-seal-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+html[data-skin='ukiyoe'] .uk-seal-leaf {
+  display: none;
+  fill: none;
+  stroke-width: 4;
+}
+html[data-skin='ukiyoe'] .uk-seal-glyph {
+  stroke: #ffffff;
+}
+html[data-skin='ukiyoe'] .uk-seal[data-shape='gold'][data-state='earned'] .uk-seal-glyph {
+  stroke: var(--sumi);
+}
+html[data-skin='ukiyoe'] .uk-seal[data-shape='gold'][data-state='earned'] .uk-seal-line {
+  stroke: var(--sumi);
+}
+/* blind emboss (karazuri): a light edge up-left, a shade edge down-right, a dashed paper outline */
+html[data-skin='ukiyoe'] .uk-seal-lit {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 3;
+}
+html[data-skin='ukiyoe'] .uk-seal-shade {
+  fill: none;
+  stroke: rgb(90 78 67 / 0.35);
+  stroke-width: 3;
+}
+html[data-skin='ukiyoe'] .uk-seal-blind {
+  fill: var(--washi-inset);
+  stroke: #7a6c58;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+html[data-skin='ukiyoe'] .uk-seal:not([data-state='earned']) .uk-seal-glyph {
+  stroke: #7a6c58;
+}
+/* next: the same outline in vermilion, so it reads as the one to reach */
+html[data-skin='ukiyoe'] .uk-seal[data-state='next'] .uk-seal-blind,
+html[data-skin='ukiyoe'] .uk-seal[data-state='next'] .uk-seal-glyph {
+  stroke: var(--shu-deep);
+}
+
+/* ---- item cards ---- */
+html[data-skin='ukiyoe'] .uk-item {
+  position: relative;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+html[data-skin='ukiyoe'] .uk-item[data-size='slot'] {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 8.75rem;
+  padding: 0.55rem 0.35rem 0.45rem;
+  text-align: center;
+  background: var(--washi);
+  border: 1.5px solid var(--sumi);
+}
+html[data-skin='ukiyoe'] .uk-item[data-state='locked'],
+html[data-skin='ukiyoe'] .uk-item[data-state='hidden'] {
+  background: var(--washi-inset);
+}
+html[data-skin='ukiyoe'] .uk-item[data-state='locked'] .uk-item-name,
+html[data-skin='ukiyoe'] .uk-item[data-state='hidden'] .uk-item-name {
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .uk-item-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-skin='ukiyoe'] .uk-item-name {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+html[data-skin='ukiyoe'] .uk-item-line {
+  margin: 0;
+  min-height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .uk-item-meter {
+  width: 100%;
+}
+html[data-skin='ukiyoe'] .uk-item[data-size='mini'] {
+  display: inline-flex;
+  vertical-align: top;
+}
+html[data-skin='ukiyoe'] .uk-item[data-in-game-only] .uk-item-line {
+  text-decoration: underline dotted var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+/* detail: a large seal beside the text */
+html[data-skin='ukiyoe'] .uk-item[data-size='detail'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='ukiyoe'] .uk-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+html[data-skin='ukiyoe'] .uk-item-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+html[data-skin='ukiyoe'] .uk-item-body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-skin='ukiyoe'] .uk-item-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .uk-item-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+html[data-skin='ukiyoe'] .uk-item-pips i {
+  width: 0.55rem;
+  height: 0.55rem;
+  box-sizing: border-box;
+  background: var(--shu);
+  border: 1.5px solid var(--sumi);
+  border-radius: 50%;
+}
+html[data-skin='ukiyoe'] .uk-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the tier stays a column of the narrow detail window: seal above the text under Full */
+html[data-skin='ukiyoe'] .uk-wall-side .uk-item[data-size='detail'] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+/* ---- chips and meters inside the wall ---- */
+html[data-skin='ukiyoe'] :is(.uk-wall, .pq-bdg) [data-ui='chip'] {
+  box-sizing: border-box;
+  min-height: 1.25rem;
+  padding: 0 0.4rem;
+  border: 1.5px solid var(--sumi);
+  background: var(--washi-window);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html[data-skin='ukiyoe'] :is(.uk-wall, .pq-bdg) [data-ui='chip'][data-tone='lime'] {
+  background: #dfe8d2;
+}
+html[data-skin='ukiyoe'] :is(.uk-wall, .pq-bdg) [data-ui='chip'][data-tone='cyan'] {
+  background: #d3dbe8;
+}
+html[data-skin='ukiyoe'] :is(.uk-wall, .pq-bdg) [data-ui='chip'][data-tone='yellow'] {
+  background: var(--sand);
+}
+html[data-skin='ukiyoe'] :is(.uk-wall, .pq-bdg) [data-ui='chip'][data-tone='rose'] {
+  background: var(--sakura);
+}
+
+/* ProgressBar variant blocks: ten ink-lined cells filled in vermilion (a woodblock bar) */
+html[data-skin='ukiyoe'] :is(.uk-wall, .uk-item, .pq-bdg) [role='progressbar'][data-variant] {
+  position: relative;
+  box-sizing: border-box;
+  height: 0.75rem;
+  border: 1.5px solid var(--sumi);
+  border-radius: 1px;
+  background: var(--washi-window);
+  overflow: hidden;
+}
+html[data-skin='ukiyoe'] :is(.uk-wall, .uk-item, .pq-bdg) [role='progressbar'][data-size='S'] {
+  height: 0.5rem;
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall, .uk-item, .pq-bdg)
+  [role='progressbar'][data-variant]
+  > [data-testid='progress-fill'] {
+  height: 100%;
+  border-radius: 0;
+  background: var(--shu-deep);
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall, .uk-item, .pq-bdg)
+  [role='progressbar'][data-variant]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / var(--segments, 10) - 1px),
+    rgb(30 26 23 / 0.6) calc(100% / var(--segments, 10) - 1px) calc(100% / var(--segments, 10))
+  );
+}
+
+/* ---- the wall: Items window beside the Detail and Next windows ---- */
+html[data-skin='ukiyoe'] .uk-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+html[data-skin='ukiyoe'] .uk-wall > [data-win='items'] {
+  flex: 1 1 30rem;
+  min-width: 0;
+}
+html[data-skin='ukiyoe'] .uk-wall-side {
+  flex: 1 1 14rem;
+  min-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+html[data-skin='ukiyoe'] .uk-wall[data-tier='full'] .uk-wall-side {
+  flex: 0 0 14rem;
+}
+/* below Full the side windows go under the items window, side by side (the columns are measured for that width) */
+html[data-skin='ukiyoe'] .uk-wall:not([data-tier='full']) > [data-win='items'] {
+  flex-basis: 100%;
+}
+html[data-skin='ukiyoe'] .uk-wall:not([data-tier='full']) .uk-wall-side {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+html[data-skin='ukiyoe'] .uk-wall:not([data-tier='full']) .uk-wall-side > * {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+html[data-skin='ukiyoe']
+  .uk-wall:not([data-tier='full'])
+  .uk-wall-side
+  .uk-item[data-size='detail'] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+html[data-skin='ukiyoe'] .uk-wall-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+html[data-skin='ukiyoe'] .uk-wall-meter {
+  width: 9rem;
+}
+html[data-skin='ukiyoe'] .uk-wall[data-tier='tight'] .uk-wall-meter {
+  display: none;
+}
+html[data-skin='ukiyoe'] .uk-wall-view {
+  display: flex;
+  gap: 0.25rem;
+}
+html[data-skin='ukiyoe'] .uk-figs {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+html[data-skin='ukiyoe'] .uk-wall :is([data-ui='button']) {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0.1rem 0.6rem;
+  border: 1.5px solid var(--sumi);
+  border-radius: 2px;
+  background: var(--washi-window);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .uk-wall [data-ui='button']:hover:not(:disabled) {
+  background: var(--sand);
+}
+html[data-skin='ukiyoe'] .uk-wall [data-ui='button'][aria-pressed='true'],
+html[data-skin='ukiyoe'] .uk-wall [data-ui='button'][aria-pressed='true']:hover:not(:disabled) {
+  background: var(--ochre);
+}
+html[data-skin='ukiyoe'] .uk-wall [data-ui='button']:disabled {
+  opacity: 1;
+  color: var(--ink-soft);
+  background: var(--washi-inset);
+  border-style: dashed;
+}
+
+/* tabs: ink-lined plates, the active one in ochre */
+html[data-skin='ukiyoe'] .uk-wall [data-ui='tablist'] {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border: 0;
+}
+html[data-skin='ukiyoe'] .uk-wall [data-ui='tab'] {
+  box-sizing: border-box;
+  min-height: var(--target);
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--sumi);
+  border-radius: 0;
+  background: var(--washi-inset);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+html[data-skin='ukiyoe'] .uk-wall [data-ui='tab'][data-active='true'] {
+  background: var(--ochre);
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .uk-wall [role='tabpanel'] {
+  padding-top: 0.6rem;
+}
+
+/* ---- slot grid: 7 rem cards, gaps 0.5 rem ---- */
+html[data-skin='ukiyoe'] .uk-wall-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+html[data-skin='ukiyoe'] .uk-wall-row {
+  display: flex;
+  gap: 0.5rem;
+}
+html[data-skin='ukiyoe'] .uk-wall-slot {
+  box-sizing: border-box;
+  flex: none;
+  width: 7rem;
+  cursor: pointer;
+}
+html[data-skin='ukiyoe'] .uk-wall-slot[aria-selected='true'] {
+  outline: 3px solid var(--ochre);
+  outline-offset: 1px;
+}
+html[data-skin='ukiyoe'] .uk-wall-slot[aria-selected='true'] .uk-item {
+  background: var(--washi-window);
+}
+html[data-skin='ukiyoe'] .uk-wall-slot:focus-visible,
+html[data-skin='ukiyoe'] .uk-wall-tile:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- set line and pager ---- */
+html[data-skin='ukiyoe'] .uk-wall-setline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  min-height: var(--target);
+}
+html[data-skin='ukiyoe'] .uk-wall-families,
+html[data-skin='ukiyoe'] .uk-wall-hidden,
+html[data-skin='ukiyoe'] .uk-wall-legend,
+html[data-skin='ukiyoe'] .uk-wall-setlabels {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .uk-wall-family + .uk-wall-family::before {
+  content: ' / ';
+}
+html[data-skin='ukiyoe'] .uk-wall-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+/* ---- list mode ---- */
+html[data-skin='ukiyoe'] .uk-wall-table {
+  margin-top: 0.4rem;
+  max-height: 20rem;
+  overflow: auto;
+}
+html[data-skin='ukiyoe'] .uk-wall-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='ukiyoe'] .uk-wall-table th {
+  background: var(--washi-inset);
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .uk-wall-table th,
+html[data-skin='ukiyoe'] .uk-wall-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+html[data-skin='ukiyoe'] .uk-wall-table h4 {
+  margin: 0;
+  font: inherit;
+}
+html[data-skin='ukiyoe'] .uk-wall-table tr[aria-current='true'] {
+  background: var(--sand);
+}
+html[data-skin='ukiyoe'] .uk-wall-link {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--prussian);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---- collection map: 24 px hit areas around a small seal-shaped pip ---- */
+html[data-skin='ukiyoe'] .uk-wall-map {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.6rem;
+  overflow-x: auto;
+}
+html[data-skin='ukiyoe'] .uk-wall-maprow {
+  display: grid;
+  grid-template-columns: repeat(20, var(--target));
+  width: max-content;
+}
+html[data-skin='ukiyoe'] .uk-wall-tile {
+  box-sizing: border-box;
+  width: var(--target);
+  height: var(--target);
+  min-width: var(--target);
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+html[data-skin='ukiyoe'] .uk-wall-tile[aria-selected='true'] {
+  outline: 2px solid var(--sumi);
+  outline-offset: -2px;
+  background: var(--sand);
+}
+html[data-skin='ukiyoe'] .uk-wall-pickwrap {
+  position: relative;
+  display: inline-flex;
+}
+html[data-skin='ukiyoe'] .uk-wall-pickover {
+  position: absolute;
+  inset: 0;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+html[data-skin='ukiyoe'] .uk-wall-pickover:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+html[data-skin='ukiyoe'] .uk-wall-pip {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--sumi);
+  border-radius: 50%;
+  background: var(--washi-window);
+  pointer-events: none;
+}
+/* grade by shape: round, square, gourd, gold seal (a turned square) */
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-tier='2'], .uk-wall-tile[data-tier='2'] .uk-wall-pip) {
+  border-radius: 2px;
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-tier='3'], .uk-wall-tile[data-tier='3'] .uk-wall-pip) {
+  border-radius: 45% 45% 50% 50%;
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-tier='4'], .uk-wall-tile[data-tier='4'] .uk-wall-pip) {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+/* state by fill: earned vermilion (gold seal in gold), next a vermilion ring, locked dashed, hidden hatched */
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-state='earned'], .uk-wall-tile[data-state='earned'] .uk-wall-pip) {
+  background: var(--shu);
+}
+html[data-skin='ukiyoe']
+  :is(
+    .uk-wall-pip[data-state='earned'][data-tier='4'],
+    .uk-wall-tile[data-state='earned'][data-tier='4'] .uk-wall-pip
+  ) {
+  background: var(--ochre);
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-state='next'], .uk-wall-tile[data-state='next'] .uk-wall-pip) {
+  border: 2.5px solid var(--shu-deep);
+  background: var(--washi-window);
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-state='locked'], .uk-wall-tile[data-state='locked'] .uk-wall-pip) {
+  border: 1.5px dashed #7a6c58;
+  background: var(--washi-inset);
+}
+html[data-skin='ukiyoe']
+  :is(.uk-wall-pip[data-state='hidden'], .uk-wall-tile[data-state='hidden'] .uk-wall-pip) {
+  border: 1.5px dashed #7a6c58;
+  background: repeating-linear-gradient(45deg, #7a6c58 0 1px, var(--washi-inset) 1px 3px);
+}
+
+/* ---- labels, legend, strip ---- */
+html[data-skin='ukiyoe'] .uk-wall-setlabels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='ukiyoe'] .uk-wall-mapwrap {
+  display: block;
+}
+html[data-skin='ukiyoe'] .uk-wall[data-tier='full'] .uk-wall-mapwrap {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='ukiyoe'] .uk-wall[data-tier='full'] .uk-wall-setlabels {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.6rem;
+  min-width: 0;
+}
+html[data-skin='ukiyoe'] .uk-wall[data-tier='full'] .uk-wall-setlabels li {
+  min-height: calc(var(--rows, 1) * var(--target));
+  overflow: hidden;
+}
+html[data-skin='ukiyoe']
+  .uk-wall[data-tier='full']
+  .uk-wall-setlabels
+  li
+  > :where([role='progressbar'], [data-testid*='progress'], div) {
+  display: none;
+}
+html[data-skin='ukiyoe'] .uk-wall-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='ukiyoe'] .uk-wall-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+html[data-skin='ukiyoe'] .uk-wall-legend .uk-wall-pip {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+html[data-skin='ukiyoe'] .uk-wall-strip {
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+/* ---- side windows ---- */
+html[data-skin='ukiyoe'] .uk-wall-detail,
+html[data-skin='ukiyoe'] .uk-wall-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+html[data-skin='ukiyoe'] .uk-wall-detail {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+html[data-skin='ukiyoe'] .uk-wall-togo {
+  margin: 0;
+  color: var(--shu-deep);
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .uk-wall-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .uk-wall-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='ukiyoe'] .uk-wall-recent li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- flashy: a gold-leaf ring on earned items (static; the sweep belongs to the windows) ---- */
+html[data-skin='ukiyoe'][data-flashy] .uk-item[data-size='slot'][data-state='earned'] {
+  border-color: transparent;
+}
+html[data-skin='ukiyoe'][data-flashy] .uk-item[data-size='slot'][data-state='earned']::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 4px;
+  pointer-events: none;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 12% 40%, #fff6c8 0 0.9px, transparent 1.4px) 0 0 / 23px 17px,
+    radial-gradient(circle at 70% 60%, #7a4e10 0 0.9px, transparent 1.4px) 5px 3px / 19px 13px,
+    radial-gradient(circle at 40% 20%, #fff 0 0.7px, transparent 1.2px) 2px 8px / 31px 21px,
+    linear-gradient(
+      115deg,
+      #8a5a14,
+      #e9c15a 14%,
+      #fff3b8 26%,
+      #c99a3b 40%,
+      #7a4e10 54%,
+      #f0cd6c 70%,
+      #fff0b0 80%,
+      #a8741f
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+html[data-skin='ukiyoe'][data-flashy] .uk-seal-leaf {
+  display: inline;
+}
+
+/* ---- practice badges (Achievements page): cards, ladder and table ---- */
+html[data-skin='ukiyoe'] .pq-bdg {
+  min-width: 0;
+}
+html[data-skin='ukiyoe'] .pq-bdg-lead {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .pq-bdg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html[data-skin='ukiyoe'] .pq-bdg-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.55rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--washi);
+  border: 1.5px solid var(--sumi);
+  font-size: 0.8125rem;
+}
+html[data-skin='ukiyoe'] .pq-bdg-card[data-focus] {
+  outline: 3px solid var(--ochre);
+  outline-offset: 1px;
+  background: var(--washi-window);
+}
+html[data-skin='ukiyoe'] .pq-bdg .pq-bdg-card .pq-bdg-name {
+  min-height: var(--target);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+  cursor: pointer;
+}
+html[data-skin='ukiyoe'] .pq-bdg-rule {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-skin='ukiyoe'] .pq-bdg-count {
+  font-family: var(--font-num);
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .pq-bdg-mat {
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--sumi);
+  background: var(--sand);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+html[data-skin='ukiyoe'] .pq-bdg-next {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .pq-bdg-card > [role='progressbar'] {
+  width: 100%;
+  margin-top: auto;
+}
+/* Medium and below: art on the left, text on the right */
+html[data-skin='ukiyoe']:not([data-tier='full']) .pq-bdg-grid {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+html[data-skin='ukiyoe']:not([data-tier='full']) .pq-bdg-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  text-align: start;
+}
+html[data-skin='ukiyoe']:not([data-tier='full']) .pq-bdg-card > .uk-mat {
+  grid-column: 1;
+  grid-row: 1 / span 7;
+}
+html[data-skin='ukiyoe']:not([data-tier='full']) .pq-bdg-card > :not(.uk-mat) {
+  grid-column: 2;
+  justify-self: start;
+  max-width: 100%;
+}
+html[data-skin='ukiyoe']:not([data-tier='full']) .pq-bdg-card > [role='progressbar'] {
+  justify-self: stretch;
+}
+html[data-skin='ukiyoe'] .pq-bdg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder,
+html[data-skin='ukiyoe'] .pq-bdg-table {
+  margin-top: 0.6rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder ol {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder li {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 6.5rem;
+  align-items: center;
+  text-align: center;
+  padding: 0.4rem;
+  border: 1.5px solid var(--sumi);
+  background: var(--washi);
+  font-size: 0.75rem;
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder li[data-state='current'] {
+  outline: 3px solid var(--ochre);
+  outline-offset: 1px;
+  background: var(--washi-window);
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder li[data-state='todo'] {
+  color: var(--ink-soft);
+}
+html[data-skin='ukiyoe'] .pq-bdg-ladder li em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--shu-deep);
+}
+html[data-skin='ukiyoe'] .pq-bdg-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='ukiyoe'] .pq-bdg-table th {
+  background: var(--washi-inset);
+}
+html[data-skin='ukiyoe'] .pq-bdg-table th,
+html[data-skin='ukiyoe'] .pq-bdg-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}

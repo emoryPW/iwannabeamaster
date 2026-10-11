@@ -122,6 +122,9 @@ const LICENSE_FILES = [
   'fonts/inter/LICENSE',
   'fonts/noto-sans-sc/LICENSE',
   'fonts/jetbrains-mono/LICENSE',
+  'fonts/noto-serif-sc/OFL-Noto-Serif-SC.txt',
+  'fonts/shippori-mincho/LICENSE',
+  'fonts/zen-old-mincho/LICENSE',
   'game-icons/LICENSE.txt',
   'game-icons/LICENSE-upstream.txt',
   'game-icons/AUTHORS.json'

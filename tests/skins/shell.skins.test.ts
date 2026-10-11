@@ -2,7 +2,7 @@
 // SKN-10 for every skin: the real Shell inside each availableSkins() entry passes the ShellContract on all
 // eight navigation routes in both languages. SKN-04b keeps availableSkins() equal to BUILT_SKINS.
 import { createElement } from 'react'
-import { screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createRouter } from '@renderer/app/router'
 import { defaultRoutes } from '@renderer/app/routes'
@@ -42,12 +42,18 @@ describe('SKN-10 shell contract for every available skin', () => {
             // The helper looks the navigation up by its English name; here the structure alone is checked.
             expect(document.querySelectorAll('h1')).toHaveLength(1)
             expect(document.querySelectorAll('main')).toHaveLength(1)
-            const links = within(
-              within(screen.getByTestId('menu-window')).getByRole('navigation')
-            ).getAllByRole('link')
+            // Frames differ (the pixel skin has a menu window, the base frame a plain nav): find the links by test id.
+            const links = NAV_ITEMS.map((n) => screen.getByTestId(`nav-${n.route}`))
             expect(links.map((a) => a.getAttribute('data-testid'))).toEqual(
               NAV_ITEMS.map((n) => `nav-${n.route}`)
             )
+            links
+              .slice(1)
+              .forEach((a, i) =>
+                expect(
+                  links[i].compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING
+                ).toBeTruthy()
+              )
             expect(screen.getByTestId(`nav-${route}`)).toHaveAttribute('aria-current', 'page')
             expect(
               document.querySelector('[data-testid="app-header"] [data-testid="timer-bar"]')

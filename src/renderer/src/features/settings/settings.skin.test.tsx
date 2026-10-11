@@ -8,6 +8,8 @@ import { applyAppearance } from '@renderer/app/appearance'
 import { useEffect } from 'react'
 import { useCore, type Core } from '@renderer/data'
 import { createTestCore, expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
+import enHome from '@shared/locales/en/home.json'
+import zhHome from '@shared/locales/zh-CN/home.json'
 import SettingsPage from './index'
 import { showReadableHint } from './model'
 
@@ -36,7 +38,11 @@ describe('SKN-04 the skin select', () => {
     const view = page()
     const select = screen.getByTestId('settings-skin')
     expect(select).toHaveValue('pixel')
-    expect(within(select).getAllByRole('option')).toHaveLength(1)
+    expect(
+      within(select)
+        .getAllByRole('option')
+        .map((o) => o.getAttribute('value'))
+    ).toEqual(['pixel', 'ukiyoe'])
     const spy = vi.spyOn(view.core.transport, 'invoke')
     await userEvent.setup().selectOptions(select, 'pixel')
     // same skin: nothing is written
@@ -104,15 +110,18 @@ describe('SET-09 skin cards', () => {
     const pixel = screen.getByTestId('settings-skin-pixel')
     expect(pixel).toHaveAttribute('aria-current', 'true')
     expect(pixel).toHaveTextContent('In use')
-    for (const id of ['ukiyoe', 'danqing', 'tabletop', 'card-album']) {
+    for (const id of ['danqing', 'tabletop', 'card-album']) {
       const card = screen.getByTestId(`settings-skin-${id}`)
       expect(card).toHaveAttribute('aria-disabled', 'true')
       expect(card).toHaveAttribute('data-state', 'soon')
       expect(card).toHaveTextContent('Not available yet')
       expect(within(card).queryByRole('button')).toBeNull()
     }
-    await userEvent.setup().click(screen.getByTestId('settings-skin-ukiyoe'))
+    await userEvent.setup().click(screen.getByTestId('settings-skin-danqing'))
     expect(screen.getByTestId('settings-skin')).toHaveValue('pixel')
+    const ukiyoe = screen.getByTestId('settings-skin-ukiyoe')
+    expect(ukiyoe).not.toHaveAttribute('aria-disabled', 'true')
+    expect(within(ukiyoe).getByRole('button')).toBeEnabled()
   })
 
   it('the navigator focuses the section heading', async () => {
@@ -149,5 +158,42 @@ describe('Readable text hint (pure) and read-only', () => {
     const zh = page({ prefs: { language: 'zh-CN' } })
     await screen.findByRole('heading', { name: '设置' })
     await expectNoAxeViolations(zh.container)
+  })
+})
+
+describe('General hints follow the active skin', () => {
+  it('pixel: pixel scale hint, theme disabled with the skin named', () => {
+    page()
+    expect(screen.getByTestId('settings-theme')).toBeDisabled()
+    expect(screen.getByTestId('settings-theme-hint')).toHaveTextContent(
+      'Pixel Quest has a single theme'
+    )
+    expect(screen.getByTestId('settings-scale-hint')).toHaveTextContent('1x, 2x or 3x')
+  })
+
+  it('ukiyoe: theme disabled (light only), neutral scale hint', () => {
+    page({ prefs: { skin: 'ukiyoe' } })
+    expect(screen.getByTestId('settings-theme')).toBeDisabled()
+    expect(screen.getByTestId('settings-theme-hint')).toHaveTextContent(
+      'Ukiyo-e has a single theme'
+    )
+    expect(screen.getByTestId('settings-theme-hint')).not.toHaveTextContent('Pixel')
+    const hint = screen.getByTestId('settings-scale-hint')
+    expect(hint).toHaveTextContent('smoothly')
+    expect(hint).not.toHaveTextContent('1x')
+  })
+
+  it('zh-CN ukiyoe names the skin', () => {
+    page({ prefs: { skin: 'ukiyoe', language: 'zh-CN' } })
+    expect(screen.getByTestId('settings-theme-hint')).toHaveTextContent('浮世绘只有一种主题')
+    expect(screen.getByTestId('settings-scale-hint')).not.toHaveTextContent('像素')
+  })
+})
+
+describe('Home invitation wording is neutral', () => {
+  it('names neither flame nor lantern', () => {
+    for (const h of [enHome.home, zhHome.home]) {
+      for (const s of [h.chain.secured, h.atRisk]) expect(s).not.toMatch(/flame|lantern|火焰|灯/i)
+    }
   })
 })

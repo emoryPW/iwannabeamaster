@@ -1,5 +1,5 @@
 // Third-party notices shown on the About page (PLAN 8.3).
-// Pictures are drawn in code; icons from game-icons.net are redrawn as pixel art.
+// Pictures are drawn in code; icons from game-icons.net are redrawn to suit each skin.
 // No third-party music or samples ship.
 export type CreditRole = 'font' | 'icons' | 'library' | 'runtime'
 
@@ -26,6 +26,24 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://www.jetbrains.com/lp/mono/'
   },
   {
+    name: 'Shippori Mincho',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Shippori+Mincho'
+  },
+  {
+    name: 'Zen Old Mincho',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Zen+Old+Mincho'
+  },
+  {
+    name: 'Noto Serif SC',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/noto/specimen/Noto+Serif+SC'
+  },
+  {
     name: 'Jersey',
     role: 'font',
     license: 'SIL OFL-1.1',
@@ -44,7 +62,7 @@ export const CREDITS: readonly Credit[] = [
     role: 'icons',
     license: 'CC BY 3.0',
     url: 'https://game-icons.net',
-    note: 'By Lorc, Delapouite, Skoll, Carl Olsen and Lord Berandas; changed: pixelated.'
+    note: 'By Lorc, Delapouite, Skoll, Carl Olsen and Lord Berandas; changed: redrawn.'
   },
   { name: 'Electron', role: 'runtime', license: 'MIT', url: 'https://www.electronjs.org' },
   {

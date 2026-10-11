@@ -1,0 +1,863 @@
+/* Ukiyo-e shell (shell/ShellGrid.tsx; SKINS.md section 6): HUD row of cartouche windows on top, the menu column on the
+   left, `main` in the middle, the timer bar with the three goal cells below, and the multicolour block strip along the
+   bottom edge. Sizes are CSS px (Electron zoom already carries the UI scale). The grid sizes come from
+   shell/useFrameVars.ts (--hud-h, --bar-h, --uk-menu-w), so the numbers live in one place with the --frame-* insets.
+   Layouts: full (>= 1180 wide, the 1280 x 800 mockup), medium (960 to 1179: narrower menu, one More chip, bare goals)
+   and short (under 720 high: lower rows, no Today window). */
+@layer skin {
+  html[data-skin='ukiyoe'] .uk-shell {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    display: grid;
+    grid-template-columns: var(--uk-menu-w, 190px) minmax(0, 1fr);
+    grid-template-rows: var(--hud-h, 80px) minmax(0, 1fr) var(--bar-h, 66px);
+    gap: 10px;
+    padding: 10px 10px 20px;
+    overflow: hidden;
+    color: var(--ink);
+  }
+  /* The block strip: five printed colour blocks along the bottom edge, decorative. It is a background layer of the
+     shell (not a pseudo-element: axe cannot decide the contrast of any text over an ancestor pseudo-element). */
+  html[data-skin='ukiyoe'] .uk-shell {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 40px,
+        var(--ochre) 40px 80px,
+        var(--matsu) 80px 120px,
+        var(--sakura) 120px 160px,
+        var(--prussian) 160px 200px
+      )
+      bottom / 100% 10px no-repeat;
+  }
+  html[data-skin='ukiyoe'] .uk-header {
+    display: contents;
+  }
+  html[data-skin='ukiyoe'] .uk-figs {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Skip button: visible only while focused ------------------------------------------------------ */
+  html[data-skin='ukiyoe'] .uk-skip {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 70;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 2px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--shu-deep);
+    border: 2px solid var(--sumi);
+    cursor: pointer;
+  }
+  html[data-skin='ukiyoe'] .uk-skip:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  /* ---- Main: the one page scroller ------------------------------------------------------------------ */
+  html[data-skin='ukiyoe'] .uk-main {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 16px 12px 12px 6px;
+  }
+  html[data-skin='ukiyoe'] .uk-main:focus {
+    outline: none;
+  }
+
+  /* ---- Menu column ----------------------------------------------------------------------------------- */
+  html[data-skin='ukiyoe'] .uk-side {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  html[data-skin='ukiyoe'] .uk-side > .uk-menu {
+    min-height: 0;
+    overflow: visible;
+  }
+  html[data-skin='ukiyoe'] .uk-menu > .uk-window-body {
+    padding: 22px 8px 8px;
+  }
+  html[data-skin='ukiyoe'] .uk-menu-nav nav {
+    display: grid;
+    gap: 2px;
+  }
+  html[data-skin='ukiyoe'] .uk-menu-nav nav a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 33px;
+    padding: 0 8px;
+    border: 1.5px solid transparent;
+    border-radius: 2px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    background: transparent;
+  }
+  html[data-skin='ukiyoe']:lang(en) .uk-menu-nav nav a,
+  html[data-skin='ukiyoe'][data-readable] .uk-menu-nav nav a {
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+  }
+  html[data-skin='ukiyoe'] .uk-menu-nav nav a:hover {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] .uk-menu-nav nav a[aria-current='page'] {
+    color: #fff;
+    background: var(--shu-deep);
+    border-color: var(--sumi);
+  }
+  /* The notch on the active item's right edge points at the page. */
+  html[data-skin='ukiyoe'] .uk-menu-nav nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -2px;
+    margin-top: -6px;
+    border: 6px solid transparent;
+    border-right-color: var(--washi-window);
+    border-left: 0;
+  }
+
+  /* ---- HUD row ---------------------------------------------------------------------------------------- */
+  html[data-skin='ukiyoe'] .uk-hud {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-portrait {
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--hud-h, 80px) - 10px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--ochre);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 2px var(--ochre);
+  }
+  html[data-skin='ukiyoe'] .uk-hudwin {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: visible;
+  }
+  html[data-skin='ukiyoe'] .uk-hudwin > .uk-window-body {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    padding: 4px 10px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-lines {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-hero {
+    flex: 1 1 360px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-practice {
+    flex: 0 0 150px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-slot {
+    flex: 1 1 170px;
+    max-width: 210px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-slot .uk-hud-big {
+    font-size: 15px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-slot:has([data-archived]) {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-nm {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-name {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='ukiyoe']:lang(en) .uk-hud-name,
+  html[data-skin='ukiyoe'][data-readable] .uk-hud-name {
+    font-size: 19px;
+    letter-spacing: 0.01em;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-lv {
+    flex: none;
+    padding: 0 7px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--shu-deep);
+    border-radius: 2px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-rank {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--shu-deep);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-pipsrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-pips {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-cap {
+    flex: none;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-small {
+    margin: 0;
+    overflow: hidden;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-head {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-big {
+    margin: 0;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-sname {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-lvn {
+    flex: none;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--prussian);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-slot [data-archived] {
+    color: var(--ink-soft);
+  }
+  /* Practice time: the exact duration keeps its width while the one-decimal form shows (see Hud.tsx). */
+  html[data-skin='ukiyoe'] .uk-hud-time {
+    position: relative;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-compact {
+    display: none;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-time[data-fit='compact'] .uk-hud-exact {
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-time[data-fit='compact'] .uk-hud-compact {
+    display: inline;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-rings {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-rings i {
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    background: var(--ochre);
+    border: 1.5px solid var(--sumi);
+    border-radius: 50%;
+  }
+
+  /* Header slots (streak, rest tokens, Steam light): one cell at the end of the row. The parts inside
+     (StreakEmblem, RestTokens) draw themselves. */
+  html[data-skin='ukiyoe'] .uk-hud [data-testid='header-slots'] {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: auto;
+    padding: 0 12px;
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px var(--washi-window),
+      inset 0 0 0 3px var(--sumi-soft);
+  }
+  html[data-skin='ukiyoe'] .uk-hud [data-testid='steam-dot'] {
+    flex: none;
+  }
+
+  /* The More chip and its popover. */
+  html[data-skin='ukiyoe'] .uk-hud-more {
+    position: relative;
+    flex: none;
+    align-self: center;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morebtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: var(--target);
+    min-height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morebtn:hover {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morepanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    gap: 2px;
+    min-width: 280px;
+    padding: 6px;
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    box-shadow: 0 3px 0 var(--sumi);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morerow {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morerow:hover {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-morerow[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-swatch {
+    width: 12px;
+    height: 12px;
+    background: var(--swatch, var(--ochre));
+    border: 1.5px solid var(--sumi);
+  }
+
+  /* Today window (menu column): date, amount, meter, status. */
+  html[data-skin='ukiyoe'] .uk-hud-today > .uk-window-body {
+    padding: 8px 10px 7px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-today .uk-hud-big {
+    font-size: 17px;
+  }
+  html[data-skin='ukiyoe'] .uk-hud-status {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  /* Meters inside the HUD: the pips bar and the ten blocks, square ink cells instead of round fills. */
+  html[data-skin='ukiyoe'] .uk-hud [role='progressbar'],
+  html[data-skin='ukiyoe'] .uk-hud-today [role='progressbar'] {
+    position: relative;
+    height: 9px;
+    margin: 2px 0;
+    border: 1.5px solid var(--sumi);
+    border-radius: 0;
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] .uk-hud [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: var(--ochre);
+  }
+  html[data-skin='ukiyoe'] .uk-hud-today [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: var(--matsu);
+  }
+  /* Cell dividers: a 1 CSS px line every 1/n of the bar. */
+  html[data-skin='ukiyoe'] .uk-hud [role='progressbar'][data-variant]::after,
+  html[data-skin='ukiyoe'] .uk-hud-today [role='progressbar'][data-variant]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      var(--sumi-soft) calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      var(--sumi-soft) calc(100% / var(--pips, var(--segments, 10)))
+    );
+  }
+
+  /* ---- Bottom bar: the timer on the left, the three goal cells on the right ---------------------------- */
+  html[data-skin='ukiyoe'] .uk-bar {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='ukiyoe'] .uk-bar [data-testid='timer-bar'] {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='ukiyoe'] .uk-bar [data-testid='timer-bar'] [hidden] {
+    display: none;
+  }
+
+  /* Start: the big vermilion seal-plate. */
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 200px;
+    min-width: var(--target);
+    min-height: var(--target);
+    gap: 10px;
+    padding: 0 8px;
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: #fff;
+    background: var(--shu-deep);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px var(--shu-deep),
+      inset 0 0 0 3px #fff;
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start[data-variant='secondary'] {
+    color: var(--ink);
+    background: var(--ochre);
+    box-shadow:
+      inset 0 0 0 2px var(--ochre),
+      inset 0 0 0 3px var(--sumi);
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start:disabled {
+    opacity: 0.6;
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start .uk-icon {
+    width: 26px;
+    height: 26px;
+  }
+  /* The trailing play arrow and the sub line are decoration (aria-hidden or a bare icon). */
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start > .uk-icon:last-child,
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-start-sub {
+    display: none;
+  }
+  html[data-skin='ukiyoe']:lang(en) .uk-bar .pq-bar-start,
+  html[data-skin='ukiyoe'][data-readable] .uk-bar .pq-bar-start {
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    gap: 8px;
+  }
+  html[data-skin='ukiyoe'] .pq-bar-start-text {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  /* What are you practising: the node field. */
+  html[data-skin='ukiyoe'] .uk-bar .pq-node {
+    flex: 1 1 220px;
+    min-width: 120px;
+    max-width: 480px;
+    align-self: center;
+  }
+  html[data-skin='ukiyoe'] .pq-node label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  html[data-skin='ukiyoe'] .pq-node input[role='combobox'] {
+    box-sizing: border-box;
+    min-height: var(--target);
+    padding: 5px 10px;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    border-radius: 0;
+  }
+
+  /* Elapsed clock. */
+  html[data-skin='ukiyoe'] .pq-elapsed {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    align-content: center;
+    width: 84px;
+    text-align: center;
+  }
+  html[data-skin='ukiyoe'] .pq-elapsed-label {
+    font-size: 11px;
+    font-weight: 700;
+  }
+  html[data-skin='ukiyoe'] .pq-elapsed-clock {
+    font-family: var(--font-num);
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  html[data-skin='ukiyoe'] .pq-elapsed-clock[data-state='running'] {
+    color: var(--shu-deep);
+  }
+  html[data-skin='ukiyoe'] .pq-elapsed-clock[data-state='paused'] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='ukiyoe'] .pq-bar-strip {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+
+  /* Mode: the native select covers a Prussian face (the stopwatch plate of the mockup). */
+  html[data-skin='ukiyoe'] .pq-mode {
+    position: relative;
+    flex: 0 0 120px;
+    min-width: var(--target);
+    min-height: var(--target);
+    color: #fff;
+    background: var(--prussian);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+  }
+  html[data-skin='ukiyoe'] .pq-mode > div:not(.pq-custom) {
+    position: absolute;
+    inset: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-mode label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html[data-skin='ukiyoe'] .pq-mode select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    color: transparent;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  html[data-skin='ukiyoe'] .pq-mode select option {
+    color: var(--ink);
+    background: var(--washi-window);
+  }
+  html[data-skin='ukiyoe'] .pq-mode-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  html[data-skin='ukiyoe'] .pq-mode:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  html[data-skin='ukiyoe'] .pq-custom {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: calc(100% + 6px);
+    z-index: 30;
+    box-sizing: border-box;
+    width: 190px;
+    padding: 8px;
+    color: var(--ink);
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    box-shadow: 0 3px 0 var(--sumi);
+  }
+
+  /* Pause, Resume and Stop: dashed print-block slots; Resume is the vermilion one. */
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-slot {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 1px;
+    width: 56px;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--washi-inset);
+    border: 2px dashed var(--sumi-soft);
+    border-radius: 2px;
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-slot[data-variant='primary'] {
+    color: #fff;
+    background: var(--shu-deep);
+    border: 2px solid var(--sumi);
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-slot:not(:disabled):hover {
+    color: var(--ink);
+    background: var(--sand);
+  }
+  html[data-skin='ukiyoe'] .uk-bar .pq-bar-slot .uk-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Goal cells: next level, next rank, next item. */
+  html[data-skin='ukiyoe'] .uk-goals {
+    flex: none;
+    display: flex;
+    gap: 8px;
+  }
+  html[data-skin='ukiyoe'] .uk-goal {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    width: 112px;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px var(--washi-window),
+      inset 0 0 0 3px var(--sumi-soft);
+  }
+  html[data-skin='ukiyoe'] .uk-goal-value {
+    font-family: var(--font-num);
+    font-size: 21px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-skin='ukiyoe'] .uk-goal-value[data-kind='text'],
+  html[data-skin='ukiyoe'] .uk-goal-value[data-kind='empty'] {
+    font-size: 15px;
+  }
+  html[data-skin='ukiyoe'] .uk-goal[data-goal='a'] .uk-goal-value {
+    color: var(--shu-deep);
+  }
+  html[data-skin='ukiyoe'] .uk-goal[data-goal='b'] .uk-goal-value {
+    color: var(--jade-ink);
+  }
+  html[data-skin='ukiyoe'] .uk-goal[data-goal='c'] .uk-goal-value {
+    color: var(--prussian);
+  }
+
+  /* ---- Medium layout (960 to 1179 wide) ---------------------------------------------------------------- */
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-hud-hero {
+    flex-basis: 240px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-hud-name {
+    font-size: 18px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-hud-practice {
+    flex-basis: 132px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-hud-big {
+    font-size: 17px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-menu-nav nav a {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-bar .pq-bar-start {
+    width: 150px;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-bar .pq-bar-start .uk-icon {
+    width: 22px;
+    height: 22px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-bar .pq-node {
+    flex-basis: 110px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-elapsed {
+    width: 70px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-mode {
+    flex-basis: 118px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-mode-face {
+    gap: 4px;
+    font-size: 13px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-bar .pq-bar-slot {
+    width: 50px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-goal {
+    width: 76px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-goal-label {
+    font-size: 10.5px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .uk-goal-value {
+    font-size: 18px;
+  }
+
+  /* ---- Short layout (under 720 high): lower rows, tighter windows ------------------------------------- */
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hudwin > .uk-window-body {
+    padding-block: 2px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-cap {
+    display: none;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-name {
+    font-size: 17px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-lines {
+    gap: 1px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-small {
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud [role='progressbar'] {
+    margin: 1px 0;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-big {
+    font-size: 15px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-rings i {
+    width: 9px;
+    height: 9px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-menu > .uk-window-body {
+    padding-top: 20px;
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-menu-nav nav a {
+    min-height: var(--target);
+  }
+  html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-main {
+    padding-top: 14px;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='ukiyoe'] :where(.uk-hud, .uk-bar, .uk-menu-nav) :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='ukiyoe'] .uk-hud,
+html[data-skin='ukiyoe'] .uk-bar,
+html[data-skin='ukiyoe'] .uk-menu-nav {
+  line-height: 1.25;
+}
+html[data-skin='ukiyoe'] .uk-hud-lines {
+  line-height: 1.2;
+}
+html[data-skin='ukiyoe'] .uk-hud-small {
+  line-height: 1.25;
+}
+html[data-skin='ukiyoe'] .uk-hud-big {
+  line-height: 1.1;
+}
+html[data-skin='ukiyoe'] .pq-bar-start-text {
+  line-height: 1.1;
+}
+html[data-skin='ukiyoe'] .pq-elapsed {
+  line-height: 1.1;
+}
+html[data-skin='ukiyoe'] .uk-goal {
+  line-height: 1.2;
+}
+html[data-skin='ukiyoe'] .uk-goal-value {
+  line-height: 1.1;
+}
+html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-name {
+  line-height: 1.15;
+}
+html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-lines {
+  line-height: 1.15;
+}
+html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-small {
+  line-height: 1.15;
+}
+html[data-skin='ukiyoe'] .uk-shell[data-short] .uk-hud-big {
+  line-height: 1.05;
+}

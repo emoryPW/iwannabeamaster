@@ -37,9 +37,15 @@ function useLang(): Lang {
 }
 
 /** The skin's confetti canvas (pixel art px in the pixel skin) or the classic one. */
-function useConfetti(): { Art: ComponentType<ConfettiProps>; pixel: boolean } {
+function useConfetti(): {
+  Art: ComponentType<ConfettiProps>
+  box: { banner: { w: number; h: number }; dialog: { w: number; h: number } }
+} {
   const { def } = useSkin()
-  return { Art: def.feel?.Confetti ?? Confetti, pixel: def.feel?.Confetti !== undefined }
+  return {
+    Art: def.feel?.Confetti ?? Confetti,
+    box: def.feel?.confettiBox ?? { banner: { w: 320, h: 120 }, dialog: { w: 360, h: 240 } }
+  }
 }
 
 /** T1 and T2 (and Quiet text): a small window in the celebration region. */
@@ -56,11 +62,14 @@ export function LightBeat({
   const { t } = useTranslation(['celebrations', 'common'])
   const lang = useLang()
   const today = useToday()
-  const { Art, pixel } = useConfetti()
-  const { id: skinId } = useSkin()
+  const { Art, box } = useConfetti()
+  const { def: skinDef } = useSkin()
   const { beat } = shown
   const text = beatText(beat, t, lang, today, shown.levelLeftSec)
-  const withIcon = skinId === 'pixel' && beat.presentation !== 'text' && beat.kind !== 'material'
+  const withIcon =
+    skinDef.celebration?.lightIcons === true &&
+    beat.presentation !== 'text' &&
+    beat.kind !== 'material'
   const banner = beat.tier === 2
   const testId =
     beat.kind === 'achievement' || beat.kind === 'digest'
@@ -85,8 +94,8 @@ export function LightBeat({
           <div className="pq-cel-confetti pointer-events-none absolute inset-0">
             <Art
               count={beat.particles}
-              width={pixel ? 192 : 320}
-              height={pixel ? 72 : 120}
+              width={box.banner.w}
+              height={box.banner.h}
               burst={shown.uid}
             />
           </div>
@@ -119,7 +128,7 @@ export function LightBeat({
 
 function Visual({ beat, lang }: { beat: Beat; lang: Lang }): React.JSX.Element | null {
   const { t } = useTranslation(['celebrations', 'materials'])
-  const { id: skinId } = useSkin()
+  const { def: skinDef } = useSkin()
   const def = definitionOf(beat.keys[0])
   const reduceMotion = beat.fadeMs > 0
   const common = { tier: beat.tier, reduceMotion, quiet: false } as const
@@ -168,7 +177,11 @@ function Visual({ beat, lang }: { beat: Beat; lang: Lang }): React.JSX.Element |
     return (
       <CelebrationArt
         kind="master"
-        label={skinId === 'pixel' ? t('celebrations:grand.hero') : t('celebrations:grand.bonsai')}
+        label={
+          skinDef.celebration?.heroLabel === true
+            ? t('celebrations:grand.hero')
+            : t('celebrations:grand.bonsai')
+        }
         rankIndex={11}
         {...common}
       />
@@ -218,7 +231,7 @@ export function Ceremony({
   const { t } = useTranslation(['celebrations', 'common'])
   const lang = useLang()
   const today = useToday()
-  const { Art, pixel } = useConfetti()
+  const { Art, box } = useConfetti()
   const { beat } = shown
   const text = beatText(beat, t, lang, today, shown.levelLeftSec)
   const def = definitionOf(beat.keys[0])
@@ -264,8 +277,8 @@ export function Ceremony({
           <div className="pq-cel-confetti pointer-events-none absolute inset-0 flex justify-center">
             <Art
               count={beat.particles}
-              width={pixel ? 210 : 360}
-              height={pixel ? 100 : 240}
+              width={box.dialog.w}
+              height={box.dialog.h}
               burst={shown.uid}
             />
           </div>

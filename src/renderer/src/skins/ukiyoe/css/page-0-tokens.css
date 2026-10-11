@@ -1,0 +1,31 @@
+/* Ukiyo-e page layer: the page stylesheets (page-*.css) were ported from the pixel layout rules (same host class
+   hooks: pq-home, pq-lg, pq-set ...). They size in `var(--px)` and read a few pixel palette names; this file maps
+   them onto the washi palette. Non-gated custom properties (tokens.css holds only the SKN-12 blocks). */
+@layer skin {
+  html[data-skin='ukiyoe'] {
+    --px: 2px;
+    --tpx: 1px;
+    --font-text: var(--font-sans);
+    --font-display: var(--font-head);
+    --pq-font-head: var(--font-head);
+    --deep: var(--washi-inset);
+    --track: var(--washi-inset);
+    --panel: var(--washi-window);
+    --band: var(--washi-window);
+    --band-hi: #ffffff;
+    --band-pressed: var(--washi-inset);
+    --cyan: var(--shu-deep);
+    --lime: var(--matsu);
+    --rose: var(--shu-deep);
+    --pq-cyan: var(--shu-deep);
+    --pq-white: var(--sumi);
+    --pq-yellow: var(--ochre);
+    --pq-gold: var(--ochre);
+    --pq-silver: var(--line);
+    --pq-void: var(--sumi);
+    --pq-ink-soft: var(--sumi-soft);
+    --pq-slate: var(--sumi-soft);
+    --pq-panel-sunken: var(--washi-inset);
+    --pq-ui-hi: #ffffff;
+  }
+}

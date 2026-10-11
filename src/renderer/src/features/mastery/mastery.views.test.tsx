@@ -70,7 +70,7 @@ describe('MST-07b header, graph and mosaic', () => {
     })
     await core.dispatch({ t: 'session.addBaseline', nodeId: rootId, durationSec: 2 * 3600 })
     await settle()
-    expect(screen.getByRole('table', { name: 'Hours by top-level goal' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: /Hour mosaic, 5 hours/ })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Hour mosaic, 5 hours/ })).toBeInTheDocument()
     expect(screen.getByText('Prior experience: 2 h')).toBeInTheDocument()
   })

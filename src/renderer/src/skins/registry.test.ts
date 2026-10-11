@@ -6,8 +6,13 @@ import { availableSkins, loadSkin, loadSkinWith } from './registry'
 import { collectParts } from './define'
 
 describe('SKN-04 registry', () => {
-  it('availableSkins() equals ["pixel"]', () => {
-    expect(availableSkins()).toEqual(['pixel'])
+  it('availableSkins() lists the built skins', () => {
+    expect([...availableSkins()].sort()).toEqual(['pixel', 'ukiyoe'])
+  })
+
+  it('pixel and ukiyoe name the grand celebration art "hero" (celebration.heroLabel)', async () => {
+    expect((await loadSkin('pixel')).celebration?.heroLabel).toBe(true)
+    expect((await loadSkin('ukiyoe')).celebration?.heroLabel).toBe(true)
   })
 
   it('never lists _kit or _fallback', () => {

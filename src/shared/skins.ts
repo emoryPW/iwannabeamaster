@@ -24,7 +24,7 @@ export const PICKER_SKINS: readonly Skin[] = [
   'card-album'
 ]
 /** The skins whose folder exists. Each skin's S-x1 task appends its id here (one line); the renderer's `availableSkins()` must equal it (SKN-04b). */
-export const BUILT_SKINS: readonly Skin[] = ['pixel']
+export const BUILT_SKINS: readonly Skin[] = ['pixel', 'ukiyoe']
 /** The skin to USE for a stored, hashed or typed value: unknown and not-yet-built ids resolve to the default. The stored value itself is never rewritten. */
 export const resolveSkin = (v: unknown, built: readonly Skin[] = BUILT_SKINS): Skin =>
   isSkin(v) && built.includes(v) ? v : DEFAULT_SKIN

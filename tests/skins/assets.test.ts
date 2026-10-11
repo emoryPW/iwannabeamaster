@@ -60,7 +60,8 @@ describe('ABT-03 vendored assets', () => {
         // Complete mapping: every OFL*/LICENSE* file in the folder must be listed here.
         const licenceToName: Record<string, string> = {
           'OFL-Jersey.txt': 'Jersey',
-          'OFL-Fusion-Pixel.txt': 'Fusion Pixel Font'
+          'OFL-Fusion-Pixel.txt': 'Fusion Pixel Font',
+          'OFL-Noto-Serif-SC.txt': 'Noto Serif SC'
         }
         const files = readdirSync(dir)
         const creditNames = CREDITS.filter((c) => c.role === 'font').map((c) => c.name)

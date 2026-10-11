@@ -7,7 +7,7 @@ import { Icon, availableSkins } from '@renderer/skins'
 
 type Listed = Exclude<Skin, 'classic'>
 const LISTED = PICKER_SKINS.filter((s): s is Listed => s !== 'classic')
-const NAME_KEY: Record<Skin, string> = {
+export const SKIN_NAME_KEY: Record<Skin, string> = {
   pixel: 'skinPixel',
   ukiyoe: 'skinUkiyoe',
   danqing: 'skinDanqing',
@@ -24,7 +24,7 @@ export function SkinPicker(): React.JSX.Element {
   const [prefs, update] = usePrefs()
   const built = availableSkins()
   const active = resolveSkin(prefs.skin, built)
-  const name = (s: Skin): string => t(`settings.general.${NAME_KEY[s]}`)
+  const name = (s: Skin): string => t(`settings.general.${SKIN_NAME_KEY[s]}`)
   const choose = (next: Skin): void => {
     if (next === active || !built.includes(next)) return
     void update({ skin: next })

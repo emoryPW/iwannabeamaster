@@ -17,7 +17,7 @@ test('Settings shows the skin select and cards, locks the theme, and Readable su
   await expect(select).toBeVisible()
   await expect(select).toHaveValue('pixel')
   await expect(page.getByTestId('settings-skin-pixel')).toHaveAttribute('data-state', 'in-use')
-  for (const id of ['ukiyoe', 'danqing', 'tabletop', 'card-album']) {
+  for (const id of ['danqing', 'tabletop', 'card-album']) {
     const card = page.getByTestId(`settings-skin-${id}`)
     await expect(card).toHaveAttribute('data-state', 'soon')
     await expect(card).toHaveAttribute('aria-disabled', 'true')
