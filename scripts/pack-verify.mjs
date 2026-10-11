@@ -2,7 +2,7 @@
 // Verifies a packaged app in dist/: Steam addon and library unpacked side by side, architectures, language
 // resources, no steam_appid.txt or electron-updater, release fuses, and (where the host can run it) the packaged
 // selftest started from cwd `/` (also under `arch -x86_64` for the universal app).
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -111,6 +111,38 @@ if (isMac) {
   check(locales.length === 2, `only en-US and zh-CN locale packs (${locales.join(', ')})`)
 }
 
+// Licence texts (extraResources in electron-builder.yml): SIL OFL fonts, the Fusion Pixel notices, CC BY icons.
+const LICENSE_FILES = [
+  'fonts/OFL-Jersey.txt',
+  'fonts/OFL-Fusion-Pixel.txt',
+  'fonts/LICENSES/ark-pixel/OFL.txt',
+  'fonts/LICENSES/cubic-11/OFL.txt',
+  'fonts/LICENSES/galmuri/LICENSE.txt',
+  'fonts/inter/LICENSE',
+  'fonts/noto-sans-sc/LICENSE',
+  'fonts/jetbrains-mono/LICENSE',
+  'game-icons/LICENSE.txt',
+  'game-icons/LICENSE-upstream.txt',
+  'game-icons/AUTHORS.json'
+]
+const licenses = join(resources, 'licenses')
+for (const f of LICENSE_FILES)
+  check(existsSync(join(licenses, f)), `licenses/${f} ships in resources`)
+if (existsSync(join(licenses, 'game-icons', 'AUTHORS.json'))) {
+  const authors = JSON.parse(readFileSync(join(licenses, 'game-icons', 'AUTHORS.json'), 'utf8'))
+  const names = authors.map((slug) =>
+    slug
+      .split('-')
+      .map((w) => w[0].toUpperCase() + w.slice(1))
+      .join(' ')
+  )
+  const credit = readFileSync(join(licenses, 'game-icons', 'LICENSE.txt'), 'utf8')
+  check(
+    names.every((n) => credit.includes(n)),
+    `licenses/game-icons/LICENSE.txt names every author of AUTHORS.json (${names.join(', ')})`
+  )
+}
+
 // Things that must never ship.
 const everything = (dir, out = []) => {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -132,6 +164,26 @@ try {
     list.some((f) => /[\\/]out[\\/]main[\\/]index\.js$/.test(f)),
     'app.asar holds out/main/index.js'
   )
+  // The in-app credit line (About page) names every icon author of AUTHORS.json, in both languages.
+  const authorsFile = join(licenses, 'game-icons', 'AUTHORS.json')
+  if (existsSync(authorsFile)) {
+    const bundle = list
+      .filter((f) => /[\\/]out[\\/]renderer[\\/].*\.js$/.test(f))
+      .map((f) =>
+        asar.extractFile(join(resources, 'app.asar'), f.replace(/^[\\/]/, '')).toString('utf8')
+      )
+      .join('\n')
+    const wanted = JSON.parse(readFileSync(authorsFile, 'utf8')).map((slug) =>
+      slug
+        .split('-')
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join(' ')
+    )
+    check(
+      /Icons by [^"]*CC BY 3\.0/.test(bundle) && wanted.every((n) => bundle.includes(n)),
+      'the renderer bundle carries the CC BY credit line naming every AUTHORS.json author'
+    )
+  }
 } catch (err) {
   check(false, `could not read app.asar: ${err instanceof Error ? err.message : err}`)
 }

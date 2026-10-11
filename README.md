@@ -24,6 +24,14 @@ No script uses inline `VAR=value`. Anything that needs environment variables is 
 Set `IWBAM_TASK=<id>` to name private output directories: `.out/<id>-<pid>`, `.coverage/<id>`, `.shots/<id>`, `.pw/<id>`.
 Isolated builds (`selftest`, `shot`, `build:check`, `test:e2e`) delete their directory afterwards.
 
+## Pixel Quest tools
+
+The shipped look is the pixel skin (`docs/design/pixel-quest/`; the skin contract is `SKINS.md` there, the build plan `IMPLEMENTATION.md`).
+
+- Generators (all have `--check`, which exits 1 when the committed output is stale): `node scripts/gen-pixel-icons.mjs` (game-icons SVGs to pixel icon modules), `node scripts/gen-pixel-frames.mjs` (9-slice frame CSS), `node scripts/gen-pixel-materials.mjs` (the 11 badge material strips), plus `npm run store-art` and `npm run export:copy`.
+- Capture: `npm run shot -- "<route>?demo=1" <name> [--size WxH --lang en|zh-CN --grain 1|2|3 --readable --now <ISO> --tz 0 --results always]` for one picture; `node scripts/shot-flow.mjs <flow.json>` for a scripted run (route, click, fill, press, wait, shot); `node scripts/review-pack.mjs` retakes the owner's review pack (`docs/release/review/`, `INDEX.md`) and the store shots (`--set review,extra,store`, `--dry-run`, `--check`).
+- Measure: `node scripts/measure-idle.mjs` (idle CPU and memory against the 3 % and 600 MB budgets), `node tests/a11y/run-axe.mjs` (axe in the real app, 13 routes, both languages), `node tests/a11y/run-target-sweep.mjs` (24 px targets at fractional scales).
+
 ## Packaging and release
 
 `docs/dev/PACKAGING.md` (pack scripts, `pack-verify`, `check-bundle`, builder config), `docs/dev/CI.md` (workflows),

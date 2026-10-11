@@ -8,6 +8,8 @@ GitHub Actions, Node 24 (the Electron 44 runtime is Node 24). npm scripts contai
 - **Package (macOS):** pre-warm Electron, `build`, `selftest`, `pack:mac` + `pack:verify -- mac-arm64`, `pack:mac:universal` + `pack:verify -- mac-universal` (Rosetta selftest), upload `mac-universal.tar`. Artifacts are tar files because zip drops symlinks.
 - **Package (Windows):** `build`, `selftest`, `pack:win`, `pack:verify -- win` (runs the packaged selftest on a real Windows host), upload `dist/win-unpacked`.
 
+The retaken review pack (`node scripts/review-pack.mjs`), `tests/a11y/run-axe.mjs`, `tests/a11y/run-target-sweep.mjs` and `scripts/measure-idle.mjs` also drive a real Electron window and are run locally for the closing ladder (docs/design/pixel-quest/IMPLEMENTATION.md section 7), not in CI.
+
 Playwright E2E needs a display (xvfb on Linux) and is not in CI yet; run `npm run test:e2e` locally.
 
 ## `release.yml` (manual)

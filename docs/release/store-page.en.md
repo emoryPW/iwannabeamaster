@@ -6,7 +6,7 @@
 
 Working title: **I Wanna Be A Master**. Subtitle: **10,000-Hour Mastery Tracker**. Run a trademark search first; the subtitle also keeps the game apart from the _I Wanna Be the Guy_ fangames.
 
-## Short description (about 190 characters, limit 300)
+## Short description (about 225 characters, limit 300)
 
 Pick a skill, practice it, and watch your hours grow toward 10,000. A calm, offline tracker with a timer, a plan, benchmarks and a small pixel character who levels up and moves across a map with every hour you really put in.
 
@@ -25,6 +25,8 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 **Yours, offline.** Your data is a file on your computer. There are no accounts, no ads, no purchases inside the game and no telemetry. Steam Cloud keeps your save in sync across your computers.
 
 **Languages.** English and Simplified Chinese. [if a native-speaker review is done: The Simplified Chinese text was translated with AI assistance and reviewed by a native speaker] / [else: The Simplified Chinese text was machine-translated with AI and has not yet been reviewed by a native speaker]; tell us about mistakes.
+
+**Credits.** Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors, game-icons.net, CC BY 3.0, redrawn as pixel art. Fonts: Jersey and Fusion Pixel Font, SIL Open Font License 1.1. The licence texts ship with the game and the credits are on its About page.
 
 **Be realistic.** Ten thousand hours is a rule of thumb from research on experts, not a guarantee of mastery. How you practice matters at least as much as how long. This game records time; it does not teach a skill for you.
 
@@ -81,3 +83,5 @@ Languages: English, Simplified Chinese. Controller support: none. Steam features
 - The description has no external links and promises no outcomes.
 - Mention at most the 93 published achievements. The 18 in-game-only streak rungs are not advertised as Steam achievements.
 - Only features present at launch may be named.
+- The credit line in the Credits paragraph must stay equal to the About page line (`about.artCredit`) and to `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json`; the pixel-art look is the game's own, so do not claim that all art is original.
+- Steam capsule art (`steam/art/store/*.png`) is still the old procedural style and does not show the pixel character; refreshing it is optional (docs/release/CHECKLIST.md).

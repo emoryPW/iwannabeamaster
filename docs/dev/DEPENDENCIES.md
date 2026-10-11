@@ -10,6 +10,8 @@ Exact pins from PLAN 3.1 (no ranges; `.npmrc` sets `save-exact`). `allowScripts`
 | UI (devDependencies, bundled by Vite) | react, react-dom 19.3.0 (+ @types 19.3.0), tailwindcss and @tailwindcss/vite 4.3.3, zustand 5.0.15, zod 4.6.5, i18next 26.4.2, react-i18next 17.0.15, d3-hierarchy 3.1.2 (+ @types 3.1.7), lucide-react 1.52.0, @fontsource-variable/inter, jetbrains-mono, noto-sans-sc 5.3.0                                                                      |
 | Test and quality                      | vitest and @vitest/coverage-v8 5.0.3, jsdom 30.1.1, @testing-library/react 16.3.3, dom 10.4.1, jest-dom 7.0.1, user-event 14.6.7, fast-check 4.10.2, axe-core 4.13.0, @playwright/test 1.63.0, eslint 10.12.0, @eslint/js 10.0.1, globals 17.13.0, typescript-eslint 8.71.0, eslint-plugin-react-hooks 7.1.1, prettier 3.9.9, @resvg/resvg-js 2.6.2 |
 
+**Vendored, not in `package.json`:** the pixel skin's fonts (Jersey 10, 15, 20 and 25 and Fusion Pixel Font 12 px, SIL OFL 1.1, subsets under `src/renderer/src/skins/pixel/assets/fonts`) and its icon glyphs (game-icons.net, CC BY 3.0, authors in `assets/game-icons/AUTHORS.json`, rasterised by `scripts/gen-pixel-icons.mjs`). Their licence texts ship through `extraResources` (docs/dev/PACKAGING.md); the credit line is `about.artCredit` and must name every author of `AUTHORS.json` (test ABT-03b, asserted again by `npm run pack:verify`).
+
 ## Rules
 
 - Do not add `type: "module"` to `package.json`: electron-vite would emit `preload/index.mjs`, which a sandboxed preload cannot load.
