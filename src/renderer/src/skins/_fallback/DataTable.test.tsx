@@ -106,7 +106,7 @@ describe('DataTable', () => {
 })
 
 describe('baseParts', () => {
-  it('has all 17 PART_NAMES as components', () => {
+  it('has all 18 PART_NAMES as components', () => {
     const parts = buildBaseParts()
     for (const name of PART_NAMES) {
       expect(typeof parts[name]).toBe('function')

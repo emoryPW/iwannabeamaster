@@ -299,3 +299,22 @@ describe('DIR-10 level beats', () => {
     expect(beats).toHaveLength(4)
   })
 })
+
+describe('DIR-L1 material beats', () => {
+  const up = (to: number): DomainEvent => ({
+    t: 'materialUp',
+    badge: 'focus',
+    from: to - 1,
+    to,
+    count: 1
+  })
+  it('maps material index 0..3 to tier 2, 4..7 to tier 3 and 8..10 to tier 4', () => {
+    const tiers = Array.from({ length: 11 }, (_, i) => planCelebration([up(i)], ctx)[0]?.tier)
+    expect(tiers).toEqual([2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4])
+  })
+  it('names the badge and material index and dedupes the same upgrade', () => {
+    const beats = planCelebration([up(2), up(2)], ctx)
+    expect(beats).toHaveLength(1)
+    expect(beats[0]).toMatchObject({ kind: 'material', keys: ['focus'], rank: 2 })
+  })
+})

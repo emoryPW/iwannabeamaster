@@ -57,7 +57,14 @@ export function slotWord(label: string): string {
   return (i > 0 ? label.slice(0, i) : label).trim()
 }
 
-export function GearSlot({ slot, tier, next, showNext, label, ghost = false }: GearSlotProps): React.JSX.Element {
+export function GearSlot({
+  slot,
+  tier,
+  next,
+  showNext,
+  label,
+  ghost = false
+}: GearSlotProps): React.JSX.Element {
   return (
     <div className="pq-gear-slot" data-testid={`sheet-gear-${slot}`} role="img" aria-label={label}>
       <PixelSprite

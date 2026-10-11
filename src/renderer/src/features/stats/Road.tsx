@@ -1,9 +1,15 @@
+// The travel log: hours sentence, progress blocks, rank track, projection lines (honest rules unchanged).
 import { useTranslation } from 'react-i18next'
-import { formatHours, formatNumber, formatPercent } from '@shared/i18n/format'
+import { REGIONS, fogPercent } from '@shared/regions'
+import type { RegionView } from '@shared/questViews'
+import { formatHoursFixed, formatNumber, formatPercentSpaced } from '@shared/i18n/format'
+import { timeEquivalent } from '@core/views/questLists'
 import type { DayKey, Lang } from '@shared/types'
 import type { StatsView } from '@shared/views'
 import { ProgressBar } from '@renderer/ui'
+import { Icon, RankTrack } from '@renderer/skins/parts'
 import { addDays, dayLabel } from '../benchmarks/dates'
+import { WhatIfs } from './WhatIfs'
 
 type TFn = ReturnType<typeof useTranslation>['t']
 
@@ -14,70 +20,115 @@ export function etaText(t: TFn, days: number): string {
   return t('eta.years', { count: Math.round((days / 365) * 10) / 10 })
 }
 
+export function regionViews(rankIndex: number): RegionView[] {
+  return REGIONS.map((r) => ({
+    index: r.index,
+    rankName: r.rankName,
+    regionName: r.regionName,
+    minHours: r.minHours,
+    reached: r.index <= rankIndex,
+    current: r.index === rankIndex,
+    fogPercent: fogPercent(r.index, rankIndex)
+  }))
+}
+
 export function Road({
   road,
-  today
+  today,
+  showTable
 }: {
   road: StatsView['road']
   today: DayKey
+  showTable: boolean
 }): React.JSX.Element {
   const { t, i18n } = useTranslation('stats')
+  const { t: th } = useTranslation('home')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const units = { h: t('unit.h'), min: t('unit.min') }
   const next = road.nextRankEtaDays
   const rankName = road.rank.nextName?.[lang]
   const on = (days: number): string => dayLabel(lang, addDays(today, Math.ceil(days)))
+  const eq = timeEquivalent(road.rolledSec)
+  const one = (n: number): string =>
+    formatNumber(lang, n, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  const region = REGIONS[road.rank.index]
+  const reached = road.rank.nextName === null
   return (
-    <div className="flex flex-col gap-3" data-testid="stats-road">
-      <p>
-        {t('road.hours', {
-          done: formatHours(lang, road.rolledSec / 60, units, 0),
-          total: formatHours(lang, road.masterSec / 60, units, 0),
-          pct: formatPercent(lang, road.pct, 1)
-        })}{' '}
-        {t('road.rank', { rank: road.rank.name[lang] })}
-      </p>
-      <ProgressBar value={road.rolledSec} max={road.masterSec} label={t('road.progress')} />
-      {!road.ready ? (
-        <p data-testid="projection-hidden" className="text-ink-soft">
-          {t('road.notReady')}
+    <div className="pq-st-road" data-slot="stats-road" data-testid="stats-road">
+      <div className="pq-st-sentences">
+        <p className="pq-figs">
+          {t('road.hours', {
+            done: formatHoursFixed(lang, road.rolledSec, units),
+            total: formatHoursFixed(lang, road.masterSec, units, 0),
+            pct: formatPercentSpaced(lang, road.pct, 1)
+          })}{' '}
+          {t('road.rank', { rank: road.rank.name[lang] })}
         </p>
-      ) : (
-        <div data-testid="projection" className="flex flex-col gap-2">
-          {next !== null && rankName ? (
-            <p data-testid="eta-next">
-              {t('road.nextRank', { rank: rankName, eta: etaText(t, next), date: on(next) })}
-            </p>
-          ) : null}
-          {road.masterHidden ? (
-            <p data-testid="eta-master-hidden" className="text-ink-soft">
-              {t('road.masterFar')}
-            </p>
-          ) : road.masterEtaDays !== null ? (
-            <p data-testid="eta-master">
-              {t('road.master', {
-                eta: etaText(t, road.masterEtaDays),
-                date: on(road.masterEtaDays)
-              })}
-            </p>
-          ) : null}
-          {road.whatIfs.length > 0 ? (
-            <div>
-              <h4 className="font-medium">{t('road.whatIf')}</h4>
-              <ul className="text-sm" data-testid="what-ifs">
-                {road.whatIfs.map((w) => (
-                  <li key={w.hoursPerDay}>
-                    {t('road.whatIfRow', {
-                      hours: formatNumber(lang, w.hoursPerDay),
-                      eta: etaText(t, w.etaDays)
-                    })}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+        <div className="pq-st-progress">
+          <ProgressBar
+            value={road.rolledSec}
+            max={road.masterSec}
+            label={t('road.progress')}
+            variant="blocks"
+            segments={10}
+          />
         </div>
-      )}
+      </div>
+      <p className="pq-st-here" data-testid="stats-here">
+        <Icon name="travel.footsteps" size={10} />
+        {th('home.road.here', {
+          region: region?.regionName[lang] ?? '',
+          rank: road.rank.name[lang]
+        })}
+      </p>
+      <RankTrack
+        regions={regionViews(road.rank.index)}
+        position={road.rank.index + road.rank.fraction}
+        trueScalePct={road.pct * 100}
+        compact
+        showTable={showTable}
+      />
+      <div className="pq-st-log" data-slot="stats-log">
+        {!road.ready ? (
+          <p data-testid="projection-hidden" className="pq-st-soft">
+            <Icon name="glyph.hourglass" size={10} />
+            {t('road.notReady')}
+          </p>
+        ) : (
+          <div data-testid="projection" className="pq-st-projection">
+            {next !== null && rankName ? (
+              <p data-testid="eta-next">
+                <Icon name="glyph.flag" size={10} />
+                {t('road.nextRank', { rank: rankName, eta: etaText(t, next), date: on(next) })}
+              </p>
+            ) : null}
+            {road.masterHidden ? (
+              <p data-testid="eta-master-hidden" className="pq-st-soft">
+                <Icon name="region.11" size={10} />
+                {t('road.masterFar')}
+              </p>
+            ) : road.masterEtaDays !== null ? (
+              <p data-testid="eta-master">
+                <Icon name="region.11" size={10} />
+                {t('road.master', {
+                  eta: etaText(t, road.masterEtaDays),
+                  date: on(road.masterEtaDays)
+                })}
+              </p>
+            ) : null}
+          </div>
+        )}
+      </div>
+      <p data-testid="stats-equiv" className="pq-st-equiv pq-figs">
+        {t('road.equiv', {
+          hours: formatHoursFixed(lang, road.rolledSec, units),
+          days: one(eq.days),
+          weeks: one(eq.workWeeks)
+        })}
+      </p>
+      {road.ready && !reached && road.whatIfs.length > 0 ? (
+        <WhatIfs items={road.whatIfs} etaOf={(d) => etaText(t, d)} />
+      ) : null}
     </div>
   )
 }

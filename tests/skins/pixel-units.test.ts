@@ -59,7 +59,10 @@ function stripComments(content: string): {
 }
 
 // Forbidden properties for pixel art
-const BORDER_RADIUS_RE = /border-radius\s*:/
+// `border-radius: 0` (any of 1-4 zero values, optional !important) is allowed: it resets
+// Tailwind's rounded corners to square, which is the intent of the rule.
+const BORDER_RADIUS_RE =
+  /border-radius\s*:(?!\s*0(?:px)?(?:\s+0(?:px)?){0,3}\s*(?:!\s*important\s*)?(?:;|\}|$))/
 const BLUR_RE = /blur\s*\(/
 // Opacity (rule 6: no opacity fade)
 // `opacity: 1` is allowed: it resets Tailwind's disabled fade and is not a fade.
@@ -218,6 +221,36 @@ describe('SKN-15 pixel unit discipline', () => {
     const errors = checkPixelDiscipline(planted, join(PIXEL_DIR, 'planted.css'))
     expect(errors.length).toBeGreaterThan(0)
     expect(errors.some((e) => e.includes('border-radius'))).toBe(true)
+  })
+
+  it('allows a zero border-radius reset', () => {
+    for (const decl of [
+      'border-radius: 0;',
+      'border-radius:0',
+      'border-radius : 0px ;',
+      'border-radius: 0 0 0 0;',
+      'border-radius:   0   !important;',
+      'border-radius: 0px 0px !important',
+    ]) {
+      const errors = checkPixelDiscipline(`div { ${decl} }`, join(PIXEL_DIR, 'planted.css'))
+      expect(errors, decl).toEqual([])
+    }
+  })
+
+  it('rejects non-zero border-radius values', () => {
+    for (const decl of [
+      'border-radius: 2px;',
+      'border-radius: calc(2 * var(--px));',
+      'border-radius: 50%;',
+      'border-radius: 0 2px;',
+      'border-radius: 0 !important 2px;',
+    ]) {
+      const errors = checkPixelDiscipline(`div { ${decl} }`, join(PIXEL_DIR, 'planted.css'))
+      expect(
+        errors.some((e) => e.includes('border-radius')),
+        decl
+      ).toBe(true)
+    }
   })
 
   it('rejects a planted bare 13px value', () => {

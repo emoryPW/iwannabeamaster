@@ -57,7 +57,8 @@ export function ChainBadge({
           flameLevel={flameLevel(header.chain)}
           size="hud"
           labels={{
-            days: header.chain === 0
+            days:
+              header.chain === 0
                 ? t('home.chain.none')
                 : t('home.chain.days', { count: header.chain }),
             // Best shows in the HUD use only; the Home panel prints its own line.

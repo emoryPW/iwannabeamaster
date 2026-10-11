@@ -9,7 +9,7 @@ function useLang(): Lang {
   return i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
 }
 
-function HomeScene({ view, labels }: HomeSceneProps): React.JSX.Element {
+function HomeScene({ view, labels, invitationTestId }: HomeSceneProps): React.JSX.Element {
   const { t } = useTranslation('stats')
   const lang = useLang()
   const units = { h: t('unit.h'), min: t('unit.min') }
@@ -39,15 +39,17 @@ function HomeScene({ view, labels }: HomeSceneProps): React.JSX.Element {
           <dd>
             {streak.days} / {streak.best}
             {labels.perLog ? `, ${labels.perLog}` : ''}
-            {labels.invitation ? `. ${labels.invitation}` : ''}
+            {labels.invitation ? (
+              <>
+                . <span data-testid={invitationTestId}>{labels.invitation}</span>
+              </>
+            ) : null}
           </dd>
         </div>
         {labels.tokens ? (
           <div>
             <dt aria-hidden="true">{labels.tokens}</dt>
-            <dd data-testid="camp-tokens">
-              {labels.tokens}
-            </dd>
+            <dd data-testid="camp-tokens">{labels.tokens}</dd>
           </div>
         ) : null}
         <div>

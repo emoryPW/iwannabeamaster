@@ -315,6 +315,10 @@ Pages import `{ Panel, Icon, HomeScene, ... } from '@renderer/skins/parts'` and 
 
 `skins/fallback/` holds one text-and-table implementation per part: `HomeScene` renders the same numbers as a `<dl>`, `RankTrack` an ordered list with the current marker, `StreakEmblem` the sentence "7 days, best 24", `AchievementWall` a sortable table with "Sent to Steam" tags, `MosaicPainter` the hours table. They are what a skin gets for any part it omits, what jsdom tests render, and the table alternative every picture must also expose. A new skin can ship as tokens plus fonts in one commit and add pictures one part at a time.
 
+### 4.4 MaterialBadge: the one raster part
+
+`MaterialBadge` (the 11 material arts of the ladder) is the one part that uses raster PNG strips instead of path-run SVG: 400+ frames of 64 x 64 art would be megabytes of SVG runs. The strips are baked from token colours by `scripts/gen-pixel-materials.mjs` (reads the prototype in `docs/design/pixel-quest/progression-preview/`; every pixel must be fully opaque or transparent and equal a `--pq-m-*`, sprite or ink token; `--check` fails on any byte difference) into `pixel/sprites/materials/` (not `assets/`, which needs a licence per folder), with the generated manifest `index.generated.ts`. Rules: `image-rendering: pixelated`; sizes are multiples of `--px` (64 art px); `idle` loops the strip and `promotion` plays it once with `steps(n)` (last frame blank, then `onPromotionEnd`); no animation when `reduceMotion` or `quiet` (static base only, and a suppressed promotion reports its end at once); paused under `html[data-hidden]`; decorative layers are `aria-hidden` and ignore the pointer; `art: null` draws an empty ink-outlined socket. The fallback part is text only.
+
 ## 5. Where things live and how a skin registers
 
 ### 5.1 Files

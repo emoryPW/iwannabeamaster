@@ -1,0 +1,47 @@
+{
+  "title": "练习徽章",
+  "badge": {
+    "practice-day": {
+      "name": "练习日",
+      "rule": "某一天累计练习至少 15 分钟。"
+    },
+    "long-day": {
+      "name": "长练日",
+      "rule": "某一天累计练习至少 1 小时。"
+    },
+    "focus": {
+      "name": "专注时段",
+      "rule": "一次计时连续练满至少 25 分钟，暂停和恢复算同一次。"
+    },
+    "plan-day": {
+      "name": "守约日",
+      "rule": "某个计划日里，按计划完成了练习。"
+    },
+    "benchmark": {
+      "name": "突破",
+      "rule": "超过了一个里程碑。"
+    },
+    "cleared": {
+      "name": "攻克",
+      "rule": "完成了一个 10 小时以上的目标。"
+    }
+  },
+  "material": {
+    "silver": "银",
+    "gold": "金",
+    "diamond": "钻石",
+    "obsidian": "黑曜",
+    "crystal": "晶钻",
+    "starlight": "星耀",
+    "master": "大师",
+    "grandmaster": "宗师",
+    "legend": "传奇",
+    "myth": "神话",
+    "eternal": "永恒"
+  },
+  "count": "已获得 {{count}} 次",
+  "remaining": "再 {{remaining}} 次升级为{{material}}",
+  "top": "已达最高材质",
+  "over": "已获得 {{count}} 次，超过最高档",
+  "none": "尚未获得"
+}

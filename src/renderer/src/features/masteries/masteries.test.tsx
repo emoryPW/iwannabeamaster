@@ -85,3 +85,42 @@ describe('MST-09 masteries list', () => {
     expect(screen.getByTestId('masteries-empty')).toHaveTextContent('Nothing here yet.')
   })
 })
+
+describe('MST-09b archive announcement and focus', () => {
+  it('speaks, moves the card to Archived and keeps focus on its toggle', async () => {
+    const user = userEvent.setup()
+    const s = await setup()
+    await user.click(screen.getByTestId(`mastery-archive-${s.piano}`))
+    await settle()
+    expect(screen.getByTestId('live-polite')).toHaveTextContent('Archived Piano.')
+    expect(screen.getByTestId(`mastery-archive-${s.piano}`)).toHaveFocus()
+    expect(screen.getByTestId('masteries-archived')).toContainElement(
+      screen.getByTestId(`mastery-card-${s.piano}`)
+    )
+    await expectNoAxeViolations(s.container)
+    await user.click(screen.getByTestId(`mastery-archive-${s.piano}`))
+    await settle()
+    expect(screen.getByTestId('live-polite')).toHaveTextContent('Restored Piano.')
+    expect(screen.getByTestId(`mastery-archive-${s.piano}`)).toHaveFocus()
+  })
+
+  it('has no accessibility violations with the delete dialog open', async () => {
+    const user = userEvent.setup()
+    const s = await setup()
+    await user.click(screen.getByTestId(`mastery-delete-${s.piano}`))
+    await expectNoAxeViolations(document.body)
+  })
+})
+
+describe('MST-09c summary text', () => {
+  it('counts active and archived masteries and card figures', async () => {
+    const user = userEvent.setup()
+    const s = await setup()
+    expect(screen.getByTestId('masteries-summary')).toHaveTextContent('2 masteries')
+    expect(screen.getByTestId(`mastery-level-${s.ai}`)).toHaveTextContent('Lv 0')
+    expect(screen.getByTestId(`mastery-card-${s.ai}`)).toHaveTextContent('0.0 h of 10,000 h')
+    await user.click(screen.getByTestId(`mastery-archive-${s.piano}`))
+    await settle()
+    expect(screen.getByTestId('masteries-summary')).toHaveTextContent('1 active, 1 archived')
+  })
+})

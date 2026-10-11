@@ -129,6 +129,7 @@ export function BenchmarkEditor({
                 key={h}
                 size="sm"
                 data-testid={`benchmark-chip-${h}`}
+                aria-pressed={threshold === h * 60}
                 onClick={() => setThreshold(h * 60)}
               >
                 {t('editor.chip', { hours: h })}

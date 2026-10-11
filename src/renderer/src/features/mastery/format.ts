@@ -3,8 +3,12 @@ import { useTranslation } from 'react-i18next'
 import {
   formatDuration,
   formatHours,
+  formatHoursCeil,
+  formatHoursFixed,
+  formatHoursFloor,
   formatNumber,
   formatPercent,
+  formatPercentSpaced,
   type DurationUnits
 } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
@@ -18,6 +22,14 @@ export interface Fmt {
   hours: (sec: number, digits?: number) => string
   number: (n: number) => string
   percent: (fraction: number) => string
+  /** "273.0 h": one fixed decimal. */
+  hoursFixed: (sec: number) => string
+  /** "8.9 h": truncated, printed beside a level. */
+  hoursFloor: (sec: number) => string
+  /** "12.2 h": rounded up, printed for "to go". */
+  hoursCeil: (sec: number) => string
+  /** "51.6 %": spaced, one decimal. */
+  pctSpaced: (fraction: number) => string
 }
 
 export function useFmt(): Fmt {
@@ -30,7 +42,11 @@ export function useFmt(): Fmt {
     minutes: (min) => formatDuration(lang, min, units),
     hours: (sec, digits = 1) => formatHours(lang, sec / 60, units, digits),
     number: (n) => formatNumber(lang, n),
-    percent: (f) => formatPercent(lang, f)
+    percent: (f) => formatPercent(lang, f),
+    hoursFixed: (sec) => formatHoursFixed(lang, sec, units),
+    hoursFloor: (sec) => formatHoursFloor(lang, sec, units),
+    hoursCeil: (sec) => formatHoursCeil(lang, sec, units, 1),
+    pctSpaced: (f) => formatPercentSpaced(lang, f)
   }
 }
 

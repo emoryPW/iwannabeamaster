@@ -1,0 +1,67 @@
+/* MaterialBadge (skins/pixel/parts/MaterialBadge.tsx): the baked material art, 64 x 64 art px.
+   The fx window clips a strip of n frames; steps(n) slides it one frame per step. */
+html[data-skin='pixel'] {
+  .pq-mat {
+    position: relative;
+    display: inline-block;
+    width: calc(64 * var(--px));
+    height: calc(64 * var(--px));
+    flex: none;
+    vertical-align: top;
+  }
+  .pq-mat-stage {
+    display: block;
+  }
+  .pq-mat-base,
+  .pq-mat-sheet {
+    display: block;
+    max-width: none;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .pq-mat-base {
+    width: calc(64 * var(--px));
+    height: calc(64 * var(--px));
+  }
+  .pq-mat-fx {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .pq-mat-sheet {
+    width: calc(var(--mat-n) * 64 * var(--px));
+    height: calc(64 * var(--px));
+  }
+  /* an empty socket: the badge is not earned yet */
+  .pq-mat-socket {
+    position: absolute;
+    left: calc(12 * var(--px));
+    top: calc(12 * var(--px));
+    width: calc(40 * var(--px));
+    height: calc(40 * var(--px));
+    box-sizing: border-box;
+    border: calc(2 * var(--px)) solid var(--deep);
+    background: var(--pq-ink-blue);
+    pointer-events: none;
+  }
+}
+
+html[data-skin='pixel'] .pq-mat-idle .pq-mat-sheet {
+  animation: pq-mat-slide var(--mat-dur) steps(var(--mat-n)) infinite;
+}
+/* once, and held on the end: the strip's last frame is blank, and past the end the window is empty too */
+html[data-skin='pixel'] .pq-mat-promotion .pq-mat-sheet {
+  animation: pq-mat-slide var(--mat-dur) steps(var(--mat-n)) 1 forwards;
+}
+@keyframes pq-mat-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+html[data-hidden] .pq-mat-fx .pq-mat-sheet {
+  animation-play-state: paused;
+}

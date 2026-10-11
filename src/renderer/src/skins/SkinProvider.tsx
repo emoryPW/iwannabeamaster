@@ -16,7 +16,11 @@ export interface SkinProviderProps {
   children: ReactNode
 }
 
-export function SkinProvider({ skin, cosmetics = null, children }: SkinProviderProps): React.JSX.Element {
+export function SkinProvider({
+  skin,
+  cosmetics = null,
+  children
+}: SkinProviderProps): React.JSX.Element {
   const target = resolveSkin(skin)
   const [loaded, setLoaded] = useState<{ def: SkinDefinition | null; sets: number }>({
     def: target === DEFAULT_SKIN ? pixel : null,

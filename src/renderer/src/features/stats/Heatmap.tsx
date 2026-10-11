@@ -15,11 +15,29 @@ const weekdayNames = (lang: Lang): string[] => {
   return Array.from({ length: 7 }, (_, i) => fmt.format(Date.UTC(2024, 0, 1 + i)))
 }
 
-export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.Element {
+export const HEATMAP_TABLE_REGION = 'stats-heatmap-table-region'
+
+/**
+ * With `table` and `onTableChange` the table state is controlled and the toggle
+ * button is the caller's (the Garden window title bar); otherwise the heatmap
+ * keeps its own toggle below the picture.
+ */
+export function Heatmap({
+  cells,
+  table: tableProp,
+  onTableChange
+}: {
+  cells: StatsView['heatmap']
+  table?: boolean
+  onTableChange?: (open: boolean) => void
+}): React.JSX.Element {
   const { t, i18n } = useTranslation('stats')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const units = { h: t('unit.h'), min: t('unit.min') }
-  const [table, setTable] = useState(false)
+  const [own, setOwn] = useState(false)
+  const controlled = tableProp !== undefined
+  const table = controlled ? tableProp : own
+  const setTable = onTableChange ?? setOwn
   const layout = useMemo(() => gardenLayout(cells, lang), [cells, lang])
   const weekdays = useMemo(() => weekdayNames(lang), [lang])
   const active = cells.filter((c) => c.sec > 0).length
@@ -38,6 +56,8 @@ export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.E
         onToggle={setTable}
         testId="heatmap-table-toggle"
         label={t('heatmap.caption')}
+        hideButton={controlled}
+        regionId={controlled ? HEATMAP_TABLE_REGION : undefined}
       >
         <table data-testid="heatmap-table" className="w-full text-left text-sm">
           <caption className="sr-only">{t('heatmap.caption')}</caption>

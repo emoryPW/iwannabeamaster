@@ -103,6 +103,9 @@ function Visual({
       />
     )
   }
+  if (beat.kind === 'material') {
+    return <Medal tier={beat.tier} glyph="calendar" size={120} label={t('material.sigil')} />
+  }
   if (beat.tier === 4 && beat.gold) {
     return (
       <Bonsai
@@ -140,17 +143,19 @@ export function Ceremony({
   const text = beatText(beat, t, lang, today)
   const def = definitionOf(beat.keys[0])
   const heading =
-    beat.tier === 4
-      ? t('celebrations:grand.heading')
-      : beat.kind === 'rankUp'
-        ? t('celebrations:rankUp.heading')
-        : def?.family === 'STREAK'
-          ? t('celebrations:streak.heading')
-          : def?.family === 'HOURS' || def?.family === 'TOTAL_HOURS'
-            ? t('celebrations:hours.heading')
-            : def?.family === 'DAYS'
-              ? t('celebrations:days.heading')
-              : t('celebrations:milestone.heading')
+    beat.kind === 'material'
+      ? t('celebrations:material.heading')
+      : beat.tier === 4
+        ? t('celebrations:grand.heading')
+        : beat.kind === 'rankUp'
+          ? t('celebrations:rankUp.heading')
+          : def?.family === 'STREAK'
+            ? t('celebrations:streak.heading')
+            : def?.family === 'HOURS' || def?.family === 'TOTAL_HOURS'
+              ? t('celebrations:hours.heading')
+              : def?.family === 'DAYS'
+                ? t('celebrations:days.heading')
+                : t('celebrations:milestone.heading')
   return (
     <Dialog
       open
@@ -188,7 +193,7 @@ export function Ceremony({
           </p>
         ) : null}
         {text.detail ? <p className="relative text-sm text-ink-soft">{text.detail}</p> : null}
-        {beat.tier === 4 ? (
+        {beat.tier === 4 && beat.kind !== 'material' ? (
           <p className="relative text-sm">{t('celebrations:grand.body')}</p>
         ) : null}
         {shown.why ? (

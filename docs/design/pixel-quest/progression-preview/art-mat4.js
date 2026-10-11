@@ -66,7 +66,7 @@
     }
     // o: { up: function (list, j) -> extra tongue height or undefined, beat: wing offset px, noFlames, noOutline }
     function phoenix(c, o) {
-      var i, ox, oy;
+      var ox, oy;
       o = o || {};
       if (!o.noFlames) BED.forEach(function (f, j) { backFlame(c, f, o.up ? o.up(0, j) : 0); });
       // wings: four blades each, back to front, alternating shades; lower edge darker
@@ -207,7 +207,7 @@
         return Math.round(g);
       }
       function frame(c, f, ec) {
-        var tmp = pix.canvas(S, S), tc = tmp.getContext('2d'), sil, x, y, d, id, i, aw = auraWidth(f);
+        var tmp = pix.canvas(S, S), tc = tmp.getContext('2d'), sil, x, y, d, id, aw = auraWidth(f);
         var beat = f === 14 || f === 15 || f === 16 ? 2 : 0;
         shift = flareShift(f);
         var grow = function (layer, j) { return f > 22 ? 0 : bedGrow(f, j + (layer ? BED.length : 0)); };
@@ -239,7 +239,7 @@
           return true;
         }
         sparks.forEach(function (s) {
-          var a = f - s.s, u, ex, ey, w, col, xx, yy, dist, dx, dy, r0 = 0;
+          var a = f - s.s, u, ex, ey, w, col, xx, yy, dist, dx, dy, r0;
           if (a < 0 || a >= s.life) return;
           u = a / (s.life - 1);
           dx = Math.sin(s.th); dy = -Math.cos(s.th);
@@ -285,7 +285,7 @@
       if (Math.abs(u) > 1) return null;
       return { s: s, u: u, w: w, th: th };
     }
-    function bodyCol(b, x, y) {
+    function bodyCol(b) {
       var L = -b.u * (Math.cos(b.th) + Math.sin(b.th)) * 0.707, a = b.s * LEN / 3.4, bb = (b.u + 1) * b.w / 1.8;
       var aa = a + (Math.floor(bb) % 2) * 0.5, f = aa - Math.floor(aa), edge = f < 0.22, odd = Math.floor(aa) % 2 === 1;
       if (b.u > 0.82) return M(2);
@@ -297,7 +297,7 @@
     // stylised scroll cloud: three overlapping round lobes, a scalloped underside, a rolled spiral curl at each end
     var LOBES = [[-9, 0, 5], [9, 0, 5], [0, -2, 6]];
     function cloud(ctx, cx, cy) {
-      var x, y, i, o, best, bd, d, L, dx, dy;
+      var x, y, o, d, L, dx, dy;
       function disc(px, py) {
         var q;
         for (q = 0; q < LOBES.length; q++) { dx = px + 0.5 - cx - LOBES[q][0]; dy = py + 0.5 - cy - LOBES[q][1]; if (dx * dx + dy * dy <= LOBES[q][2] * LOBES[q][2] + 1) return q; }
@@ -498,7 +498,7 @@
         if (i % 3 === 0) { pix.P(ctx, p[0] - 1, p[1], E(2)); pix.P(ctx, p[0] + 1, p[1], E(2)); pix.P(ctx, p[0], p[1] - 1, E(2)); pix.P(ctx, p[0], p[1] + 1, E(2)); }
       });
     }
-    function rays(ctx, count, len, longs) {
+    function rays(ctx, count, len) {
       var k, a, L;
       for (k = 0; k < count; k++) {
         a = k * TAU / count - Math.PI / 2;
@@ -551,7 +551,7 @@
         }
         // 16 rays shoot out of the core
         if (t > 0.2 && t < 0.8) {
-          var u = (t - 0.2) / 0.6, hd = 8 + Math.sin(Math.min(1, u * 1.2) * Math.PI / 2) * 24, tl = Math.max(6, hd - 16), r;
+          var u = (t - 0.2) / 0.6, hd = 8 + Math.sin(Math.min(1, u * 1.2) * Math.PI / 2) * 24, tl = Math.max(6, hd - 16);
           for (i = 0; i < 16; i++) {
             var a = i * TAU / 16 - Math.PI / 2 + 0.05, cc = E([3, 4, 5, 6][i % 4]);
             pix.ray(c, CX, CY, a, tl, hd, cc);

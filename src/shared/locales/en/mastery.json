@@ -162,7 +162,8 @@
     "slotEmpty": "Empty",
     "equivalent_one": "= {{count}} day of nonstop practice",
     "equivalent_other": "= {{count}} days of nonstop practice",
-    "why": "Why: {{why}}"
+    "why": "Why: {{why}}",
+    "pctLess": "less than 0.1 %"
   },
   "skills": {
     "title": "Skills",
@@ -173,7 +174,8 @@
     "unsorted": "On the mastery itself",
     "row": "Select {{title}} in the goal tree",
     "empty": "Add a sub-goal and it shows up here as a skill.",
-    "label": "Skills"
+    "label": "Skills",
+    "bar": "Progress of {{title}} to Lv {{next}}"
   },
   "fog": {
     "caption": "Explored {{done}} of {{total}} tiles ({{pct}})",

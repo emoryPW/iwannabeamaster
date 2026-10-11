@@ -1,0 +1,14 @@
+/* Pixel Quest HD: Achievements page regions (scr/achievements 1). Layout of the wall itself lives in wall.css. */
+@layer skin {
+  html[data-skin='pixel'] [data-testid='page-achievements'] > h2 {
+    font-family: var(--pq-font-head, inherit);
+    margin-bottom: calc(2 * var(--px));
+  }
+  /* Reserved for the practice badges (wave 2); takes no space while empty. */
+  html[data-skin='pixel'] [data-slot='achievements-badges']:empty {
+    display: none;
+  }
+  html[data-skin='pixel'] [data-slot='achievements-wall'] {
+    min-width: 0;
+  }
+}

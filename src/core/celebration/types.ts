@@ -10,6 +10,7 @@ export type BeatKind =
   | 'benchmark'
   | 'node'
   | 'restToken'
+  | 'material'
   | 'digest'
 export type BeatPresentation = 'toast' | 'banner' | 'ceremony' | 'grand' | 'card' | 'text'
 export type BeatCue = 'achievement' | 'rankUp' | 'dailyTarget' | 'benchmark'
@@ -22,7 +23,7 @@ export interface Beat {
   /** Achievement keys the beat stands for (merged rungs included). */
   keys: string[]
   masteryId: Id | null
-  /** RankUp: the new rank index. */
+  /** RankUp: the new rank index. Material: the material index reached (keys[0] is the badge id). */
   rank: number | null
   /** LevelUp: the level reached. */
   level: number | null

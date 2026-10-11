@@ -31,7 +31,11 @@ describe('R2x3 achievement parts use seeded keys', () => {
 
   it('the wall contract helper is not registered as a part', () => {
     expect(baseParts.AchievementWall).toBe(Wall)
-    const idx = import.meta.glob<string>('./index.ts', { eager: true, query: '?raw', import: 'default' })
+    const idx = import.meta.glob<string>('./index.ts', {
+      eager: true,
+      query: '?raw',
+      import: 'default'
+    })
     expect(Object.values(idx)[0]).toContain("'!./wallContract.tsx'")
   })
 

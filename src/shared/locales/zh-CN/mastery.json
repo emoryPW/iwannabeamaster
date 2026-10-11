@@ -157,7 +157,8 @@
     "slotLast": "{{slot}}：{{item}}。已是最好的一件。",
     "slotEmpty": "空着",
     "equivalent_other": "相当于不间断练习 {{count}} 天",
-    "why": "为什么：{{why}}"
+    "why": "为什么：{{why}}",
+    "pctLess": "不到 0.1 %"
   },
   "skills": {
     "title": "技能",
@@ -168,7 +169,8 @@
     "unsorted": "直接记在目标上的",
     "row": "在目标树里选中“{{title}}”",
     "empty": "添加一个子目标，它就会作为技能出现在这里。",
-    "label": "技能"
+    "label": "技能",
+    "bar": "{{title}}到 Lv {{next}}的进度"
   },
   "fog": {
     "caption": "已探索 {{done}} / {{total}} 块地图（{{pct}}）",

@@ -64,6 +64,11 @@
     "detail": "{{left}} to level {{next}}.",
     "sigil": "Level {{level}}"
   },
+  "material": {
+    "heading": "A badge grew",
+    "title": "{{badge}} is now {{material}}.",
+    "sigil": "Badge medal"
+  },
   "outfit": {
     "0": "Cloth",
     "1": "Leather and mail",

@@ -1,11 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  FrameLayoutContext,
-  useFrameLayout,
-  type FrameLayoutValue,
-  type FrameTier
-} from './index'
+import { FrameLayoutContext, useFrameLayout, type FrameLayoutValue, type FrameTier } from './index'
 
 function Probe(): React.JSX.Element {
   const { tier, short, goals, railStatusTarget, setRailStatusTarget } = useFrameLayout()

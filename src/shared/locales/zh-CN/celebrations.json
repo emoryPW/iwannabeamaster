@@ -62,6 +62,11 @@
     "detail": "距离 {{next}} 级还差 {{left}}。",
     "sigil": "{{level}} 级"
   },
+  "material": {
+    "heading": "徽章升级",
+    "title": "{{badge}}升级为{{material}}。",
+    "sigil": "徽章奖牌"
+  },
   "outfit": {
     "0": "布衣",
     "1": "皮甲",

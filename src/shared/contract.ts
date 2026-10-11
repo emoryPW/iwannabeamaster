@@ -1,4 +1,5 @@
 // Contract skeleton (PLAN 5.9, binding). Units: sessions in seconds, targets in minutes, instants in epoch ms.
+import type { BadgeId } from './materials'
 import type { Result } from './result'
 import type { SteamStatus } from './steam'
 import type {
@@ -159,6 +160,7 @@ export type DomainEvent =
   | { t: 'PracticeDayCompleted'; day: DayKey; chain: number }
   | { t: 'RestToken'; kind: 'earned' | 'used'; tokens: number }
   | { t: 'AchievementUnlocked'; key: string }
+  | { t: 'materialUp'; badge: BadgeId; from: number; to: number; count: number }
 
 export interface ChangeSummary {
   sessionId: Id | null

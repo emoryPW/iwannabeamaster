@@ -53,8 +53,9 @@ export const PART_NAMES = [
   'MosaicPainter',
   'GraphNode',
   'HeatmapPainter',
-  'BarsPainter'
-] as const // 17: the 15 of SK 3.3 plus the two chart painters
+  'BarsPainter',
+  'MaterialBadge'
+] as const // 18: the 15 of SK 3.3, the two chart painters and the material badge
 
 // ---------------------------------------------------------------------------
 // SkinDefinition
@@ -143,6 +144,8 @@ export interface HomeSceneProps {
   view: HomeSceneView
   labels: HomeSceneLabels
   onOpenMastery?: (id: string) => void
+  /** Test id for the invitation line (Home passes `at-risk-hint` while at risk). */
+  invitationTestId?: string
 }
 
 export interface RankTrackProps {
@@ -151,6 +154,8 @@ export interface RankTrackProps {
   trueScalePct: number
   compact?: boolean
   showTable: boolean
+  /** The hero for the road's token; the fallback ignores it. */
+  hero?: HeroView | null
 }
 
 export interface StreakEmblemProps {
@@ -289,6 +294,34 @@ export interface BarsPainterProps {
   labels?: ChartLabels
 }
 
+/** The 11 material arts of the ladder (ids of the baked art, see skins/pixel/sprites/materials). */
+export type MaterialArtId =
+  | 'silver'
+  | 'gold'
+  | 'diamond'
+  | 'obsidian'
+  | 'crystal'
+  | 'starlight'
+  | 'master'
+  | 'grandmaster'
+  | 'legend'
+  | 'myth'
+  | 'eternal'
+
+export interface MaterialBadgeProps {
+  /** Null means not earned yet: an empty, ink-outlined socket. */
+  art: MaterialArtId | null
+  mode: 'static' | 'idle' | 'promotion'
+  /** Both draw 64 art px; `stage` is positioned by the caller. */
+  size: 'card' | 'stage'
+  /** Pre-translated accessible name (aria-label of the role="img" wrapper). */
+  label: string
+  reduceMotion: boolean
+  quiet: boolean
+  /** Called once when the promotion ended, or at once when it is suppressed (reduceMotion, quiet). */
+  onPromotionEnd?: () => void
+}
+
 // ---------------------------------------------------------------------------
 // SkinParts
 // ---------------------------------------------------------------------------
@@ -311,6 +344,7 @@ export interface SkinParts {
   GraphNode: ComponentType<GraphNodeProps>
   HeatmapPainter: ComponentType<HeatmapPainterProps>
   BarsPainter: ComponentType<BarsPainterProps>
+  MaterialBadge: ComponentType<MaterialBadgeProps>
 }
 
 // ---------------------------------------------------------------------------

@@ -6,6 +6,7 @@ import { PixelCanvas, type DrawFn } from '../../_kit/PixelCanvas'
 import { PixelSprite } from '../../_kit/PixelSprite'
 import { MasteryPortrait, RestTokens, StreakEmblem } from '../../parts'
 import type { HomeSceneProps } from '../../types'
+import { measureArtPx } from '../camp/artPx'
 import { CampChip } from '../camp/Chips'
 import { FireSite } from '../camp/Fire'
 import { ANCHORS, CAMP_H, FEET_Y, PIT_Y, TENT, anchorX, drawCamp } from '../camp/drawCamp'
@@ -29,7 +30,7 @@ function useSceneWidth(): [React.RefObject<HTMLElement | null>, number] {
     const el = ref.current
     if (!el || typeof ResizeObserver === 'undefined') return undefined
     const measure = (): void => {
-      const px = parseFloat(getComputedStyle(el).getPropertyValue('--px')) || 2
+      const px = measureArtPx(el)
       const next = Math.round(el.clientWidth / px)
       if (next > 0) setW(Math.min(MAX_W, Math.max(MIN_W, next)))
     }
@@ -52,6 +53,7 @@ export function CampScene({
   view,
   labels,
   onOpenMastery,
+  invitationTestId,
   w,
   sceneRef
 }: CampSceneProps): React.JSX.Element {
@@ -168,7 +170,11 @@ export function CampScene({
         lines={[
           { text: labels.fire, tone: 'white', testId: 'camp-fire' },
           { text: labels.perLog ?? '', tone: 'silver', testId: 'camp-per-log' },
-          { text: labels.invitation ?? '', tone: 'lime', testId: 'camp-invitation' }
+          {
+            text: labels.invitation ?? '',
+            tone: 'lime',
+            testId: invitationTestId ?? 'camp-invitation'
+          }
         ]}
       />
     </section>

@@ -173,3 +173,26 @@ describe('QRW-01 more states', () => {
     }
   )
 })
+
+describe('QRW-02 compact structure', () => {
+  it('has one status line, one path line and one meter line, with Start and Done on the right', () => {
+    show(mk({ batchId: 's1' }), 'compact')
+    const row = screen.getByTestId('plan-block-b1')
+    const text = row.querySelector('.pq-qr-text') as HTMLElement
+    expect(text.children).toHaveLength(3)
+    const [l1, l2, l3] = Array.from(text.children) as HTMLElement[]
+    expect(l1).toHaveClass('pq-qr-l1')
+    for (const id of ['plan-status-b1', 'plan-time-b1']) {
+      expect(within(l1).getByTestId(id)).toBeInTheDocument()
+    }
+    expect(l1).toHaveTextContent('30 min')
+    expect(l2.querySelector('.pq-qr-path')).toHaveAttribute('title', 'AI › Maths')
+    expect(l3).toHaveClass('pq-qr-meter')
+    expect(within(l3).getByRole('progressbar')).toBeInTheDocument()
+    expect(within(l3).getByTestId('plan-logged-b1')).toBeInTheDocument()
+    const side = row.querySelector('.pq-qr-side') as HTMLElement
+    expect(within(side).getByTestId('plan-start-b1')).toBeInTheDocument()
+    expect(within(side).getByTestId('plan-done-b1')).toBeInTheDocument()
+    expect(within(row).queryByTestId('plan-edit-b1')).toBeNull()
+  })
+})

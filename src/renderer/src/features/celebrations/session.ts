@@ -31,6 +31,7 @@ const BEAT_EVENTS: readonly DomainEvent['t'][] = [
   'RankUp',
   'BenchmarkReached',
   'AchievementUnlocked',
+  'materialUp',
   'NodeCompleted',
   'DailyTargetMet',
   'PracticeDayCompleted',

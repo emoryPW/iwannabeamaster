@@ -79,7 +79,7 @@ export function QuestRow({
   const status = (
     <span
       data-testid={`plan-status-${row.id}`}
-      className="inline-flex items-center gap-1 rounded-full bg-paper-sunken px-2 py-0.5 text-xs"
+      className="pq-qr-status inline-flex items-center gap-1 rounded-full bg-paper-sunken px-2 py-0.5 text-xs"
     >
       <Icon name={SHAPE[row.status]} size={page ? 12 : 8} />
       {labels.status}
@@ -96,7 +96,7 @@ export function QuestRow({
     </span>
   ) : null
   const pathEl = (
-    <span className="min-w-0 flex-1 truncate font-medium" title={path}>
+    <span className="pq-qr-path min-w-0 flex-1 truncate font-medium" title={path}>
       {path}
     </span>
   )
@@ -107,7 +107,7 @@ export function QuestRow({
       </span>
     ) : null
   const meter = (
-    <>
+    <div className="pq-qr-meter flex flex-col gap-1">
       <ProgressBar
         value={row.fraction}
         max={1}
@@ -120,7 +120,7 @@ export function QuestRow({
       <p className="text-xs text-ink-soft" data-testid={`plan-logged-${row.id}`}>
         {labels.logged}
       </p>
-    </>
+    </div>
   )
   const start = canStart ? (
     <Button
@@ -158,20 +158,20 @@ export function QuestRow({
         data-variant={variant}
         className={`${cls} grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1`}
       >
-        <div className="flex min-w-0 flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="pq-qr-text flex min-w-0 flex-col gap-1">
+          <div className="pq-qr-l1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {status}
             {time}
-            <span className="text-sm text-ink-soft">{labels.planned}</span>
+            <span className="pq-qr-planned text-sm text-ink-soft">{labels.planned}</span>
             {overlap}
           </div>
           <div className="flex min-w-0 items-center gap-2">
             {series}
             {pathEl}
           </div>
-          <div className="flex flex-col gap-1">{meter}</div>
+          {meter}
         </div>
-        <div className="flex w-[36px] min-w-fit flex-col items-end justify-center gap-1">
+        <div className="pq-qr-side flex w-[36px] min-w-fit flex-col items-end justify-center gap-1">
           {start}
           {done}
           {row.nodeArchived ? <Icon name="ui.padlock" size={12} /> : null}
@@ -192,11 +192,11 @@ export function QuestRow({
         {time}
         {series}
         {pathEl}
-        <span className="text-sm text-ink-soft">{labels.planned}</span>
+        <span className="pq-qr-planned text-sm text-ink-soft">{labels.planned}</span>
         {overlap}
       </div>
       {meter}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="pq-qr-actions flex flex-wrap items-center gap-2">
         {start}
         {done}
         {row.status === 'notDone' ? (

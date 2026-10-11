@@ -3,6 +3,7 @@
 
 import type { Bi, Glyph, Tier } from './achievementData'
 import type { AchievementFamily } from './achievements'
+import type { BadgeId, MaterialId } from './materials'
 
 export interface LevelProgress {
   level: number // floor(sqrt(rolled hours)); level L spans 2L + 1 hours
@@ -132,4 +133,20 @@ export interface AchievementSetView {
   total: number
   inGameOnly: number
   items: readonly AchievementItemView[]
+}
+
+/** One practice badge: grow-only earn count and the material it has reached (tier -1 = none yet). */
+export interface BadgeView {
+  id: BadgeId
+  count: number
+  tier: number
+  material: MaterialId | null
+  next: number | null
+  nextMaterial: MaterialId | null
+  remaining: number
+  progress: number
+  over: boolean
+}
+export interface BadgesView {
+  badges: readonly BadgeView[]
 }

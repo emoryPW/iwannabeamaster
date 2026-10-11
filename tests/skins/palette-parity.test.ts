@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   DONE_RAMP,
+  MATERIAL_PALETTE,
   SPRITE_PALETTE,
   SPRITE_VAR,
   TIER_RAMPS,
@@ -37,6 +38,13 @@ describe('P/tokens.css matches K/palette.ts', () => {
       expect(vars[`--pq-${id}-base`], id).toBe(r.b.toUpperCase())
       expect(vars[`--pq-${id}-shade`], id).toBe(r.s.toUpperCase())
     }
+  })
+  it('material ladder colours (--pq-m-*)', () => {
+    for (const [key, hex] of Object.entries(MATERIAL_PALETTE)) {
+      expect(vars[`--pq-m-${key}`], key).toBe(hex.toUpperCase())
+    }
+    const declared = Object.keys(vars).filter((n) => n.startsWith('--pq-m-'))
+    expect(declared).toHaveLength(Object.keys(MATERIAL_PALETTE).length)
   })
   it('ungated extras', () => {
     expect(vars['--yellow-hi']).toBe('#FFEBB5')

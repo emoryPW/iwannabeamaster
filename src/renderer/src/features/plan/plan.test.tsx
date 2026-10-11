@@ -1,78 +1,24 @@
-// PLN-UI: the Plan page and the block editor (T27) on the memory transport.
+// PLN-UI-01..07: the Plan page and the block editor (T27) on the memory transport.
 import { describe, expect, it } from 'vitest'
 import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { Id, PlanBlock } from '@shared/types'
+import type { Id } from '@shared/types'
 import { emitIntent } from '@renderer/data'
+import { expectNoAxeViolations, settle } from '@renderer/data/testing'
+
 import {
-  createTestCore,
-  expectNoAxeViolations,
-  renderWithCore,
-  settle,
-  type TestCore
-} from '@renderer/data/testing'
-import PlanHost from './host'
-import PlanPage from './index'
-
-const MIN = 60_000
-const TODAY = '2026-03-10'
-const YESTERDAY = '2026-03-09' // a Monday
-
-async function world(lang: 'en' | 'zh-CN' = 'en'): Promise<{ core: TestCore; a: Id; b: Id }> {
-  const core = createTestCore({ lang })
-  await core.dispatch({ t: 'mastery.create', title: 'AI', lang, templateId: 'ai' })
-  await core.dispatch({ t: 'meta.mark', key: 'firstRunDone' })
-  const leaves = [...core.store.state().nodes.values()].filter(
-    (n) => n.parentId !== null && n.deletedAt === null
-  )
-  return { core, a: leaves[0]?.id ?? '', b: leaves[1]?.id ?? '' }
-}
-
-const mount = (core: TestCore) =>
-  renderWithCore(
-    <main>
-      <PlanPage />
-      <PlanHost />
-    </main>,
-    { core }
-  )
-
-const blocks = (core: TestCore): PlanBlock[] =>
-  [...core.store.state().planBlocks.values()].filter((b) => b.deletedAt === null)
-
-async function addBlock(
-  core: TestCore,
-  nodeId: Id,
-  day: string,
-  plannedMin: number,
-  startMin: number | null = null
-) {
-  const r = await core.dispatch({ t: 'plan.create', nodeId, day, startMin, plannedMin })
-  if (!r.ok) throw new Error(`plan.create ${r.code}`)
-  const id = r.value.applied?.patch.planBlocks?.[0]?.id
-  if (!id) throw new Error('no block id')
-  return id
-}
-
-/** Minute by minute, as the timer bar tests do (a big jump reads as sleep). */
-async function run(core: TestCore, minutes: number): Promise<void> {
-  for (let i = 0; i < minutes; i++) {
-    core.clock.advance(MIN)
-    await settle(() => core.transport.tick())
-  }
-}
-
-async function openEditor(nodeId: Id, day?: string): Promise<void> {
-  await settle(() => emitIntent('planEditor', { nodeId, ...(day ? { day } : {}) }))
-}
-const setDate = (day: string): void => {
-  fireEvent.change(screen.getByLabelText('Date'), { target: { value: day } })
-}
-const save = async (): Promise<void> => {
-  await userEvent.setup().click(screen.getByTestId('plan-editor-save'))
-  await settle()
-}
-const chip = (n: number) => screen.getByTestId(`plan-weekday-${n}`)
+  TODAY,
+  YESTERDAY,
+  world,
+  mount,
+  blocks,
+  addBlock,
+  run,
+  openEditor,
+  setDate,
+  save,
+  chip
+} from './planTestKit'
 
 describe('PLN-UI-01 editor creates blocks', () => {
   it('creates a block for today and one for tomorrow', async () => {
@@ -358,49 +304,5 @@ describe('PLN-UI-07 IME, zh-CN, axe', () => {
     await openEditor(a)
     fireEvent.click(chip(2))
     await expectNoAxeViolations(document.body)
-  })
-})
-
-describe('PLN-UI-08 cleanup of review findings', () => {
-  it('the day card counts all logged time, not the time capped by the plan', async () => {
-    const { core, a } = await world()
-    await addBlock(core, a, TODAY, 60, 540)
-    mount(core)
-    await core.dispatch({ t: 'timer.start', nodeId: a, mode: 'stopwatch' })
-    await settle()
-    await run(core, 90)
-    await settle(() => core.dispatch({ t: 'timer.stop' }))
-    const text = screen.getByTestId(`plan-day-totals-${TODAY}`).textContent ?? ''
-    expect(text).toMatch(/^1 ?h 30/)
-    expect(text).toMatch(/of 1 ?h planned/)
-  })
-
-  it('the per-day add button is off for days Save would refuse', async () => {
-    const { core, a } = await world()
-    mount(core)
-    expect(screen.getByTestId('plan-add-2026-03-03')).toBeDisabled()
-    expect(screen.getByTestId(`plan-add-${YESTERDAY}`)).toBeEnabled()
-    expect(screen.getByTestId(`plan-add-${TODAY}`)).toBeEnabled()
-    expect(a).toBeTruthy()
-  })
-
-  it('warns when a later repeated day overlaps', async () => {
-    const { core, a, b } = await world()
-    await addBlock(core, b, '2026-03-11', 60, 600) // Wednesday
-    mount(core)
-    await openEditor(a, YESTERDAY) // Monday
-    fireEvent.change(screen.getByLabelText('Start time (optional)'), { target: { value: '10:30' } })
-    expect(screen.queryByTestId('plan-overlap-warning')).toBeNull()
-    for (const d of [1, 3, 5]) fireEvent.click(chip(d))
-    expect(screen.getByTestId('plan-overlap-warning')).toBeInTheDocument()
-  })
-
-  it('lists Today and ahead before Earlier', async () => {
-    const { core, a } = await world()
-    await addBlock(core, a, YESTERDAY, 30)
-    mount(core)
-    const ahead = screen.getByTestId('plan-group-plan-ahead')
-    const earlier = screen.getByTestId('plan-group-plan-earlier')
-    expect(ahead.compareDocumentPosition(earlier) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 })

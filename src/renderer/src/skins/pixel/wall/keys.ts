@@ -2,6 +2,7 @@
 // metrics hook at the end; no React state is read during render.
 import { useEffect, useState, type RefObject } from 'react'
 import type { AchievementSetView } from '@shared/questViews'
+import { measureArtPx } from '../camp/artPx'
 
 export const PAGE = 12
 export const MAP_COLS = 20
@@ -181,8 +182,7 @@ export function useWallMetrics(ref: RefObject<HTMLElement | null>): WallMetrics 
     const el = ref.current
     if (!el || typeof ResizeObserver === 'undefined') return
     const measure = (): void => {
-      const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--px'))
-      const next = metricsFor(el.getBoundingClientRect().width / (px > 0 ? px : 2))
+      const next = metricsFor(el.getBoundingClientRect().width / measureArtPx(el))
       setM((prev) =>
         prev.tier === next.tier && prev.cols === next.cols && prev.defaultView === next.defaultView
           ? prev

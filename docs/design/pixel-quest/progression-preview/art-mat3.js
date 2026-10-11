@@ -25,7 +25,7 @@
     function nodeMark(c, x, y, arm, core) {
       pt(c, x - 1, y, arm, 3, 1); pt(c, x, y - 1, arm, 1, 3); pt(c, x, y, core);
     }
-    var base = pix.canvas(S, S), ctx = base.getContext('2d'), rnd = pix.rng(606), i, k;
+    var base = pix.canvas(S, S), ctx = base.getContext('2d'), rnd = pix.rng(606), i;
     pix.disc(ctx, cx, cy, R, function (x, y) {
       var d = Math.sqrt(x * x + y * y), s = x + y;
       if (d > R - 1.6) return s < 0 ? tk('st', 3) : tk('st', 2);
@@ -359,7 +359,7 @@
   function grandmaster() {
     var base = pix.canvas(S, S), ctx = base.getContext('2d'), cy = 36, halo = haloPixels();
     drawWings(ctx, 1, 1, [tk('gm', 6), tk('gm', 5), tk('gm', 4)]);
-    var rim = drawShield(ctx, 'gm', 0.82, cy);
+    drawShield(ctx, 'gm', 0.82, cy);
     drawStar5(ctx, 'gm', 32, 34, 10.5, 4.4);
     halo.forEach(function (p) { pt(ctx, p[0], p[1], p[1] < HALO.y ? (p[0] < 32 ? tk('gm', 5) : tk('gm', 4)) : tk('gm', 4)); });
     halo.forEach(function (p) { if (p[1] < HALO.y - 2 && p[0] < 28) pt(ctx, p[0], p[1], tk('gm', 6)); });
@@ -393,7 +393,7 @@
     });
 
     function promotion() {
-      var N = 26, rnd = pix.rng(83), embers = [], j, df = distField(sil, 2), dfW = distField(wsil, 2), dfS = distField(ssil, 2), dfE = distField(base, 6), tbl = [], ex, ey;
+      var N = 26, rnd = pix.rng(83), embers = [], j, df = distField(sil, 2), dfW = distField(wsil, 2), dfE = distField(base, 6), tbl = [], ex, ey;
       for (j = 0; j < S * S; j++) tbl.push(rnd());
       // embers sit on a loose lattice that rises and sways together, so no two ever touch or cluster
       for (ey = 0; ey < 11; ey++) for (ex = 0; ex < 9; ex++) {
@@ -404,7 +404,6 @@
         for (i = 3; i < d.length; i += 4) if (d[i]) return true;
         return false;
       }
-      var acols = [0, tk('gm', 3), tk('gm', 3), tk('gm', 4), tk('gm', 5)], adens = [0, 1, 0.7, 0.4, 0.28];
       return { strip: pix.promo(N, S, function (c, f, t) {
         var k, step = t < 0.12 ? 0 : t < 0.24 ? 1 : 2;
         // aura: light hugging shield and wings, 1..2 px only; gold beside wings, crimson beside the shield, sparse outer glow

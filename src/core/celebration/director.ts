@@ -47,6 +47,12 @@ function defs(): Map<string, AchievementDef> {
   return defCache
 }
 
+/** Material index 0..3 -> tier 2, 4..7 -> tier 3, 8..10 -> tier 4. */
+export function materialTier(index: number): BeatTier {
+  if (index >= 8) return 4
+  return index >= 4 ? 3 : 2
+}
+
 function rankTier(to: number): BeatTier {
   if (to >= RANKS.length - 1) return 4
   return 3
@@ -249,6 +255,13 @@ export function planCelebration(
         break
       case 'BenchmarkReached':
         push(simple(`benchmark:${e.benchmarkIds.join('+')}`, 'benchmark', 1, 'benchmark'))
+        break
+      case 'materialUp':
+        push({
+          ...simple(`material:${e.badge}:${e.to}`, 'material', materialTier(e.to), 'achievement'),
+          keys: [e.badge],
+          rank: e.to
+        })
         break
       case 'RestToken':
         push(

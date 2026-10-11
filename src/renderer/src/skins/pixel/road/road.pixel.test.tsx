@@ -8,6 +8,7 @@ import { dayRingDots } from '@core/views/questLists'
 import { REGIONS, fogPercent } from '@shared/regions'
 import { SkinProvider } from '../../SkinProvider'
 import { DayRing, RankTrack } from '../../parts'
+import { campHero } from '../camp/camp.gallery'
 import { RoadTiers, demoRegions } from './road.gallery'
 import { layoutFor, signBox, stripLit, tokenX } from './tiles'
 
@@ -70,6 +71,25 @@ describe('pixel road', () => {
     expect(container.querySelector('[data-testid="road-strip"]')?.getAttribute('data-lit')).toBe(
       '14'
     )
+  })
+
+  it('ROD-01 the token renders the hero it is given, a silhouette without one', () => {
+    const view = (hero?: typeof campHero | null): React.JSX.Element =>
+      wrap(
+        <RankTrack
+          regions={demoRegions(4)}
+          position={4.092}
+          trueScalePct={2.73}
+          showTable={false}
+          hero={hero}
+        />
+      )
+    const { container, rerender } = render(view(campHero))
+    const token = (): Element | null => container.querySelector('.pq-road-token')
+    expect(token()?.querySelector('[data-silhouette]')).toBeNull()
+    expect(token()?.querySelector('svg')).not.toBeNull()
+    rerender(view(null))
+    expect(token()?.querySelector('[data-silhouette]')).not.toBeNull()
   })
 
   it('ROD-01 fog is 0, 25, 50, 75 for a hero in region 4 and only over the art', () => {

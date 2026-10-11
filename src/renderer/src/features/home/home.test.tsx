@@ -1,4 +1,4 @@
-// HOM-01..05: Home on `homeView`, the Today's plan strip, the first-run redirect, zh-CN and axe.
+// HOM-01..08: Home windows on `homeView` and `homeSceneView`, Today's plan, first run, the road, empty profile, pace.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { RULES } from '@shared/constants'
@@ -11,8 +11,13 @@ import {
   settle,
   type TestCore
 } from '@renderer/data/testing'
+import { createDemoWorld } from '@core/demo'
+import { homeSceneView } from '@core/views/quest'
+import { makeCtx } from '@shared/testing'
+import { SkinProvider } from '@renderer/skins'
 import HomePage from './index'
 import HomeHeaderSlot from './header'
+import { Overworld } from './Overworld'
 
 const TODAY = '2026-03-10'
 
@@ -55,7 +60,12 @@ async function addBlock(core: TestCore, nodeId: Id, startMin: number | null, pla
 
 describe('HOM-01 home content', () => {
   it('shows the chain, pips, ring, Continue, a card per mastery and next achievements', () => {
-    renderWithCore(<HomePage />, { demo: true })
+    renderWithCore(
+      <SkinProvider skin="pixel">
+        <HomePage />
+      </SkinProvider>,
+      { demo: true }
+    )
     expect(screen.getByTestId('page-home')).toBeInTheDocument()
     expect(screen.getByTestId('home-chain')).toBeInTheDocument()
     expect(screen.getByTestId('home-ring')).toBeInTheDocument()
@@ -238,5 +248,108 @@ describe('HOM-04 zh-CN and axe', () => {
     const { container } = renderWithCore(<HomePage />, { core })
     await act(() => Promise.resolve())
     await expectNoAxeViolations(container)
+  })
+})
+
+describe('HOM-05 first-run strip', () => {
+  it('shows the strip for ?first=<leaf>, starts a 900 s countdown and drops the query', async () => {
+    const core = await planCore()
+    const { a } = leafIds(core)
+    window.location.hash = `#/home?first=${a}`
+    renderWithCore(<HomePage />, { core })
+    const strip = screen.getByTestId('first-run')
+    expect(within(strip).getByText('Your camp is ready')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('first-start'))
+    await waitFor(() => expect(core.transport.timer.view().kind).toBe('running'))
+    await waitFor(() => expect(window.location.hash).toBe('#/home'))
+    expect(screen.queryByTestId('first-run')).toBeNull()
+  })
+
+  it('has no strip without the query', () => {
+    renderWithCore(<HomePage />, { demo: true })
+    expect(screen.queryByTestId('first-run')).toBeNull()
+  })
+})
+
+describe('HOM-06 overworld table toggle', () => {
+  it('switches the picture for a table of 12 rows and back', () => {
+    renderWithCore(
+      <SkinProvider skin="pixel">
+        <HomePage />
+      </SkinProvider>,
+      { demo: true }
+    )
+    const toggle = screen.getByTestId('overworld-table-toggle')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('overworld-table')).toBeNull()
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const table = screen.getByTestId('overworld-table')
+    expect(within(table).getAllByRole('row')).toHaveLength(13)
+    expect(screen.getByTestId('horizon-master')).toBeInTheDocument()
+    fireEvent.click(toggle)
+    expect(screen.queryByTestId('overworld-table')).toBeNull()
+  })
+
+  it('prints the status line and the three horizon bars', () => {
+    renderWithCore(<HomePage />, { demo: true })
+    expect(screen.getByTestId('overworld-status')).toHaveTextContent(/^You are in: .+ \(.+\)$/)
+    for (const id of ['horizon-level', 'horizon-rank', 'horizon-master']) {
+      expect(within(screen.getByTestId(id)).getAllByRole('progressbar')).toHaveLength(1)
+    }
+    expect(screen.getByTestId('horizon-master')).toHaveTextContent('/ 10,000 h')
+  })
+})
+
+describe('HOM-07 empty profile', () => {
+  it('invites a new mastery and shows no mastery cards', async () => {
+    const core = createTestCore()
+    await core.dispatch({ t: 'meta.mark', key: 'firstRunDone' })
+    const seen: unknown[] = []
+    function Spy(): null {
+      useIntent('newMastery', (p) => seen.push(p))
+      return null
+    }
+    renderWithCore(
+      <>
+        <Spy />
+        <HomePage />
+      </>,
+      { core }
+    )
+    expect(screen.queryByTestId('home-masteries')).toBeNull()
+    expect(screen.getByTestId('overworld-status')).toHaveTextContent(
+      'Start a mastery to walk the road.'
+    )
+    fireEvent.click(screen.getByTestId('home-empty-new'))
+    expect(seen).toHaveLength(1)
+  })
+})
+
+describe('HOM-08 pace sentence', () => {
+  const NOW = Date.parse('2026-10-05T14:20:00Z')
+  const world = createDemoWorld({ lang: 'en', now: NOW, scale: 'normal', tzOffsetMin: 0 })
+  const scene = homeSceneView(world, makeCtx({ now: NOW }))
+  if (!scene) throw new Error('no scene')
+  const show = (pace: { nextRank: typeof scene.pace.nextRank; etaDays: number | null }) =>
+    renderWithCore(<Overworld scene={{ ...scene, pace }} today="2026-10-05" />)
+
+  it('names the next rank, the span and the date when the ETA is known', () => {
+    show({ nextRank: scene.hero.rankName, etaDays: 540 })
+    expect(screen.getByTestId('overworld-pace')).toHaveTextContent(
+      /in about 18 months, around .+ at your 30-day pace\./
+    )
+  })
+
+  it('says the estimate is still coming when the ETA is unknown', () => {
+    show({ nextRank: scene.hero.rankName, etaDays: null })
+    expect(screen.getByTestId('overworld-pace')).toHaveTextContent(
+      'Next rank: keep going, the estimate appears soon'
+    )
+  })
+
+  it('prints no pace sentence at Master', () => {
+    show({ nextRank: null, etaDays: null })
+    expect(screen.queryByTestId('overworld-pace')).toBeNull()
   })
 })

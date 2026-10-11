@@ -8,9 +8,9 @@ const files = import.meta.glob<{ part?: { name: string } }>(['./*.tsx', '!./*.te
 })
 
 describe('SKN-08 baseParts is complete', () => {
-  it('has all 17 keys', () => {
+  it('has all 18 keys', () => {
     expect(Object.keys(baseParts).sort()).toEqual([...PART_NAMES].sort())
-    expect(PART_NAMES).toHaveLength(17)
+    expect(PART_NAMES).toHaveLength(18)
   })
 
   it('every key is backed by a real part file, not the placeholder', () => {

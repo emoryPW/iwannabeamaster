@@ -1,17 +1,21 @@
-// Mastery workspace (PLAN 8.1): header, tabs Outline | Graph | Mosaic, and the side panel of the selected node.
-import { useEffect, useRef, useState } from 'react'
+// Mastery workspace (scr/mastery 1): row 1 character sheet and skills, row 2 goal tree and the edit window.
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { masteryView, treeView } from '@core/views'
+import { heroView } from '@core/views/quest'
+import { skillsView } from '@core/views/questLists'
 import type { Id } from '@shared/types'
 import { useDerived, useDispatch } from '@renderer/data'
+import { Panel } from '@renderer/skins'
 import { EmptyState } from '@renderer/ui/EmptyState'
 import { Tabs } from '@renderer/ui/Tabs'
+import { CharacterSheet } from './CharacterSheet'
 import { DeleteNodeDialog } from './DeleteNodeDialog'
 import { GraphTab } from './GraphTab'
-import { MasteryHeader } from './MasteryHeader'
 import { MosaicTab } from './MosaicTab'
 import { NodePanel } from './NodePanel'
 import { Outline } from './Outline'
+import { SkillsWindow } from './SkillsWindow'
 
 export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const { t } = useTranslation('mastery')
@@ -19,6 +23,7 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const view = useDerived('masteryView', ({ state, ctx }) => masteryView(state, ctx, id), {
     deps: [id]
   })
+  const hero = useDerived('heroView', ({ state, ctx }) => heroView(state, ctx, id), { deps: [id] })
   const tree = useDerived('treeView', ({ state }) => treeView(state, id), { deps: [id] })
   const [tab, setTab] = useState('outline')
   const [selected, setSelected] = useState<Id | null>(null)
@@ -26,8 +31,10 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const [deleting, setDeleting] = useState<Id | null>(null)
   const titleRef = useRef<HTMLInputElement>(null)
   const pendingTitle = useRef<Id | null>(null)
+  const pendingRow = useRef<Id | null>(null)
 
   const rows = tree?.rows ?? []
+  const skills = useMemo(() => (tree ? skillsView(tree) : null), [tree])
   const selectedRow = rows.find((r) => r.id === selected) ?? rows[0]
   const selectedId = selectedRow?.id ?? id
 
@@ -38,6 +45,17 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
       pendingTitle.current = null
       titleRef.current.focus()
       titleRef.current.select()
+    }
+  })
+
+  // A skill row picked: its node is selected, the Outline shows and that row takes focus once it is drawn.
+  useEffect(() => {
+    const want = pendingRow.current
+    if (!want || tab !== 'outline') return
+    const el = document.querySelector<HTMLElement>(`[data-testid="node-row-${want}"]`)
+    if (el) {
+      pendingRow.current = null
+      el.focus()
     }
   })
 
@@ -108,54 +126,77 @@ export function MasteryWorkspace({ id }: { id: Id }): React.JSX.Element {
   const deleteRow = rows.find((r) => r.id === deleting)
 
   return (
-    <section data-testid="page-mastery" className="flex flex-col gap-4">
-      <MasteryHeader view={view} tree={tree} />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Tabs
-          label={t('tabs.label')}
-          value={tab}
-          onChange={setTab}
-          tabs={[
-            {
-              id: 'outline',
-              label: t('tabs.outline'),
-              content: (
-                <Outline
-                  rows={rows}
-                  selectedId={selectedId}
-                  open={open}
-                  onSelect={setSelected}
-                  onToggle={(rowId, value) => setOpen((o) => ({ ...o, [rowId]: value }))}
-                  onEditTitle={(rowId) => {
-                    setSelected(rowId)
-                    titleRef.current?.focus()
-                    titleRef.current?.select()
-                  }}
-                  onDelete={setDeleting}
-                  onReorder={reorder}
-                  onAdd={() => void addChild()}
-                />
-              )
-            },
-            {
-              id: 'graph',
-              label: t('tabs.graph'),
-              content: <GraphTab tree={tree} focusId={selectedId} onFocusNode={setSelected} />
-            },
-            { id: 'mosaic', label: t('tabs.mosaic'), content: <MosaicTab masteryId={id} /> }
-          ]}
-        />
-        {selectedRow ? (
-          <NodePanel
-            key={selectedRow.id}
-            row={selectedRow}
-            rows={rows}
-            titleRef={titleRef}
-            onLeaveTitle={() => focusRow(selectedRow.id)}
-            onDelete={setDeleting}
-            onCreated={created}
-          />
-        ) : null}
+    <section data-testid="page-mastery" className="pq-mastery flex flex-col gap-4">
+      <div className="pq-mastery-top" data-slot="mastery-top">
+        <div data-slot="mastery-sheet" className="pq-mastery-slot">
+          <CharacterSheet view={view} hero={hero} />
+        </div>
+        <div data-slot="mastery-skills" className="pq-mastery-slot">
+          {skills ? (
+            <SkillsWindow
+              skills={skills}
+              selectedId={selectedId}
+              onSelect={(rowId) => {
+                setSelected(rowId)
+                setTab('outline')
+                pendingRow.current = rowId
+              }}
+            />
+          ) : null}
+        </div>
+      </div>
+      <div className="pq-mastery-work" data-slot="mastery-work">
+        <div data-slot="mastery-tree" className="pq-mastery-slot">
+          <Panel level={3} title={t('tabs.title')} testId="goal-tree" className="pq-mastery-tree">
+            <Tabs
+              label={t('tabs.label')}
+              value={tab}
+              onChange={setTab}
+              tabs={[
+                {
+                  id: 'outline',
+                  label: t('tabs.outline'),
+                  content: (
+                    <Outline
+                      rows={rows}
+                      selectedId={selectedId}
+                      open={open}
+                      onSelect={setSelected}
+                      onToggle={(rowId, value) => setOpen((o) => ({ ...o, [rowId]: value }))}
+                      onEditTitle={(rowId) => {
+                        setSelected(rowId)
+                        titleRef.current?.focus()
+                        titleRef.current?.select()
+                      }}
+                      onDelete={setDeleting}
+                      onReorder={reorder}
+                      onAdd={() => void addChild()}
+                    />
+                  )
+                },
+                {
+                  id: 'graph',
+                  label: t('tabs.graph'),
+                  content: <GraphTab tree={tree} focusId={selectedId} onFocusNode={setSelected} />
+                },
+                { id: 'mosaic', label: t('tabs.mosaic'), content: <MosaicTab masteryId={id} /> }
+              ]}
+            />
+          </Panel>
+        </div>
+        <div data-slot="mastery-edit" className="pq-mastery-slot">
+          {selectedRow ? (
+            <NodePanel
+              key={selectedRow.id}
+              row={selectedRow}
+              rows={rows}
+              titleRef={titleRef}
+              onLeaveTitle={() => focusRow(selectedRow.id)}
+              onDelete={setDeleting}
+              onCreated={created}
+            />
+          ) : null}
+        </div>
       </div>
       {deleteRow ? (
         <DeleteNodeDialog

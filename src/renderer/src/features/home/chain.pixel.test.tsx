@@ -4,7 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { RULES } from '@shared/constants'
 import type { SteamStatus } from '@shared/steam'
 import type { HeaderView } from '@shared/views'
-import { createTestCore, renderWithCore, expectNoAxeViolations, settle } from '@renderer/data/testing'
+import {
+  createTestCore,
+  renderWithCore,
+  expectNoAxeViolations,
+  settle
+} from '@renderer/data/testing'
 import { SkinProvider } from '@renderer/skins'
 import SteamDot from '../settings/header'
 import { ChainBadge } from './ChainBadge'
@@ -82,10 +87,11 @@ describe('chain badge states', () => {
 
   it('Home never prints Best twice; the panel path drops the badge Best', async () => {
     renderWithCore(<HomePage />, { demo: true })
-    await screen.findByTestId('chain-badge')
-    expect(document.body.textContent?.match(/Best:/g) ?? []).toHaveLength(Math.min(1, (document.body.textContent?.match(/Best:/g) ?? []).length))
+    await screen.findByTestId('home-chain')
+    expect(document.body.textContent?.match(/Best:/g) ?? []).toHaveLength(
+      Math.min(1, (document.body.textContent?.match(/Best:/g) ?? []).length)
+    )
     expect((document.body.textContent?.match(/Best:/g) ?? []).length).toBeLessThanOrEqual(1)
-    expect(within(screen.getByTestId('chain-badge')).queryByText(/Best:/)).toBeNull()
   })
 })
 

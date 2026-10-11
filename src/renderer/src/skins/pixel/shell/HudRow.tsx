@@ -25,8 +25,7 @@ export function HudRow({
   const { tier: frameTier } = useFrameLayout()
   const domTier = typeof document !== 'undefined' ? document.documentElement.dataset.tier : ''
   const isTight = tight || frameTier === 'tight' || domTier === 'tight'
-  const isCompact =
-    compact || isTight || frameTier === 'compact' || domTier === 'compact'
+  const isCompact = compact || isTight || frameTier === 'compact' || domTier === 'compact'
   const maxPips = isTight ? TIGHT_MAX_PIPS : MAX_PIPS[tier]
   return (
     <>
