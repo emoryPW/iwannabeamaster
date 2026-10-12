@@ -29,6 +29,7 @@
     grid-template-columns: calc(284 * var(--px)) minmax(0, 1fr);
     align-items: stretch;
   }
+  /* A minimum, not a fixed height: the sheet's last line must never clip. */
   html[data-skin='ukiyoe'] .uk-shell--full .pq-mastery-top > .pq-mastery-slot {
     min-height: calc(184 * var(--px));
   }

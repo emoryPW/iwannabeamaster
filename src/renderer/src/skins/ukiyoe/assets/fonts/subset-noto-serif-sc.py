@@ -1,7 +1,7 @@
 """Subset Noto Serif SC (the @fontsource/noto-serif-sc chinese-simplified files) for the ukiyoe skin.
 
 Run from the repo root (needs fonttools and brotli: python3 -m pip install --user fonttools brotli):
-    node docs/design/pixel-quest/tools/collect-chars.mjs . > /tmp/iwbam-chars.json
+    node docs/design/pixel-quest/tools/collect-chars.mjs . --skin ukiyoe > /tmp/iwbam-chars.json
     python3 -I src/renderer/src/skins/ukiyoe/assets/fonts/subset-noto-serif-sc.py /tmp/iwbam-chars.json
 
 Keeps: Basic Latin, Latin-1, typographic punctuation, CJK and full-width punctuation and every character the zh-CN

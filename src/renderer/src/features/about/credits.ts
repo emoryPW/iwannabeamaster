@@ -44,6 +44,18 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://fonts.google.com/noto/specimen/Noto+Serif+SC'
   },
   {
+    name: 'LXGW WenKai',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://github.com/lxgw/LxgwWenKai'
+  },
+  {
+    name: 'Noto Serif',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/noto/specimen/Noto+Serif'
+  },
+  {
     name: 'Jersey',
     role: 'font',
     license: 'SIL OFL-1.1',

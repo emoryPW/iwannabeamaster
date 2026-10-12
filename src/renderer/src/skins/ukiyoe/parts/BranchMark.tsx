@@ -21,7 +21,7 @@ function BranchMark({ branch, size = 'chip', icon }: BranchMarkProps): React.JSX
   const row = size === 'row'
   const glyph: IconName = icon ?? SKILLS[((branch.index % 6) + 6) % 6]
   return (
-    <span className={`ukc-branch ${row ? 'ukc-branch-row' : 'ukc-branch-chip'}`}>
+    <span className={`pq-branch ukc-branch ${row ? 'ukc-branch-row' : 'ukc-branch-chip'}`}>
       {branch.color === null ? (
         <span aria-hidden="true" className="ukc-branch-none" />
       ) : (

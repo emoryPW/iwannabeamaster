@@ -47,6 +47,15 @@ extraResources:
     to: licenses/fonts/zen-old-mincho
     filter:
       - LICENSE
+  # The danqing skin: its LXGW WenKai and Noto Serif SC subsets (licences next to the files) and the fontsource Noto Serif.
+  - from: src/renderer/src/skins/danqing/assets/fonts
+    to: licenses/fonts/danqing
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/noto-serif
+    to: licenses/fonts/noto-serif
+    filter:
+      - LICENSE
   - from: src/renderer/src/skins/pixel/assets/game-icons
     to: licenses/game-icons
     filter:

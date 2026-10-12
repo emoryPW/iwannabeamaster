@@ -1,0 +1,68 @@
+/* Danqing material tokens (MaterialBadge, task S4): Eastern objects in their finish, --mat-<material>-<n>.
+   Kept out of tokens.css so that file holds exactly the three SKN-12 blocks. Non-gated: decoration only.
+   The values come from the mockup's finishes (docs/design/skins-v3/danqing/art.js, FIN). */
+html[data-skin='danqing'] {
+  /* silver ingot */
+  --mat-silver-1: #7c808a;
+  --mat-silver-2: #9ca0a8;
+  --mat-silver-3: #cbced4;
+  --mat-silver-4: #f3f4f6;
+  /* gold */
+  --mat-gold-1: #8f6a1c;
+  --mat-gold-2: #b98e2e;
+  --mat-gold-3: #e8c766;
+  --mat-gold-4: #f6de8d;
+  /* diamond-cut crystal */
+  --mat-diamond-1: #4fa8c0;
+  --mat-diamond-2: #7fd0e4;
+  --mat-diamond-3: #bfeffa;
+  --mat-diamond-4: #eafbff;
+  --mat-diamond-5: #ffffff;
+  /* obsidian lacquer with red cracks */
+  --mat-obsidian-1: #120b16;
+  --mat-obsidian-2: #2a1e30;
+  --mat-obsidian-3: #3b2c42;
+  --mat-obsidian-crack-1: #a3301e;
+  --mat-obsidian-crack-2: #e0553a;
+  /* purple crystal */
+  --mat-crystal-1: #7c5fb8;
+  --mat-crystal-2: #a58ad6;
+  --mat-crystal-3: #cdb6ee;
+  --mat-crystal-4: #ede2fc;
+  /* star map */
+  --mat-starlight-1: #c98f22;
+  --mat-starlight-2: #e9b84a;
+  --mat-starlight-3: #ffe9a0;
+  --mat-starlight-4: #fff6c8;
+  --mat-starlight-5: #ffffff;
+  /* cinnabar-and-gold seal (master) */
+  --mat-master-1: #1f6b52;
+  --mat-master-2: #58c79e;
+  --mat-master-3: #b98e2e;
+  --mat-master-4: #f6de8d;
+  --mat-master-5: #fff6c8;
+  /* gilt jade (grand master) */
+  --mat-grandmaster-1: #7e1e10;
+  --mat-grandmaster-2: #e0553a;
+  --mat-grandmaster-3: #b98e2e;
+  --mat-grandmaster-4: #f6de8d;
+  --mat-grandmaster-5: #fff6c8;
+  /* phoenix (legend) */
+  --mat-legend-1: #1e4a5e;
+  --mat-legend-2: #5fa5c6;
+  --mat-legend-3: #9a5a1c;
+  --mat-legend-4: #f0b46a;
+  --mat-legend-5: #ffe08a;
+  /* jade dragon (myth) */
+  --mat-myth-1: #1f6b52;
+  --mat-myth-2: #58c79e;
+  --mat-myth-3: #e0553a;
+  --mat-myth-4: #f6de8d;
+  --mat-myth-5: #b98e2e;
+  /* armillary, prismatic (eternal) */
+  --mat-eternal-1: #e2be62;
+  --mat-eternal-2: #e8cf86;
+  --mat-eternal-3: #fff6d2;
+  --mat-eternal-4: #58c79e;
+  --mat-eternal-5: #fffdf2;
+}

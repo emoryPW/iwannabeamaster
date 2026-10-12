@@ -1,0 +1,38 @@
+{
+  "name": "Danqing",
+  "tagline": "A mountain road in lacquer and mineral green, one gate at a time.",
+  "gate": {
+    "label": "Gate {{n}} of {{total}}",
+    "name": {
+      "0": "Foothills",
+      "1": "Bamboo Path",
+      "2": "Brook Bridge",
+      "3": "Pine Ridge",
+      "4": "Pavilion",
+      "5": "Cloud Stair",
+      "6": "Stone Steps",
+      "7": "Cliff Edge",
+      "8": "Wind in Pines",
+      "9": "Mid Peak",
+      "10": "Sea of Clouds",
+      "11": "Summit"
+    }
+  },
+  "pavilion": {
+    "title": "Mountain pavilion",
+    "lit": "{{count}} lanterns lit",
+    "fire_one": "Lanterns: {{count}} lit, {{more}} more to match your best ({{best}})",
+    "fire_other": "Lanterns: {{count}} lit, {{more}} more to match your best ({{best}})",
+    "fireBest_one": "Lanterns: {{count}} lit, your best so far",
+    "fireBest_other": "Lanterns: {{count}} lit, your best so far",
+    "fireNone": "Lanterns: none lit yet",
+    "perLog_one": "1 lantern = {{count}} day",
+    "perLog_other": "1 lantern = {{count}} days"
+  },
+  "road": {
+    "title": "Mountain road",
+    "hoursShort": "h",
+    "gate": "Gate",
+    "here": "You are here"
+  }
+}

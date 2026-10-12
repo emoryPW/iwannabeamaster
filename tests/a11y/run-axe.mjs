@@ -4,7 +4,7 @@
 // Real-Chromium axe pass with colour contrast ON, wcag2a/aa/21/22aa and best-practice.
 // Default: skin pixel, the 13 routes, en and zh-CN, dark theme, reduced motion, plus the key states
 // (HUD popover, bar options, a dialog, mastery tabs, wall tabs, Readable text, grain 2).
-// Only built skins run (today: pixel, ukiyoe). The un-skinned fallback frame is covered in jsdom
+// Only built skins run (today: pixel, ukiyoe, danqing). The un-skinned fallback frame is covered in jsdom
 // (tests/a11y/screens.axe.test.ts), because without data-skin the app mixes pixel parts with the old CSS.
 // Violations fail the run; `incomplete` results are listed with their colours and the ratio computed here
 // (axe cannot decide over canvases and images), and never fail it.
@@ -16,7 +16,7 @@ import { buildIso, removeIso } from '../../scripts/lib/build-iso.mjs'
 import { ROUTES, flag, goRoute, launchApp, listArg, startHash, waitForRoute } from './lib/app.mjs'
 
 const SKINS = listArg('skins', ['pixel'])
-const BUILT = ['pixel', 'ukiyoe']
+const BUILT = ['pixel', 'ukiyoe', 'danqing']
 for (const k of SKINS)
   if (!BUILT.includes(k)) {
     console.log(`unknown or unbuilt skin "${k}" (built: ${BUILT.join(', ')})`)
@@ -28,7 +28,14 @@ const MOTIONS = listArg('motion', ['reduce'])
 const STATES = !flag('no-states') && listArg('routes', null) === null
 const jsonOut = listArg('json', [null])[0]
 const themesFor = (skin) =>
-  listArg('themes', skin === 'pixel' ? ['dark'] : skin === 'ukiyoe' ? ['light'] : ['light', 'dark'])
+  listArg(
+    'themes',
+    skin === 'pixel' || skin === 'danqing'
+      ? ['dark']
+      : skin === 'ukiyoe'
+        ? ['light']
+        : ['light', 'dark']
+  )
 
 /** Key states: a route, optional start-hash extras and click steps; `wait` is a selector that must appear. */
 const STATES_LIST = [
@@ -36,7 +43,7 @@ const STATES_LIST = [
     name: 'hud-more',
     route: 'home',
     tier: 'medium',
-    width: { ukiyoe: 1000 },
+    width: { ukiyoe: 1000, danqing: 1000 },
     click: ['[data-testid=hud-more]'],
     wait: '[data-testid=hud-more-panel]'
   },

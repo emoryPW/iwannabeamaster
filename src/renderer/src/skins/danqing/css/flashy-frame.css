@@ -1,0 +1,96 @@
+/* Danqing flashy outlines for frames, windows and the HUD (html[data-flashy], SKINS.md section 11).
+   Static: a gilt-tracery (描金) ring (a border-image gradient: no mask layer, no per-window offscreen surface) around
+   every window, the bottom bar, the goal plaques and the portrait. The sweep runs only under [data-sheen], one window at
+   a time: a gilt glint crossing the top edge, transform only, once, 1.0 s, inside the panel edge. Nothing moves under
+   Reduce Motion or html[data-hidden]. Pseudo-elements only, pointer-events: none, below the title row and never over
+   text (the ring sits on the border). */
+@layer skin {
+  /* The ring: 6 CSS px wide, from 5 outside the border box to 1 inside it. */
+  html[data-skin='danqing'][data-flashy] [data-ui='panel']:not([data-tone='plain'])::before,
+  html[data-skin='danqing'][data-flashy] .dq-bar::before,
+  html[data-skin='danqing'][data-flashy] .dq-goal::before,
+  html[data-skin='danqing'][data-flashy] .dq-hud-portrait::before,
+  html[data-skin='danqing'][data-flashy] .dq-hud [data-testid='header-slots']::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    z-index: 5;
+    box-sizing: border-box;
+    border: 6px solid transparent;
+    border-image: linear-gradient(
+        115deg,
+        #8a6a22,
+        #d9b45a 10%,
+        #f6e3a0 18%,
+        #c99a3b 28%,
+        #7a5a1c 38%,
+        #e6c470 48%,
+        #fff0b0 56%,
+        #b8923a 64%,
+        #7a5a1c 74%,
+        #e6c470 86%,
+        #f6e3a0 92%,
+        #8a6a22
+      )
+      1;
+    pointer-events: none;
+  }
+  /* The portrait clips its content; keep the ring outside that clip. */
+  html[data-skin='danqing'][data-flashy] .dq-hud-portrait {
+    position: relative;
+    overflow: visible;
+  }
+  /* The cinnabar rim gives way to the gilt ring. */
+  html[data-skin='danqing'][data-flashy] [data-ui='panel']:not([data-tone='plain']),
+  html[data-skin='danqing'][data-flashy] .dq-bar,
+  html[data-skin='danqing'][data-flashy] .dq-goal,
+  html[data-skin='danqing'][data-flashy] .dq-hud-portrait,
+  html[data-skin='danqing'][data-flashy] .dq-hud [data-testid='header-slots'] {
+    border-color: transparent;
+  }
+  html[data-skin='danqing'][data-flashy] .dq-hud [data-testid='header-slots'] {
+    position: relative;
+  }
+
+  /* The sweep: the scheduler marks one panel with data-sheen for 1.0 s. The glint is 45% of the panel wide and
+     travels 122% of its own width, so it stays inside the panel edge and needs no clip. Its gradient ends are
+     transparent. */
+  html[data-skin='danqing'][data-flashy]
+    [data-ui='panel'][data-sheen]:not([data-tone='plain'])::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    z-index: 6;
+    width: 45%;
+    height: 6px;
+    pointer-events: none;
+    background: linear-gradient(
+      80deg,
+      transparent,
+      rgb(255 250 225 / 0.55) 35%,
+      #fff 50%,
+      rgb(255 250 225 / 0.55) 65%,
+      transparent
+    );
+    transform: translateX(0);
+    will-change: transform;
+    animation: dq-sheen 1s ease-in-out 1 forwards;
+  }
+  @keyframes dq-sheen {
+    to {
+      transform: translateX(122%);
+    }
+  }
+
+  /* Reduce Motion and a hidden window: the static ring only. */
+  html[data-skin='danqing'][data-reduce-motion='on'] [data-ui='panel'][data-sheen]::after,
+  html[data-skin='danqing'][data-hidden] [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='danqing']:not([data-reduce-motion='off']) [data-ui='panel'][data-sheen]::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+/* Danqing (ported from pixel layout): EmptyState window (scr/empty-states 1): sunken window, dotted inner line. */
+@layer skin {
+  html[data-skin='danqing'] [data-ui='empty'] {
+    position: relative;
+    gap: calc(4 * var(--px));
+    width: min(calc(300 * var(--px)), 100%);
+    margin-inline: auto;
+    padding: calc(10 * var(--px)) calc(12 * var(--px));
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+    color: var(--ink-soft);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  html[data-skin='danqing'] [data-ui='empty']::before {
+    content: '';
+    position: absolute;
+    inset: calc(3 * var(--px));
+    border: var(--px) dotted var(--ink-soft);
+    pointer-events: none;
+  }
+  html[data-skin='danqing'] [data-ui='empty'] > p:first-of-type,
+  html[data-skin='danqing'] [data-ui='empty'] > [data-empty-icon] + p {
+    color: var(--accent);
+  }
+  html[data-skin='danqing'] [data-ui='empty'] > [data-empty-icon] {
+    display: block;
+    width: calc(32 * var(--px));
+    height: calc(32 * var(--px));
+    pointer-events: none;
+  }
+}

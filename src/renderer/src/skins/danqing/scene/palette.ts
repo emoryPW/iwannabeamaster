@@ -1,0 +1,22 @@
+// The lacquer and mineral inks as literals for the SVG art. A static illustration in a dark-only skin: the same hex
+// values as tokens.css (`--lacquer*`, `--cinnabar*`, `--gilt*`, ...), kept here because SVG attributes cannot be
+// themed from one place cheaply.
+export const LAC = '#1a1210'
+export const DEEP = '#150e0c'
+export const PANEL = '#241713'
+export const MOON = '#eae2cf'
+export const MUTE = '#b8ac94'
+export const CIN = '#c2412d'
+export const CIN_FILL = '#a3301e'
+export const CIN_GLOW = '#e0553a'
+export const JADE = '#3e9c7a'
+export const JADE_DEEP = '#1f5a46'
+export const AZU = '#2f6f8f'
+export const AZU_FILL = '#285f7b'
+export const OCHRE = '#b8742e'
+export const GILT = '#d9b45a'
+export const GILT_DEEP = '#8a6a22'
+export const GILT_LIGHT = '#f6e3a0'
+export const FLAME = '#f4c65a'
+export const WOOD = '#6a4224'
+export const DIM = '#8f8470'

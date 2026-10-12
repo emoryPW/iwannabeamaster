@@ -1,0 +1,57 @@
+/* Danqing fonts (OFL, all vendored; licences ship through extraResources, see docs/dev/DEPENDENCIES.md).
+     LXGW WenKai   headings (kai script)   assets/fonts/lxgw-wenkai-{400,500}.woff2, subset to the characters the app
+                   uses (about 220 KB each; the release TTFs are 25 MB). 500 carries bold headings.
+     Noto Serif SC Chinese body text       assets/fonts/noto-serif-sc-{400,700}.woff2, same subset (about 175 KB each)
+     Noto Serif    Latin and numbers       @fontsource/noto-serif (latin, 400 700): lining figures by default
+   The script is assets/fonts/subset-danqing-fonts.py; tests/skins/danqing.fonts.test.ts fails when a zh-CN string uses
+   a character outside assets/fonts/charset.txt (re-run the script then). */
+@import '@fontsource/noto-serif/latin-400.css';
+@import '@fontsource/noto-serif/latin-700.css';
+
+@font-face {
+  font-family: 'LXGW WenKai Danqing';
+  src: url('./assets/fonts/lxgw-wenkai-400.woff2') format('woff2');
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LXGW WenKai Danqing';
+  src: url('./assets/fonts/lxgw-wenkai-500.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC Danqing';
+  src: url('./assets/fonts/noto-serif-sc-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC Danqing';
+  src: url('./assets/fonts/noto-serif-sc-700.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Role variables. --font-sans is what the body and Tailwind's font-sans read, so the whole app follows.
+   Readable text swaps every role to the bundled sans stack. */
+html[data-skin='danqing'] {
+  --font-serif:
+    'Noto Serif', 'Noto Serif SC Danqing', 'Songti SC', 'STSong', 'Source Han Serif SC', serif;
+  --font-kai:
+    'LXGW WenKai Danqing', 'Noto Serif', 'Noto Serif SC Danqing', 'Kaiti SC', 'STKaiti',
+    'Songti SC', serif;
+  --font-num: 'Noto Serif', 'Noto Serif SC Danqing', 'Songti SC', serif;
+  --font-sans: var(--font-serif);
+  --font-head: var(--font-kai);
+  --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+html[data-skin='danqing'][data-readable] {
+  --font-sans: var(--font-read);
+  --font-head: var(--font-read);
+  --font-num: var(--font-read);
+}

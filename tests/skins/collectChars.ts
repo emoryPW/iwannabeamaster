@@ -3,7 +3,10 @@
  * and by the bilingual data modules.
  *
  * A pure TypeScript port of docs/design/pixel-quest/tools/collect-chars.mjs.
- * Used by the FNT-01 charset guard test.
+ * Used by the FNT-01 charset guard tests.
+ *
+ * Skin rule: a skin's font subset covers the shared namespaces plus its OWN `skin-<id>` namespace, never another skin's.
+ * `collectChars(root)` reads shared namespaces only; `collectChars(root, 'ukiyoe')` adds `skin-ukiyoe.json`.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -69,7 +72,7 @@ function toEntries(m: Map<string, { n: number; where: Set<string> }>): CharEntry
     }))
 }
 
-export function collectChars(root: string): CharGroups {
+export function collectChars(root: string, ownSkin?: string): CharGroups {
   const maps: Record<GroupName, Map<string, { n: number; where: Set<string> }>> = {
     'locales-zh-CN': new Map(),
     'locales-en': new Map(),
@@ -81,6 +84,7 @@ export function collectChars(root: string): CharGroups {
     const dir = join(root, 'src/shared/locales', lng)
     for (const f of readdirSync(dir)) {
       if (!f.endsWith('.json')) continue
+      if (/^skin-/.test(f) && f !== `skin-${ownSkin}.json`) continue
       const out: string[] = []
       jsonStrings(JSON.parse(readFileSync(join(dir, f), 'utf8')), out)
       add(maps, `locales-${lng}`, out.join('\n'), `${lng}/${f}`)

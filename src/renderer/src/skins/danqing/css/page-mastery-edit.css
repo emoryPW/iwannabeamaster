@@ -1,0 +1,168 @@
+/* Danqing (ported from pixel layout): Mastery edit window (scr/mastery 1.1, R6e). One window, one form: sections are separated by
+   dotted rules, not cards. Regions are classed by the page; placement per tier lives here. */
+@layer skin {
+  html[data-skin='danqing'] .pq-edit .pq-edit-body {
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-sec {
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-sec + .pq-edit-sec {
+    padding-top: calc(4 * var(--px));
+    border-top: var(--px) dotted var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-edit h3 {
+    margin: 0;
+    font-family: var(--font-text);
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* Title and target: two columns of 106 art px with a gap of 4 (one column in Compact). */
+  html[data-skin='danqing'] .pq-edit .pq-edit-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+    align-items: start;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-fixed {
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-title input,
+  html[data-skin='danqing'] .pq-edit .pq-edit-note textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Colour and done */
+  html[data-skin='danqing'] .pq-edit .pq-edit-colour {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatches {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatches [role='radiogroup'] {
+    gap: var(--px);
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max(var(--target), calc(12 * var(--px)));
+    height: max(var(--target), calc(12 * var(--px)));
+    min-width: max(var(--target), calc(12 * var(--px)));
+    min-height: var(--target);
+    padding: 0;
+    border: var(--px) solid var(--ink-soft);
+    border-radius: 0;
+    background: var(--deep);
+    color: inherit;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch > .pq-branch > span:not(.sr-only) {
+    display: none;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch[aria-checked='true'] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 var(--px) var(--accent);
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--accent);
+    outline-offset: var(--px);
+  }
+  /* "No colour": a hollow square with a slash. */
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch[data-shape='none']::before {
+    content: '';
+    width: calc(6 * var(--px));
+    height: calc(6 * var(--px));
+    border: var(--px) solid var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-swatch[data-shape='none']::after {
+    content: '';
+    position: absolute;
+    left: calc(2 * var(--px));
+    top: calc(5 * var(--px));
+    width: calc(8 * var(--px));
+    height: var(--px);
+    background: var(--ink-soft);
+    transform: rotate(-45deg);
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-done {
+    flex: none;
+  }
+
+  /* Allocation */
+  html[data-skin='danqing'] .pq-edit .pq-edit-caption,
+  html[data-skin='danqing'] .pq-edit .pq-edit-alloc p {
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-flags {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Plan rows */
+  html[data-skin='danqing'] .pq-edit .pq-edit-plan ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-plan li > div {
+    align-items: center;
+  }
+
+  html[data-skin='danqing'] .pq-edit .pq-edit-plan > [data-ui='button'] {
+    align-self: flex-start;
+  }
+
+  /* Actions, move, archive and delete */
+  html[data-skin='danqing'] .pq-edit .pq-edit-actions,
+  html[data-skin='danqing'] .pq-edit .pq-edit-end {
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-move > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-move select {
+    width: 100%;
+  }
+  html[data-skin='danqing'] .pq-edit .pq-edit-end {
+    border-top-style: dotted;
+  }
+
+  /* Delete dialog: native radios drawn as pixel radios (a 7 x 7 diamond with a lit centre). */
+  html[data-skin='danqing'] .pq-delete input.pq-radio {
+    appearance: none;
+    flex: none;
+    width: calc(7 * var(--px));
+    height: calc(7 * var(--px));
+    margin: calc(2 * var(--px)) 0 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink-soft);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  html[data-skin='danqing'] .pq-delete input.pq-radio:checked {
+    background: var(--accent);
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--ink);
+  }
+  html[data-skin='danqing'] .pq-delete input.pq-radio:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--accent);
+    outline-offset: var(--px);
+  }
+  html[data-skin='danqing'] .pq-delete fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+}

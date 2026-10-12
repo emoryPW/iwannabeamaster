@@ -1,7 +1,8 @@
 /**
  * Ukiyo-e fonts (task S1): the Noto Serif SC subset covers every non-ASCII character of the zh-CN locale files and the
- * bilingual data modules (else that glyph silently falls back to the system serif), the font files named by fonts.css
+ * bilingual data modules that this skin renders (shared namespaces plus its own skin-ukiyoe namespace; else that glyph silently falls back to the system serif), the font files named by fonts.css
  * exist, and every font has a licence that ships.
+ * Only what this skin renders counts: the shared namespaces plus its own skin-ukiyoe namespace (see collectChars).
  */
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -16,7 +17,7 @@ const FONTS = join(DIR, 'assets/fonts')
 describe('ukiyoe fonts', () => {
   it('serif-charset.txt covers every zh-CN and data-module character', () => {
     const have = new Set(readFileSync(join(FONTS, 'serif-charset.txt'), 'utf8'))
-    const groups = collectChars(ROOT)
+    const groups = collectChars(ROOT, 'ukiyoe')
     const missing: string[] = []
     for (const e of [...groups['locales-zh-CN'], ...groups['data-modules']])
       if (!have.has(e.ch) && e.ch.trim() !== '')

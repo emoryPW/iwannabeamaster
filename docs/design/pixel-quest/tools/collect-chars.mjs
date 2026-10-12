@@ -1,10 +1,15 @@
 /* global process, console */
 // Collect every non-ASCII character used by the zh-CN locale files and by the bilingual data modules.
-// usage: node collect-chars.mjs <repoRoot> > chars.json
+// usage: node collect-chars.mjs <repoRoot> [--skin <id>] > chars.json
+// Skin rule: shared namespaces always; the skin-<id> namespace (and src/renderer/src/skins/<id>/ code) only for the skin
+// named with --skin. Other skins' skin-* locale files and code folders are left out, so one skin's copy never changes
+// another skin's subset.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const root = process.argv[2]
+const skinFlag = process.argv.indexOf('--skin')
+const ownSkin = skinFlag > 0 ? process.argv[skinFlag + 1] : undefined
 const groups = {
   'locales-zh-CN': new Map(),
   'locales-en': new Map(),
@@ -39,6 +44,7 @@ function jsonStrings(v, out) {
 for (const lng of ['zh-CN', 'en']) {
   const dir = join(root, 'src/shared/locales', lng)
   for (const f of readdirSync(dir)) {
+    if (/^skin-/.test(f) && f !== `skin-${ownSkin}.json`) continue
     const out = []
     jsonStrings(JSON.parse(readFileSync(join(dir, f), 'utf8')), out)
     add(`locales-${lng}`, out.join('\n'), `${lng}/${f}`)
@@ -58,7 +64,14 @@ walk(join(root, 'src/core/demo'), (p) => {
   if (p.endsWith('.ts') && !p.endsWith('.test.ts'))
     add('data-modules', readFileSync(p, 'utf8'), relative(root, p))
 })
+const skinIds = readdirSync(join(root, 'src/shared/locales/en'))
+  .filter((f) => /^skin-.+\.json$/.test(f))
+  .map((f) => f.slice(5, -5))
 walk(join(root, 'src/renderer/src'), (p) => {
+  const other = skinIds.some(
+    (id) => id !== ownSkin && relative(root, p).startsWith(`src/renderer/src/skins/${id}/`)
+  )
+  if (other) return
   if (/\.(ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p))
     add('renderer-code', readFileSync(p, 'utf8'), relative(root, p))
 })

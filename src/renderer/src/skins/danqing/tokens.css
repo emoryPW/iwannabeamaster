@@ -1,0 +1,173 @@
+/* Danqing skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
+   Dark only (SKIN_META.danqing.themes = ['dark']): all three blocks are identical and data-theme stays set.
+   Palette: docs/design/skins-v3/danqing/BRIEF.md. The per-material tokens live in materials.css. */
+html:root[data-skin='danqing'] {
+  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
+  --paper: #1a1210;
+  --paper-raised: #241713;
+  --paper-sunken: #150e0c;
+  --ink: #eae2cf;
+  --ink-soft: #b8ac94;
+  --line: #4a3328;
+  --line-strong: #9a8a6c;
+  --vermilion: #c2412d;
+  --accent: #d9b45a;
+  --accent-ink: #1a1210;
+  --jade: #3e9c7a;
+  --jade-ink: #62c9a0;
+  --gold: #d9b45a;
+  --focus: #d9b45a;
+  --danger: #ee8a74;
+  --shadow: 0 2px 0 #000000;
+  --scrim: rgba(10, 6, 5, 0.72);
+
+  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
+  --goal-1: #d9b45a;
+  --goal-2: #3e9c7a;
+  --goal-3: #c2412d;
+  --goal-4: #3a82a3;
+  --goal-5: #b8742e;
+  --goal-6: #9b7bc4;
+  --goal-7: #d08b94;
+  --goal-8: #b8ac94;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --lacquer: #1a1210;
+  --lacquer-deep: #150e0c;
+  --lacquer-panel: #241713;
+  --lacquer-panel2: #2e1d18;
+  --moon: #eae2cf;
+  --mute: #b8ac94;
+  --cinnabar: #c2412d;
+  --cinnabar-fill: #a3301e;
+  --cinnabar-text: #ee8a74;
+  --mineral: #3e9c7a;
+  --mineral-text: #62c9a0;
+  --azurite: #2f6f8f;
+  --azurite-fill: #285f7b;
+  --azurite-text: #86bcd6;
+  --ochre: #b8742e;
+  --ochre-text: #d8924a;
+  --gilt: #d9b45a;
+  --gilt-deep: #8a6a22;
+  --gilt-light: #f6e3a0;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 3px;
+  color-scheme: dark;
+}
+
+html:root[data-skin='danqing'][data-theme='dark'] {
+  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
+  --paper: #1a1210;
+  --paper-raised: #241713;
+  --paper-sunken: #150e0c;
+  --ink: #eae2cf;
+  --ink-soft: #b8ac94;
+  --line: #4a3328;
+  --line-strong: #9a8a6c;
+  --vermilion: #c2412d;
+  --accent: #d9b45a;
+  --accent-ink: #1a1210;
+  --jade: #3e9c7a;
+  --jade-ink: #62c9a0;
+  --gold: #d9b45a;
+  --focus: #d9b45a;
+  --danger: #ee8a74;
+  --shadow: 0 2px 0 #000000;
+  --scrim: rgba(10, 6, 5, 0.72);
+
+  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
+  --goal-1: #d9b45a;
+  --goal-2: #3e9c7a;
+  --goal-3: #c2412d;
+  --goal-4: #3a82a3;
+  --goal-5: #b8742e;
+  --goal-6: #9b7bc4;
+  --goal-7: #d08b94;
+  --goal-8: #b8ac94;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --lacquer: #1a1210;
+  --lacquer-deep: #150e0c;
+  --lacquer-panel: #241713;
+  --lacquer-panel2: #2e1d18;
+  --moon: #eae2cf;
+  --mute: #b8ac94;
+  --cinnabar: #c2412d;
+  --cinnabar-fill: #a3301e;
+  --cinnabar-text: #ee8a74;
+  --mineral: #3e9c7a;
+  --mineral-text: #62c9a0;
+  --azurite: #2f6f8f;
+  --azurite-fill: #285f7b;
+  --azurite-text: #86bcd6;
+  --ochre: #b8742e;
+  --ochre-text: #d8924a;
+  --gilt: #d9b45a;
+  --gilt-deep: #8a6a22;
+  --gilt-light: #f6e3a0;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 3px;
+  color-scheme: dark;
+}
+
+html:root[data-skin='danqing']:not([data-theme='light']) {
+  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
+  --paper: #1a1210;
+  --paper-raised: #241713;
+  --paper-sunken: #150e0c;
+  --ink: #eae2cf;
+  --ink-soft: #b8ac94;
+  --line: #4a3328;
+  --line-strong: #9a8a6c;
+  --vermilion: #c2412d;
+  --accent: #d9b45a;
+  --accent-ink: #1a1210;
+  --jade: #3e9c7a;
+  --jade-ink: #62c9a0;
+  --gold: #d9b45a;
+  --focus: #d9b45a;
+  --danger: #ee8a74;
+  --shadow: 0 2px 0 #000000;
+  --scrim: rgba(10, 6, 5, 0.72);
+
+  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
+  --goal-1: #d9b45a;
+  --goal-2: #3e9c7a;
+  --goal-3: #c2412d;
+  --goal-4: #3a82a3;
+  --goal-5: #b8742e;
+  --goal-6: #9b7bc4;
+  --goal-7: #d08b94;
+  --goal-8: #b8ac94;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --lacquer: #1a1210;
+  --lacquer-deep: #150e0c;
+  --lacquer-panel: #241713;
+  --lacquer-panel2: #2e1d18;
+  --moon: #eae2cf;
+  --mute: #b8ac94;
+  --cinnabar: #c2412d;
+  --cinnabar-fill: #a3301e;
+  --cinnabar-text: #ee8a74;
+  --mineral: #3e9c7a;
+  --mineral-text: #62c9a0;
+  --azurite: #2f6f8f;
+  --azurite-fill: #285f7b;
+  --azurite-text: #86bcd6;
+  --ochre: #b8742e;
+  --ochre-text: #d8924a;
+  --gilt: #d9b45a;
+  --gilt-deep: #8a6a22;
+  --gilt-light: #f6e3a0;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 3px;
+  color-scheme: dark;
+}

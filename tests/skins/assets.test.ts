@@ -61,7 +61,8 @@ describe('ABT-03 vendored assets', () => {
         const licenceToName: Record<string, string> = {
           'OFL-Jersey.txt': 'Jersey',
           'OFL-Fusion-Pixel.txt': 'Fusion Pixel Font',
-          'OFL-Noto-Serif-SC.txt': 'Noto Serif SC'
+          'OFL-Noto-Serif-SC.txt': 'Noto Serif SC',
+          'OFL-LXGW-WenKai.txt': 'LXGW WenKai'
         }
         const files = readdirSync(dir)
         const creditNames = CREDITS.filter((c) => c.role === 'font').map((c) => c.name)

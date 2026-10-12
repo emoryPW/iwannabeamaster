@@ -1,0 +1,920 @@
+/* Danqing achievements (task S4): the seal wall (AchievementItem, AchievementWall) and the practice-badge section
+   of the Achievements page. Layout tiers come from data-tier on .dq-wall (measured in script, CSS px), not from
+   media queries. Seals are vermilion lacquer by grade; a locked item is a blind-embossed paper outline. */
+
+/* ---- pieces (shared by all item sizes): coin, token, bi disc, pendant; colours by grade ---- */
+html[data-skin='danqing'] .dq-seal {
+  --dq-rim-1: #f6de8d;
+  --dq-rim-2: #b98e2e;
+  --dq-core-1: #c98a58;
+  --dq-core-2: #6a3a1a;
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  min-width: 4rem;
+  max-width: none;
+  overflow: visible;
+}
+html[data-skin='danqing'] .dq-seal[data-shape='coin'] {
+  /* bronze: a warm rim and a copper face */
+  --dq-rim-1: #f0b58a;
+  --dq-rim-2: #8a4e26;
+  --dq-core-1: #c98a58;
+  --dq-core-2: #6a3a1a;
+}
+html[data-skin='danqing'] .dq-seal[data-shape='token'] {
+  --dq-rim-1: var(--mat-silver-4);
+  --dq-rim-2: var(--mat-silver-1);
+  --dq-core-1: var(--mat-silver-3);
+  --dq-core-2: var(--mat-silver-2);
+}
+html[data-skin='danqing'] .dq-seal[data-shape='bi'] {
+  /* jade with a gilt rim */
+  --dq-rim-1: #f6de8d;
+  --dq-rim-2: #b98e2e;
+  --dq-core-1: #58c79e;
+  --dq-core-2: #1f6b52;
+}
+html[data-skin='danqing'] .dq-seal[data-shape='pendant'] {
+  /* gilt jade: a brighter jade inside a deeper gilt frame */
+  --dq-rim-1: #fff6c8;
+  --dq-rim-2: #b98e2e;
+  --dq-core-1: #7ee0b6;
+  --dq-core-2: #1f6b52;
+}
+html[data-skin='danqing'] .dq-item[data-size='detail'] .dq-seal {
+  width: 5.5rem;
+  height: 5.5rem;
+  min-width: 5.5rem;
+}
+html[data-skin='danqing'] .dq-item[data-size='mini'] .dq-seal {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+}
+html[data-skin='danqing'] .dq-seal-body {
+  stroke: var(--lacquer-deep);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+html[data-skin='danqing'] .dq-seal-core {
+  stroke: var(--dq-rim-2);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+html[data-skin='danqing'] .dq-seal-mark {
+  fill: var(--dq-rim-1);
+  stroke: none;
+  opacity: 0.85;
+}
+html[data-skin='danqing'] .dq-seal-mark .dq-seal-inset {
+  fill: none;
+  stroke: var(--dq-rim-1);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+html[data-skin='danqing'] .dq-seal-mark .dq-seal-tassel {
+  stroke: var(--cinnabar);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+html[data-skin='danqing'] .dq-seal-leaf {
+  display: none;
+  fill: none;
+  stroke: var(--gilt-light);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+/* the glyph plate: a small lacquer tablet with a gilt rim in the lower right, as in the mockup */
+html[data-skin='danqing'] .dq-seal-plate {
+  fill: var(--lacquer-deep);
+  stroke: var(--gilt);
+  stroke-width: 2.5;
+}
+html[data-skin='danqing'] .dq-seal-glyph {
+  stroke: var(--moon);
+}
+/* locked and hidden: an unlit lacquer silhouette with a dotted rim, a light edge up-left */
+html[data-skin='danqing'] .dq-seal-lit {
+  fill: none;
+  stroke: rgb(246 227 160 / 0.22);
+  stroke-width: 2;
+}
+html[data-skin='danqing'] .dq-seal-blind {
+  fill: var(--lacquer-panel2);
+  stroke: var(--line-strong);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+}
+html[data-skin='danqing'] .dq-seal:not([data-state='earned']) .dq-seal-plate {
+  stroke: var(--line-strong);
+  stroke-dasharray: 4 3;
+  stroke-width: 2;
+}
+html[data-skin='danqing'] .dq-seal:not([data-state='earned']) .dq-seal-glyph {
+  stroke: var(--mute);
+}
+/* next: the same outline in gilt, so it reads as the one to reach */
+html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-blind,
+html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-plate {
+  stroke: var(--gilt);
+}
+html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-glyph {
+  stroke: var(--gilt-light);
+}
+
+/* ---- item cards ---- */
+html[data-skin='danqing'] .dq-item {
+  position: relative;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+html[data-skin='danqing'] .dq-item[data-size='slot'] {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 8.75rem;
+  padding: 0.55rem 0.35rem 0.45rem;
+  text-align: center;
+  background: var(--lacquer-panel);
+  border: 1.5px solid var(--gilt-deep);
+}
+html[data-skin='danqing'] .dq-item[data-state='locked'],
+html[data-skin='danqing'] .dq-item[data-state='hidden'] {
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing'] .dq-item[data-state='locked'] .dq-item-name,
+html[data-skin='danqing'] .dq-item[data-state='hidden'] .dq-item-name {
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-item-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-skin='danqing'] .dq-item-name {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+html[data-skin='danqing'] .dq-item-line {
+  margin: 0;
+  min-height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-item-meter {
+  width: 100%;
+}
+html[data-skin='danqing'] .dq-item[data-size='mini'] {
+  display: inline-flex;
+  vertical-align: top;
+}
+html[data-skin='danqing'] .dq-item[data-in-game-only] .dq-item-line {
+  text-decoration: underline dotted var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+/* detail: a large seal beside the text */
+html[data-skin='danqing'] .dq-item[data-size='detail'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='danqing'] .dq-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+html[data-skin='danqing'] .dq-item-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+html[data-skin='danqing'] .dq-item-body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-skin='danqing'] .dq-item-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-item-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+html[data-skin='danqing'] .dq-item-pips i {
+  width: 0.55rem;
+  height: 0.55rem;
+  box-sizing: border-box;
+  background: var(--gilt);
+  border: 1.5px solid var(--gilt-deep);
+  border-radius: 50%;
+}
+html[data-skin='danqing'] .dq-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the tier stays a column of the narrow detail window: seal above the text under Full */
+html[data-skin='danqing'] .dq-wall-side .dq-item[data-size='detail'] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+/* ---- chips and meters inside the wall ---- */
+html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'] {
+  box-sizing: border-box;
+  min-height: 1.25rem;
+  padding: 0 0.4rem;
+  border: 1.5px solid var(--gilt-deep);
+  background: var(--lacquer-panel2);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='lime'] {
+  background: #1f3d33;
+}
+html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='cyan'] {
+  background: #1c3442;
+}
+html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='yellow'] {
+  background: #3a2c14;
+}
+html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='rose'] {
+  background: #43212a;
+}
+
+/* ProgressBar variant blocks: ten ink-lined cells filled in vermilion (a woodblock bar) */
+html[data-skin='danqing'] :is(.dq-wall, .dq-item, .pq-bdg) [role='progressbar'][data-variant] {
+  position: relative;
+  box-sizing: border-box;
+  height: 0.75rem;
+  border: 1.5px solid var(--gilt-deep);
+  border-radius: 1px;
+  background: var(--lacquer-panel2);
+  overflow: hidden;
+}
+html[data-skin='danqing'] :is(.dq-wall, .dq-item, .pq-bdg) [role='progressbar'][data-size='S'] {
+  height: 0.5rem;
+}
+html[data-skin='danqing']
+  :is(.dq-wall, .dq-item, .pq-bdg)
+  [role='progressbar'][data-variant]
+  > [data-testid='progress-fill'] {
+  height: 100%;
+  border-radius: 0;
+  background: var(--gilt);
+}
+html[data-skin='danqing']
+  :is(.dq-wall, .dq-item, .pq-bdg)
+  [role='progressbar'][data-variant]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / var(--segments, 10) - 1px),
+    rgb(21 14 12 / 0.75) calc(100% / var(--segments, 10) - 1px) calc(100% / var(--segments, 10))
+  );
+}
+
+/* ---- the wall: Items window beside the Detail and Next windows ---- */
+html[data-skin='danqing'] .dq-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+html[data-skin='danqing'] .dq-wall > [data-win='items'] {
+  flex: 1 1 30rem;
+  min-width: 0;
+}
+html[data-skin='danqing'] .dq-wall-side {
+  flex: 1 1 14rem;
+  min-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+html[data-skin='danqing'] .dq-wall[data-tier='full'] .dq-wall-side {
+  flex: 0 0 14rem;
+}
+/* below Full the side windows go under the items window, side by side (the columns are measured for that width) */
+html[data-skin='danqing'] .dq-wall:not([data-tier='full']) > [data-win='items'] {
+  flex-basis: 100%;
+}
+html[data-skin='danqing'] .dq-wall:not([data-tier='full']) .dq-wall-side {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+html[data-skin='danqing'] .dq-wall:not([data-tier='full']) .dq-wall-side > * {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+html[data-skin='danqing']
+  .dq-wall:not([data-tier='full'])
+  .dq-wall-side
+  .dq-item[data-size='detail'] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+html[data-skin='danqing'] .dq-wall-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+html[data-skin='danqing'] .dq-wall-meter {
+  width: 9rem;
+}
+html[data-skin='danqing'] .dq-wall[data-tier='tight'] .dq-wall-meter {
+  display: none;
+}
+html[data-skin='danqing'] .dq-wall-view {
+  display: flex;
+  gap: 0.25rem;
+}
+html[data-skin='danqing'] .dq-figs {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+html[data-skin='danqing'] .dq-wall [data-ui='button'] {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8125rem;
+}
+/* the pressed view toggle is a gilt plate with lacquer text (the global button look and its disabled look stay) */
+html[data-skin='danqing'] .dq-wall [data-ui='button'][aria-pressed='true'],
+html[data-skin='danqing'] .dq-wall [data-ui='button'][aria-pressed='true']:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--gilt-light);
+  color: var(--accent-ink);
+}
+
+/* tabs: gilt-rimmed lacquer plates, the active one a gilt plate */
+html[data-skin='danqing'] .dq-wall [data-ui='tablist'] {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border: 0;
+}
+html[data-skin='danqing'] .dq-wall [data-ui='tab'] {
+  box-sizing: border-box;
+  min-height: var(--target);
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--gilt-deep);
+  border-radius: 0;
+  background: var(--lacquer-deep);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+html[data-skin='danqing'] .dq-wall [data-ui='tab'][data-active='true'] {
+  background: var(--accent);
+  border-color: var(--gilt-light);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+html[data-skin='danqing'] .dq-wall [role='tabpanel'] {
+  padding-top: 0.6rem;
+}
+
+/* ---- slot grid: 7 rem cards, gaps 0.5 rem ---- */
+html[data-skin='danqing'] .dq-wall-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+html[data-skin='danqing'] .dq-wall-row {
+  display: flex;
+  gap: 0.5rem;
+}
+html[data-skin='danqing'] .dq-wall-slot {
+  box-sizing: border-box;
+  flex: none;
+  width: 7rem;
+  cursor: pointer;
+}
+html[data-skin='danqing'] .dq-wall-slot[aria-selected='true'] {
+  outline: 3px solid var(--gilt);
+  outline-offset: 1px;
+}
+html[data-skin='danqing'] .dq-wall-slot[aria-selected='true'] .dq-item {
+  background: var(--lacquer-panel2);
+}
+html[data-skin='danqing'] .dq-wall-slot:focus-visible,
+html[data-skin='danqing'] .dq-wall-tile:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- set line and pager ---- */
+html[data-skin='danqing'] .dq-wall-setline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  min-height: var(--target);
+}
+html[data-skin='danqing'] .dq-wall-families,
+html[data-skin='danqing'] .dq-wall-hidden,
+html[data-skin='danqing'] .dq-wall-legend,
+html[data-skin='danqing'] .dq-wall-setlabels {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-wall-family + .dq-wall-family::before {
+  content: ' / ';
+}
+html[data-skin='danqing'] .dq-wall-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+/* ---- list mode ---- */
+html[data-skin='danqing'] .dq-wall-table {
+  margin-top: 0.4rem;
+  max-height: 20rem;
+  overflow: auto;
+}
+html[data-skin='danqing'] .dq-wall-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='danqing'] .dq-wall-table th {
+  background: var(--lacquer-deep);
+  font-weight: 700;
+}
+html[data-skin='danqing'] .dq-wall-table th,
+html[data-skin='danqing'] .dq-wall-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+html[data-skin='danqing'] .dq-wall-table h4 {
+  margin: 0;
+  font: inherit;
+}
+html[data-skin='danqing'] .dq-wall-table tr[aria-current='true'] {
+  background: #3a251e;
+}
+html[data-skin='danqing'] .dq-wall-link {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--azurite-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---- collection map: 24 px hit areas around a small seal-shaped pip ---- */
+html[data-skin='danqing'] .dq-wall-map {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.6rem;
+  overflow-x: auto;
+}
+html[data-skin='danqing'] .dq-wall-maprow {
+  display: grid;
+  grid-template-columns: repeat(20, var(--target));
+  width: max-content;
+}
+html[data-skin='danqing'] .dq-wall-tile {
+  box-sizing: border-box;
+  width: var(--target);
+  height: var(--target);
+  min-width: var(--target);
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+html[data-skin='danqing'] .dq-wall-tile[aria-selected='true'] {
+  outline: 2px solid var(--gilt-deep);
+  outline-offset: -2px;
+  background: #3a251e;
+}
+html[data-skin='danqing'] .dq-wall-pickwrap {
+  position: relative;
+  display: inline-flex;
+}
+html[data-skin='danqing'] .dq-wall-pickover {
+  position: absolute;
+  inset: 0;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+html[data-skin='danqing'] .dq-wall-pickover:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+html[data-skin='danqing'] .dq-wall-pip {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--gilt-deep);
+  border-radius: 50%;
+  background: var(--lacquer-panel2);
+  pointer-events: none;
+}
+/* grade by shape: round, square, gourd, gold seal (a turned square) */
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-tier='2'], .dq-wall-tile[data-tier='2'] .dq-wall-pip) {
+  border-radius: 2px;
+}
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-tier='3'], .dq-wall-tile[data-tier='3'] .dq-wall-pip) {
+  border-radius: 45% 45% 50% 50%;
+}
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-tier='4'], .dq-wall-tile[data-tier='4'] .dq-wall-pip) {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+/* state by fill: earned vermilion (gold seal in gold), next a vermilion ring, locked dashed, hidden hatched */
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-state='earned'], .dq-wall-tile[data-state='earned'] .dq-wall-pip) {
+  background: #c98a58;
+}
+html[data-skin='danqing']
+  :is(
+    .dq-wall-pip[data-state='earned'][data-tier='2'],
+    .dq-wall-tile[data-state='earned'][data-tier='2'] .dq-wall-pip
+  ) {
+  background: var(--mat-silver-3);
+}
+html[data-skin='danqing']
+  :is(
+    .dq-wall-pip[data-state='earned'][data-tier='3'],
+    .dq-wall-tile[data-state='earned'][data-tier='3'] .dq-wall-pip
+  ) {
+  background: radial-gradient(circle, var(--lacquer-deep) 0 22%, #58c79e 26%);
+}
+html[data-skin='danqing']
+  :is(
+    .dq-wall-pip[data-state='earned'][data-tier='4'],
+    .dq-wall-tile[data-state='earned'][data-tier='4'] .dq-wall-pip
+  ) {
+  background: var(--mat-gold-3);
+}
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-state='next'], .dq-wall-tile[data-state='next'] .dq-wall-pip) {
+  border: 2.5px solid var(--gilt);
+  background: var(--lacquer-panel2);
+}
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-state='locked'], .dq-wall-tile[data-state='locked'] .dq-wall-pip) {
+  border: 1.5px dashed var(--line-strong);
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing']
+  :is(.dq-wall-pip[data-state='hidden'], .dq-wall-tile[data-state='hidden'] .dq-wall-pip) {
+  border: 1.5px dashed var(--line-strong);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--line-strong) 0 1px,
+    var(--lacquer-deep) 1px 3px
+  );
+}
+
+/* ---- labels, legend, strip ---- */
+html[data-skin='danqing'] .dq-wall-setlabels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='danqing'] .dq-wall-mapwrap {
+  display: block;
+}
+html[data-skin='danqing'] .dq-wall[data-tier='full'] .dq-wall-mapwrap {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='danqing'] .dq-wall[data-tier='full'] .dq-wall-setlabels {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.6rem;
+  min-width: 0;
+}
+html[data-skin='danqing'] .dq-wall[data-tier='full'] .dq-wall-setlabels li {
+  min-height: calc(var(--rows, 1) * var(--target));
+  overflow: hidden;
+}
+html[data-skin='danqing']
+  .dq-wall[data-tier='full']
+  .dq-wall-setlabels
+  li
+  > :where([role='progressbar'], [data-testid*='progress'], div) {
+  display: none;
+}
+html[data-skin='danqing'] .dq-wall-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='danqing'] .dq-wall-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+html[data-skin='danqing'] .dq-wall-legend .dq-wall-pip {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+html[data-skin='danqing'] .dq-wall-strip {
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+/* ---- side windows ---- */
+html[data-skin='danqing'] .dq-wall-detail,
+html[data-skin='danqing'] .dq-wall-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+html[data-skin='danqing'] .dq-wall-detail {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+html[data-skin='danqing'] .dq-wall-togo {
+  margin: 0;
+  color: var(--cinnabar-text);
+  font-weight: 700;
+}
+html[data-skin='danqing'] .dq-wall-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-wall-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='danqing'] .dq-wall-recent li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- flashy: a gold-leaf ring on earned items (static; the sweep belongs to the windows) ---- */
+html[data-skin='danqing'][data-flashy] .dq-item[data-size='slot'][data-state='earned'] {
+  border-color: transparent;
+}
+html[data-skin='danqing'][data-flashy] .dq-item[data-size='slot'][data-state='earned']::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 4px;
+  pointer-events: none;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 12% 40%, #fff6c8 0 0.9px, transparent 1.4px) 0 0 / 23px 17px,
+    radial-gradient(circle at 70% 60%, #7a4e10 0 0.9px, transparent 1.4px) 5px 3px / 19px 13px,
+    radial-gradient(circle at 40% 20%, #fff 0 0.7px, transparent 1.2px) 2px 8px / 31px 21px,
+    linear-gradient(
+      115deg,
+      #8a5a14,
+      #e9c15a 14%,
+      #fff3b8 26%,
+      #c99a3b 40%,
+      #7a4e10 54%,
+      #f0cd6c 70%,
+      #fff0b0 80%,
+      #a8741f
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+html[data-skin='danqing'][data-flashy] .dq-seal-leaf {
+  display: inline;
+}
+
+/* ---- practice badges (Achievements page): cards, ladder and table ---- */
+html[data-skin='danqing'] .pq-bdg {
+  min-width: 0;
+}
+html[data-skin='danqing'] .pq-bdg-lead {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .pq-bdg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html[data-skin='danqing'] .pq-bdg-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.55rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--lacquer-panel);
+  border: 1.5px solid var(--gilt-deep);
+  font-size: 0.8125rem;
+}
+html[data-skin='danqing'] .pq-bdg-card[data-focus] {
+  outline: 3px solid var(--gilt);
+  outline-offset: 1px;
+  background: var(--lacquer-panel2);
+}
+html[data-skin='danqing'] .pq-bdg .pq-bdg-card .pq-bdg-name {
+  min-height: var(--target);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+  cursor: pointer;
+}
+html[data-skin='danqing'] .pq-bdg-rule {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-skin='danqing'] .pq-bdg-count {
+  font-family: var(--font-num);
+  font-weight: 700;
+}
+html[data-skin='danqing'] .pq-bdg-mat {
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--gilt-deep);
+  background: #3a251e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html[data-skin='danqing'] .pq-bdg-next {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .pq-bdg-card > [role='progressbar'] {
+  width: 100%;
+  margin-top: auto;
+}
+/* Medium and below: art on the left, text on the right */
+html[data-skin='danqing']:not([data-tier='full']) .pq-bdg-grid {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+html[data-skin='danqing']:not([data-tier='full']) .pq-bdg-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  text-align: start;
+}
+html[data-skin='danqing']:not([data-tier='full']) .pq-bdg-card > .dq-mat {
+  grid-column: 1;
+  grid-row: 1 / span 7;
+}
+html[data-skin='danqing']:not([data-tier='full']) .pq-bdg-card > :not(.dq-mat) {
+  grid-column: 2;
+  justify-self: start;
+  max-width: 100%;
+}
+html[data-skin='danqing']:not([data-tier='full']) .pq-bdg-card > [role='progressbar'] {
+  justify-self: stretch;
+}
+html[data-skin='danqing'] .pq-bdg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+html[data-skin='danqing'] .pq-bdg-ladder,
+html[data-skin='danqing'] .pq-bdg-table {
+  margin-top: 0.6rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+html[data-skin='danqing'] .pq-bdg-ladder ol {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+html[data-skin='danqing'] .pq-bdg-ladder li {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 6.5rem;
+  align-items: center;
+  text-align: center;
+  padding: 0.4rem;
+  border: 1.5px solid var(--gilt-deep);
+  background: var(--lacquer-panel);
+  font-size: 0.75rem;
+}
+html[data-skin='danqing'] .pq-bdg-ladder li[data-state='current'] {
+  outline: 3px solid var(--gilt);
+  outline-offset: 1px;
+  background: var(--lacquer-panel2);
+}
+html[data-skin='danqing'] .pq-bdg-ladder li[data-state='todo'] {
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .pq-bdg-ladder li em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--cinnabar-text);
+}
+html[data-skin='danqing'] .pq-bdg-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='danqing'] .pq-bdg-table th {
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing'] .pq-bdg-table th,
+html[data-skin='danqing'] .pq-bdg-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}

@@ -24,6 +24,12 @@ fine-tuning. Art direction: `SKIN-LINEUP.zh-CN.md`. Approved look: the mockups `
   `assets/fonts/` with their licence file and a `credits.ts` entry, ABT-03). CJK display faces must be subset to the used
   characters (reuse `docs/design/pixel-quest/tools/collect-chars.mjs` and the subset script) so the bundle stays reasonable;
   pack-verify must list their licence files.
+  **Charset rule**: a skin's subset (and its `tests/skins/<id>.fonts.test.ts` guard) covers what that skin renders: every
+  shared locale namespace, the data modules and renderer code, plus its OWN `skin-<id>` namespace and
+  `skins/<id>/` code; other skins' `skin-*` files and folders are excluded, so one skin's new copy never breaks another
+  skin's subset. Both the guard (`collectChars(root, '<id>')` in `tests/skins/collectChars.ts`) and the subset input
+  (`node docs/design/pixel-quest/tools/collect-chars.mjs . --skin <id> > chars.json`) apply it; the subset script header
+  shows the exact command. The pixel skin has no `skin-*` namespace, so its guard uses the shared set only.
 - **Motion**: finite or compositor-only (transform/opacity) animations, `html[data-hidden]` pauses everything, Reduce Motion
   gives static frames, Quiet gives no celebration pictures (CEL-04). Idle CPU within 3 % (`scripts/measure-idle.mjs`).
 - **MaterialBadge** in non-pixel skins: draw the 11 materials in the skin's own idiom (ukiyoe: seals and lacquer finishes;
