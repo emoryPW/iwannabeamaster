@@ -7,7 +7,7 @@ import { collectParts } from './define'
 
 describe('SKN-04 registry', () => {
   it('availableSkins() lists the built skins', () => {
-    expect([...availableSkins()].sort()).toEqual(['danqing', 'pixel', 'ukiyoe'])
+    expect([...availableSkins()].sort()).toEqual(['danqing', 'pixel', 'tabletop', 'ukiyoe'])
   })
 
   it('pixel and ukiyoe name the grand celebration art "hero" (celebration.heroLabel)', async () => {

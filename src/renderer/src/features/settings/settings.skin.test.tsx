@@ -42,7 +42,7 @@ describe('SKN-04 the skin select', () => {
       within(select)
         .getAllByRole('option')
         .map((o) => o.getAttribute('value'))
-    ).toEqual(['danqing', 'pixel', 'ukiyoe']) // registry (glob) order
+    ).toEqual(['danqing', 'pixel', 'tabletop', 'ukiyoe']) // registry (glob) order
     const spy = vi.spyOn(view.core.transport, 'invoke')
     await userEvent.setup().selectOptions(select, 'pixel')
     // same skin: nothing is written
@@ -110,18 +110,21 @@ describe('SET-09 skin cards', () => {
     const pixel = screen.getByTestId('settings-skin-pixel')
     expect(pixel).toHaveAttribute('aria-current', 'true')
     expect(pixel).toHaveTextContent('In use')
-    for (const id of ['tabletop', 'card-album']) {
+    for (const id of ['card-album']) {
       const card = screen.getByTestId(`settings-skin-${id}`)
       expect(card).toHaveAttribute('aria-disabled', 'true')
       expect(card).toHaveAttribute('data-state', 'soon')
       expect(card).toHaveTextContent('Not available yet')
       expect(within(card).queryByRole('button')).toBeNull()
     }
-    await userEvent.setup().click(screen.getByTestId('settings-skin-tabletop'))
+    await userEvent.setup().click(screen.getByTestId('settings-skin-card-album'))
     expect(screen.getByTestId('settings-skin')).toHaveValue('pixel')
     const danqing = screen.getByTestId('settings-skin-danqing')
     expect(danqing).not.toHaveAttribute('aria-disabled', 'true')
     expect(within(danqing).getByRole('button')).toBeEnabled()
+    const tabletop = screen.getByTestId('settings-skin-tabletop')
+    expect(tabletop).not.toHaveAttribute('aria-disabled', 'true')
+    expect(within(tabletop).getByRole('button')).toBeEnabled()
     const ukiyoe = screen.getByTestId('settings-skin-ukiyoe')
     expect(ukiyoe).not.toHaveAttribute('aria-disabled', 'true')
     expect(within(ukiyoe).getByRole('button')).toBeEnabled()

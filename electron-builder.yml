@@ -56,6 +56,19 @@ extraResources:
     to: licenses/fonts/noto-serif
     filter:
       - LICENSE
+  # The tabletop skin: its Noto Serif SC subset (licence next to the files) and the fontsource Cinzel and Alegreya.
+  - from: src/renderer/src/skins/tabletop/assets/fonts
+    to: licenses/fonts/tabletop
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/cinzel
+    to: licenses/fonts/cinzel
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource/alegreya
+    to: licenses/fonts/alegreya
+    filter:
+      - LICENSE
   - from: src/renderer/src/skins/pixel/assets/game-icons
     to: licenses/game-icons
     filter:

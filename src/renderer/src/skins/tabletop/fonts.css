@@ -1,0 +1,76 @@
+/* Tabletop fonts (OFL, all vendored; licences ship through extraResources, see docs/dev/DEPENDENCIES.md).
+     Cinzel            Latin headings and figures   @fontsource/cinzel (latin, 400 700 900)
+     Alegreya          Latin body text              @fontsource/alegreya (latin, 400 500 700 800)
+     Noto Serif SC     Chinese                      assets/fonts/noto-serif-sc-{400,700}.woff2, subset to the characters
+                       the app uses. The script is assets/fonts/subset-noto-serif-sc.py; tests/skins/tabletop.fonts.test.ts
+                       fails when a zh-CN string uses a character outside serif-charset.txt (re-run the script then).
+   Only the Latin files of Cinzel and Alegreya are imported. */
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/cinzel/latin-900.css';
+@import '@fontsource/alegreya/latin-400.css';
+@import '@fontsource/alegreya/latin-500.css';
+@import '@fontsource/alegreya/latin-700.css';
+@import '@fontsource/alegreya/latin-800.css';
+
+@font-face {
+  font-family: 'Noto Serif SC Tabletop';
+  src: url('./assets/fonts/noto-serif-sc-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC Tabletop';
+  src: url('./assets/fonts/noto-serif-sc-700.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cinzel draws the digit 1 as a capital I, so digits and their separators are taken from Alegreya
+   (lining, tabular figures; the Latin subset keeps lnum and tnum) wherever a heading stack names it first. */
+@font-face {
+  font-family: 'Tabletop Figures';
+  src: url('../../../../../node_modules/@fontsource/alegreya/files/alegreya-latin-500-normal.woff2')
+    format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002C, U+002E, U+003A, U+0025, U+002B, U+002D, U+002F;
+}
+@font-face {
+  font-family: 'Tabletop Figures';
+  src: url('../../../../../node_modules/@fontsource/alegreya/files/alegreya-latin-800-normal.woff2')
+    format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002C, U+002E, U+003A, U+0025, U+002B, U+002D, U+002F;
+}
+
+/* Role variables. --font-sans is what the body and Tailwind's font-sans read, so the whole app follows.
+   Readable text swaps every role to the bundled sans stack. */
+html[data-skin='tabletop'] {
+  --font-body:
+    'Alegreya', 'Noto Serif SC Tabletop', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia,
+    serif;
+  --font-head:
+    'Tabletop Figures', 'Cinzel', 'Alegreya', 'Noto Serif SC Tabletop', 'Songti SC', 'STSong',
+    'Source Han Serif SC', Georgia, serif;
+  --font-num: 'Alegreya', 'Noto Serif SC Tabletop', 'Songti SC', Georgia, serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
+  /* Paragraph text follows the serif body, as the mockup does; only Readable text swaps it to the sans stack. */
+  --font-read: var(--font-body);
+}
+html[data-skin='tabletop'] body,
+html[data-skin='tabletop'] {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html[data-skin='tabletop'][data-readable] {
+  --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-sans: var(--font-read);
+  --font-head: var(--font-read);
+  --font-num: var(--font-read);
+}

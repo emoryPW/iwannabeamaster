@@ -128,6 +128,9 @@ const LICENSE_FILES = [
   'fonts/danqing/OFL-LXGW-WenKai.txt',
   'fonts/danqing/OFL-Noto-Serif-SC.txt',
   'fonts/noto-serif/LICENSE',
+  'fonts/tabletop/OFL-Noto-Serif-SC.txt',
+  'fonts/cinzel/LICENSE',
+  'fonts/alegreya/LICENSE',
   'game-icons/LICENSE.txt',
   'game-icons/LICENSE-upstream.txt',
   'game-icons/AUTHORS.json'

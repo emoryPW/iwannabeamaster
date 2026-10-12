@@ -1,0 +1,22 @@
+/* Tabletop page spacing: windows that stack on a page keep a gap of at least 12 px (the ported pixel gaps were 8 px). Last in file order, so it wins over page-*.css. */
+@layer skin {
+  html[data-skin='tabletop']
+    :is(
+      .pq-plan,
+      .pq-plan-group,
+      .pq-lg,
+      [data-testid='page-benchmarks'],
+      .pq-bm-list,
+      .pq-ab-page,
+      .pq-mastery,
+      .pq-mastery-top,
+      .pq-mastery-work,
+      .pq-res,
+      .pq-st-page,
+      .pq-set,
+      .pq-set-body,
+      .pq-onb-form
+    ) {
+    gap: 12px;
+  }
+}

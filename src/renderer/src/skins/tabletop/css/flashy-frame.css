@@ -1,0 +1,92 @@
+/* Tabletop flashy outlines for frames, windows and the HUD (html[data-flashy], SKINS.md section 11).
+   Static: a gold-foil rim (a border-image gradient: no mask layer, no per-window offscreen surface) outside the ink line
+   of every window, the menu, the strap, the Start plate, the goal cells and the portrait. The sweep runs only under
+   [data-sheen], one window at a time: a foil glint crossing the top edge, transform only, once, 1.0 s, inside the panel
+   width. Nothing moves under Reduce Motion or html[data-hidden].
+   Pseudo-elements only, pointer-events: none, never over text (the rim sits outside the border box). */
+@layer skin {
+  /* The rim: 4 CSS px wide, entirely outside the border box. */
+  html[data-skin='tabletop'][data-flashy] [data-ui='panel']:not([data-tone='plain'])::before,
+  html[data-skin='tabletop'][data-flashy] .tt-bar::before,
+  html[data-skin='tabletop'][data-flashy] .tt-bar .pq-bar-start::before,
+  html[data-skin='tabletop'][data-flashy] .tt-goal::before,
+  html[data-skin='tabletop'][data-flashy] .tt-hud-portrait::before,
+  html[data-skin='tabletop'][data-flashy] .tt-hud [data-testid='header-slots']::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    z-index: 5;
+    box-sizing: border-box;
+    border: 4px solid transparent;
+    border-radius: 7px;
+    border-image: linear-gradient(
+        135deg,
+        #7a5212,
+        #f3d98a 16%,
+        #c79a3a 32%,
+        #7a5212 48%,
+        #f7e3a1 64%,
+        #b88428 82%,
+        #8a5f16
+      )
+      1;
+    pointer-events: none;
+  }
+  /* The portrait clips its content; keep the rim outside that clip. */
+  html[data-skin='tabletop'][data-flashy] .tt-hud-portrait {
+    position: relative;
+    overflow: visible;
+  }
+  html[data-skin='tabletop'][data-flashy] .tt-bar .pq-bar-start {
+    position: relative;
+  }
+  html[data-skin='tabletop'][data-flashy] .tt-side > .tt-menu {
+    box-shadow:
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 3px var(--ink),
+      0 0 0 1px #3a2608,
+      0 6px 16px rgb(0 0 0 / 0.6);
+  }
+
+  /* The sweep: the scheduler marks one panel with data-sheen for 1.0 s. The glint is 45% of the panel wide and travels
+     122% of its own width, so it stays inside the panel edge and needs no clip. Its gradient ends are transparent. */
+  html[data-skin='tabletop'][data-flashy]
+    [data-ui='panel'][data-sheen]:not([data-tone='plain'])::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    z-index: 6;
+    width: 45%;
+    height: 4px;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent,
+      rgb(255 252 230 / 0.5) 35%,
+      #fffbe8 50%,
+      rgb(255 252 230 / 0.5) 65%,
+      transparent
+    );
+    transform: translateX(0);
+    will-change: transform;
+    animation: tt-sheen 1s ease-in-out 1 forwards;
+  }
+  @keyframes tt-sheen {
+    to {
+      transform: translateX(122%);
+    }
+  }
+
+  /* Reduce Motion and a hidden window: the static rim only. */
+  html[data-skin='tabletop'][data-reduce-motion='on'] [data-ui='panel'][data-sheen]::after,
+  html[data-skin='tabletop'][data-hidden] [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='tabletop']:not([data-reduce-motion='off'])
+      [data-ui='panel'][data-sheen]::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+/* Tabletop: segmented meters for every shared ProgressBar variant (blocks, pips, strip, alloc). The DOM is unchanged (the
+   fill keeps its inline width): the track is a sunken parchment slot with a leather rim, the fill is the caller's
+   --meter-color (forest by default) and 1 CSS px dividers cut it into cells. Wrapped in :where() so the
+   window-specific rules (HUD, wall, results) keep winning. */
+@layer skin {
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant]) {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 0.75rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--paper-sunken);
+    overflow: hidden;
+  }
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant][data-size='S']) {
+    height: 0.625rem;
+  }
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant][data-size='L']) {
+    height: 0.9rem;
+  }
+  html[data-skin='tabletop'] .pq-qr-meter > [role='progressbar'] {
+    flex: 1 1 0;
+    min-width: calc(40 * var(--px));
+  }
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant='strip']) {
+    height: 0.375rem;
+    width: calc(39 * var(--px));
+  }
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant='alloc']) {
+    --segments: 40;
+  }
+  html[data-skin='tabletop']
+    :where([role='progressbar'][data-variant] > [data-testid='progress-fill']) {
+    height: 100%;
+    border-radius: 0;
+    background: var(--meter-color, linear-gradient(180deg, var(--forest), var(--forest-ink)));
+  }
+  html[data-skin='tabletop'] :where([role='progressbar'][data-variant])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      var(--paper-sunken) calc(100% / var(--pips, var(--segments, 10)) - 1px)
+        calc(100% / var(--pips, var(--segments, 10)))
+    );
+  }
+}

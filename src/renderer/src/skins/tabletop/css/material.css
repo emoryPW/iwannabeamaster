@@ -1,0 +1,277 @@
+/* Tabletop MaterialBadge (task S4): the 11 material treasures on round medallions. The per-material colour tokens
+   --mat-<material>-<n> are declared in ../materials.css (kept out of tokens.css: SKN-12 allows exactly three blocks
+   there); this file draws with them. Motion is transform and opacity only, and every loop pauses while the
+   document is hidden or the badge is off screen. Reduce Motion and Quiet never render the fx layer at all. */
+html[data-skin='tabletop'] .tt-mat {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 4.75rem;
+  height: 4.75rem;
+  vertical-align: top;
+}
+html[data-skin='tabletop'] .tt-mat-stage {
+  display: block;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+html[data-skin='tabletop'] .tt-mat-art,
+html[data-skin='tabletop'] .tt-mat-socket {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html[data-skin='tabletop'] .tt-mat-art {
+  filter: drop-shadow(0 1.5px 0 rgb(30 20 13 / 0.45));
+}
+/* the empty socket: a blank parchment circle */
+html[data-skin='tabletop'] .tt-mat-lit,
+html[data-skin='tabletop'] .tt-mat-shade,
+html[data-skin='tabletop'] .tt-mat-blind {
+  fill: none;
+}
+html[data-skin='tabletop'] .tt-mat-lit {
+  stroke: #f6ecd2;
+  stroke-width: 3;
+}
+html[data-skin='tabletop'] .tt-mat-shade {
+  stroke: rgb(59 38 22 / 0.35);
+  stroke-width: 3;
+}
+html[data-skin='tabletop'] .tt-mat-blind {
+  fill: var(--paper-sunken);
+  stroke: var(--ink-soft);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+/* the emblem plate: a small brass-edged parchment tablet over the bottom-right corner */
+html[data-skin='tabletop'] .tt-mat-plate {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.15rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.2rem;
+  background: var(--paper-raised);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  pointer-events: none;
+}
+html[data-skin='tabletop'] .tt-mat-stage .tt-mat-plate {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+html[data-skin='tabletop'] .tt-mat-plate svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-mat-plate[data-empty] {
+  background: var(--paper-sunken);
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+/* the fx layer sits over the art; it never takes pointer events */
+html[data-skin='tabletop'] .tt-mat-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* idle: a slow diagonal glint across the face, one pass in nine seconds, clipped to the round badge */
+html[data-skin='tabletop'] .tt-mat-idle {
+  overflow: hidden;
+  border-radius: 50%;
+}
+html[data-skin='tabletop'] .tt-mat-glint {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgb(255 255 255 / 0.5) 40%,
+    rgb(255 255 255 / 0.85) 50%,
+    rgb(255 255 255 / 0.5) 60%,
+    transparent
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: tt-mat-glint 9s ease-in-out infinite;
+}
+@keyframes tt-mat-glint {
+  0%,
+  62% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  84%,
+  100% {
+    transform: translateX(300%) skewX(-18deg);
+  }
+}
+html[data-skin='tabletop'] .tt-mat-fx[data-paused] .tt-mat-glint {
+  animation-play-state: paused;
+}
+
+/* promotion (finite): a d20 tumbles in from the side and lands on 20 over the badge while brass sparks fly; the fx
+   root holds for the whole 2.2 s so its animationend is the single "over" signal */
+html[data-skin='tabletop'] .tt-mat-promotion {
+  animation: tt-mat-hold 2.2s linear 1 forwards;
+}
+@keyframes tt-mat-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+html[data-skin='tabletop'] .tt-mat[data-mode='promotion'] .tt-mat-art {
+  animation: tt-mat-lift 0.8s ease-out 1.05s 1 both;
+}
+@keyframes tt-mat-lift {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+html[data-skin='tabletop'] .tt-mat-die {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  height: 56%;
+  margin: -28% 0 0 -28%;
+  opacity: 0;
+  animation: tt-mat-roll 2.1s cubic-bezier(0.25, 0.7, 0.3, 1) 1 both;
+}
+html[data-skin='tabletop'] .tt-mat-die svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 0 rgb(30 20 13 / 0.5));
+}
+html[data-skin='tabletop'] .tt-mat-die-body {
+  fill: var(--wax);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+html[data-skin='tabletop'] .tt-mat-die-edge {
+  stroke: #f3d98a;
+  stroke-width: 0.9;
+  opacity: 0.8;
+}
+html[data-skin='tabletop'] .tt-mat-die-num {
+  fill: #fff3b8;
+  stroke: var(--ink);
+  stroke-width: 0.4;
+  font: 800 9px var(--font-num);
+  paint-order: stroke;
+}
+@keyframes tt-mat-roll {
+  0% {
+    transform: translate(-190%, -40%) rotate(-540deg) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-60%, 20%) rotate(-210deg) scale(1);
+  }
+  55% {
+    transform: translate(-20%, -26%) rotate(-90deg) scale(1.02);
+  }
+  70% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  76% {
+    transform: translate(0, -8%) rotate(0deg) scale(1.15);
+  }
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+}
+html[data-skin='tabletop'] .tt-mat-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin: -0.15rem 0 0 -0.15rem;
+  background: linear-gradient(135deg, #fff3b8, #e3bf68 60%, #c79a3a);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  transform: rotate(calc(var(--n) * 36deg)) translateX(0.5rem);
+  animation: tt-mat-spark 0.9s ease-out calc(1.35s + var(--n) * 0.02s) 1 both;
+}
+html[data-skin='tabletop'] .tt-mat-spark:nth-child(even) {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+@keyframes tt-mat-spark {
+  0% {
+    transform: rotate(calc(var(--n) * 36deg)) translateX(0.5rem) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--n) * 36deg)) translateX(2.9rem) scale(1);
+    opacity: 0;
+  }
+}
+html[data-hidden] .tt-mat-fx,
+html[data-hidden] .tt-mat-fx *,
+html[data-hidden] .tt-mat[data-mode='promotion'] .tt-mat-art {
+  animation-play-state: paused;
+}
+
+/* flashy: a gold-leaf ring around an earned badge (static) */
+html[data-skin='tabletop'][data-flashy] .tt-mat:not([data-art='none'])::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  padding: 4px;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 12% 40%, #fff6c8 0 0.9px, transparent 1.4px) 0 0 / 23px 17px,
+    radial-gradient(circle at 70% 60%, #7a4e10 0 0.9px, transparent 1.4px) 5px 3px / 19px 13px,
+    radial-gradient(circle at 40% 20%, #fff 0 0.7px, transparent 1.2px) 2px 8px / 31px 21px,
+    linear-gradient(
+      115deg,
+      #8a5a14,
+      #e9c15a 14%,
+      #fff3b8 26%,
+      #c99a3b 40%,
+      #7a4e10 54%,
+      #f0cd6c 70%,
+      #fff0b0 80%,
+      #a8741f
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}

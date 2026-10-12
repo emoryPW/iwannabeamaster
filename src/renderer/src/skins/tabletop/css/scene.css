@@ -1,0 +1,459 @@
+/* Tabletop scene parts: the night-camp HomeScene, the dungeon-map RankTrack, the torch, camp tokens, the compass dial
+   and the adventurer portrait. Static pictures: no animation, so Reduce Motion, Quiet and html[data-hidden] have nothing
+   to stop. Colours come from the tokens; the art's own inks are literals in scene/palette.ts. */
+
+/* ---------- HomeScene ---------- */
+/* A leather title bar, then a print in a frame: the stage takes the height the row gives it (the plan window decides),
+   and its art box covers it at the 700 : 360 art aspect, cropping the sky first. Overlays sit in percent of the art box. */
+html[data-skin='tabletop'] .tt-scene {
+  display: grid;
+  grid-template-rows: auto minmax(14rem, 1fr) auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 24rem;
+}
+html[data-skin='tabletop'] .tt-scene-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+  padding: 0.4rem 0.75rem 0.4rem 1.9rem;
+  background-color: var(--leather-dk);
+  background-image: linear-gradient(rgb(255 255 255 / 0.07), rgb(0 0 0 / 0.18));
+  border-bottom: 2px solid var(--ink);
+  box-shadow: inset 0 -2px 0 var(--brass);
+  color: var(--parchment-lt);
+  position: relative;
+}
+html[data-skin='tabletop'] .tt-scene-bar::before {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--brass);
+  border: 1px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+html[data-skin='tabletop'] .tt-scene-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-skin='tabletop'] .tt-scene-day {
+  margin: 0;
+  color: var(--brass-lt);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+html[data-skin='tabletop'] .tt-scene-stage {
+  position: relative;
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+  margin: 0.4rem 0.4rem 0;
+  border: 2px solid var(--ink);
+  background: var(--plum);
+  box-shadow:
+    0 0 0 2px var(--paper-raised),
+    0 0 0 3px rgb(43 30 22 / 0.6);
+}
+html[data-skin='tabletop'] .tt-scene-box {
+  position: absolute;
+  left: 50%;
+  /* Cover the stage at the art aspect; show the lower 70 percent of what is cropped (so the sky loses more). */
+  width: max(100cqw, 194.44cqh);
+  aspect-ratio: 700 / 360;
+  top: calc((100cqh - max(51.43cqw, 100cqh)) * 0.7);
+  transform: translateX(-50%);
+}
+html[data-skin='tabletop'] .tt-scene-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-scene-more {
+  position: absolute;
+  padding: 0 0.4rem;
+  border: 1.5px solid var(--brass);
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--brass-lt);
+  font-family: var(--font-num);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transform: translateY(-50%);
+}
+html[data-skin='tabletop'] .tt-scene-torch {
+  position: absolute;
+  display: block;
+}
+html[data-skin='tabletop'] .tt-scene-hero {
+  position: absolute;
+  display: block;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+html[data-skin='tabletop'] .tt-scene-hero .tt-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-scene-sign {
+  position: absolute;
+  display: grid;
+  width: max-content;
+  max-width: 36%;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper-raised);
+  box-shadow: 0 2px 0 var(--leather-dk);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  transform: translate(-50%, -100%);
+}
+html[data-skin='tabletop'] .tt-scene-sign > span + span {
+  color: var(--accent);
+}
+html[data-skin='tabletop'] .tt-scene-tokens {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: inline-flex;
+  padding: 0.2rem 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper-raised);
+  box-shadow: 0 2px 0 var(--leather-dk);
+}
+html[data-skin='tabletop'] .tt-scene-caption {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.75rem;
+  margin: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--brass);
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--parchment-lt);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+html[data-skin='tabletop'] .tt-scene-caption p {
+  margin: 0;
+}
+html[data-skin='tabletop'] .tt-scene-invite {
+  color: var(--brass-lt);
+  font-weight: 800;
+}
+/* One column (Medium): the window is as wide as the page, so the print gets its own height. */
+html[data-skin='tabletop'] .tt-shell--medium .tt-scene-stage,
+html[data-skin='tabletop'] .tt-shell--compact .tt-scene-stage,
+html[data-skin='tabletop'] .tt-shell--tight .tt-scene-stage {
+  flex: none;
+  height: clamp(15rem, 44vw, 24rem);
+}
+html[data-skin='tabletop'] .tt-shell--medium .tt-scene,
+html[data-skin='tabletop'] .tt-shell--compact .tt-scene,
+html[data-skin='tabletop'] .tt-shell--tight .tt-scene {
+  min-height: 0;
+  height: auto;
+}
+
+/* ---------- MasteryPortrait ---------- */
+html[data-skin='tabletop'] .tt-portrait {
+  display: inline-block;
+  line-height: 0;
+  overflow: hidden;
+}
+html[data-skin='tabletop'] .tt-portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='hud'] {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='token'] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='hero'] {
+  width: 4.4rem;
+  height: 6.14rem;
+  overflow: visible;
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='sheet'] {
+  display: block;
+  height: calc(84 * var(--px));
+  max-height: calc(84 * var(--px));
+  aspect-ratio: 120 / 150;
+  max-width: 100%;
+  margin-inline: auto;
+  border: 3px solid var(--leather-dk);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--ink),
+    inset 0 0 0 2px var(--brass);
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='sheet'] svg {
+  height: 100%;
+  width: 100%;
+}
+html[data-skin='tabletop'] .tt-portrait[data-silhouette] svg {
+  filter: brightness(0) opacity(0.3);
+}
+html[data-skin='tabletop'] .tt-portrait[data-size='hero'][data-silhouette] svg {
+  filter: brightness(0) invert(0.9) opacity(0.4);
+}
+html[data-skin='tabletop'] .tt-portrait[data-archived] svg {
+  filter: grayscale(0.9) contrast(0.9);
+}
+
+/* ---------- StreakEmblem: the torch ---------- */
+html[data-skin='tabletop'] .tt-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+html[data-skin='tabletop'] .tt-torch {
+  flex: none;
+  width: 1.4rem;
+  height: 2.2rem;
+  overflow: visible;
+}
+html[data-skin='tabletop'] .tt-streak[data-size='scene'] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-streak[data-size='scene'] .tt-torch {
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-streak[data-size='celebration'] .tt-torch {
+  width: 3.4rem;
+  height: 5.3rem;
+}
+html[data-skin='tabletop'] .tt-streak-text {
+  display: grid;
+  line-height: 1.1;
+}
+html[data-skin='tabletop'] .tt-streak-days {
+  font-family: var(--font-num);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+html[data-skin='tabletop'] .tt-streak-best {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+html[data-skin='tabletop'] .tt-streak-dim .tt-streak-days {
+  color: var(--ink-soft);
+}
+
+/* ---------- RestTokens: camp tents ---------- */
+html[data-skin='tabletop'] .tt-rest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+html[data-skin='tabletop'] .tt-rest-pip {
+  display: inline-block;
+  line-height: 0;
+}
+html[data-skin='tabletop'] .tt-tent {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+html[data-skin='tabletop'] .tt-rest[data-size='scene'] .tt-tent {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- DayRing: the compass dial ---------- */
+html[data-skin='tabletop'] .tt-ring {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: visible;
+}
+
+/* ---------- RankTrack: the dungeon map ---------- */
+html[data-skin='tabletop'] .tt-map-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+html[data-skin='tabletop'] .tt-map-pic {
+  position: relative;
+  min-width: calc(var(--tt-n, 12) * var(--tt-col, 5rem));
+  padding: 1.6rem 0 1.2rem;
+}
+html[data-skin='tabletop'] .tt-map-line {
+  position: absolute;
+  top: 1.6rem;
+  left: 0;
+  width: 100%;
+  height: 6.5rem;
+  pointer-events: none;
+}
+html[data-skin='tabletop'] .tt-map-rooms {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tt-n, 12), 1fr);
+}
+html[data-skin='tabletop'] .tt-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+html[data-skin='tabletop'] .tt-room:not([data-even]) {
+  transform: translateY(0.5rem);
+}
+html[data-skin='tabletop'] .tt-room-tile {
+  width: 3.375rem;
+  height: 3.375rem;
+  margin-top: 0.25rem;
+  opacity: var(--tt-tint, 1);
+}
+html[data-skin='tabletop'] .tt-room-rank {
+  margin-top: 0.1rem;
+  padding: 0 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+html[data-skin='tabletop'] .tt-room[data-state='current'] .tt-room-rank {
+  border-color: var(--ink);
+  background: var(--oxblood);
+  color: var(--parchment-lt);
+}
+html[data-skin='tabletop'] .tt-room[data-state='next'] .tt-room-rank,
+html[data-skin='tabletop'] .tt-room[data-state='ahead'] .tt-room-rank {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+html[data-skin='tabletop'] .tt-room-hours {
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html[data-skin='tabletop'] .tt-room-hours small {
+  margin-left: 0.1rem;
+  font-size: 0.72rem;
+}
+/* The hero token stands on the corridor at the position, just above its room's tile. */
+html[data-skin='tabletop'] .tt-map-token {
+  position: absolute;
+  top: calc(1.6rem + var(--tt-y, 31) * 0.0625rem - 1.85rem);
+  width: 1.6rem;
+  height: 1.6rem;
+  overflow: hidden;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  line-height: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+html[data-skin='tabletop'] .tt-map-token svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='tabletop'] .tt-map-scale {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  left: 0.5rem;
+  height: 0.4rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-sunken);
+}
+html[data-skin='tabletop'] .tt-map-scale span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--brass);
+}
+html[data-skin='tabletop'] .tt-map-table {
+  max-height: 22rem;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper-raised);
+}
+html[data-skin='tabletop'] .tt-map-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='tabletop'] .tt-map-table th,
+html[data-skin='tabletop'] .tt-map-table td {
+  padding: 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+html[data-skin='tabletop'] .tt-map-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--leather-dk);
+  color: var(--parchment-lt);
+}
+html[data-skin='tabletop'] .tt-map-table tr[data-state='current'] > * {
+  background: var(--oxblood);
+  color: var(--parchment-lt);
+}
+html[data-skin='tabletop'] .tt-map-table tr[data-state='ahead'] > * {
+  color: var(--ink-soft);
+}
+
+/* Short viewports (1280x800): a lower print, so Home keeps the map meters above the dock. */
+@media (max-height: 880px) {
+  html[data-skin='tabletop'] .tt-shell--full .tt-scene {
+    min-height: 20.4rem;
+    grid-template-rows: auto minmax(8rem, 1fr) auto;
+  }
+  html[data-skin='tabletop'] .tt-shell--full .tt-scene-box {
+    top: calc((100cqh - max(51.43cqw, 100cqh)) * 0.27);
+  }
+  /* styles/base.css sets line-height 1.65 on every zh-CN element (unlayered), so the plan lines are set here too. */
+  html[data-skin='tabletop'] .tt-shell--full .pq-home-plan :lang(zh-CN) {
+    line-height: 1.15;
+  }
+}

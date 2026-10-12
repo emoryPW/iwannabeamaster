@@ -56,6 +56,18 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://fonts.google.com/noto/specimen/Noto+Serif'
   },
   {
+    name: 'Cinzel',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Cinzel'
+  },
+  {
+    name: 'Alegreya',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Alegreya'
+  },
+  {
     name: 'Jersey',
     role: 'font',
     license: 'SIL OFL-1.1',

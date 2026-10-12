@@ -1,0 +1,150 @@
+/* Tabletop Panel (parts/Panel.tsx): a parchment window with an ink rule (outer line, parchment, fine inner line, a soft
+   leather vignette inside). The title is a leather band across the top with a brass lozenge before the parchment
+   lettering; the actions sit at the band's right end. Solid colours under text (no gradient layers under text, so
+   contrast can be computed); the vignette is an inset shadow. */
+@layer skin {
+  html[data-skin='tabletop'] [data-ui='panel'] {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--ink);
+    background-color: var(--paper-raised);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 3px var(--paper-raised),
+      inset 0 0 0 4px rgb(43 30 22 / 0.4),
+      inset 0 0 26px rgb(107 68 40 / 0.2),
+      0 5px 14px rgb(0 0 0 / 0.55);
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-window-body {
+    position: relative;
+    padding: 12px;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'][data-titled] > .tt-window-body {
+    padding-top: 10px;
+  }
+
+  /* Title band: leather with a brass underline, laid over the window's own top border. */
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 30px;
+    margin: -2px -2px 0;
+    padding: 2px 8px 2px 10px;
+    color: var(--parchment-lt);
+    background: linear-gradient(var(--leather), #5a3920);
+    border: 2px solid var(--ink);
+    border-bottom-color: var(--brass);
+    border-radius: 3px 3px 0 0;
+    /* The tokens the pages read for light-on-dark text, re-pointed for the leather band. */
+    --pq-white: var(--parchment-lt);
+    --cyan: var(--brass-lt);
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--brass);
+    box-shadow: 0 0 0 1px var(--ink);
+    transform: rotate(45deg);
+    margin-inline-end: 4px;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title[data-bare]::before {
+    display: none;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title > .tt-title-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--parchment-lt);
+    overflow-wrap: anywhere;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title > .tt-title-text:last-child {
+    flex: 1 1 auto;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'] > .tt-title > .tt-title-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline-start: auto;
+    font-size: 12.5px;
+    color: var(--parchment-lt);
+  }
+  html[data-skin='tabletop']
+    [data-ui='panel']
+    > .tt-title
+    > .tt-title-actions
+    :is(button, a, select, input) {
+    min-height: var(--target);
+    height: 24px;
+    padding-block: 0;
+    font-size: 12.5px;
+  }
+  /* Ghost buttons inside a leather title band read as small parchment tabs, not as ink on leather. */
+  html[data-skin='tabletop']
+    [data-ui='panel']
+    > .tt-title
+    > .tt-title-actions
+    [data-ui='button'][data-variant='ghost']:not(:disabled) {
+    background: var(--parchment-lt);
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  html[data-skin='tabletop']:lang(en) [data-ui='panel'] > .tt-title > .tt-title-text,
+  html[data-skin='tabletop'][data-readable] [data-ui='panel'] > .tt-title > .tt-title-text {
+    letter-spacing: 0.02em;
+  }
+
+  /* Tones: raised is the window face, sunken the darker paper under a darker band, plain a bare area. */
+  html[data-skin='tabletop'] [data-ui='panel'][data-tone='sunken'] {
+    background-color: var(--paper-sunken);
+    box-shadow:
+      inset 0 0 0 3px var(--paper-sunken),
+      inset 0 0 0 4px rgb(43 30 22 / 0.4),
+      0 3px 8px rgb(0 0 0 / 0.45);
+  }
+  html[data-skin='tabletop'] [data-ui='panel'][data-tone='sunken'] > .tt-title {
+    background: linear-gradient(#4f3320, var(--leather-dk));
+  }
+  html[data-skin='tabletop'] [data-ui='panel'][data-tone='plain'] {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'][data-tone='plain'] > .tt-window-body {
+    padding: 0;
+  }
+  html[data-skin='tabletop'] [data-ui='panel'][data-tone='plain'] > .tt-title {
+    margin: 0;
+    border-radius: 3px;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='tabletop'] [data-ui='panel'] > .tt-title :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='tabletop'] [data-ui='panel'] > .tt-title > .tt-title-text {
+  line-height: 1.35;
+}
+
+/* A window with a title band but nothing in it (onboarding options while folded) shows only the band. */
+html[data-skin='tabletop'] .tt-window > .tt-window-body:empty {
+  display: none;
+}

@@ -17,11 +17,13 @@ test('Settings shows the skin select and cards, locks the theme, and Readable su
   await expect(select).toBeVisible()
   await expect(select).toHaveValue('pixel')
   await expect(page.getByTestId('settings-skin-pixel')).toHaveAttribute('data-state', 'in-use')
-  for (const id of ['tabletop', 'card-album']) {
-    const card = page.getByTestId(`settings-skin-${id}`)
-    await expect(card).toHaveAttribute('data-state', 'soon')
-    await expect(card).toHaveAttribute('aria-disabled', 'true')
-  }
+  await expect(page.getByTestId('settings-skin-tabletop')).toHaveAttribute(
+    'data-state',
+    'available'
+  )
+  const soon = page.getByTestId('settings-skin-card-album')
+  await expect(soon).toHaveAttribute('data-state', 'soon')
+  await expect(soon).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByTestId('settings-theme')).toBeDisabled()
   await expect(page.getByTestId('settings-theme-hint')).toBeVisible()
 

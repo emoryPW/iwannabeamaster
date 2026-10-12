@@ -1,6 +1,6 @@
 /* global process, console, document, window, getComputedStyle, SVGElement, axe */
 // node tests/a11y/run-target-sweep.mjs [--routes a,b] [--langs en,zh-CN] [--dprs 1,1.25,1.5]
-//   [--scales 80,100] [--skin pixel|ukiyoe|danqing] [--no-states] [--json <file>]
+//   [--scales 80,100] [--skin pixel|ukiyoe|danqing|tabletop] [--no-states] [--json <file>]
 // SKN-16 real-Chromium target sweep (WCAG 2.5.8): at deviceScaleFactor 1, 1.25 and 1.5 with the UI-scale
 // presets 80 and 100 %, every visible a, button, input, select, textarea and [role=tab|switch|gridcell|
 // radio|menuitem|checkbox|button] that is not an inline link inside a sentence measures at least 24 x 24
@@ -25,11 +25,11 @@ const DPRS = listArg('dprs', ['1', '1.25', '1.5']).map(Number)
 const SCALES = listArg('scales', ['80', '100']).map(Number)
 const STATES = !flag('no-states') && listArg('routes', null) === null
 const SKIN = listArg('skin', ['pixel'])[0]
-if (!['pixel', 'ukiyoe', 'danqing'].includes(SKIN)) {
-  console.log(`unknown or unbuilt skin "${SKIN}" (built: pixel, ukiyoe, danqing)`)
+if (!['pixel', 'ukiyoe', 'danqing', 'tabletop'].includes(SKIN)) {
+  console.log(`unknown or unbuilt skin "${SKIN}" (built: pixel, ukiyoe, danqing, tabletop)`)
   process.exit(2)
 }
-// Pixel and danqing are dark skins (cyan or gold focus ring); ukiyoe is light with an ink or vermilion ring (any colour, 2 px).
+// Pixel, danqing and tabletop are dark skins (cyan or gold focus ring); ukiyoe is light with an ink or vermilion ring (any colour, 2 px).
 const THEME = SKIN === 'ukiyoe' ? 'light' : 'dark'
 const jsonOut = listArg('json', [null])[0]
 const axeSource = readFileSync(join(root, 'node_modules/axe-core/axe.min.js'), 'utf8')
@@ -51,7 +51,7 @@ const STATE_LIST = [
     name: 'hud-more',
     route: 'home',
     tier: 'medium',
-    width: { ukiyoe: 1000, danqing: 1000 },
+    width: { ukiyoe: 1000, danqing: 1000, tabletop: 1000 },
     click: '[data-testid=hud-more]',
     wait: '[data-testid=hud-more-panel]'
   },
