@@ -22,7 +22,7 @@ writes `dist-steam/achievements.csv` and `.json` (93 rows by default: API name, 
 
 The Pixel Quest redesign leaves the Steam numbers as they were: **93 achievements** (18 further long-streak rungs stay in-game only, 111 rungs in all) and **5 stats**; `npm run steam:export` prints `93 achievements, 18 in-game only, cap 100; 5 stats` (checked at R10, 2026-10-11). The six **practice badges** and their eleven materials (Practice day, Long day, Focus session, Plan kept, Breakthrough, Conquest) are **in-game only**: they have no achievement entries, no stats and nothing to enter in Steamworks, and the store text must not count them as Steam achievements.
 
-**Text freeze check (D14, 2026-10-11).** Achievement names and descriptions are final once published. The exported sheet (`dist-steam/achievements.csv`) was read for the D14 hazards: the streak description reads "A Rest Token can cover one day off, but covered days do not count." (zh `休息券能补上休息的那一天，但被补上的那天不计入天数。`), no row says "missed day" (case-insensitive search: 0 hits), and no row mentions the old bonsai. Enter the sheet only after the native zh read in `CHECKLIST.md` section 3.
+**Text freeze check (D14, 2026-10-11).** Achievement names and descriptions are final once published. The exported sheet (`dist-steam/achievements.csv`) was read for the D14 hazards: the streak description reads "A Rest Token can cover one day off, but covered days do not count." (zh `休息券能补上休息的那一天，但被补上的那天不计入天数。`), no row says "missed day" (case-insensitive search: 0 hits), and no row mentions the old bonsai. Enter the sheet only after the native zh read (HANDOFF.md step 6; CHECKLIST.md row H8).
 
 ## 3. Cloud, redistributables, depots
 

@@ -1,6 +1,7 @@
 // export:copy - writes docs/release/zh-CN-review.csv (key, EN, ZH, where used) so the Chinese copy can be proofread once.
-// Usage: node scripts/export-copy.mjs [--out <file>]
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Usage: node scripts/export-copy.mjs [--out <file>] [--check]
+// `--check` exits 1 when the committed docs/release/zh-CN-review.csv is stale.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadTs } from './lib/load-ts.mjs'
@@ -87,6 +88,22 @@ async function main() {
   const i = process.argv.indexOf('--out')
   const out = i > 0 ? resolve(process.argv[i + 1]) : join(root, 'docs/release/zh-CN-review.csv')
   const rows = await buildRows()
+  if (process.argv.includes('--check')) {
+    const file = join(root, 'docs/release/zh-CN-review.csv')
+    const want = toCsv(rows).split('\r\n')
+    const have = existsSync(file) ? readFileSync(file, 'utf8').split('\r\n') : []
+    const diffs = []
+    for (let n = 0; n < Math.max(want.length, have.length) && diffs.length < 3; n++)
+      if (want[n] !== have[n]) diffs.push(`line ${n + 1}: ${(want[n] ?? '(missing)').slice(0, 80)}`)
+    if (diffs.length) {
+      console.error(
+        `docs/release/zh-CN-review.csv is stale: run node scripts/export-copy.mjs. First differences:\n${diffs.join('\n')}`
+      )
+      process.exit(1)
+    }
+    console.log(`export:copy --check ok (${rows.length} rows)`)
+    return
+  }
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, toCsv(rows), 'utf8')
   console.log(`export:copy wrote ${rows.length} rows to ${out}`)

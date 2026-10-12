@@ -128,9 +128,9 @@ Time: **6 to 8 h** (most of a day).
 
 ## 6. Native Simplified Chinese review
 
-**Input:** a native Simplified Chinese reader and `docs/release/zh-CN-review.csv` (1,470 lines, including 402 new and 72 changed Pixel Quest strings).
+**Input:** a native Simplified Chinese reader and `docs/release/zh-CN-review.csv` (1,571 rows plus the header line; columns key, EN, ZH, where used; `node scripts/export-copy.mjs --check` keeps it current).
 
-1. They review every row; open decisions: the material name 大师 versus the rank 大师 (`docs/design/pixel-quest/MATERIAL-LADDER.zh-CN.md`, last section) and whether the zh-CN percent keeps the space (`51.6 %`, `docs/dev/copy-deck.md`).
+1. They review every row; open decisions: the material name 大师 versus the rank 大师 (`docs/design/pixel-quest/MATERIAL-LADDER.zh-CN.md`, last section) and the zh-CN percent: the game now writes it without a space (`51.6%`, also in `mastery:node`, `stats` and the scale options); confirm that reads right.
 2. Apply the corrections to `src/shared/locales/zh-CN/*.json`, then `npm run check:i18n` and `npm run steam:export` again.
 3. Choose the bracketed AI-disclosure statements in both store pages and in the content survey. **Without a reviewer, disclose AI localization.**
 
@@ -141,7 +141,7 @@ Time: reviewer's days; your part 1 h.
 **Inputs:** `docs/release/store-page.en.md` and `.zh-CN.md` (drafts), `docs/release/screenshots.md`, `steam/art/store/` (capsules, logo, 16 screenshots in `screenshots/`).
 
 1. Paste the descriptions, tags, FAQ and system requirements. Keep "93" for Steam achievements (111 is the in-game total). Resolve every bracket and read the "Review reminders" at the end of each page.
-2. Upload the capsules and logo (header 920x430, small 462x174, main 1232x706, vertical 748x896, library capsule 600x900, library hero 3840x1240, logo 1280 wide) and the English set of screenshots to the English page, the Chinese set to the Chinese page. Check the capsule art shows the Pixel Quest look and the title is readable at 462x174 (CHECKLIST.md, art table).
+2. Upload the capsules and logo (header 920x430, small 462x174, main 1232x706, vertical 748x896, library capsule 600x900, library hero 3840x1240, logo 1280 wide; the 184x184 community icon `steam/art/community-icon.jpg` goes under the community assets) and the English set of screenshots to the English page, the Chinese set to the Chinese page. Check the capsule art shows the Pixel Quest look and the title is readable at 462x174 (CHECKLIST.md, art table).
 3. Optionally add a screenshot or two of the other skins; the shipped set shows only Pixel Quest.
 4. Fill the **content survey** from the drafts in the store pages (all-ages, no gambling). Disclose AI localization as decided in step 6.
 5. Set the price ($9.99), the AI-disclosure, the privacy URL if required.
@@ -200,7 +200,7 @@ Time: 1 h. Record the results in CHECKLIST.md.
 On the Windows PC (and the IME item once on the Mac with the Pinyin input source):
 
 - **Chinese IME (Microsoft Pinyin):** in a title field type `wo xiang cheng wei da shi`; the candidate window shows at the caret, Space or a number picks a candidate, Enter while composing does not submit, Esc cancels only the composition, Backspace edits it; the saved text `我想成为大师` is shown after restart. Repeat in the note, search and manual-entry fields, with the pixel skin (Fusion Pixel: the composed text keeps its baseline) and with Readable text on.
-- **Display scaling 125 % and 150 %:** walk the 17 screens at 960x640 and larger; nothing clipped, targets reachable, focus ring visible on the mastery-tree nodes; frames not blurred, digits aligned. At 150 % the default window is the Medium layout.
+- **Display scaling 125 % and 150 %:** walk every screen (the 13 routes: Home, Plan, Masteries, a mastery page, Benchmarks, Achievements, Stats, Log, Settings, Honest page, About, Onboarding, Results; plus the dialogs and the timer) at 960x640 and larger; nothing clipped, targets reachable, focus ring visible on the mastery-tree nodes; frames not blurred, digits aligned. At 150 % the default window is the Medium layout.
 - **1440p and 4K:** look at Home, Mastery and Achievements at 2560x1440 and 3840x2160; decide if the sides of the stage (it stops growing at about 1580 px) look acceptable.
 - **Screen reader pass:** VoiceOver (Mac) or Narrator/NVDA (Windows): tab order on Home, a mastery, Plan, Stats, Settings; progress bars and badges read sensibly.
 - **Other skins:** open each of the five looks once on Windows.
@@ -229,7 +229,7 @@ STEAM_USER=<builder account> scripts/release/upload-mac.sh beta
 
 Expected: Steam Guard prompt, then steamcmd lists both depots uploaded and the build live on `beta`. The script refuses a non-release build (the mac app must report `"release":true`, `check-bundle --release` must pass on both depots). Then `rm -rf dist out dist-steam`.
 
-Test from `beta` on a clean Mac and a Windows 11 PC: launch from Steam, unlock an achievement (the real Steam dot, toast and overlay), offline play then online sync, force-quit with a running timer and reopen, Cloud sync between the two machines, the process ends when the window closes. To repeat unlock tests use the Steam console: `reset_all_stats <appid>`, `achievement_clear <appid> <API_NAME>`, and delete the local save and Cloud copy. The app has no reset code (never add one). Also run the packaged mac app once on a second Mac to check Gatekeeper.
+Test from `beta` on a clean Mac and a Windows 11 PC: launch from Steam, unlock an achievement (the real Steam dot and toast; also see whether the Steam overlay opens, which is not promised, see WINDOWS.md), offline play then online sync, force-quit with a running timer and reopen, Cloud sync between the two machines, the process ends when the window closes. To repeat unlock tests use the Steam console: `reset_all_stats <appid>`, `achievement_clear <appid> <API_NAME>`, and delete the local save and Cloud copy. The app has no reset code (never add one). Also run the packaged mac app once on a second Mac to check Gatekeeper.
 
 Time: 2 h.
 

@@ -49,7 +49,7 @@ No. Steam counts the time the game is open. Practice hours are only the time you
 It is a popular rule of thumb, not a law. Studies of experts found large differences between people and between fields, and quality of practice matters. Treat 10,000 as a long, motivating goal, not a promise.
 
 **Does it need an internet connection?**
-No. Steam is only used for achievements, Cloud saves and the overlay.
+No. Steam is only used for achievements and Cloud saves.
 
 **Can I lose my data?**
 The save is a local file with automatic backups, and Steam Cloud holds a copy. You can also export it yourself.

@@ -8,7 +8,7 @@ The first public version of I Wanna Be A Master: a calm, offline desktop tracker
 
 ### What the game contains
 
-- **Track and plan.** Masteries with sub-goals of any depth, a timer, manual entries with notes, a plan with practice blocks, benchmarks you set yourself, statistics, a log and hour grids. 17 screens in all.
+- **Track and plan.** Masteries with sub-goals of any depth, a timer, manual entries with notes, a plan with practice blocks, benchmarks you set yourself, statistics, a log and hour grids.
 - **Pixel Quest look (default).** A pixel-art adventure look: a character whose level, rank, outfit and camp follow your hours, a twelve-region Overworld, a streak flame and a pixel hero you can customise.
 - **Five looks.** Pixel Quest plus four more that change the whole game: Ukiyo-e, Danqing, Adventurer's Handbook and Card Album. Each has its own themes and fonts. An optional **flashy outline** mode adds a metallic shine to windows and badges (static with reduced motion).
 - **Practice badges.** Six badges (Practice day, Long day, Focus session, Plan kept, Breakthrough, Conquest) that change through **11 materials** as your practice grows. They live in the game only.
@@ -22,7 +22,7 @@ The first public version of I Wanna Be A Master: a calm, offline desktop tracker
 ### Known limits
 
 - Simplified Chinese has not been reviewed by a native speaker.
-- The Windows build has been cross-built and automatically checked but not yet run on Windows hardware; Windows is unsigned (SmartScreen may warn).
+- The Windows build has been cross-built, and the unpacked build passes the packaged selftest on a GitHub Windows runner, but it has not been tried on a real Windows 11 PC (IME, display scaling, Steam); Windows is unsigned (SmartScreen may warn).
 - Summit, Guild Forge and Classic looks are not built; their ids are valid in a save and resolve to Pixel Quest.
 - Idle CPU is measured at 2.79 percent median on a loaded development Mac; a quiet-machine measurement is pending.
 - A free demo is planned after launch.

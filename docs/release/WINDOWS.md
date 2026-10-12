@@ -7,7 +7,7 @@ The Windows folder is cross-built on a Mac (`npm run pack:win`, `dist/win-unpack
 - Windows 11 x64 (a VM is fine) and a copy of `dist/win-unpacked/`, or the CI artifact `win-unpacked`.
 - Visual C++ 2015-2022 x64 redistributable (the Steamworks redistributables panel installs it for players; install it manually for a bare machine). "The specified module could not be found" at start-up means it is missing.
 
-## Smoke test 1 (right after wave 1) and 2 (after T22)
+## Smoke tests (a first one on any Windows 11 machine, a second one on the release build)
 
 1. Start `I Wanna Be A Master.exe`. The window opens (not blank) and shows the app.
 2. From PowerShell run the selftest and expect a final `SELFTEST {"name":"done","ok":true}` line:

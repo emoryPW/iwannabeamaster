@@ -20,7 +20,7 @@ Irreversible after release: the App ID, the folder name `IWannaBeAMaster`, the C
 | Packaging scripts, fuses, `check:bundle`, depot templates, signing and upload scripts     | `docs/dev/PACKAGING.md`, `docs/release/SIGNING.md`, `scripts/release/`                                              |
 | zh-CN review sheet, review pack, store screenshots                                        | `docs/release/zh-CN-review.csv`, `docs/release/REVIEW.md`, `docs/release/screenshots.md`                            |
 
-## Art (done by the art track in the working tree; the owner approves)
+## Art (done and committed in e52589d; the owner approves)
 
 | Item                                                                      | Status                                                                                                                                                            |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
