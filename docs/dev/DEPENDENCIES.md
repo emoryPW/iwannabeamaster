@@ -20,6 +20,8 @@ Exact pins from PLAN 3.1 (no ranges; `.npmrc` sets `save-exact`). `allowScripts`
 
 **Card Album skin fonts (SIL OFL 1.1):** Cinzel (Latin heading letters, shared with the tabletop skin) and Alegreya Sans (Latin body and lining tabular figures, 400/500/700/800) come from `@fontsource/*` (only the Latin files are imported); Noto Sans SC is the vendored subset `src/renderer/src/skins/card-album/assets/fonts/noto-sans-sc-{400,700}.woff2` (cut from `@fontsource/noto-sans-sc` to the characters the app and the skin use by `subset-noto-sans-sc.py`, the script header has the command). Licences (`OFL-Noto-Sans-SC.txt`, the fontsource `LICENSE` files) ship through `extraResources` and are listed in `scripts/pack-verify.mjs`; `tests/skins/card-album.fonts.test.ts` fails when a zh-CN string needs a character the subset lacks (re-run the script).
 
+**Licence texts of bundled libraries.** The UI libraries sit in `devDependencies` but Vite bundles them into the shipped renderer, so their MIT and ISC notices must ship: `THIRD-PARTY-NOTICES.txt` is generated from `node_modules` by `scripts/gen-third-party-notices.mjs` (roots: steamworks.js, react, react-dom, react-i18next, i18next, zustand, zod, d3-hierarchy, lucide-react, tailwindcss, plus their dependencies). Add a bundled library to `ROOTS` in that script, regenerate, and `pack-verify` checks the file in the package. The game itself is `UNLICENSED` (`package.json`) with a draft `EULA.md` for the owner to finalise.
+
 ## Rules
 
 - Do not add `type: "module"` to `package.json`: electron-vite would emit `preload/index.mjs`, which a sandboxed preload cannot load.

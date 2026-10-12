@@ -5,14 +5,7 @@ import { at } from '@shared/testing'
 import { allocatePlanDay, blockDaySupply, planStatus } from '../time/plan'
 import { validateTree } from '../tree'
 import { DEMO_SENTINEL, createDemoWorld } from './index'
-import {
-  BENCHMARK_LABELS,
-  MASTERY_TITLES,
-  AREAS,
-  SUBS,
-  EXERCISE,
-  DEMO_NOTE
-} from './titles'
+import { BENCHMARK_LABELS, MASTERY_TITLES, AREAS, SUBS, EXERCISE, DEMO_NOTE } from './titles'
 import {
   BAN_EN,
   BAN_ZH,

@@ -100,7 +100,8 @@ async function settleTip(page: Page): Promise<void> {
           if (!tip || !f) return null
           const t = tip.getBoundingClientRect()
           const l = f.getBoundingClientRect()
-          if (t.width === 0 || Math.abs((t.top + t.bottom) / 2 - (l.top + l.bottom) / 2) > 1) return null
+          if (t.width === 0 || Math.abs((t.top + t.bottom) / 2 - (l.top + l.bottom) / 2) > 1)
+            return null
           return [t.left, t.top, t.right, t.bottom, l.top].join()
         }
         const a = rect()

@@ -18,7 +18,11 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 
 **Plan your hours.** Spread the 10,000 hours over the goals that matter, schedule practice blocks, and see what is planned and what is not.
 
-**See progress honestly.** Statistics, a log, hour grids, benchmarks you set yourself, and a pixel character whose level, rank, outfit and camp follow your hours, from the first step to the twelfth region of the Overworld. Practice badges change material as your practice adds up. Rest days are part of the design, and a few rest tokens protect your streak.
+**See progress honestly.** Statistics, a log, hour grids, benchmarks you set yourself, and a pixel character whose level, rank, outfit and camp follow your hours, from the first step to the twelfth region of the Overworld. Practice badges change material as your practice adds up, through eleven materials. Rest days are part of the design, and a few rest tokens protect your streak.
+
+**Looks.** Pixel Quest, a pixel-art adventure look, is the default. Four more looks change the whole game, not just the colours: Ukiyo-e, Danqing, Adventurer's Handbook and Card Album. Pick one in Settings at any time; your progress stays the same. An optional flashy outline mode adds a metallic shine to windows and badges, and goes still when reduced motion is on.
+
+**Easy to read.** Readable text swaps the decorative lettering for a plain, easy-to-read font, and the UI scale runs from 80 to 200 percent. The game works with the keyboard and follows your system's reduced-motion setting.
 
 **Achievements.** There are 93 Steam achievements, for streaks, hours, practice days and a few other milestones. A small extra set of long-streak rungs exists inside the game only.
 
@@ -26,15 +30,15 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 
 **Languages.** English and Simplified Chinese. [if a native-speaker review is done: The Simplified Chinese text was translated with AI assistance and reviewed by a native speaker] / [else: The Simplified Chinese text was machine-translated with AI and has not yet been reviewed by a native speaker]; tell us about mistakes.
 
-**Credits.** Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors, game-icons.net, CC BY 3.0, redrawn as pixel art. Fonts: Jersey and Fusion Pixel Font, SIL Open Font License 1.1. The licence texts ship with the game and the credits are on its About page.
+**Credits.** Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors, game-icons.net, CC BY 3.0, redrawn to suit each skin. Fonts: Jersey and Fusion Pixel Font, and the other fonts listed on the About page, SIL Open Font License 1.1. The licence texts ship with the game and the credits are on its About page.
 
 **Be realistic.** Ten thousand hours is a rule of thumb from research on experts, not a guarantee of mastery. How you practice matters at least as much as how long. This game records time; it does not teach a skill for you.
 
 ## Tags (up to 20; at least 5)
 
-Utilities, Time Management, Cozy, Relaxing, Idler, Casual, Singleplayer, Education, Minimalist, Indie, Simulation
+Utilities, Time Management, Cozy, Relaxing, Idler, Casual, Singleplayer, Education, Minimalist, Indie, Simulation, Pixel Graphics
 
-Genres: Casual, Indie, Simulation. Never use the Platformer tag. Features to tick: Achievements, Stats, Cloud only.
+Genres: Casual, Indie, Simulation. Never use the Platformer tag. Features to tick: Achievements, Stats, Cloud only. Looks (five skins, flashy outlines) and accessibility (Readable text, UI scale 80 to 200 percent) belong in the description and tags, not in a feature tick.
 
 ## FAQ
 
@@ -83,5 +87,7 @@ Languages: English, Simplified Chinese. Controller support: none. Steam features
 - The description has no external links and promises no outcomes.
 - Mention at most the 93 published achievements. The 18 in-game-only streak rungs are not advertised as Steam achievements.
 - Only features present at launch may be named.
-- The credit line in the Credits paragraph must stay equal to the About page line (`about.artCredit`) and to `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json`; the pixel-art look is the game's own, so do not claim that all art is original.
-- Steam capsule art (`steam/art/store/*.png`) is still the old procedural style and does not show the pixel character; refreshing it is optional (docs/release/CHECKLIST.md).
+- The credit line in the Credits paragraph must stay equal to the About page line (`about.artCredit`, English and Simplified Chinese) and name every author of `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json`; the art is the game's own work, so do not claim that all art is original. A test (`tests/scripts/release-docs.test.ts`) compares both store pages with `about.artCredit`.
+- Name only the five looks that are selectable in Settings (Pixel Quest, Ukiyo-e, Danqing, Adventurer's Handbook, Card Album). Summit, Guild Forge and Classic are not built; do not mention them.
+- Steam capsule art (`steam/art/store/*.png`) must show the Pixel Quest look before the page is submitted; check the title is readable at 462x174 (docs/release/CHECKLIST.md, art track).
+- Privacy: the page says no accounts and no telemetry; PRIVACY.md and PRIVACY.zh-CN.md back this up. If Steamworks asks for a privacy URL, the owner hosts those pages (docs/release/HANDOFF.md).

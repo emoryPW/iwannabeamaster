@@ -93,12 +93,7 @@ export function formatHoursFloor(
 }
 
 /** Hours rounded up from seconds: 15.97 h becomes "16 h". */
-export function formatHoursCeil(
-  lang: Lang,
-  sec: number,
-  units: DurationUnits,
-  digits = 0
-): string {
+export function formatHoursCeil(lang: Lang, sec: number, units: DurationUnits, digits = 0): string {
   const hours = sec / 3600
   const factor = 10 ** digits
   const rounded = Math.ceil(hours * factor) / factor

@@ -14,6 +14,8 @@ permissions:
 
 env:
   CI: 'true'
+  # Cold hosted runners are slower than a dev machine; the local default stays 5000.
+  IWBAM_SELFTEST_BUDGET_MS: '20000'
 
 jobs:
   checks:
@@ -29,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - name: Format check
+        run: npx prettier --check "{src,tests,scripts,e2e,steam}/**/*.{ts,tsx,mjs,mts,json,css,html}" "*.{ts,mts,mjs,json}"
       - run: npm test
       - run: npm run test:tz
       - run: npm run check:i18n
@@ -56,6 +60,13 @@ jobs:
       # Archive with tar: zip drops the framework symlinks (PLAN 11.5).
       - name: Archive the universal app
         run: tar -C dist/mac-universal -cf mac-universal.tar "I Wanna Be A Master.app"
+      # pack:verify runs the packaged selftest under `arch -x86_64`; it fails hard without Rosetta.
+      - name: Ensure Rosetta
+        run: |
+          if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
+            softwareupdate --install-rosetta --agree-to-license || true
+          fi
+          arch -x86_64 /usr/bin/true
       - run: npm run pack:verify -- mac-universal
       - uses: actions/upload-artifact@v4
         with:

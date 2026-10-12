@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 describe('loadTs', () => {
@@ -9,6 +10,8 @@ describe('loadTs', () => {
     const out = execFileSync(process.execPath, ['-e', code], { encoding: 'utf8' })
     const mod = JSON.parse(out.trim().split('\n').pop() ?? '{}') as Record<string, unknown>
     expect(mod.answer).toBe(42)
-    expect(mod.version).toBe('0.1.0')
+    expect(mod.version).toBe(
+      (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version
+    )
   })
 })

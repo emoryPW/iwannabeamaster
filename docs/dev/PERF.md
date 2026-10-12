@@ -1,6 +1,6 @@
 # Performance measurements (PLAN 10 budgets)
 
-Date: 2026-10-05. Hardware: Apple M4, 16 GB RAM, macOS (Darwin 25.6, arm64), Node 26.7, Electron 44.
+These are the **v1 numbers** (paper-and-ink bonsai look, 2026-10-05); the Pixel Quest re-measure is the next section and is the one that applies to 1.0.0. Date: 2026-10-05. Hardware: Apple M4, 16 GB RAM, macOS (Darwin 25.6, arm64), Node 26.7, Electron 44.
 No code was changed to take these numbers.
 
 ## Results
@@ -9,7 +9,7 @@ No code was changed to take these numbers.
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 20k sessions rebuild derived data < 100 ms | 10.8 ms median (min 10.7, max 14.0) for dayTotals + averages + projection + heatmap + rollup; `computeMetrics` 32.0 ms median (max 36.5)                                                | PASS                                                                                                 |
 | 20k sessions save < 150 ms                 | 77.7 ms median full save (`Repository.flushSync`: encode + sha256 + atomic write on real disk, 5.0 MB file); min 61.1, max 171.4 (one outlier of 11 runs). Encode alone: 35.9 ms median | PASS on median (77.7 ms); max 171.4 ms exceeds the budget, re-measure on a quiet machine (see notes) |
-| 500-node layout < 50 ms                    | 0.36 ms median `layoutTree` (max 1.7 cold); full bonsai layout 0.04 ms median (max 0.4)                                                                                                 | PASS                                                                                                 |
+| 500-node layout < 50 ms                    | 0.36 ms median `layoutTree` (max 1.7 cold); full bonsai layout 0.04 ms median (max 0.4; the bonsai view is the v1 look, not the shipped default)                                        | PASS                                                                                                 |
 | Idle CPU < 3%                              | 0.57% of one core (0.17 CPU-s over 30 s, all 4 Electron processes)                                                                                                                      | PASS                                                                                                 |
 | RAM < 600 MB                               | about 455 MB summed RSS of main, GPU, network and renderer processes (30 samples, max 458 MB)                                                                                           | PASS                                                                                                 |
 
@@ -35,7 +35,7 @@ brackets, in run order). Budgets: CPU < 3 % of one core, RAM < 600 MB.
 
 RAM passes everywhere (highest single max 553 MB). v1 reference: 0.57 % CPU, about 455 MB. Home stays the most
 expensive scenario and its median, 2.79 %, is close to the 3 % budget; it passed in all three runs even under load, and
-R8c measured 1.64 % on a quiet machine, so a quiet re-run is still wanted before sign-off.
+R8c measured 1.64 % on a quiet machine, so a quiet re-run is still wanted before sign-off. **Pending (human):** the quiet-machine re-run (load under 1, `node scripts/measure-idle.mjs --scenarios 'home,route:home?demo=1,flashy'`, three times, then with each built skin); the idle figures above are upper bounds from a loaded machine (docs/release/HANDOFF.md step 12).
 
 What the numbers say:
 

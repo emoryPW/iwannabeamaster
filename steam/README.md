@@ -2,6 +2,10 @@
 
 - `app-ids.json`: `dev` (480, Spacewar, the only ID used by dev, tests and unreleased builds), `full` and `demo` (0 until Steamworks gives real IDs). `IWBAM_RELEASE=1` builds read `full`/`demo`; `check:bundle` and `render-vdf` refuse 0 and 480 there.
 - `*.vdf.tmpl`: SteamPipe templates (`app_build`, `depot_build_win`, `depot_build_mac`). Placeholders `{{APP_ID}}`, `{{DEPOT_WIN}}`, `{{DEPOT_MAC}}`, `{{DESC}}`, `{{BRANCH}}`, `{{BUILD_OUTPUT}}`, `{{VDF_DIR}}`, `{{CONTENT_WIN}}`, `{{CONTENT_MAC}}` are filled by `node scripts/release/render-vdf.mjs`, which writes `dist-steam/vdf/` (git-ignored). Depot IDs default to App ID + 1 (Windows) and + 2 (macOS); override with `STEAM_DEPOT_WIN` and `STEAM_DEPOT_MAC`.
-- `art/achievements/`: generated medal icons (`npm run assets`), 111 pairs `<API>.png` and `<API>_locked.png`.
+- `art/`: everything is drawn by `node scripts/gen-pixel-store-art.mjs` (`npm run assets`, alias `npm run store-art`) from the Pixel Quest skin's own art (hero, camp backdrop, item frames, glyphs, palette) at integer scale, with a bitmap title font: no system fonts, deterministic. `npm run assets:check` (also a vitest) regenerates in memory and compares pixels. Draft art: a human looks at it before upload.
+  - `achievements/`: 93 pairs `<API>.png` and `<API>_locked.png` (256x256), exactly the Steam (`onSteam`) achievements; the in-game-only rungs (STREAK_1500 to STREAK_10000) and the practice badges have no file. Earned icons use the tier frame (bronze, silver, gold, red-gold) and glyph as the in-game item does, locked ones the slate frame and grey glyph. `steam:export` does not copy them; upload by hand in Steamworks.
+  - `store/`: `header` 920x430, `small` 462x174, `main` 1232x706, `vertical` 748x896, `library-capsule` 600x900, `library-hero` 3840x1240 (no text), `logo` 1280x400 transparent; `screenshots/` are real captures (docs/release/screenshots.md).
+  - `community-icon.png` / `.jpg`: 184x184 community icon (the JPG is made by macOS `sips` from the PNG; `--check` compares the PNG only).
+  - The app icon is `build/icon.png` (1024) plus `build/icon.ico` (16 to 256); electron-builder picks both up by name and derives the macOS icns from the PNG.
 
 Upload: `scripts/release/upload-mac.sh` from a Mac (docs/dev/PACKAGING.md). Never add `steam_appid.txt` to the repo or the package.

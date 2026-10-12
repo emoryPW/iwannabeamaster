@@ -42,5 +42,5 @@ Do this once Valve's Profile Features threshold allows more than 100 achievement
    npm run steam:export -- --streak-max 10000 --cap <n>
    ```
    `--streak-max` makes it a rehearsal: it writes only under `dist-steam/rehearsal/`, exits 0, and prints `REHEARSAL: 111 rows exceed cap 100` (with `--cap 200`: `REHEARSAL: 111 rows within cap 200`). Compare `dist-steam/rehearsal/achievements.csv` with the live sheet.
-3. **Enter.** After the code change `npm run steam:export` lists 111 rows. Enter the 18 new ones (`STREAK_1500` to `STREAK_10000`), upload their icons, bind `STAT_BEST_STREAK_DAYS`, and **Publish**.
+3. **Enter.** After the code change `npm run steam:export` lists 111 rows. Enter the 18 new ones (`STREAK_1500` to `STREAK_10000`), generate and upload their icons (steam/art/achievements holds only the 93 live pairs, so create the 18 pairs first), bind `STAT_BEST_STREAK_DAYS`, and **Publish**.
 4. **Ship** the update only after publishing (an earlier build merely logs "not published?" and retries every 5 minutes). The ledger already holds the in-game unlocks with `steamSyncedAt = null`, so SteamService queues them (throttled) and the high-water stat lets Steam confirm them; players who earned a rung should get it with no action [unverified on a real client].
