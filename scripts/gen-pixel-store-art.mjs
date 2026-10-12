@@ -14,6 +14,7 @@ import { loadTs } from './lib/load-ts.mjs'
 import {
   Canvas,
   TITLE_LINES,
+  decodeIco,
   decodePng,
   drawText,
   encodeIco,
@@ -352,9 +353,30 @@ const sameFile = (path, bytes) => {
   return a.w === b.w && a.h === b.h && Buffer.compare(Buffer.from(a.px), Buffer.from(b.px)) === 0
 }
 
+/** True when the ICO holds the same sizes and RGBA pixels as the expected canvases (deflate bytes differ between CPUs). */
+function sameIco(path, canvases) {
+  if (!existsSync(path)) return false
+  let got
+  try {
+    got = decodeIco(readFileSync(path))
+  } catch {
+    return false
+  }
+  return (
+    got.length === canvases.length &&
+    got.every(
+      (g, i) =>
+        g.w === canvases[i].w &&
+        g.h === canvases[i].h &&
+        Buffer.compare(Buffer.from(g.px), Buffer.from(canvases[i].px)) === 0
+    )
+  )
+}
+
 const { out, icon } = allCanvases()
 const png = new Map([...out].map(([p, cv]) => [p, encodePng(cv)]))
-const ico = encodeIco(ICO_SIZES.map((n) => icon.box(n)))
+const icoCanvases = ICO_SIZES.map((n) => icon.box(n))
+const ico = encodeIco(icoCanvases)
 const achDir = join(root, 'steam/art/achievements')
 const staleAch = existsSync(achDir)
   ? readdirSync(achDir).filter((f) => f.endsWith('.png') && !png.has(`steam/art/achievements/${f}`))
@@ -364,8 +386,7 @@ if (process.argv.includes('--check')) {
   const bad = []
   for (const [p, bytes] of png) if (!sameFile(join(root, p), bytes)) bad.push(p)
   const icoPath = join(root, 'build/icon.ico')
-  if (!existsSync(icoPath) || Buffer.compare(readFileSync(icoPath), ico) !== 0)
-    bad.push('build/icon.ico')
+  if (!sameIco(icoPath, icoCanvases)) bad.push('build/icon.ico')
   for (const f of staleAch) bad.push(`steam/art/achievements/${f} (not a Steam achievement)`)
   if (bad.length) {
     console.error(

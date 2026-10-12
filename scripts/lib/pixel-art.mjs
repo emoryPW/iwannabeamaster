@@ -156,13 +156,15 @@ export function encodePng(cv) {
   ])
 }
 
-/** Decode an 8-bit RGB or RGBA non-interlaced PNG into { w, h, px } (RGBA). */
+/** Decode an 8-bit RGB, RGBA or indexed (PLTE + optional tRNS) non-interlaced PNG into { w, h, px } (RGBA). */
 export function decodePng(buf) {
   let p = 8
   let w = 0
   let h = 0
   let ct = 0
   const idat = []
+  let plte = null
+  let trns = null
   while (p < buf.length) {
     const len = buf.readUInt32BE(p)
     const type = buf.toString('ascii', p + 4, p + 8)
@@ -174,10 +176,13 @@ export function decodePng(buf) {
         throw new Error('unsupported PNG (need 8-bit, no interlace)')
       ct = data[9]
     } else if (type === 'IDAT') idat.push(data)
+    else if (type === 'PLTE') plte = data
+    else if (type === 'tRNS') trns = data
     p += 12 + len
   }
-  if (ct !== 6 && ct !== 2) throw new Error(`unsupported PNG colour type ${ct}`)
-  const bpp = ct === 6 ? 4 : 3
+  if (ct !== 6 && ct !== 2 && ct !== 3) throw new Error(`unsupported PNG colour type ${ct}`)
+  if (ct === 3 && !plte) throw new Error('indexed PNG without PLTE')
+  const bpp = ct === 6 ? 4 : ct === 2 ? 3 : 1
   const raw = inflateSync(Buffer.concat(idat))
   const stride = w * bpp
   const out = Buffer.alloc(w * h * bpp)
@@ -205,6 +210,14 @@ export function decodePng(buf) {
   }
   const px = new Uint8Array(w * h * 4)
   for (let i = 0; i < w * h; i++) {
+    if (ct === 3) {
+      const k = out[i]
+      px[i * 4] = plte[k * 3]
+      px[i * 4 + 1] = plte[k * 3 + 1]
+      px[i * 4 + 2] = plte[k * 3 + 2]
+      px[i * 4 + 3] = trns && k < trns.length ? trns[k] : 255
+      continue
+    }
     px[i * 4] = out[i * bpp]
     px[i * 4 + 1] = out[i * bpp + 1]
     px[i * 4 + 2] = out[i * bpp + 2]
@@ -232,6 +245,23 @@ export function encodeIco(canvases) {
     off += png.length
   })
   return Buffer.concat([head, ...pngs])
+}
+
+/** Decode an ICO of PNG images (as encodeIco writes) into [{ w, h, px }] in directory order. */
+export function decodeIco(buf) {
+  if (buf.readUInt16LE(0) !== 0 || buf.readUInt16LE(2) !== 1) throw new Error('not an ICO file')
+  const n = buf.readUInt16LE(4)
+  const images = []
+  for (let i = 0; i < n; i++) {
+    const o = 6 + 16 * i
+    const len = buf.readUInt32LE(o + 8)
+    const off = buf.readUInt32LE(o + 12)
+    const img = decodePng(buf.subarray(off, off + len))
+    if (img.w !== (buf[o] || 256) || img.h !== (buf[o + 1] || 256))
+      throw new Error(`ICO entry ${i} directory size differs from its PNG`)
+    images.push(img)
+  }
+  return images
 }
 
 // ---- title font --------------------------------------------------------------------------------

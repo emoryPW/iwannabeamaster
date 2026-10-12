@@ -6,12 +6,14 @@
 // a palette token exactly: the material's own --pq-m-<prefix>-* tokens, the 16 sprite colours or the ink (--deep).
 // Writes per material base.png (64x64), loop.png and promo.png (n*64 x 64) plus index.generated.ts.
 // PNGs are 8-bit indexed (index 0 transparent, then colours by ascending RGB), filter 0, zlib level 9: deterministic.
-// --check re-bakes in memory and fails when any file differs, is missing or is not produced by the bake.
+// --check re-bakes in memory and fails when any file differs, is missing or is not produced by the bake. PNGs are compared by
+// decoded pixels (size + RGBA after palette expansion), not bytes: deflate output differs between CPUs. The manifest is compared as text.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { execSync } from 'node:child_process'
 import { deflateSync, crc32 } from 'node:zlib'
 import { pathToFileURL } from 'node:url'
+import { decodePng } from './lib/pixel-art.mjs'
 import { chromium } from '@playwright/test'
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..')
@@ -263,13 +265,28 @@ function existingFiles() {
   return found
 }
 
+/** True when both PNG buffers decode to the same size and RGBA pixels. */
+function samePixels(a, b) {
+  try {
+    const x = decodePng(a)
+    const y = decodePng(b)
+    return x.w === y.w && x.h === y.h && Buffer.compare(Buffer.from(x.px), Buffer.from(y.px)) === 0
+  } catch {
+    return false
+  }
+}
+
 if (checkMode) {
   let stale = 0
   for (const [path, bytes] of expected) {
     if (!existsSync(path)) {
       console.error(`CHECK FAILED: ${path} does not exist`)
       stale++
-    } else if (!readFileSync(path).equals(Buffer.from(bytes))) {
+    } else if (
+      path.endsWith('.png')
+        ? !samePixels(readFileSync(path), bytes)
+        : !readFileSync(path).equals(Buffer.from(bytes))
+    ) {
       console.error(`CHECK FAILED: ${path} is stale`)
       stale++
     }

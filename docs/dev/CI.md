@@ -4,11 +4,11 @@ GitHub Actions, Node 24 (the Electron 44 runtime is Node 24). npm scripts contai
 
 ## How CI is triggered
 
-`ci.yml` runs on every pull request (opened, pushed to, reopened) and on pushes to `main`. A push to a feature branch alone triggers nothing: open a pull request (a draft is enough) and all three jobs start. A newer push to the same ref cancels the older run. Nothing in `ci.yml` needs secrets, the Steam App ID (`steam/app-ids.json` placeholders are fine because `IWBAM_RELEASE` is unset, so `check:bundle` runs in non-release mode) or any network beyond `npm ci` and the Electron download. Fonts are the committed woff2 subsets and the `@fontsource` npm packages; no job subsets or downloads fonts.
+`ci.yml` runs on every pull request (opened, pushed to, reopened), on pushes to `main` and by hand (`workflow_dispatch`: `gh workflow run CI --ref <branch>`). A push to a feature branch alone triggers nothing. On PR #1 GitHub started no `pull_request` run at all (the trigger is present and Actions are enabled; see docs/release/HANDOFF.md, "CI on GitHub"), so the branch was checked with manual runs. A newer push to the same ref cancels the older run. Nothing in `ci.yml` needs secrets, the Steam App ID (`steam/app-ids.json` placeholders are fine because `IWBAM_RELEASE` is unset, so `check:bundle` runs in non-release mode) or any network beyond `npm ci` and the Electron download. Fonts are the committed woff2 subsets and the `@fontsource` npm packages; no job subsets or downloads fonts.
 
-## `ci.yml` (push to main, pull requests)
+## `ci.yml` (push to main, pull requests, manual)
 
-- **Checks (ubuntu):** `typecheck`, `lint`, `prettier --check` (same globs as `npm run format`), `test`, `test:tz`, `check:i18n`, `build`, `check:bundle`, `steam:export` (refuses more rows than `RULES.steamAchievementCap`).
+- **Checks (ubuntu):** `typecheck`, `lint`, `prettier --check` (same globs as `npm run format`), the Playwright Chromium headless shell (`npx playwright install --with-deps --only-shell chromium`, for the MaterialBadge bake that `gen-pixel-materials.mjs --check` re-runs), `test`, `test:tz`, `check:i18n`, `build`, `check:bundle`, `steam:export` (refuses more rows than `RULES.steamAchievementCap`).
 - **Package (macOS):** pre-warm Electron, `build`, `selftest`, `pack:mac` + `pack:verify -- mac-arm64`, `pack:mac:universal`, a guarded Rosetta install (`softwareupdate --install-rosetta --agree-to-license`, only if `arch -x86_64` fails; the job then fails if x86_64 still cannot run), `pack:verify -- mac-universal` (Rosetta selftest), upload `mac-universal.tar`. Artifacts are tar files because zip drops symlinks.
 - **Package (Windows):** `build`, `selftest`, `pack:win`, `pack:verify -- win` (runs the packaged selftest on a real Windows host), upload `dist/win-unpacked`.
 

@@ -34,6 +34,9 @@ jobs:
       - run: npm run lint
       - name: Format check
         run: npx prettier --check "{src,tests,scripts,e2e,steam}/**/*.{ts,tsx,mjs,mts,json,css,html}" "*.{ts,mts,mjs,json}"
+      # pixel-materials.test.ts bakes the prototype in headless Chromium.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - run: npm test
       - run: npm run test:tz
       - run: npm run check:i18n

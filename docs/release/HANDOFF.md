@@ -26,6 +26,26 @@ Run all commands from the repository root on the Mac. Every packaging command wr
 | 14  | Submit, Coming Soon, release                  | 1 h             | about 7 days plus 2 weeks |
 | 15  | After release                                 | 1 h             | none                      |
 
+## CI on GitHub (before merging)
+
+`.github/workflows/ci.yml` has three jobs:
+
+- **Checks (ubuntu):** typecheck, lint, format check, unit tests including the art freshness checks (these need the Playwright Chromium shell, which the job installs), the time-zone run, i18n, build, bundle check and Steam export.
+- **Package (macOS):** selftest, arm64 and universal packages, and pack-verify.
+- **Package (Windows):** selftest, the unpacked app and pack-verify.
+
+The workflow runs on pushes to `main`, on pull requests and by hand. For PR #1 GitHub started no `pull_request` run, although the trigger is in the file on both branches and Actions are enabled. The cause is on the GitHub side. Check:
+
+- Settings > Actions > General;
+- the Actions spending limit and minutes under Billing. Private repositories use paid minutes, and macOS minutes count ten times.
+
+Until then, start CI by hand and wait for all three jobs to pass before you merge:
+
+```
+gh workflow run CI -R emoryPW/iwannabeamaster --ref redesign/pixel-quest
+gh run watch -R emoryPW/iwannabeamaster
+```
+
 ## 1. Decisions and accounts
 
 **Inputs:** a legal name or company, a bank account, tax identity, a credit card for the fee, an Apple ID.

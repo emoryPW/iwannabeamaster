@@ -63,4 +63,4 @@ Irreversible after release: the App ID, the folder name `IWannaBeAMaster`, the C
 | Real Steam client: Steam dot, unlock toast, overlay, Cloud sync, offline then online                  | `beta` install           | open   |
 | Packaged app on a second Mac (Gatekeeper)                                                             | second Mac               | open   |
 
-Automated gates run in CI and locally (`docs/dev/CI.md`). CI has not yet run on this branch: open a pull request to get the first Windows run.
+Automated gates run in CI and locally (`docs/dev/CI.md`). Run CI on the branch by hand before merging (HANDOFF.md, "CI on GitHub"): pull requests did not start runs on PR #1.
