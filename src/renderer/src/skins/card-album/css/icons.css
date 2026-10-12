@@ -1,0 +1,91 @@
+/* Card Album icons (parts/Icon.tsx). The tiled names (navigation, skill, class, glyph, set) are a candy tile with an ink
+   edge and an ink shape; inside buttons, tabs and the bar the tile steps back and the shape draws bare, so a Start
+   button is not a sticker on a sticker. The tier tints a tile (or the stroke of a bare icon), never the only cue. */
+@layer skin {
+  html[data-skin='card-album'] .ca-icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+    pointer-events: none;
+    overflow: visible;
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled] {
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .ca-icon .ca-tile {
+    fill: var(--cream-dim);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled='coral'] .ca-tile {
+    fill: var(--coral);
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled='lemon'] .ca-tile {
+    fill: var(--lemon);
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled='mint'] .ca-tile {
+    fill: var(--mint);
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled='lav'] .ca-tile {
+    fill: var(--lav);
+  }
+  html[data-skin='card-album'] .ca-icon[data-tiled='orange'] .ca-tile {
+    fill: var(--orange);
+  }
+  /* Tier tiles: copper, silver, gold, diamond (frame colours only). */
+  html[data-skin='card-album'] .ca-icon[data-tier='done'] .ca-tile {
+    fill: var(--mint);
+  }
+  html[data-skin='card-album'] .ca-icon[data-tier='1'] .ca-tile {
+    fill: #d9824a;
+  }
+  html[data-skin='card-album'] .ca-icon[data-tier='2'] .ca-tile {
+    fill: #c9d0d9;
+  }
+  html[data-skin='card-album'] .ca-icon[data-tier='3'] .ca-tile {
+    fill: #f0c040;
+  }
+  html[data-skin='card-album'] .ca-icon[data-tier='4'] .ca-tile {
+    fill: #9bdce8;
+  }
+  /* Bare icons on cream: tinted strokes (each passes 3:1 on the cream surfaces). */
+  html[data-skin='card-album'] .ca-icon:not([data-tiled])[data-tier='done'] {
+    color: var(--jade-ink);
+  }
+  html[data-skin='card-album'] .ca-icon:not([data-tiled])[data-tier='1'] {
+    color: #8a5a14;
+  }
+  html[data-skin='card-album'] .ca-icon:not([data-tiled])[data-tier='2'] {
+    color: #4f5963;
+  }
+  html[data-skin='card-album'] .ca-icon:not([data-tiled])[data-tier='3'] {
+    color: #7a5a0c;
+  }
+  html[data-skin='card-album'] .ca-icon:not([data-tiled])[data-tier='4'] {
+    color: var(--accent);
+  }
+  /* Status lights: colour plus a different shape (filled disc, half disc, crossed ring). */
+  html[data-skin='card-album'] .ca-icon[data-icon='ui.led.ok'] {
+    color: var(--jade-ink);
+  }
+  html[data-skin='card-album'] .ca-icon[data-icon='ui.led.mock'] {
+    color: #8a5a14;
+  }
+  html[data-skin='card-album'] .ca-icon[data-icon='ui.led.down'] {
+    color: var(--danger);
+  }
+
+  /* Bare contexts: no tile, the shape at full size in the text colour of the control. */
+  html[data-skin='card-album']
+    :is([data-ui='button'], [role='tab'], .pq-bar-start, .pq-bar-slot)
+    .ca-icon[data-tiled]
+    .ca-tile {
+    display: none;
+  }
+  html[data-skin='card-album']
+    :is([data-ui='button'], [role='tab'], .pq-bar-start, .pq-bar-slot)
+    .ca-icon[data-tiled]
+    .ca-glyph {
+    transform: none;
+  }
+}

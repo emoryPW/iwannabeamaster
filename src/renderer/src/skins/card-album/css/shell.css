@@ -1,0 +1,935 @@
+/* Card Album shell (shell/ShellGrid.tsx; SKINS.md section 6): the felt table. A row of cream HUD cards on top, the menu
+   column of stacked cards on the left, `main` in the middle and the timer bar with the three goal cards below.
+   Sizes are CSS px (Electron zoom already carries the UI scale). The grid sizes come from shell/useFrameVars.ts
+   (--hud-h, --bar-h, --ca-menu-w), so the numbers live in one place with the --frame-* insets.
+   Layouts: full (>= 1180 wide, the 1280 x 800 mockup), medium (960 to 1179: narrower menu, one More chip, bare goals)
+   and short (under 720 high: lower rows, no Today card). */
+@layer skin {
+  html[data-skin='card-album'] .ca-shell {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    display: grid;
+    grid-template-columns: var(--ca-menu-w, 176px) minmax(0, 1fr);
+    grid-template-rows: var(--hud-h, 74px) minmax(0, 1fr) var(--bar-h, 66px);
+    gap: 8px;
+    padding: 8px 12px;
+    overflow: hidden;
+    color: var(--cream);
+  }
+  html[data-skin='card-album'] .ca-header {
+    display: contents;
+  }
+  html[data-skin='card-album'] .ca-figs {
+    font-family: var(--font-num);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* ---- Skip button: visible only while focused ------------------------------------------------------ */
+  html[data-skin='card-album'] .ca-skip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 70;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 2px 12px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--lemon);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  html[data-skin='card-album'] .ca-skip:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  /* ---- Main: the one page scroller ------------------------------------------------------------------ */
+  html[data-skin='card-album'] .ca-main {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    /* Room for the card shadows (the 3 px under-edge) so the scroller does not clip them. */
+    padding: 2px 6px 8px 2px;
+    margin: -2px -6px -8px -2px;
+  }
+  html[data-skin='card-album'] .ca-main:focus {
+    outline: none;
+  }
+
+  /* ---- Menu column: stacked cards ------------------------------------------------------------------- */
+  html[data-skin='card-album'] .ca-side {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  /* The menu is a felt-green album page edged in gold, holding the item cards. */
+  html[data-skin='card-album'] .ca-side > .ca-menu {
+    min-height: 0;
+    overflow: visible;
+    background: var(--felt-page);
+    border-color: var(--gold-edge);
+    color: var(--cream);
+  }
+  html[data-skin='card-album'] .ca-menu > .ca-window-body {
+    padding: 8px 0 10px;
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav {
+    display: grid;
+    gap: 5px;
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    margin: 0 8px;
+    padding: 0 8px 0 6px;
+    box-sizing: border-box;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a .ca-icon {
+    width: 26px;
+    height: 26px;
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a:hover {
+    background: var(--paper-raised);
+  }
+  /* The active card is raised: lemon, pushed out toward the page, a longer shadow. */
+  html[data-skin='card-album'] .ca-menu-nav nav a[aria-current='page'] {
+    background: var(--lemon);
+    transform: translateX(6px);
+    box-shadow: -2px 3px 0 rgb(0 0 0 / 0.4);
+  }
+
+  /* ---- HUD row: cream cards --------------------------------------------------------------------------- */
+  html[data-skin='card-album'] .ca-hud {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='card-album'] .ca-hud-portrait {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 64px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--coral);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 8px 14px rgb(0 0 0 / 0.25);
+  }
+  html[data-skin='card-album'] .ca-hudwin {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: visible;
+  }
+  html[data-skin='card-album'] .ca-hudwin > .ca-window-body {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    padding: 4px 10px;
+  }
+  html[data-skin='card-album'] .ca-hud-lines {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  html[data-skin='card-album'] .ca-hud-hero {
+    flex: 1 1 360px;
+  }
+  html[data-skin='card-album'] .ca-hud-practice {
+    flex: 0 0 140px;
+  }
+  html[data-skin='card-album'] .ca-hud-slot {
+    flex: 1 1 170px;
+    max-width: 210px;
+  }
+  /* An archived mastery is a card in the dimmer stock. */
+  html[data-skin='card-album'] .ca-hud-slot:has([data-archived]) {
+    background: var(--cream-low);
+  }
+  html[data-skin='card-album'] .ca-hud-nm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .ca-hud-name {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* English names are longer and Cinzel is all capitals: the body face keeps "Artificial Intelligence" whole. */
+  html[data-skin='card-album']:lang(en) .ca-hud-name {
+    font-family: var(--font-body);
+    font-size: 19px;
+    letter-spacing: 0;
+  }
+  /* The Lv tag: a lemon gem with an ink edge. Ink on lemon is 11:1. */
+  html[data-skin='card-album'] .ca-hud-lv {
+    flex: none;
+    padding: 0 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--ink);
+    background: var(--lemon);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+  }
+  /* The rank is a mint pill (ink on mint 7:1). */
+  html[data-skin='card-album'] .ca-hud-rank {
+    min-width: 0;
+    flex: none;
+    overflow: hidden;
+    padding: 0 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--mint);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+  }
+  html[data-skin='card-album'] .ca-hud-slot .ca-hud-rank {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  html[data-skin='card-album'] .ca-hud-pipsrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-skin='card-album'] .ca-hud-pips {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .ca-hud-cap {
+    flex: none;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .ca-hud-small {
+    margin: 0;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='card-album'] .ca-hud-head {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .ca-hud-big {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-num);
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='card-album'] .ca-hud-slot .ca-hud-big {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  html[data-skin='card-album'] .ca-hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .ca-hud-sname {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='card-album'] .ca-hud-lvn {
+    flex: none;
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--lemon);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+  }
+  html[data-skin='card-album'] .ca-hud-slot [data-archived] .ca-hud-lvn {
+    background: var(--cream-low);
+  }
+  html[data-skin='card-album'] .ca-hud-slot [data-archived] .ca-hud-sname {
+    color: var(--ink-soft);
+  }
+  /* Practice time: the exact duration keeps its width while the one-decimal form shows (see HudWindows.tsx). */
+  html[data-skin='card-album'] .ca-hud-time {
+    position: relative;
+  }
+  html[data-skin='card-album'] .ca-hud-compact {
+    display: none;
+  }
+  html[data-skin='card-album'] .ca-hud-time[data-fit='compact'] .ca-hud-exact {
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .ca-hud-time[data-fit='compact'] .ca-hud-compact {
+    display: inline;
+  }
+  /* Rest-of-day rings: small candy coins. */
+  html[data-skin='card-album'] .ca-hud-rings {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+  }
+  html[data-skin='card-album'] .ca-hud-rings i {
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    background: var(--lemon);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  /* Header slots (streak, rest tokens, Steam light): the parts inside (StreakEmblem, RestTokens) draw their own
+     cards; this only lays them out at the end of the row. */
+  html[data-skin='card-album'] .ca-hud [data-testid='header-slots'] {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-inline-start: auto;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .ca-hud [data-testid='steam-dot'] {
+    flex: none;
+    align-self: center;
+  }
+
+  /* The More chip and its popover. */
+  html[data-skin='card-album'] .ca-hud-more {
+    position: relative;
+    flex: none;
+    align-self: center;
+  }
+  html[data-skin='card-album'] .ca-hud-morebtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: var(--target);
+    min-height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--lav);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 2px 0 var(--ink);
+    cursor: pointer;
+  }
+  html[data-skin='card-album'] .ca-hud-morebtn:hover {
+    background: #c3b4f3;
+  }
+  html[data-skin='card-album'] .ca-hud-morepanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    gap: 3px;
+    min-width: 290px;
+    padding: 6px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 10px 18px rgb(0 0 0 / 0.35);
+  }
+  html[data-skin='card-album'] .ca-hud-morerow {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 8px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  html[data-skin='card-album'] .ca-hud-morerow:hover {
+    background: var(--cream-dim);
+  }
+  html[data-skin='card-album'] .ca-hud-morerow[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .ca-hud-morerow .ca-hud-lvn {
+    font-size: 12.5px;
+  }
+  html[data-skin='card-album'] .ca-hud-morerow .ca-hud-sname {
+    font-size: 14px;
+  }
+  html[data-skin='card-album'] .ca-hud-morerow .ca-hud-rank {
+    padding: 0;
+    color: var(--ink-soft);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-weight: 700;
+  }
+  html[data-skin='card-album'] .ca-hud-swatch {
+    width: 12px;
+    height: 12px;
+    background: var(--swatch, var(--lemon));
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+  }
+
+  /* Today card (menu column): date, amount, meter, status. */
+  html[data-skin='card-album'] .ca-hud-today > .ca-window-body {
+    padding: 7px 10px 8px;
+  }
+  html[data-skin='card-album'] .ca-hud-today .ca-hud-big {
+    font-size: 20px;
+  }
+  html[data-skin='card-album'] .ca-hud-status {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* Meters inside the HUD: a dark felt slot with an ink rim, candy cells cut by felt lines. */
+  html[data-skin='card-album'] .ca-hud [role='progressbar'],
+  html[data-skin='card-album'] .ca-hud-today [role='progressbar'] {
+    position: relative;
+    height: 12px;
+    margin: 2px 0;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--felt-deep);
+  }
+  html[data-skin='card-album'] .ca-hud [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: var(--coral);
+  }
+  html[data-skin='card-album'] .ca-hud-today [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: var(--mint);
+  }
+  /* Cell dividers: a 2 CSS px felt line every 1/n of the bar. */
+  html[data-skin='card-album'] .ca-hud [role='progressbar'][data-variant]::after,
+  html[data-skin='card-album'] .ca-hud-today [role='progressbar'][data-variant]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% / var(--pips, var(--segments, 10)) - 2px),
+      var(--felt-deep) calc(100% / var(--pips, var(--segments, 10)) - 2px),
+      var(--felt-deep) calc(100% / var(--pips, var(--segments, 10)))
+    );
+  }
+
+  /* ---- Bottom bar: one felt-deep card edged in gold; the timer on the left, the three goal cards on the right ---- */
+  html[data-skin='card-album'] .ca-bar {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 5px 8px;
+    color: var(--cream);
+    background: var(--felt-deep);
+    border: 2px solid var(--gold-edge);
+    border-radius: 10px;
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 8px 14px rgb(0 0 0 / 0.25);
+  }
+  html[data-skin='card-album'] .ca-bar [data-testid='timer-bar'] {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='card-album'] .ca-bar [data-testid='timer-bar'] [hidden] {
+    display: none;
+  }
+
+  /* Start: the big lemon card button (ink on lemon 11:1), with a gold-brown under-edge. */
+  html[data-skin='card-album'] .ca-bar .pq-bar-start {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 190px;
+    min-width: var(--target);
+    min-height: var(--target);
+    gap: 8px;
+    padding: 0 8px;
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--lemon);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 #7a5a10;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-start:hover:not(:disabled) {
+    background: #f7d364;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-start:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+  /* Switching (a timer is running): the mint card. */
+  html[data-skin='card-album'] .ca-bar .pq-bar-start[data-variant='secondary'] {
+    background: var(--mint);
+    box-shadow: 0 3px 0 #1c6b52;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-start .ca-icon {
+    width: 26px;
+    height: 26px;
+  }
+  /* The trailing play arrow and the sub line are decoration (aria-hidden or a bare icon). */
+  html[data-skin='card-album'] .ca-bar .pq-bar-start > .ca-icon:last-child,
+  html[data-skin='card-album'] .ca-bar .pq-bar-start-sub {
+    display: none;
+  }
+  html[data-skin='card-album']:lang(en) .ca-bar .pq-bar-start,
+  html[data-skin='card-album'][data-readable] .ca-bar .pq-bar-start {
+    font-size: 16px;
+    gap: 6px;
+  }
+  html[data-skin='card-album'] .pq-bar-start-text {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  /* What are you practising: the node field (a cream card slot). */
+  html[data-skin='card-album'] .ca-bar .pq-node {
+    flex: 1 1 220px;
+    min-width: 120px;
+    max-width: 480px;
+    align-self: center;
+  }
+  html[data-skin='card-album'] .pq-node label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mist);
+  }
+  html[data-skin='card-album'] .pq-node input[role='combobox'] {
+    box-sizing: border-box;
+    min-height: var(--target);
+    padding: 4px 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+
+  /* Elapsed clock: cream figures on the felt. */
+  html[data-skin='card-album'] .pq-elapsed {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    align-content: center;
+    width: 84px;
+    text-align: center;
+  }
+  html[data-skin='card-album'] .pq-elapsed-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mist);
+  }
+  html[data-skin='card-album'] .pq-elapsed-clock {
+    font-family: var(--font-num);
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--cream);
+  }
+  html[data-skin='card-album'] .pq-elapsed-clock[data-state='running'] {
+    color: var(--lemon);
+  }
+  html[data-skin='card-album'] .pq-elapsed-clock[data-state='paused'] {
+    color: var(--mist);
+  }
+  html[data-skin='card-album'] .pq-bar-strip {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+
+  /* Mode: the native select covers a mint card face. */
+  html[data-skin='card-album'] .pq-mode {
+    position: relative;
+    flex: 0 0 110px;
+    min-width: var(--target);
+    min-height: var(--target);
+    color: var(--ink);
+    background: var(--mint);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+  html[data-skin='card-album'] .pq-mode > div:not(.pq-custom) {
+    position: absolute;
+    inset: 0;
+  }
+  html[data-skin='card-album'] .pq-mode label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-mode select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    color: transparent;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  html[data-skin='card-album'] .pq-mode select option {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  html[data-skin='card-album'] .pq-mode-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .pq-mode:focus-within {
+    outline: 2px solid var(--focus);
+    box-shadow: 0 0 0 4px var(--lemon);
+  }
+  html[data-skin='card-album'] .pq-custom {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: calc(100% + 8px);
+    z-index: 30;
+    box-sizing: border-box;
+    width: 190px;
+    padding: 8px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 10px 18px rgb(0 0 0 / 0.35);
+  }
+
+  /* Pause, Resume and Stop: deep green felt tiles with a cream rim; Resume is the lemon one. */
+  html[data-skin='card-album'] .ca-bar .pq-bar-slot {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 1px;
+    width: 58px;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cream);
+    background: #1c5a4c;
+    border: 2px solid var(--cream-dim);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-slot[data-variant='primary'] {
+    color: var(--ink);
+    background: var(--lemon);
+    border-color: var(--ink);
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-slot:not(:disabled):hover {
+    background: #26705e;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-slot[data-variant='primary']:not(:disabled):hover {
+    background: #f7d364;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-slot .ca-icon {
+    width: 16px;
+    height: 16px;
+  }
+  /* Disabled: the shared dashed cream-well look of base.css, kept inside the bar. */
+  html[data-skin='card-album'] .ca-bar :is(.pq-bar-slot, .pq-bar-start):disabled {
+    color: #5c5240;
+    background: var(--paper-sunken);
+    border: 1.5px dashed var(--line-strong);
+    box-shadow: none;
+  }
+
+  /* Goal cards: next level, next rank, next item. Candy faces with ink figures. */
+  html[data-skin='card-album'] .ca-goals {
+    flex: none;
+    display: flex;
+    gap: 8px;
+  }
+  html[data-skin='card-album'] .ca-goal {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    width: 108px;
+    padding: 0 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--coral);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+  html[data-skin='card-album'] .ca-goal[data-goal='b'] {
+    background: var(--lemon);
+  }
+  html[data-skin='card-album'] .ca-goal[data-goal='c'] {
+    background: var(--mint);
+  }
+  html[data-skin='card-album'] .ca-goal-value {
+    font-family: var(--font-num);
+    font-size: 21px;
+    white-space: nowrap;
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  html[data-skin='card-album'] .ca-goal-value[data-kind='text'],
+  html[data-skin='card-album'] .ca-goal-value[data-kind='empty'] {
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+
+  /* ---- Medium layout (960 to 1179 wide) ---------------------------------------------------------------- */
+  html[data-skin='card-album'] .ca-shell--medium .ca-hud-hero {
+    flex-basis: 230px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-hud-name {
+    font-size: 17px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-hud-practice {
+    flex-basis: 120px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-hud-big {
+    font-size: 21px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-menu-nav nav a {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 6px;
+    margin: 0 6px;
+    padding: 0 6px 0 4px;
+    font-size: 14px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-menu-nav nav a .ca-icon {
+    width: 24px;
+    height: 24px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-bar {
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-bar .pq-bar-start {
+    width: 140px;
+    font-size: 16px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-bar .pq-bar-start .ca-icon {
+    width: 22px;
+    height: 22px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-bar .pq-node {
+    flex-basis: 100px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-elapsed {
+    width: 70px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-elapsed-clock {
+    font-size: 21px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-mode {
+    flex-basis: 100px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-mode-face {
+    gap: 4px;
+    font-size: 13px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-bar .pq-bar-slot {
+    width: 50px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-goal {
+    width: 70px;
+    padding: 0 3px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-goal-label {
+    font-size: 10.5px;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .ca-goal-value {
+    font-size: 20px;
+  }
+
+  /* ---- Short layout (under 720 high): lower rows, tighter cards --------------------------------------- */
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hudwin > .ca-window-body {
+    padding-block: 2px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-cap {
+    display: none;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-name {
+    font-size: 17px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-lines {
+    gap: 1px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud [role='progressbar'] {
+    height: 10px;
+    margin: 1px 0;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-big {
+    font-size: 18px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-small {
+    font-size: 11.5px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-rings i {
+    width: 9px;
+    height: 9px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-menu > .ca-window-body {
+    padding-top: 6px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-menu-nav nav {
+    gap: 3px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-menu-nav nav a {
+    min-height: 32px;
+  }
+  html[data-skin='card-album'] .ca-shell[data-short] .ca-bar {
+    padding-block: 3px;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='card-album'] :where(.ca-hud, .ca-bar, .ca-menu-nav) :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='card-album'] .ca-hud,
+html[data-skin='card-album'] .ca-bar,
+html[data-skin='card-album'] .ca-menu-nav {
+  line-height: 1.25;
+}
+html[data-skin='card-album'] .ca-hud-lines {
+  line-height: 1.2;
+}
+html[data-skin='card-album'] .ca-hud-small {
+  line-height: 1.25;
+}
+html[data-skin='card-album'] .ca-hud-big {
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .pq-bar-start-text {
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .pq-elapsed {
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .ca-goal {
+  line-height: 1.2;
+}
+html[data-skin='card-album'] .ca-goal-value {
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-name {
+  line-height: 1.15;
+}
+html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-lines {
+  line-height: 1.15;
+}
+html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-small {
+  line-height: 1.15;
+}
+html[data-skin='card-album'] .ca-shell[data-short] .ca-hud-big {
+  line-height: 1.05;
+}

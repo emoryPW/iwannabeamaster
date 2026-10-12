@@ -37,10 +37,12 @@ describe('skins.ts', () => {
   })
 
   it('v3 ids are known; the picker lists the lineup without summit and guild-forge', () => {
-    for (const id of ['danqing', 'tabletop', 'summit', 'guild-forge']) expect(isSkin(id)).toBe(true)
+    for (const id of ['danqing', 'tabletop', 'card-album', 'summit', 'guild-forge'])
+      expect(isSkin(id)).toBe(true)
     for (const id of ['summit', 'guild-forge']) expect(resolveSkin(id)).toBe('pixel')
     expect(resolveSkin('danqing')).toBe('danqing')
     expect(resolveSkin('tabletop')).toBe('tabletop')
+    expect(resolveSkin('card-album')).toBe('card-album')
     expect(PICKER_SKINS).toEqual(['pixel', 'ukiyoe', 'danqing', 'tabletop', 'card-album'])
     expect(SKIN_META.ukiyoe).toEqual({ grain: 'smooth', themes: ['light'], background: '#F3E9D2' })
     expect(SKIN_META.danqing.background).toBe('#1A1210')
@@ -50,8 +52,8 @@ describe('skins.ts', () => {
       expect(SKIN_PREVIEW[id as keyof typeof SKIN_PREVIEW]).toHaveLength(3)
   })
 
-  it('BUILT_SKINS is [pixel, ukiyoe, danqing, tabletop]', () => {
-    expect(BUILT_SKINS).toEqual(['pixel', 'ukiyoe', 'danqing', 'tabletop'])
+  it('BUILT_SKINS is [pixel, ukiyoe, danqing, tabletop, card-album]', () => {
+    expect(BUILT_SKINS).toEqual(['pixel', 'ukiyoe', 'danqing', 'tabletop', 'card-album'])
   })
 
   it('resolveSkin: summit and zzz resolve to pixel', () => {

@@ -1,0 +1,17 @@
+{
+  "name": "卡册",
+  "tagline": "绿色毡面上的卡册，一张一张翻开。",
+  "route": {
+    "title": "段位路线"
+  },
+  "card": {
+    "current": "当前",
+    "next": "下一张",
+    "collected": "已收集",
+    "locked": "未翻开"
+  },
+  "road": {
+    "hoursShort": "h",
+    "card": "卡片"
+  }
+}

@@ -1,0 +1,187 @@
+/* Card Album (ported from pixel layout): Stats page (scr/stats 1): header window, six number windows, Road, garden, bars, breakdown.
+   Sizes are art px (var(--px)); per-tier placement keys on html[data-tier]. */
+@layer skin {
+  html[data-skin='card-album'] .pq-st-page {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-st-head > .ca-window-body {
+    display: none;
+  }
+  html[data-skin='card-album'] .pq-st-head .ca-title-actions label {
+    display: inline;
+    margin-right: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-head .ca-title-actions > div {
+    flex-direction: row;
+    align-items: center;
+  }
+  /* ---- six number windows ---- */
+  html[data-skin='card-album'] .pq-st-tiles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-st-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-skin='card-album'] .pq-st-tile dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-tile dt {
+    color: var(--ink-soft);
+    font-family: var(--font-text);
+  }
+  /* The value keeps the family of .pq-figs (PQ Num digits, PQ Text units): no font-family here. */
+  html[data-skin='card-album'] .pq-st-tile dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  /* ---- Road ---- */
+  html[data-skin='card-album'] .pq-st-road {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-st-road p,
+  html[data-skin='card-album'] .pq-st-whatifs h4 {
+    margin: 0;
+    font-family: var(--font-read);
+  }
+  html[data-skin='card-album'] .pq-st-sentences {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-progress {
+    flex: 0 1 calc(159 * var(--px));
+    min-width: calc(80 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-here,
+  html[data-skin='card-album'] .pq-st-projection p,
+  html[data-skin='card-album'] .pq-st-log > p {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-projection {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-soft {
+    color: var(--ink-soft);
+  }
+  /* The road is 498 art px wide: where it scrolls (Medium and smaller) a line says so. */
+  html[data-skin='card-album'] .pq-st-road p.pq-st-road-hint {
+    display: none;
+    font-family: var(--font-text);
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-st-road p.pq-st-road-hint {
+    display: block;
+  }
+  html[data-skin='card-album'] .pq-st-equiv {
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-st-whatif-head {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    margin-bottom: calc(2 * var(--px));
+    font-weight: normal;
+  }
+  html[data-skin='card-album'] .pq-st-chip {
+    padding-inline: calc(2 * var(--px));
+    color: var(--ink);
+    background: var(--band);
+    font-family: var(--font-text);
+  }
+  html[data-skin='card-album'] .pq-st-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-st-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-skin='card-album'] .pq-st-card {
+    display: grid;
+    grid-template-columns: calc(20 * var(--px)) minmax(0, 1fr);
+    column-gap: calc(2 * var(--px));
+    align-items: center;
+    padding: calc(2 * var(--px));
+    background: var(--deep);
+    border: var(--px) dotted var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-st-card > :first-child {
+    grid-row: 1 / span 2;
+  }
+  html[data-skin='card-album'] .pq-st-card-mode {
+    color: var(--ink-soft);
+    font-family: var(--font-text);
+  }
+  html[data-skin='card-album'] .pq-st-card-text {
+    font-family: var(--font-read);
+  }
+  /* ---- bars ---- */
+  html[data-skin='card-album'] .pq-st-bars {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  html[data-skin='card-album'] .pq-st-side {
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: var(--font-text);
+  }
+  /* ---- breakdown ---- */
+  html[data-skin='card-album'] .pq-st-break-wrap {
+    max-height: calc(14 * 12 * var(--px));
+    overflow-y: auto;
+  }
+  html[data-skin='card-album'] :is(.pq-st-break-wrap, .pq-st-scroll):focus-visible {
+    outline: calc(2 * var(--px)) solid var(--pq-cyan);
+    outline-offset: calc(-2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-break {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='card-album'] .pq-st-break-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto calc(99 * var(--px));
+    align-items: center;
+    gap: calc(4 * var(--px));
+    min-height: calc(14 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-st-break-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='card-album'] .pq-st-break-lv,
+  html[data-skin='card-album'] .pq-st-break-time {
+    color: var(--ink-soft);
+    font-family: var(--font-text);
+  }
+}

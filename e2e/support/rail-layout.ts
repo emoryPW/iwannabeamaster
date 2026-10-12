@@ -86,6 +86,30 @@ async function railSnapshot(page: Page): Promise<RailSnapshot> {
   })
 }
 
+/**
+ * Waits until the focus tooltip has settled: it exists, is centred on the focused link and its rect is
+ * identical over two animation frames (focus scrolls the nav, and the tooltip re-places on that scroll).
+ */
+async function settleTip(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const rect = (): string | null => {
+          const tip = document.querySelector('[data-testid="nav-tooltip"]')
+          const f = document.activeElement
+          if (!tip || !f) return null
+          const t = tip.getBoundingClientRect()
+          const l = f.getBoundingClientRect()
+          if (t.width === 0 || Math.abs((t.top + t.bottom) / 2 - (l.top + l.bottom) / 2) > 1) return null
+          return [t.left, t.top, t.right, t.bottom, l.top].join()
+        }
+        const a = rect()
+        if (a === null) return resolve(false)
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(rect() === a)))
+      })
+  )
+}
+
 /** Structure plus keyboard proof of the Compact rail: ArrowDown roves 8 links, Tab reaches the LED. */
 export async function expectCompactRail(page: Page, expectOverflow: boolean): Promise<void> {
   const ids = await page.$$eval('[data-testid="menu-window"] nav a[href]', (els) =>
@@ -98,6 +122,7 @@ export async function expectCompactRail(page: Page, expectOverflow: boolean): Pr
     if (i === 0) await page.getByTestId(ids[0]).focus()
     else await page.keyboard.press('ArrowDown')
     await expect(page.getByTestId(ids[i])).toBeFocused()
+    await settleTip(page)
     const s = await railSnapshot(page)
     tops.add(s.navView.scrollTop)
     expect(s.statusAfterNav).toBe(true)

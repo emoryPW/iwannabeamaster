@@ -1,0 +1,17 @@
+{
+  "name": "Card Album",
+  "tagline": "A card album on green felt, one card at a time.",
+  "route": {
+    "title": "Rank route"
+  },
+  "card": {
+    "current": "Current",
+    "next": "Next",
+    "collected": "Collected",
+    "locked": "Face down"
+  },
+  "road": {
+    "hoursShort": "h",
+    "card": "Card"
+  }
+}

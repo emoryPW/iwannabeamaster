@@ -68,6 +68,12 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://fonts.google.com/specimen/Alegreya'
   },
   {
+    name: 'Alegreya Sans',
+    role: 'font',
+    license: 'SIL OFL-1.1',
+    url: 'https://fonts.google.com/specimen/Alegreya+Sans'
+  },
+  {
     name: 'Jersey',
     role: 'font',
     license: 'SIL OFL-1.1',

@@ -1,0 +1,249 @@
+/* Card Album (ported from pixel layout): Results page (scr/results 1, 7): seven windows on a four column grid, the XP pips that fill.
+   Sizes are art px (var(--px)); per-tier placement keys on html[data-tier]. */
+@layer skin {
+  html[data-skin='card-album'] .pq-res {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+    align-items: start;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-res > * {
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-res-head,
+  html[data-skin='card-album'] .pq-res-notes,
+  html[data-skin='card-album'] .pq-res-back {
+    grid-column: 1 / -1;
+  }
+  html[data-skin='card-album'] .pq-res-level,
+  html[data-skin='card-album'] .pq-res-zoom,
+  html[data-skin='card-album'] .pq-res-pathwin {
+    grid-column: span 2;
+  }
+  html[data-skin='card-album'] .pq-res-empty {
+    display: flex;
+    justify-content: center;
+  }
+  html[data-skin='card-album'] .pq-res-empty > [data-ui='empty'] {
+    width: calc(150 * var(--px));
+  }
+
+  /* ---- header ---- */
+  html[data-skin='card-album'] .pq-res-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-res-head-text p {
+    margin: 0;
+  }
+  html[data-skin='card-album'] .pq-res-stamp {
+    flex: none;
+    padding-inline: calc(4 * var(--px));
+    background: var(--lemon);
+    color: var(--ink);
+    font-weight: 800;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---- level window ---- */
+  html[data-skin='card-album'] .pq-res-level-body {
+    display: flex;
+    gap: calc(4 * var(--px));
+    align-items: flex-start;
+  }
+  html[data-skin='card-album'] .pq-res-portrait {
+    flex: none;
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    line-height: 0;
+  }
+  html[data-skin='card-album'] .pq-res-level-main {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  html[data-skin='card-album'] .pq-res-level-main p {
+    margin: 0;
+  }
+  html[data-skin='card-album'] .pq-res-level-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-level-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-res-rank {
+    color: var(--cyan);
+  }
+  html[data-skin='card-album'] .pq-res-lv {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: calc(25px * var(--ui-scale));
+    line-height: calc(20 * var(--px));
+    color: var(--pq-yellow);
+  }
+  html[data-skin='card-album'] .pq-res-xp {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  html[data-skin='card-album'] .pq-res-xp [role='progressbar'] {
+    height: calc(6 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-caption,
+  html[data-skin='card-album'] .pq-res-pip {
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-res-xp-caption {
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .pq-res-gain {
+    color: var(--lime);
+  }
+  html[data-skin='card-album'] .pq-res-banner {
+    color: var(--cyan);
+  }
+  html[data-skin='card-album'] [data-levelup='true'] {
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 3px var(--gold-edge);
+  }
+
+  /* XP fill: the inline width is the final percent; the keyframe starts at --from and walks in,
+     so tests and screenshots without animation see the end state. Reduce Motion never sets data-anim. */
+  html[data-skin='card-album'] .pq-res-xp[data-anim] [data-testid='progress-fill'] {
+    animation: pq-res-fill var(--fill-ms) ease-out 250ms both;
+  }
+  @keyframes pq-res-fill {
+    from {
+      width: var(--from);
+    }
+  }
+  html[data-skin='card-album'] .pq-res-banner[data-anim] {
+    animation: pq-res-banner 260ms ease-out calc(250ms + var(--fill-ms)) both;
+  }
+  @keyframes pq-res-banner {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* ---- how far it moved ---- */
+  html[data-skin='card-album'] .pq-res-zlist {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='card-album'] .pq-res-zrow {
+    display: grid;
+    grid-template-columns: calc(40 * var(--px)) auto minmax(calc(30 * var(--px)), auto) auto;
+    align-items: center;
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-zafter {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---- where it went ---- */
+  html[data-skin='card-album'] .pq-res-paths {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    max-height: calc(66 * var(--px));
+    overflow-y: auto;
+  }
+  html[data-skin='card-album'] .pq-res-paths:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--focus);
+    outline-offset: calc(-2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-path-row {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-path-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-res-path-change {
+    flex: none;
+    color: var(--ink-soft);
+  }
+
+  /* ---- today and chain ---- */
+  html[data-skin='card-album'] .pq-res-day-body,
+  html[data-skin='card-album'] .pq-res-chain-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-day-text p,
+  html[data-skin='card-album'] .pq-res-chain-body p {
+    margin: 0;
+  }
+
+  /* ---- plan and moments ---- */
+  html[data-skin='card-album'] .pq-res-notes > .ca-window-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-res-plan {
+    margin: 0;
+  }
+  html[data-skin='card-album'] .pq-res-moments-h {
+    margin: 0 0 calc(2 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-res-moment-list,
+  html[data-skin='card-album'] .pq-res-digest {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='card-album'] .pq-res-digest {
+    margin-top: calc(2 * var(--px));
+    padding-left: calc(4 * var(--px));
+    color: var(--ink-soft);
+  }
+
+  /* ---- reflow ---- */
+  html[data-skin='card-album'] .ca-shell--medium .pq-res {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-skin='card-album'] .ca-shell--medium .pq-res-level,
+  html[data-skin='card-album'] .ca-shell--medium .pq-res-zoom,
+  html[data-skin='card-album'] .ca-shell--medium .pq-res-pathwin {
+    grid-column: 1 / -1;
+  }
+}

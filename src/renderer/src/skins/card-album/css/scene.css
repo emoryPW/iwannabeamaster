@@ -1,0 +1,567 @@
+/* Card album scene parts: the sunset camp card (HomeScene), the rank cards (RankTrack), the flame card, gem tokens,
+   the ring meter and the hero card portrait. Static pictures: no animation, so Reduce Motion, Quiet and html[data-hidden]
+   have nothing to stop. Colours come from the tokens; the art's own inks are literals in scene/palette.ts. */
+
+/* ---------- HomeScene ---------- */
+/* The card fills its window: an art stage (cover-cropped at the 700 : 300 art aspect, the sky crops first) and two lines
+   of words under it. All overlays sit in percent of the art box. */
+html[data-skin='card-album'] .ca-camp {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+html[data-skin='card-album'] .ca-scene-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 10rem;
+  container-type: size;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #5a3f8c;
+}
+/* One column (Medium): the window is as wide as the page, so the card grows with its width (a taller crop). */
+html[data-skin='card-album'] .ca-shell--medium .ca-scene-stage {
+  flex: none;
+  height: clamp(14rem, 38cqw, 24rem);
+}
+html[data-skin='card-album'] .ca-scene-box {
+  position: absolute;
+  left: 50%;
+  /* Cover the stage at the art aspect; crop most of the excess from the top (sky) and keep the ground and logs. */
+  width: max(100cqw, 233.33cqh);
+  aspect-ratio: 700 / 300;
+  top: calc((100cqh - max(42.857cqw, 100cqh)) * 0.8);
+  transform: translateX(-50%);
+}
+html[data-skin='card-album'] .ca-scene-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='card-album'] .ca-scene-head {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 60%;
+}
+html[data-skin='card-album'] .ca-scene-title {
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lemon);
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+html[data-skin='card-album'] .ca-scene-day {
+  margin: 0;
+  padding: 0.05rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html[data-skin='card-album'] .ca-scene-fire {
+  position: absolute;
+  display: block;
+}
+html[data-skin='card-album'] .ca-scene-hero {
+  position: absolute;
+  display: block;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+html[data-skin='card-album'] .ca-scene-hero .ca-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The signpost: a lemon plate on a wooden post that ends on the ground line (80 percent of the art box). */
+html[data-skin='card-album'] .ca-scene-sign {
+  position: absolute;
+  left: 82%;
+  top: 20%;
+  bottom: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+html[data-skin='card-album'] .ca-scene-plate {
+  display: grid;
+  padding: 0.3rem 0.55rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--lemon);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+}
+html[data-skin='card-album'] .ca-scene-post {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 5px;
+  border: 1px solid var(--ink);
+  background: #5b3a22;
+}
+html[data-skin='card-album'] .ca-scene-tokens {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+}
+html[data-skin='card-album'] .ca-scene-caption {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0 0.15rem 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+html[data-skin='card-album'] .ca-scene-caption p {
+  margin: 0;
+}
+html[data-skin='card-album'] .ca-scene-perlog {
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-scene-invite {
+  color: var(--jade-ink);
+}
+
+/* ---------- MasteryPortrait: the hero card ---------- */
+html[data-skin='card-album'] .ca-portrait {
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* The foil frame is a colour by rank band: a gradient ring around the card face. */
+  --ca-foil: linear-gradient(135deg, #f0b27a, #a8602c 35%, #e8a063 65%, #8a4d1f);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--cream), var(--cream)) padding-box,
+    var(--ca-foil) border-box;
+}
+html[data-skin='card-album'] .ca-portrait[data-band='silver'] {
+  --ca-foil: linear-gradient(
+    135deg,
+    var(--mat-silver-1),
+    var(--mat-silver-2) 35%,
+    var(--mat-silver-3) 65%,
+    var(--mat-silver-4)
+  );
+}
+html[data-skin='card-album'] .ca-portrait[data-band='gold'] {
+  --ca-foil: linear-gradient(
+    135deg,
+    var(--mat-gold-1),
+    var(--mat-gold-2) 35%,
+    var(--mat-gold-3) 65%,
+    var(--mat-gold-4)
+  );
+}
+html[data-skin='card-album'] .ca-portrait[data-band='holo'] {
+  --ca-foil: var(--holo);
+}
+html[data-skin='card-album'] .ca-portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='card-album'] .ca-portrait[data-size='hud'] {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+html[data-skin='card-album'] .ca-portrait[data-size='token'] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-width: 2px;
+  border-radius: 5px;
+}
+/* The camp's adventurer is the figure alone: no card around it. */
+html[data-skin='card-album'] .ca-portrait[data-size='hero'] {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html[data-skin='card-album'] .ca-portrait[data-size='sheet'] {
+  width: 100%;
+  /* A compact trading card, so the sheet leaves room for the goal tree at 1280x800. */
+  max-width: 8rem;
+  border-width: 4px;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+}
+html[data-skin='card-album'] .ca-portrait[data-size='sheet'] svg {
+  height: auto;
+}
+html[data-skin='card-album'] .ca-portrait[data-silhouette] svg {
+  filter: brightness(0) opacity(0.3);
+}
+html[data-skin='card-album'] .ca-portrait[data-archived] svg {
+  filter: grayscale(0.9) contrast(0.9);
+}
+
+/* ---------- StreakEmblem: the flame card ---------- */
+html[data-skin='card-album'] .ca-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+html[data-skin='card-album'] .ca-chain-flame {
+  flex: none;
+  width: 1.7rem;
+  height: 2.1rem;
+  overflow: visible;
+}
+/* In the header the emblem is a cream card of its own (the shell only lays the slots out). */
+html[data-skin='card-album'] .ca-streak[data-size='hud'],
+html[data-skin='card-album'] .ca-rest[data-size='hud'] {
+  box-sizing: border-box;
+  align-self: stretch;
+  padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+}
+html[data-skin='card-album'] .ca-rest[data-size='hud'] {
+  padding-inline: 0.55rem;
+}
+html[data-skin='card-album'] .ca-streak[data-size='scene'] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='card-album'] .ca-streak[data-size='scene'] .ca-chain-flame {
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='card-album'] .ca-streak[data-size='celebration'] .ca-chain-flame {
+  width: 4.4rem;
+  height: 5.5rem;
+}
+html[data-skin='card-album'] .ca-streak-text {
+  display: grid;
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .ca-streak-days {
+  font-family: var(--font-num);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+html[data-skin='card-album'] .ca-streak-best {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html[data-skin='card-album'] .ca-streak-dim .ca-streak-days {
+  color: var(--ink-soft);
+}
+
+/* ---------- RestTokens: gem tokens ---------- */
+html[data-skin='card-album'] .ca-rest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+html[data-skin='card-album'] .ca-rest-pip {
+  display: inline-block;
+  line-height: 0;
+}
+html[data-skin='card-album'] .ca-gem {
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+html[data-skin='card-album'] .ca-rest-pip[data-full='true'] .ca-gem {
+  color: #3fb68b;
+}
+html[data-skin='card-album'] .ca-rest-pip[data-full='true'] .ca-gem path:first-child {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+html[data-skin='card-album'] .ca-rest-pip[data-full='false'] .ca-gem {
+  color: var(--cream-low);
+}
+html[data-skin='card-album'] .ca-rest-pip[data-full='false'] .ca-gem path:first-child {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+}
+html[data-skin='card-album'] .ca-rest-pip[data-full='false'] .ca-gem path:last-child {
+  stroke: var(--ink-soft);
+  stroke-opacity: 0.4;
+}
+html[data-skin='card-album'] .ca-rest[data-size='scene'] .ca-gem {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- DayRing ---------- */
+html[data-skin='card-album'] .ca-ring {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+}
+
+/* ---------- RankTrack: the rank cards ---------- */
+html[data-skin='card-album'] .ca-rk-scroll {
+  container-type: inline-size;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+html[data-skin='card-album'] .ca-rk-pic {
+  --ca-win-h: 2.7rem;
+  position: relative;
+  min-width: calc(var(--ca-n, 12) * var(--ca-col, 4.7rem));
+  padding-bottom: 1.5rem;
+}
+html[data-skin='card-album'] .ca-rk[data-compact] .ca-rk-pic {
+  --ca-win-h: 2rem;
+}
+html[data-skin='card-album'] .ca-rk-row {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.85rem 0.5rem 0.4rem;
+}
+html[data-skin='card-album'] .ca-rank-card {
+  --ca-fill: var(--cream);
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 3px 3px 4px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ca-fill);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.25);
+}
+html[data-skin='card-album'] .ca-rank-card-win {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--ca-win-h);
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--cream-low);
+}
+html[data-skin='card-album'] .ca-rank-card-win[data-candy='coral'] {
+  background: var(--coral);
+}
+html[data-skin='card-album'] .ca-rank-card-win[data-candy='lemon'] {
+  background: var(--lemon);
+}
+html[data-skin='card-album'] .ca-rank-card-win[data-candy='mint'] {
+  background: var(--mint);
+}
+html[data-skin='card-album'] .ca-rank-card-win[data-candy='lav'] {
+  background: var(--lav);
+}
+html[data-skin='card-album'] .ca-rank-card-win[data-candy='orange'] {
+  background: var(--orange);
+}
+html[data-skin='card-album'] .ca-rank-card-glyph {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--ink);
+}
+html[data-skin='card-album'] .ca-rank-card-name {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+html[data-skin='card-album'] .ca-rank-card-hours {
+  margin-top: auto;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+html[data-skin='card-album'] .ca-rank-card-hours small {
+  margin-left: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+/* Face down: a felt-green pattern and a padlock; the name and hours stay readable on the cream card. */
+html[data-skin='card-album'] .ca-rank-card[data-state='locked'] {
+  --ca-fill: var(--cream-low);
+}
+html[data-skin='card-album'] .ca-rank-card[data-state='locked'] .ca-rank-card-win {
+  background: repeating-linear-gradient(45deg, #2a5c4f 0 4px, #1e4a3f 4px 8px);
+  opacity: var(--ca-tint, 1);
+}
+html[data-skin='card-album'] .ca-rank-card[data-state='locked'] .ca-rank-card-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #9fc4b5;
+  opacity: 0.5;
+}
+html[data-skin='card-album'] .ca-rank-card-lock {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--cream);
+}
+html[data-skin='card-album'] .ca-rank-card[data-state='next'] {
+  --ca-fill: var(--cream-dim);
+  border-style: dashed;
+}
+html[data-skin='card-album'] .ca-rank-card[data-state='current'] {
+  z-index: 1;
+  margin-bottom: 4px;
+  border-width: 3px;
+  box-shadow:
+    0 0 0 3px var(--lemon),
+    0 5px 0 3px var(--ink);
+  transform: translateY(-4px);
+}
+html[data-skin='card-album'] .ca-rank-card-tag {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  z-index: 2;
+  padding: 0 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+html[data-skin='card-album'] .ca-rank-card-tag[data-tag='current'] {
+  background: var(--lemon);
+}
+/* A gentle fan at wide widths: the cards turn a little away from the middle and dip at the ends. */
+@container (min-width: 64rem) {
+  html[data-skin='card-album'] .ca-rank-card {
+    --ca-d: calc(var(--ca-i, 0) - (var(--ca-n, 12) - 1) / 2);
+  }
+  html[data-skin='card-album'] .ca-rank-card:not([data-state='current']) {
+    transform-origin: 50% 120%;
+    transform: translateY(calc(var(--ca-d) * var(--ca-d) * 0.06px))
+      rotate(calc(var(--ca-d) * 0.3deg));
+  }
+}
+html[data-skin='card-album'] .ca-rk-scale {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.45rem;
+  left: 0.5rem;
+  height: 0.6rem;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--felt-deep);
+}
+html[data-skin='card-album'] .ca-rk-scale span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: repeating-linear-gradient(90deg, var(--lemon) 0 6px, transparent 6px 8px);
+}
+/* The pawn rides the horizon bar at the position (centre of its card's column). */
+html[data-skin='card-album'] .ca-rk-marker {
+  position: absolute;
+  bottom: 0.1rem;
+  left: calc(0.5rem + (100% - 1rem) * var(--ca-mp, 0) / 100);
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lemon);
+  color: var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+html[data-skin='card-album'] .ca-rk-marker svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+html[data-skin='card-album'] .ca-rk-table {
+  max-height: 22rem;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-raised);
+}
+html[data-skin='card-album'] .ca-rk-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='card-album'] .ca-rk-table th,
+html[data-skin='card-album'] .ca-rk-table td {
+  padding: 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+html[data-skin='card-album'] .ca-rk-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  color: var(--cream);
+}
+html[data-skin='card-album'] .ca-rk-table tr[data-state='current'] > * {
+  background: var(--lemon);
+  color: var(--ink);
+}
+html[data-skin='card-album'] .ca-rk-table tr[data-state='ahead'] > * {
+  color: var(--ink-soft);
+}

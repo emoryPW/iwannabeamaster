@@ -131,6 +131,8 @@ const LICENSE_FILES = [
   'fonts/tabletop/OFL-Noto-Serif-SC.txt',
   'fonts/cinzel/LICENSE',
   'fonts/alegreya/LICENSE',
+  'fonts/card-album/OFL-Noto-Sans-SC.txt',
+  'fonts/alegreya-sans/LICENSE',
   'game-icons/LICENSE.txt',
   'game-icons/LICENSE-upstream.txt',
   'game-icons/AUTHORS.json'

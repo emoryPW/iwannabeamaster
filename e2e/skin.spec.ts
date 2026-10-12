@@ -21,9 +21,10 @@ test('Settings shows the skin select and cards, locks the theme, and Readable su
     'data-state',
     'available'
   )
-  const soon = page.getByTestId('settings-skin-card-album')
-  await expect(soon).toHaveAttribute('data-state', 'soon')
-  await expect(soon).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByTestId('settings-skin-card-album')).toHaveAttribute(
+    'data-state',
+    'available'
+  )
   await expect(page.getByTestId('settings-theme')).toBeDisabled()
   await expect(page.getByTestId('settings-theme-hint')).toBeVisible()
 

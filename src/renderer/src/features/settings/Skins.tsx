@@ -4,6 +4,7 @@ import { PICKER_SKINS, SKIN_PREVIEW, resolveSkin, zoomFor, type Skin } from '@sh
 import { Select } from '@renderer/ui'
 import { useCore, usePrefs } from '@renderer/data'
 import { Icon, availableSkins } from '@renderer/skins'
+import { showSkinHint } from './model'
 
 type Listed = Exclude<Skin, 'classic'>
 const LISTED = PICKER_SKINS.filter((s): s is Listed => s !== 'classic')
@@ -40,7 +41,9 @@ export function SkinPicker(): React.JSX.Element {
         onChange={(v) => choose(v as Skin)}
         options={built.map((s) => ({ value: s, label: name(s) }))}
       />
-      <p className="pq-set-hint pq-read">{t('settings.general.skinHint')}</p>
+      {showSkinHint(LISTED, built) ? (
+        <p className="pq-set-hint pq-read">{t('settings.general.skinHint')}</p>
+      ) : null}
       <ul className="pq-set-cards" aria-label={t('settings.general.skinList')}>
         {LISTED.map((id) => {
           const state = id === active ? 'in-use' : built.includes(id) ? 'available' : 'soon'

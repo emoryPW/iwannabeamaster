@@ -1,0 +1,115 @@
+/* Card Album (ported from pixel layout): Masteries page (scr/masteries 1): toolbar, card grid, status card. */
+@layer skin {
+  html[data-skin='card-album'] [data-slot='masteries-toolbar'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+    margin-bottom: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-mtool-summary {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-mgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(240 * var(--px)), 1fr));
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] [data-slot='masteries-page'] .pq-mcard {
+    display: flex;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+    padding: calc(4 * var(--px));
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .pq-mcard-portrait {
+    flex: none;
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    position: relative;
+  }
+  html[data-skin='card-album'] .pq-mcard[data-archived] .pq-mcard-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-conic-gradient(var(--deep) 0 25%, transparent 0 100%);
+    background-size: calc(4 * var(--px)) calc(4 * var(--px));
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .pq-mcard-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-mcard-l1 {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-mcard-l1 > .pq-branch > span {
+    display: none;
+  }
+  html[data-skin='card-album'] .pq-mcard-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-head);
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  html[data-skin='card-album'] .pq-mcard-name a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  html[data-skin='card-album'] .pq-mcard-name a:hover {
+    text-decoration: underline;
+  }
+  html[data-skin='card-album'] .pq-mcard-lv {
+    flex: none;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-mcard-l2,
+  html[data-skin='card-album'] .pq-mcard-l4 {
+    display: flex;
+    align-items: baseline;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-mcard-rank {
+    color: var(--cyan);
+  }
+  html[data-skin='card-album'] .pq-mcard-tag {
+    margin-inline-start: auto;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-mcard-l3 {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .pq-mcard-l3 > [role='progressbar'] {
+    flex: none;
+    width: calc(99 * var(--px));
+    max-width: 50%;
+  }
+  html[data-skin='card-album'] .pq-mcard-l3 > span {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-mcard-actions {
+    display: flex;
+    gap: calc(4 * var(--px));
+  }
+}

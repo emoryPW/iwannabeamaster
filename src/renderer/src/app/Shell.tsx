@@ -169,6 +169,9 @@ function NavMenu(): React.JSX.Element {
             <span
               id={tipId}
               role="tooltip"
+              // The link already contains its label; this body-level copy is a sighted hint, so keep
+              // it out of the landmark audit (aria-describedby may still point at a hidden node).
+              aria-hidden="true"
               data-ui="tooltip"
               data-testid="nav-tooltip"
               data-placement={tier === 'tight' ? 'down' : 'right'}

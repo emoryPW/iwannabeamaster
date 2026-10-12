@@ -1,0 +1,294 @@
+/* Card Album data pictures: sticker album page, pinned cards on red string, candy tiles and candy bars (task S5).
+   Sizes are CSS px (smooth grain; Electron zoom follows --ui-scale). Colours come from tokens. */
+@layer skin {
+  /* ---- Mosaic: an album page of sticker slots ---- */
+  html[data-skin='card-album'] .cac-mosaic {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+  }
+  html[data-skin='card-album'] .cac-mosaic-canvas {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--paper-raised);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--line-strong);
+  }
+  html[data-skin='card-album'] .cac-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  html[data-skin='card-album'] .cac-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--target);
+    padding: 3px 10px 3px 5px;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    cursor: default;
+  }
+  html[data-skin='card-album'] .cac-legend li:hover {
+    background: var(--lemon);
+  }
+  html[data-skin='card-album'] .cac-legend li:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    background: var(--lemon);
+  }
+  html[data-skin='card-album'] .cac-swatch {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    box-sizing: content-box;
+  }
+
+  /* ---- BranchMark: a candy chip ---- */
+  html[data-skin='card-album'] .cac-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-skin='card-album'] .cac-branch-swatch,
+  html[data-skin='card-album'] .cac-branch-none {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 5px;
+    box-sizing: content-box;
+    display: inline-block;
+  }
+  html[data-skin='card-album'] .cac-branch-none {
+    background: var(--paper-sunken);
+  }
+  html[data-skin='card-album'] .cac-branch-row .cac-branch-swatch,
+  html[data-skin='card-album'] .cac-branch-row .cac-branch-none {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---- Graph: cream cards pinned on a felt board, joined by red string ---- */
+  html[data-skin='card-album'] svg[role='tree'] {
+    display: block;
+    background: var(--felt-page);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+  html[data-skin='card-album'] svg[role='tree'] > g > path {
+    stroke: var(--coral);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: none;
+  }
+  html[data-skin='card-album'] .cag-archived {
+    opacity: 0.6;
+  }
+  html[data-skin='card-album'] .cag-card {
+    fill: var(--paper-raised);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  html[data-skin='card-album'] .cag-card-on {
+    fill: var(--lemon);
+    stroke-width: 3.5;
+  }
+  html[data-skin='card-album'] .cag-fill {
+    fill: var(--mint);
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+  html[data-skin='card-album'] .cag-ribbon {
+    fill: var(--coral);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='card-album'] .cag-pin {
+    fill: var(--coral);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='card-album'] .cag-tag {
+    fill: var(--paper-raised);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='card-album'] .cag-tag-on {
+    fill: var(--lemon);
+    stroke-width: 2.5;
+  }
+  html[data-skin='card-album'] .cag-text {
+    fill: var(--ink);
+    font-family: var(--font-sans, sans-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  html[data-skin='card-album'] .cag-text-on {
+    font-weight: 700;
+  }
+  html[data-skin='card-album'] .cag-badge {
+    fill: var(--lav);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='card-album'] .cag-focus {
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 3;
+    stroke-dasharray: 6 3;
+  }
+
+  /* ---- Chart labels ---- */
+  html[data-skin='card-album'] .cac-label {
+    fill: var(--ink-soft);
+    font-family: var(--font-sans, sans-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 12px;
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .cac-label-mid {
+    text-anchor: middle;
+  }
+  html[data-skin='card-album'] .cac-label-html {
+    color: var(--ink-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 0.75rem;
+  }
+
+  /* ---- Candy tiles (heatmap) ---- */
+  html[data-skin='card-album'] .cac-wash {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .cac-wash-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 4px 4px 6px;
+  }
+  html[data-skin='card-album'] .cac-wash-plot {
+    position: relative;
+    flex: none;
+  }
+  html[data-skin='card-album'] .cac-wash-plot:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  html[data-skin='card-album'] .caw-cell {
+    cursor: pointer;
+    stroke: var(--line-strong);
+    stroke-opacity: 0.35;
+    stroke-width: 1;
+  }
+  html[data-skin='card-album'] .caw-zero {
+    stroke-opacity: 0.6;
+  }
+  html[data-skin='card-album'] .caw-cap {
+    fill: var(--accent);
+    stroke: var(--paper-raised);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .caw-frame {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .cac-wash-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-width: 0;
+  }
+  html[data-skin='card-album'] .cac-wash-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  html[data-skin='card-album'] .cac-wash-gradient {
+    display: inline-block;
+    width: 110px;
+    height: 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--lemon) 45%, var(--paper-sunken)),
+      var(--coral)
+    );
+  }
+  html[data-skin='card-album'] .cac-wash-rule {
+    flex: 1 1 100%;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  html[data-skin='card-album'] .cac-wash-readout {
+    margin: 0;
+    padding: 2px 12px;
+    min-height: var(--target);
+    display: inline-flex;
+    align-items: center;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 0.8125rem;
+  }
+
+  /* ---- Candy bars ---- */
+  html[data-skin='card-album'] .cac-bars {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  html[data-skin='card-album'] .cac-bars-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  html[data-skin='card-album'] .cab-base {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  html[data-skin='card-album'] .cab-bar {
+    fill: var(--lav);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='card-album'] .cab-today {
+    fill: var(--mint);
+  }
+  html[data-skin='card-album'] .cab-shine {
+    fill: #fff;
+    fill-opacity: 0.45;
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .cab-target {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+  }
+}

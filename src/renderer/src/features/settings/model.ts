@@ -53,3 +53,8 @@ export function showReadableHint(
   if (SKIN_META[resolveSkin(skin, built)].grain !== 'pixel') return false
   return needsReadableHint(grainFor({ dpr: dpr > 0 ? dpr : 1, uiScale }).fidelity)
 }
+
+/** The "more looks are coming" hint: only while a listed picker skin is not built yet. */
+export function showSkinHint(listed: readonly string[], built: readonly string[]): boolean {
+  return listed.some((s) => !built.includes(s))
+}

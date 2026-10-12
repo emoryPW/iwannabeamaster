@@ -1,0 +1,147 @@
+/* Card Album (ported from pixel layout): QuestRow (scr/plan 1.1, scr/home 1.1). Square rows, 32 art px compact. Keyed on the skin attribute. */
+@layer skin {
+  html[data-skin='card-album'] .pq-quest-row {
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    border-left: calc(3 * var(--px)) solid var(--pq-slate);
+    background: var(--paper-raised);
+    padding: calc(2 * var(--px));
+    font-family: var(--font-text);
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-status='done'] {
+    border-left-color: var(--lime);
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-status='inProgress'] {
+    border-left-color: var(--accent);
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-status='notDone'] {
+    border-left-color: var(--rose);
+  }
+  html[data-skin='card-album'] .pq-qr-status {
+    border-radius: 999px;
+    background: var(--cream-dim);
+    padding: 0 calc(2 * var(--px));
+    gap: calc(2 * var(--px));
+    font-size: inherit;
+    line-height: calc(10 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-quest-row [data-testid^='plan-time-'] {
+    width: auto;
+    font-size: inherit;
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .pq-qr-planned,
+  html[data-skin='card-album'] .pq-quest-row [data-testid^='plan-logged-'],
+  html[data-skin='card-album'] .pq-quest-row [data-testid^='plan-overlap-'] {
+    font-size: inherit;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-quest-row [data-testid^='plan-logged-'] {
+    margin: 0;
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-qr-meter {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(3 * var(--px));
+  }
+
+  /* ---- compact (Home, Today's plan): three lines 10 + 8 + 10 inside 2 art px padding = 32 ---- */
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] {
+    column-gap: calc(3 * var(--px));
+    row-gap: 0;
+    align-items: center;
+    min-height: 0;
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-text {
+    gap: 0;
+    line-height: calc(9 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-planned {
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='card-album']
+    .pq-quest-row[data-variant='compact']
+    .pq-qr-side
+    [data-ui='button'] {
+    min-height: var(--target);
+    min-width: var(--target);
+    padding-block: 0;
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-l1 {
+    flex-wrap: nowrap;
+    gap: calc(2 * var(--px));
+    min-height: calc(9 * var(--px));
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  html[data-skin='card-album']
+    .pq-quest-row[data-variant='compact']
+    .pq-qr-text
+    > div:nth-child(2) {
+    min-height: calc(8 * var(--px));
+    line-height: calc(8 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-path {
+    font-weight: normal;
+    font-size: inherit;
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-meter {
+    min-height: calc(9 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-text :is(div, span, p) {
+    line-height: 1.25;
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-status {
+    line-height: 1.2;
+  }
+  html[data-skin='card-album']
+    .pq-quest-row[data-variant='compact']
+    .pq-qr-text
+    > div:nth-child(2) {
+    min-height: 0;
+  }
+  /* Home plan window: Start (with its word) and Done (icon only, its name is the aria-label) sit side by side so a block
+     is three lines high and all demo blocks fit without clipping a button. */
+  html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] .pq-qr-side {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album']
+    .pq-quest-row[data-variant='compact']
+    .pq-qr-side
+    [data-testid^='plan-done-'] {
+    font-size: 0;
+    gap: 0;
+    padding-inline: calc(3 * var(--px));
+  }
+
+  /* ---- page (Plan): two lines, buttons on line 2 ---- */
+  html[data-skin='card-album'] .pq-quest-row[data-variant='page'] {
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='page'] .pq-qr-path {
+    font-weight: normal;
+  }
+  html[data-skin='card-album'] .pq-quest-row[data-variant='page'] .pq-qr-meter {
+    min-height: calc(12 * var(--px));
+  }
+}
+
+/* styles/base.css sets line-height 1.65 on every zh-CN element (unlayered), so the compact Home rows set theirs unlayered too. */
+html[data-skin='card-album'] .pq-quest-row[data-variant='compact'] :lang(zh-CN),
+html[data-skin='card-album'] .pq-quest-row[data-variant='compact']:lang(zh-CN) {
+  line-height: 1.25;
+}
+html[data-skin='card-album'] .pq-home-plan .pq-home-ring-text:lang(zh-CN),
+html[data-skin='card-album'] .pq-home-plan .pq-home-ring-text :lang(zh-CN),
+html[data-skin='card-album'] .pq-home-plan [data-testid='plan-totals']:lang(zh-CN) {
+  line-height: 1.3;
+}

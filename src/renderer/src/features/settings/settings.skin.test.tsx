@@ -11,7 +11,7 @@ import { createTestCore, expectNoAxeViolations, renderWithCore } from '@renderer
 import enHome from '@shared/locales/en/home.json'
 import zhHome from '@shared/locales/zh-CN/home.json'
 import SettingsPage from './index'
-import { showReadableHint } from './model'
+import { showReadableHint, showSkinHint } from './model'
 
 const probed: { core: Core | null } = { core: null }
 function Probe(): null {
@@ -42,7 +42,7 @@ describe('SKN-04 the skin select', () => {
       within(select)
         .getAllByRole('option')
         .map((o) => o.getAttribute('value'))
-    ).toEqual(['danqing', 'pixel', 'tabletop', 'ukiyoe']) // registry (glob) order
+    ).toEqual(['card-album', 'danqing', 'pixel', 'tabletop', 'ukiyoe']) // registry (glob) order
     const spy = vi.spyOn(view.core.transport, 'invoke')
     await userEvent.setup().selectOptions(select, 'pixel')
     // same skin: nothing is written
@@ -100,7 +100,7 @@ describe('SET-08b flashy switch', () => {
 })
 
 describe('SET-09 skin cards', () => {
-  it('marks the active card and keeps unbuilt ones inert', async () => {
+  it('marks the active card and enables every built one', () => {
     page()
     const list = screen.getByRole('list', { name: 'Skins' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(5)
@@ -110,15 +110,9 @@ describe('SET-09 skin cards', () => {
     const pixel = screen.getByTestId('settings-skin-pixel')
     expect(pixel).toHaveAttribute('aria-current', 'true')
     expect(pixel).toHaveTextContent('In use')
-    for (const id of ['card-album']) {
-      const card = screen.getByTestId(`settings-skin-${id}`)
-      expect(card).toHaveAttribute('aria-disabled', 'true')
-      expect(card).toHaveAttribute('data-state', 'soon')
-      expect(card).toHaveTextContent('Not available yet')
-      expect(within(card).queryByRole('button')).toBeNull()
-    }
-    await userEvent.setup().click(screen.getByTestId('settings-skin-card-album'))
-    expect(screen.getByTestId('settings-skin')).toHaveValue('pixel')
+    const cardAlbum = screen.getByTestId('settings-skin-card-album')
+    expect(cardAlbum).not.toHaveAttribute('aria-disabled', 'true')
+    expect(within(cardAlbum).getByRole('button')).toBeEnabled()
     const danqing = screen.getByTestId('settings-skin-danqing')
     expect(danqing).not.toHaveAttribute('aria-disabled', 'true')
     expect(within(danqing).getByRole('button')).toBeEnabled()
@@ -128,6 +122,13 @@ describe('SET-09 skin cards', () => {
     const ukiyoe = screen.getByTestId('settings-skin-ukiyoe')
     expect(ukiyoe).not.toHaveAttribute('aria-disabled', 'true')
     expect(within(ukiyoe).getByRole('button')).toBeEnabled()
+  })
+
+  it('the "more looks" hint shows only while a listed skin is unbuilt', () => {
+    page()
+    expect(screen.queryByText(/More looks are on the way/)).toBeNull()
+    expect(showSkinHint(['pixel', 'ukiyoe'], ['pixel', 'ukiyoe'])).toBe(false)
+    expect(showSkinHint(['pixel', 'ukiyoe'], ['pixel'])).toBe(true)
   })
 
   it('the navigator focuses the section heading', async () => {
@@ -187,6 +188,24 @@ describe('General hints follow the active skin', () => {
     const hint = screen.getByTestId('settings-scale-hint')
     expect(hint).toHaveTextContent('smoothly')
     expect(hint).not.toHaveTextContent('1x')
+  })
+
+  it.each([
+    ['danqing', 'Danqing'],
+    ['tabletop', "Adventurer's Handbook"],
+    ['card-album', 'Card Album']
+  ] as const)('%s: neutral scale hint, the fixed theme names the skin', (skin, name) => {
+    page({ prefs: { skin } })
+    expect(screen.getByTestId('settings-scale-hint')).not.toHaveTextContent('Pixel')
+    expect(screen.getByTestId('settings-scale-hint')).not.toHaveTextContent('1x')
+    expect(screen.getByTestId('settings-theme')).toBeDisabled()
+    expect(screen.getByTestId('settings-theme-hint')).toHaveTextContent(`${name} has a single`)
+  })
+
+  it('zh-CN card-album names the skin in the fixed-theme hint', () => {
+    page({ prefs: { skin: 'card-album', language: 'zh-CN' } })
+    expect(screen.getByTestId('settings-scale-hint')).not.toHaveTextContent('像素')
+    expect(screen.getByTestId('settings-theme-hint')).toHaveTextContent('卡册')
   })
 
   it('zh-CN ukiyoe names the skin', () => {

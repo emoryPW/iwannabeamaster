@@ -69,6 +69,15 @@ extraResources:
     to: licenses/fonts/alegreya
     filter:
       - LICENSE
+  # The card-album skin: its Noto Sans SC subset (licence next to the files) and the fontsource Alegreya Sans (Cinzel is shared).
+  - from: src/renderer/src/skins/card-album/assets/fonts
+    to: licenses/fonts/card-album
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/alegreya-sans
+    to: licenses/fonts/alegreya-sans
+    filter:
+      - LICENSE
   - from: src/renderer/src/skins/pixel/assets/game-icons
     to: licenses/game-icons
     filter:
