@@ -1,0 +1,60 @@
+/* Tabletop dialogs and toasts (ui/Dialog, ui/Toast): a loose leaf laid on the book. One fine rule, a brass lozenge
+   before the head, a double hairline under the title, a soft shadow and a walnut scrim; the footer buttons keep the
+   page's button faces. Solid fills under text. */
+@layer skin {
+  html[data-skin='tabletop'] [data-ui='scrim'] {
+    background: rgb(36 24 14 / 0.62);
+  }
+  html[data-skin='tabletop'] [data-ui='dialog'] {
+    box-sizing: border-box;
+    color: var(--ink);
+    background-color: var(--paper-raised);
+    border: 1px solid var(--ink-soft);
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 4px var(--paper-raised),
+      0 0 0 5px var(--leather),
+      0 18px 36px -12px rgb(0 0 0 / 0.65);
+    padding: 20px 22px;
+  }
+  html[data-skin='tabletop'] [data-ui='dialog-title'] {
+    margin: 0 0 12px;
+    padding: 0 0 8px;
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink-soft);
+    box-shadow:
+      0 3px 0 -2px var(--paper-raised),
+      0 3px 0 -1px var(--line-strong);
+  }
+  html[data-skin='tabletop']:lang(en) [data-ui='dialog-title'] {
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+  html[data-skin='tabletop'] [data-ui='close'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    color: var(--ink-soft);
+    border-radius: 2px;
+  }
+  html[data-skin='tabletop'] [data-ui='close']:hover {
+    color: var(--ink);
+    background: var(--paper-sunken);
+  }
+  html[data-skin='tabletop'] [data-ui='dialog-footer'] {
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  html[data-skin='tabletop'] [data-ui='toast'] {
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--ink-soft);
+    border-inline-start: 4px solid var(--brass);
+    border-radius: 2px;
+    box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.55);
+  }
+}

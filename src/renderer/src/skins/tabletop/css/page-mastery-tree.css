@@ -6,7 +6,10 @@
   }
   html[data-skin='tabletop'] [data-ui='panel'].pq-mastery-tree > .tt-title {
     justify-content: flex-end;
-    color: var(--parchment-lt);
+    color: var(--ink);
+  }
+  html[data-skin='tabletop'] [data-ui='panel'].pq-mastery-tree > .tt-title::before {
+    display: none;
   }
   html[data-skin='tabletop'] [data-ui='panel'].pq-mastery-tree > .tt-title > .tt-title-text {
     text-align: end;
@@ -17,8 +20,8 @@
   html[data-skin='tabletop'] .pq-mastery-tree > .tt-window-body > div > [data-ui='tablist'] {
     position: absolute;
     z-index: 1;
-    top: -30px;
-    left: 8px;
+    top: -34px;
+    left: 0;
     height: 30px;
     display: flex;
     align-items: center;
@@ -29,14 +32,15 @@
   }
 
   html[data-skin='tabletop'] .pq-mastery-tree [role='tab'] {
-    color: var(--parchment-lt);
+    color: var(--ink-soft);
     background: transparent;
     border-color: transparent;
-    text-shadow: 0 1px 0 var(--leather-dk);
+    font-weight: 600;
   }
   html[data-skin='tabletop'] .pq-mastery-tree [role='tab'][aria-selected='true'] {
-    color: var(--brass-lt);
-    border-bottom-color: var(--brass-lt);
+    color: var(--oxblood);
+    font-weight: 800;
+    border-bottom-color: var(--brass);
   }
   /* Tabs carry an icon; it shows alone at Tight (the label text stays for the accessible name). */
   html[data-skin='tabletop'] .pq-mastery-tree [data-ui='tab-icon'] {
@@ -66,7 +70,7 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    max-height: calc(260 * var(--px));
+    max-height: calc(250 * var(--px));
     overflow-y: auto;
   }
   html[data-skin='tabletop'] .pq-tree-row {

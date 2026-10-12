@@ -4,7 +4,7 @@
 import { dayRingDots } from '@core/views/questLists'
 import type { DayRingProps } from '../../types'
 import { PETALS, petalLight, ringFractions } from '../model'
-import { CIN, CIN_FILL, DEEP, GILT, GILT_DEEP, JADE } from '../scene/palette'
+import { CIN, JADE, OCHRE, OCHRE_DEEP, SILK_DEEP } from '../scene/palette'
 
 function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
   const { done, bonus } = ringFractions(sec, targetSec)
@@ -26,7 +26,7 @@ function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
           cy="32"
           r="27"
           pathLength="100"
-          stroke={GILT_DEEP}
+          stroke={OCHRE_DEEP}
           strokeWidth="2.5"
           strokeDasharray="0.3 1.7"
           strokeLinecap="round"
@@ -37,7 +37,7 @@ function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
             cy="32"
             r="27"
             pathLength="100"
-            stroke={GILT}
+            stroke={OCHRE}
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray={arc(done)}
@@ -56,7 +56,7 @@ function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
           />
         ) : null}
       </g>
-      <circle cx="32" cy="32" r="21" fill={DEEP} stroke={CIN_FILL} strokeWidth="2" />
+      <circle cx="32" cy="32" r="21" fill={SILK_DEEP} stroke={CIN} strokeWidth="2" />
       {Array.from({ length: PETALS }, (_, k) => {
         const on = petalLight(done, k)
         return (
@@ -69,7 +69,7 @@ function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
             ry="7.4"
             fill={on > 0 ? JADE : 'none'}
             fillOpacity={on > 0 ? 0.35 + 0.65 * on : 0}
-            stroke={on > 0 ? JADE : GILT_DEEP}
+            stroke={on > 0 ? JADE : OCHRE_DEEP}
             strokeWidth="1.2"
             strokeDasharray={on > 0 ? undefined : '2 2'}
             transform={`rotate(${(k * 360) / PETALS} 32 32)`}
@@ -80,8 +80,8 @@ function DayRing({ sec, targetSec, label }: DayRingProps): React.JSX.Element {
         cx="32"
         cy="32"
         r="6"
-        fill={done >= 1 ? GILT : DEEP}
-        stroke={GILT}
+        fill={done >= 1 ? OCHRE : SILK_DEEP}
+        stroke={OCHRE}
         strokeWidth="1.6"
       />
     </svg>

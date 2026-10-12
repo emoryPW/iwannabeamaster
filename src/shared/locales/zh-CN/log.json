@@ -23,7 +23,7 @@
     "deleted": "记录已删除。"
   },
   "badge": {
-    "counts": "计入成就",
+    "counts": "计入 Steam",
     "progress": "仅计进度",
     "link": "{{badge}}：{{reason}}了解计入规则。"
   },
@@ -32,10 +32,10 @@
     "manualAll": "手动补记；所有手动补记都计入。",
     "manualInWindow_other": "在结束后 {{count}} 小时内补记的。",
     "manualOld_other": "在结束 {{count}} 小时之后才补记的。",
-    "manualTimerOnly": "只有计时器的记录才计入成就。",
-    "manualTooLong_other": "超过了 {{count}} 小时。",
+    "manualTimerOnly": "只有用计时器记下的练习才计入 Steam。",
+    "manualTooLong_other": "时长超过了 {{count}} 小时。",
     "baseline": "已有经验只会提高段位和等级。",
-    "import": "导入的时间不会计入成就。",
+    "import": "导入的时间不会计入 Steam。",
     "clockSkew": "保存时系统时钟看起来不对。",
     "overlap": "和已记下的时间重叠了。",
     "other": "只作为进度保留。"
@@ -49,8 +49,8 @@
     "start": "开始时间",
     "duration": "时长",
     "note": "备注",
-    "warnOld_other": "这段时间在 {{count}} 小时之前就结束了，所以只计进度，不计入成就。",
-    "warnTimerOnly": "手动补记只计进度，不计入成就。",
+    "warnOld_other": "这段练习结束已超过 {{count}} 小时，所以只计入进度，不计入 Steam。",
+    "warnTimerOnly": "手动补记只计进度，不计入 Steam。",
     "save": "保存",
     "cancel": "取消",
     "added": "已补记。",
@@ -61,7 +61,7 @@
     "title": "已有经验",
     "caption": "你已有的练习小时数。只会提高段位和等级，不影响别的。",
     "goal": "目标",
-    "duration": "数量",
+    "duration": "时长",
     "note": "备注",
     "save": "保存",
     "cancel": "取消",

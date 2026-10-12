@@ -48,7 +48,7 @@
     transform: rotate(35deg);
   }
   html[data-skin='ukiyoe'] .uk-leaf {
-    background: linear-gradient(135deg, var(--mat-gold-4, #fff3b8), var(--mat-gold-2, #c99a3b));
+    background: linear-gradient(135deg, var(--mat-gold-4, #fff3b8), var(--mat-gold-2, #b48a4e));
     clip-path: polygon(10% 0, 100% 20%, 85% 100%, 0 75%);
   }
   html[data-skin='ukiyoe'] .uk-anim .uk-fall {
@@ -172,7 +172,7 @@
   html[data-skin='ukiyoe'] .uk-light-num {
     font-family: var(--font-num);
     font-weight: 800;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     line-height: 1;
   }
   html[data-skin='ukiyoe'] .uk-light > svg {

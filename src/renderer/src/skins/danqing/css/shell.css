@@ -1,6 +1,6 @@
-/* Danqing shell (shell/ShellGrid.tsx; SKINS.md section 6): HUD row of lacquer plaques on top, the menu column on the
+/* Danqing shell (shell/ShellGrid.tsx; SKINS.md section 6): HUD row of paper plaques on top, the menu column on the
    left, `main` in the middle, the timer bar with the three goal plaques below, and a meander (回纹) band along the bottom
-   edge. Sizes are CSS px (Electron zoom already carries the UI scale). The grid sizes come from shell/useFrameVars.ts
+   edge. The frame is capped at 1600 px and centred; the page silk shows at its sides. Sizes are CSS px (Electron zoom already carries the UI scale). The grid sizes come from shell/useFrameVars.ts
    (--hud-h, --bar-h, --dq-menu-w), so the numbers live in one place with the --frame-* insets.
    Layouts: full (>= 1180 wide, the 1280 x 800 mockup), medium (960 to 1179: narrower menu, one More chip, bare goals)
    and short (under 720 high: lower rows, no Today window). */
@@ -12,15 +12,17 @@
     display: grid;
     grid-template-columns: var(--dq-menu-w, 196px) minmax(0, 1fr);
     grid-template-rows: var(--hud-h, 74px) minmax(0, 1fr) var(--bar-h, 78px);
-    gap: 10px;
-    padding: 10px 10px 18px;
+    gap: 12px;
+    padding: 12px 12px 18px;
     overflow: hidden;
+    max-width: 1600px;
+    margin-inline: auto;
     color: var(--ink);
   }
   /* The meander band: one gilt-brown key-fret line along the bottom edge, decorative. It is a background layer of the
      shell (not a pseudo-element: axe cannot decide the contrast of any text over an ancestor pseudo-element). */
   html[data-skin='danqing'] .dq-shell {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 6.5H3V1.5H13V5H6.5V3.3H9.8' fill='none' stroke='%238a6a22' stroke-width='1.1' stroke-linejoin='miter'/%3E%3Cpath d='M13 1.5V6.5H16' fill='none' stroke='%238a6a22' stroke-width='1.1'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 6.5H3V1.5H13V5H6.5V3.3H9.8' fill='none' stroke='%23af8848' stroke-width='1.1' stroke-linejoin='miter'/%3E%3Cpath d='M13 1.5V6.5H16' fill='none' stroke='%23af8848' stroke-width='1.1'/%3E%3C/svg%3E")
       bottom left / 16px 8px repeat-x;
   }
   html[data-skin='danqing'] .dq-header {
@@ -42,7 +44,7 @@
     padding: 2px 12px;
     font: inherit;
     font-weight: 700;
-    color: var(--moon);
+    color: var(--cloth);
     background: var(--cinnabar-fill);
     border: 2px solid var(--gilt);
     cursor: pointer;
@@ -97,7 +99,7 @@
   }
   html[data-skin='danqing'] .dq-menu-nav nav {
     display: grid;
-    grid-auto-rows: minmax(33px, 1fr);
+    grid-auto-rows: minmax(33px, 52px);
     align-content: start;
     gap: 1px;
     height: 100%;
@@ -134,12 +136,12 @@
     height: 26px;
   }
   html[data-skin='danqing'] .dq-menu-nav nav a:hover {
-    background: rgb(194 65 45 / 0.22);
+    background: rgb(164 61 52 / 0.1);
   }
   html[data-skin='danqing'] .dq-menu-nav nav a[aria-current='page'] {
-    color: var(--moon);
-    background: linear-gradient(90deg, #8a2a1a, #6e2216);
-    box-shadow: inset 3px 0 0 var(--gilt);
+    color: var(--cloth);
+    background: var(--cinnabar-fill);
+    box-shadow: inset 3px 0 0 var(--gilt-light);
   }
   html[data-skin='danqing'] .dq-menu-nav nav a[aria-current='page'] .dq-icon {
     color: var(--gilt-light);
@@ -163,12 +165,12 @@
     place-items: center;
     overflow: hidden;
     padding: 3px;
-    background: var(--lacquer-deep);
-    border: 2px solid var(--cinnabar);
+    background: var(--silk-deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     box-shadow:
-      inset 0 0 0 1px var(--gilt),
-      0 2px 0 #000000;
+      inset 0 0 0 2px var(--silk),
+      0 1.5px 0 rgb(138 106 44 / 0.35);
   }
   html[data-skin='danqing'] .dq-hudwin {
     display: flex;
@@ -205,7 +207,7 @@
     font-size: 15px;
   }
   html[data-skin='danqing'] .dq-hud-slot:has([data-archived]) {
-    background-color: #1c1210;
+    background-color: var(--silk-deep);
     background-image: none;
   }
   html[data-skin='danqing'] .dq-hud-nm {
@@ -234,12 +236,12 @@
     font-family: var(--font-head);
     font-size: 15px;
     font-weight: 700;
-    color: var(--gilt);
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .dq-hud-rank {
     min-width: 0;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--mineral-text);
     white-space: nowrap;
@@ -256,13 +258,13 @@
   }
   html[data-skin='danqing'] .dq-hud-cap {
     flex: none;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-soft);
   }
   html[data-skin='danqing'] .dq-hud-small {
     margin: 0;
     overflow: hidden;
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--ink-soft);
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -298,7 +300,7 @@
     flex: none;
     font-size: 15px;
     font-weight: 700;
-    color: var(--gilt);
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .dq-hud-slot [data-archived] {
     color: var(--ink-soft);
@@ -328,8 +330,8 @@
     box-sizing: border-box;
     width: 11px;
     height: 11px;
-    background: var(--ochre);
-    border: 1.5px solid var(--gilt);
+    background: var(--gilt);
+    border: 1.5px solid var(--gilt-deep);
     border-radius: 50%;
   }
 
@@ -343,14 +345,10 @@
     gap: 12px;
     margin-inline-start: auto;
     padding: 0 12px;
-    background-color: var(--lacquer-panel);
-    background-image: linear-gradient(165deg, #2e1e19 0%, var(--lacquer-panel) 38%, #1f1411 100%);
-    border: 2px solid var(--cinnabar);
+    background-color: var(--silk);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    box-shadow:
-      inset 0 0 0 3px #1f1411,
-      inset 0 0 0 4px rgb(217 180 90 / 0.5),
-      0 2px 0 #000000;
+    box-shadow: 0 1.5px 0 rgb(138 106 44 / 0.35);
   }
   html[data-skin='danqing'] .dq-hud [data-testid='steam-dot'] {
     flex: none;
@@ -371,14 +369,14 @@
     padding: 0 10px;
     font: inherit;
     font-weight: 700;
-    color: var(--gilt-light);
-    background: #3a2a12;
-    border: 1px solid var(--gilt);
-    border-radius: 2px;
+    color: var(--ink);
+    background: var(--silk);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
     cursor: pointer;
   }
   html[data-skin='danqing'] .dq-hud-morebtn:hover {
-    background: #4a3618;
+    background: var(--silk-2);
   }
   html[data-skin='danqing'] .dq-hud-morepanel {
     position: absolute;
@@ -389,11 +387,10 @@
     gap: 2px;
     min-width: 280px;
     padding: 6px;
-    background: var(--lacquer-panel);
-    border: 2px solid var(--cinnabar);
-    box-shadow:
-      inset 0 0 0 1px rgb(217 180 90 / 0.5),
-      0 3px 0 #000000;
+    background: var(--silk);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    box-shadow: 0 8px 20px rgb(40 57 50 / 0.22);
   }
   html[data-skin='danqing'] .dq-hud-morerow {
     display: grid;
@@ -406,7 +403,7 @@
     text-decoration: none;
   }
   html[data-skin='danqing'] .dq-hud-morerow:hover {
-    background: var(--lacquer-deep);
+    background: var(--silk-deep);
   }
   html[data-skin='danqing'] .dq-hud-morerow[data-archived] {
     color: var(--ink-soft);
@@ -415,7 +412,7 @@
     width: 12px;
     height: 12px;
     background: var(--swatch, var(--ochre));
-    border: 1.5px solid var(--gilt-deep);
+    border: 1px solid var(--gilt-deep);
   }
 
   /* Today window (menu column): date, amount, meter, status. */
@@ -436,19 +433,19 @@
     position: relative;
     height: 9px;
     margin: 2px 0;
-    border: 1.5px solid #5a3a2c;
+    border: 1px solid var(--line-strong);
     border-radius: 0;
-    background: #120b09;
+    background: var(--silk-deep);
   }
   html[data-skin='danqing'] .dq-hud [role='progressbar'] > [data-testid='progress-fill'] {
     height: 100%;
     border-radius: 0;
-    background: linear-gradient(180deg, #f0cf7c, #c99a3b);
+    background: linear-gradient(180deg, #d9b45a, #af8848);
   }
   html[data-skin='danqing'] .dq-hud-today [role='progressbar'] > [data-testid='progress-fill'] {
     height: 100%;
     border-radius: 0;
-    background: linear-gradient(180deg, #7adbb5, var(--mineral));
+    background: linear-gradient(180deg, #5fb08c, var(--mineral));
   }
   /* Cell dividers: a 1 CSS px line every 1/n of the bar. */
   html[data-skin='danqing'] .dq-hud [role='progressbar'][data-variant]::after,
@@ -461,8 +458,8 @@
       90deg,
       transparent 0,
       transparent calc(100% / var(--pips, var(--segments, 10)) - 1px),
-      #120b09 calc(100% / var(--pips, var(--segments, 10)) - 1px),
-      #120b09 calc(100% / var(--pips, var(--segments, 10)))
+      var(--silk) calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      var(--silk) calc(100% / var(--pips, var(--segments, 10)))
     );
   }
 
@@ -479,14 +476,11 @@
     gap: 10px;
     padding: 7px 10px;
     color: var(--ink);
-    border: 2px solid var(--cinnabar);
+    border: 1px solid var(--line-strong);
+    border-top: 2px solid var(--ink);
     border-radius: 3px;
-    background-color: var(--lacquer-panel);
-    background-image: linear-gradient(165deg, #2e1e19 0%, var(--lacquer-panel) 38%, #1f1411 100%);
-    box-shadow:
-      inset 0 0 0 3px #1f1411,
-      inset 0 0 0 4px rgb(217 180 90 / 0.5),
-      0 2px 0 #000000;
+    background-color: var(--silk);
+    box-shadow: 0 1.5px 0 rgb(138 106 44 / 0.35);
   }
   html[data-skin='danqing'] .dq-bar [data-testid='timer-bar'] {
     position: relative;
@@ -516,22 +510,22 @@
     letter-spacing: 0.14em;
     color: #fff3de;
     background: linear-gradient(180deg, #b8402a, #8e2616);
-    border: 2px solid #e3b769;
+    border: 1px solid #7e2a24;
     border-radius: 3px;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.25),
-      0 2px 0 #000000;
+      0 2px 0 #6c231e;
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-start[data-variant='secondary'] {
     color: var(--ink);
-    background: linear-gradient(180deg, #3a2a12, #2a1d0c);
-    border-color: var(--gilt);
-    box-shadow: 0 2px 0 #000000;
+    background: var(--silk-2);
+    border-color: var(--gilt-deep);
+    box-shadow: 0 2px 0 rgb(138 106 44 / 0.5);
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-start:disabled {
-    color: #c9b9a3;
-    background: var(--lacquer-deep);
-    border: 2px dotted var(--line-strong);
+    color: #5f5a48;
+    background: var(--silk-deep);
+    border: 1px dotted var(--line-strong);
     box-shadow: none;
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-start .dq-icon {
@@ -562,7 +556,7 @@
     align-self: center;
   }
   html[data-skin='danqing'] .pq-node label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     color: var(--ink-soft);
   }
@@ -570,10 +564,10 @@
     box-sizing: border-box;
     min-height: var(--target);
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ink);
-    background: var(--lacquer-deep);
-    border: 1px solid #6b4a38;
+    background: var(--paper-raised);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
 
@@ -587,7 +581,7 @@
     text-align: center;
   }
   html[data-skin='danqing'] .pq-elapsed-label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     color: var(--ink-soft);
   }
@@ -599,7 +593,7 @@
     color: var(--ink-soft);
   }
   html[data-skin='danqing'] .pq-elapsed-clock[data-state='running'] {
-    color: var(--gilt);
+    color: var(--cinnabar-text);
   }
   html[data-skin='danqing'] .pq-elapsed-clock[data-state='paused'] {
     color: var(--ink-soft);
@@ -647,7 +641,7 @@
   }
   html[data-skin='danqing'] .pq-mode select option {
     color: var(--ink);
-    background: var(--lacquer-panel);
+    background: var(--silk);
   }
   html[data-skin='danqing'] .pq-mode-face {
     position: absolute;
@@ -677,11 +671,10 @@
     width: 190px;
     padding: 8px;
     color: var(--ink);
-    background: var(--lacquer-panel);
-    border: 2px solid var(--cinnabar);
-    box-shadow:
-      inset 0 0 0 1px rgb(217 180 90 / 0.5),
-      0 3px 0 #000000;
+    background: var(--silk);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    box-shadow: 0 -8px 20px rgb(40 57 50 / 0.2);
   }
 
   /* Pause, Resume and Stop: lacquer squares with a bronze rim (dotted while disabled); Resume is the cinnabar one. */
@@ -699,23 +692,23 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--ink-soft);
-    background: var(--lacquer);
-    border: 1px solid #6b5a44;
+    background: var(--silk);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     box-shadow: none;
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-slot[data-variant='primary'] {
     color: #fff3de;
     background: var(--cinnabar-fill);
-    border: 1px solid #e3b769;
+    border: 1px solid #7e2a24;
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-slot:disabled {
-    color: #928672;
-    border: 1.5px dotted var(--line-strong);
+    color: #5f5a48;
+    border: 1px dotted var(--line-strong);
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-slot:not(:disabled):hover {
     color: var(--ink);
-    background: #3a251e;
+    background: var(--silk-2);
   }
   html[data-skin='danqing'] .dq-bar .pq-bar-slot .dq-icon {
     width: 16px;
@@ -738,11 +731,11 @@
     padding: 0 4px;
     text-align: center;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     color: var(--ink-soft);
-    background-color: var(--lacquer-panel2);
-    border: 2px solid #7a5a2a;
+    background-color: var(--silk-2);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   html[data-skin='danqing'] .dq-goal-value {
@@ -750,7 +743,7 @@
     font-size: 20px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--gilt);
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .dq-goal-value[data-kind='text'],
   html[data-skin='danqing'] .dq-goal-value[data-kind='empty'] {
@@ -814,7 +807,7 @@
     width: 76px;
   }
   html[data-skin='danqing'] .dq-shell--medium .dq-goal-label {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   html[data-skin='danqing'] .dq-shell--medium .dq-goal-value {
     font-size: 18px;

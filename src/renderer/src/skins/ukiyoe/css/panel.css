@@ -7,14 +7,20 @@
     box-sizing: border-box;
     color: var(--ink);
     background: var(--washi-window);
-    border: 2px solid var(--sumi);
+    border: 1.5px solid var(--sumi);
     border-radius: 2px;
     box-shadow:
-      inset 0 0 0 3px var(--washi-window),
-      inset 0 0 0 4px var(--sumi-soft);
+      inset 0 0 0 4px var(--washi-window),
+      inset 0 0 0 5px var(--line);
   }
   html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-window-body {
-    padding: 16px;
+    padding: 16px 18px;
+  }
+  /* Panels inside a panel (cards, rows, tool boxes) keep one hairline only: no second double frame. */
+  html[data-skin='ukiyoe'] [data-ui='panel'] [data-ui='panel'] {
+    border-width: 1px;
+    border-color: var(--line-strong);
+    box-shadow: none;
   }
   html[data-skin='ukiyoe'] [data-ui='panel'][data-titled] > .uk-window-body {
     padding-top: 28px;
@@ -40,21 +46,21 @@
     flex: 0 1 auto;
     min-width: 0;
     margin: 0;
-    padding: 1px 12px 2px;
+    padding: 2px 12px 2px 14px;
     font-family: var(--font-head);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--ink);
-    background: var(--ochre);
-    border: 2px solid var(--sumi);
+    background: var(--washi);
+    border: 1.5px solid var(--sumi);
+    /* The title slip: a paper label with a vermilion binding edge. */
+    box-shadow: inset 4px 0 0 var(--shu);
     overflow-wrap: anywhere;
-    /* The cut lower-left corner of a block-print title plate. */
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
   }
   html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] > .uk-title > .uk-title-text {
-    color: #fff;
-    background: var(--shu-deep);
+    background: var(--washi-window);
+    box-shadow: inset 4px 0 0 var(--ochre);
   }
   html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > .uk-title-actions {
     display: flex;
@@ -70,7 +76,7 @@
     max-width: 100%;
     padding: 0 6px 2px;
     background: var(--washi-window);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.3;
   }
   html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] > .uk-title > .uk-title-actions {
@@ -84,7 +90,7 @@
     min-height: var(--target);
     height: 28px;
     padding-block: 0;
-    font-size: 13px;
+    font-size: 14px;
   }
   html[data-skin='ukiyoe']:lang(en) [data-ui='panel'] > .uk-title > .uk-title-text,
   html[data-skin='ukiyoe'][data-readable] [data-ui='panel'] > .uk-title > .uk-title-text {
@@ -94,9 +100,7 @@
   /* Tones: raised is the window face, sunken the inset paper, plain a bare area. */
   html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] {
     background: var(--washi-inset);
-    box-shadow:
-      inset 0 0 0 3px var(--washi-inset),
-      inset 0 0 0 4px var(--sumi-soft);
+    box-shadow: none;
   }
   html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='plain'] {
     background: transparent;
@@ -118,7 +122,7 @@
     min-width: var(--target);
     min-height: var(--target);
     box-sizing: border-box;
-    border: 2px solid var(--sumi);
+    border: 1.5px solid var(--sumi);
     border-radius: 3px;
     background: var(--washi-window);
     color: var(--ink);

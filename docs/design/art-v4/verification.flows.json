@@ -1,0 +1,255 @@
+{
+  "defaults": {
+    "route": "home?demo=1",
+    "demo": false,
+    "now": "2026-10-12T12:00:00Z",
+    "tz": 480,
+    "steps": [
+      {
+        "shot": "home"
+      },
+      {
+        "route": "masteries"
+      },
+      {
+        "shot": "masteries"
+      },
+      {
+        "route": "mastery/demo-m1"
+      },
+      {
+        "shot": "mastery"
+      },
+      {
+        "route": "plan"
+      },
+      {
+        "shot": "plan"
+      },
+      {
+        "route": "achievements"
+      },
+      {
+        "shot": "achievements"
+      },
+      {
+        "route": "stats"
+      },
+      {
+        "shot": "stats"
+      },
+      {
+        "route": "benchmarks"
+      },
+      {
+        "shot": "benchmarks"
+      },
+      {
+        "route": "log"
+      },
+      {
+        "shot": "log"
+      },
+      {
+        "route": "settings"
+      },
+      {
+        "shot": "settings"
+      },
+      {
+        "route": "honest"
+      },
+      {
+        "shot": "honest"
+      },
+      {
+        "route": "about"
+      },
+      {
+        "shot": "about"
+      }
+    ]
+  },
+  "flows": [
+    {
+      "name": "pixel-zh-1280",
+      "skin": "pixel",
+      "lang": "zh-CN",
+      "size": "1280x800"
+    },
+    {
+      "name": "pixel-en-1280",
+      "skin": "pixel",
+      "lang": "en",
+      "size": "1280x800"
+    },
+    {
+      "name": "pixel-zh-960",
+      "skin": "pixel",
+      "lang": "zh-CN",
+      "size": "960x640"
+    },
+    {
+      "name": "pixel-en-960",
+      "skin": "pixel",
+      "lang": "en",
+      "size": "960x640"
+    },
+    {
+      "name": "pixel-zh-1920",
+      "skin": "pixel",
+      "lang": "zh-CN",
+      "size": "1920x1080"
+    },
+    {
+      "name": "pixel-en-1920",
+      "skin": "pixel",
+      "lang": "en",
+      "size": "1920x1080"
+    },
+    {
+      "name": "ukiyoe-zh-1280",
+      "skin": "ukiyoe",
+      "lang": "zh-CN",
+      "size": "1280x800"
+    },
+    {
+      "name": "ukiyoe-en-1280",
+      "skin": "ukiyoe",
+      "lang": "en",
+      "size": "1280x800"
+    },
+    {
+      "name": "ukiyoe-zh-960",
+      "skin": "ukiyoe",
+      "lang": "zh-CN",
+      "size": "960x640"
+    },
+    {
+      "name": "ukiyoe-en-960",
+      "skin": "ukiyoe",
+      "lang": "en",
+      "size": "960x640"
+    },
+    {
+      "name": "ukiyoe-zh-1920",
+      "skin": "ukiyoe",
+      "lang": "zh-CN",
+      "size": "1920x1080"
+    },
+    {
+      "name": "ukiyoe-en-1920",
+      "skin": "ukiyoe",
+      "lang": "en",
+      "size": "1920x1080"
+    },
+    {
+      "name": "danqing-zh-1280",
+      "skin": "danqing",
+      "lang": "zh-CN",
+      "size": "1280x800"
+    },
+    {
+      "name": "danqing-en-1280",
+      "skin": "danqing",
+      "lang": "en",
+      "size": "1280x800"
+    },
+    {
+      "name": "danqing-zh-960",
+      "skin": "danqing",
+      "lang": "zh-CN",
+      "size": "960x640"
+    },
+    {
+      "name": "danqing-en-960",
+      "skin": "danqing",
+      "lang": "en",
+      "size": "960x640"
+    },
+    {
+      "name": "danqing-zh-1920",
+      "skin": "danqing",
+      "lang": "zh-CN",
+      "size": "1920x1080"
+    },
+    {
+      "name": "danqing-en-1920",
+      "skin": "danqing",
+      "lang": "en",
+      "size": "1920x1080"
+    },
+    {
+      "name": "tabletop-zh-1280",
+      "skin": "tabletop",
+      "lang": "zh-CN",
+      "size": "1280x800"
+    },
+    {
+      "name": "tabletop-en-1280",
+      "skin": "tabletop",
+      "lang": "en",
+      "size": "1280x800"
+    },
+    {
+      "name": "tabletop-zh-960",
+      "skin": "tabletop",
+      "lang": "zh-CN",
+      "size": "960x640"
+    },
+    {
+      "name": "tabletop-en-960",
+      "skin": "tabletop",
+      "lang": "en",
+      "size": "960x640"
+    },
+    {
+      "name": "tabletop-zh-1920",
+      "skin": "tabletop",
+      "lang": "zh-CN",
+      "size": "1920x1080"
+    },
+    {
+      "name": "tabletop-en-1920",
+      "skin": "tabletop",
+      "lang": "en",
+      "size": "1920x1080"
+    },
+    {
+      "name": "card-album-zh-1280",
+      "skin": "card-album",
+      "lang": "zh-CN",
+      "size": "1280x800"
+    },
+    {
+      "name": "card-album-en-1280",
+      "skin": "card-album",
+      "lang": "en",
+      "size": "1280x800"
+    },
+    {
+      "name": "card-album-zh-960",
+      "skin": "card-album",
+      "lang": "zh-CN",
+      "size": "960x640"
+    },
+    {
+      "name": "card-album-en-960",
+      "skin": "card-album",
+      "lang": "en",
+      "size": "960x640"
+    },
+    {
+      "name": "card-album-zh-1920",
+      "skin": "card-album",
+      "lang": "zh-CN",
+      "size": "1920x1080"
+    },
+    {
+      "name": "card-album-en-1920",
+      "skin": "card-album",
+      "lang": "en",
+      "size": "1920x1080"
+    }
+  ]
+}

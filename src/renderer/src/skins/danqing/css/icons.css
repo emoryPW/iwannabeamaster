@@ -1,11 +1,11 @@
-/* Danqing icons: gilt line icons (parts/Icon.tsx). Gilt by default; the tier tints, never the only cue. */
+/* Danqing icons: ink-gilt line icons (parts/Icon.tsx). Gilt by default; the tier tints, never the only cue. */
 @layer skin {
   html[data-skin='danqing'] .dq-icon {
     display: inline-block;
     flex: none;
     vertical-align: middle;
     pointer-events: none;
-    color: var(--gilt);
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .dq-icon[data-tier='done'] {
     color: var(--mineral-text);
@@ -14,10 +14,10 @@
     color: var(--ochre-text);
   }
   html[data-skin='danqing'] .dq-icon[data-tier='2'] {
-    color: var(--mute);
+    color: var(--ink-mute);
   }
   html[data-skin='danqing'] .dq-icon[data-tier='3'] {
-    color: var(--gilt-light);
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .dq-icon[data-tier='4'] {
     color: var(--azurite-text);

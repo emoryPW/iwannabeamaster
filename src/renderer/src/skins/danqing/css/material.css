@@ -23,30 +23,30 @@ html[data-skin='danqing'] .dq-mat-socket {
   overflow: visible;
 }
 html[data-skin='danqing'] .dq-mat-art {
-  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 1.5px 0 rgb(40 57 50 / 0.4));
 }
-/* the empty socket: an unlit lacquer plate with a dotted gilt-brown rim and a light edge up-left */
+/* the empty socket: an unlit paper plate with a dotted gilt-brown rim and a light edge up-left */
 html[data-skin='danqing'] .dq-mat-lit,
 html[data-skin='danqing'] .dq-mat-shade,
 html[data-skin='danqing'] .dq-mat-blind {
   fill: none;
 }
 html[data-skin='danqing'] .dq-mat-lit {
-  stroke: rgb(246 227 160 / 0.2);
+  stroke: rgb(255 255 255 / 0.7);
   stroke-width: 2.5;
 }
 html[data-skin='danqing'] .dq-mat-shade {
-  stroke: rgb(0 0 0 / 0.5);
+  stroke: rgb(40 57 50 / 0.3);
   stroke-width: 2.5;
 }
 html[data-skin='danqing'] .dq-mat-blind {
-  fill: var(--lacquer-panel2);
+  fill: var(--silk-2);
   stroke: var(--line-strong);
   stroke-width: 2.4;
   stroke-dasharray: 5 4;
 }
 
-/* the emblem plate: a small lacquer tablet with a gilt rim over the bottom-right corner */
+/* the emblem plate: a small paper tablet with an ink rim over the bottom-right corner */
 html[data-skin='danqing'] .dq-mat-plate {
   position: absolute;
   right: -0.15rem;
@@ -58,10 +58,10 @@ html[data-skin='danqing'] .dq-mat-plate {
   width: 1.75rem;
   height: 1.75rem;
   padding: 0.2rem;
-  background: var(--lacquer-deep);
-  border: 2px solid var(--gilt);
+  background: var(--silk);
+  border: 1.5px solid var(--ink);
   border-radius: 3px;
-  color: var(--moon);
+  color: var(--ink);
   z-index: 1;
   pointer-events: none;
 }
@@ -75,10 +75,10 @@ html[data-skin='danqing'] .dq-mat-plate svg {
   height: 100%;
 }
 html[data-skin='danqing'] .dq-mat-plate[data-empty] {
-  background: var(--lacquer-panel2);
+  background: var(--silk-2);
   border-style: dashed;
   border-color: var(--line-strong);
-  color: var(--mute);
+  color: var(--ink-mute);
 }
 
 /* the fx layer sits over the art; it never takes pointer events */

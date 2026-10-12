@@ -24,7 +24,7 @@ export const AREAS: readonly (readonly Pair[])[] = [
     ['Repertoire', '曲目'],
     ['Ear training', '听音'],
     ['Improvisation', '即兴'],
-    ['Performance', '演出']
+    ['Performance', '表演']
   ],
   [
     ['Kana', '假名'],

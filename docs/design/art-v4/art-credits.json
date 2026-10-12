@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "note": "Honest record of art provenance. Updated by scripts/ingest-art.mjs --apply when reviewed raster art is bundled.",
+  "vector": {
+    "author": "I Wanna Be A Master project",
+    "rights": "Original vector drawn in code for this project; no third-party artwork is traced or copied.",
+    "thirdPartyArtBundled": false
+  },
+  "raster": []
+}

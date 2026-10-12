@@ -1,9 +1,12 @@
-// Camp scene geometry. The art is a 700 x 360 box; HTML overlays (hero button, signpost board, fire badge, torch) are
-// placed in percent of that box so they stay on their anchors at any width.
+// Camp inset geometry. The Home plate is an atlas sheet (700 x 360, `MAP_VIEWBOX`); the live camp is a small inset on it
+// that shows the camp's own coordinates through the crop `VB` (the camp scenery is still drawn in 700 x 360 units).
+// HTML overlays (hero button, fire badge, torch) are placed in percent of the inset so they stay on their anchors.
 import type { CSSProperties } from 'react'
 
-export const VB = { x: 0, y: 0, w: 700, h: 360 } as const
+export const VB = { x: 60, y: 40, w: 520, h: 320 } as const
+export const INSET_ASPECT = VB.w / VB.h
 export const VIEWBOX = `${VB.x} ${VB.y} ${VB.w} ${VB.h}`
+export const MAP_VIEWBOX = '0 0 700 360'
 
 export const pctX = (x: number): number => ((x - VB.x) / VB.w) * 100
 export const pctY = (y: number): number => ((y - VB.y) / VB.h) * 100
@@ -18,12 +21,11 @@ export function box(x: number, y: number, w: number, h: number): CSSProperties {
   }
 }
 
-/** Anchors of the scene (art units): the adventurer, the campfire, the signpost and the torch. */
-export const HERO = { x: 326, feet: 318, scale: 1.55 } as const
+/** Anchors of the scene (art units): the adventurer, the campfire, and the torch. */
+export const HERO = { x: 330, feet: 320, scale: 1.75 } as const
 export const FIRE = { x: 190, base: 312 } as const
-export const SIGN = { x: 600, plateBottom: 190, foot: 276 } as const
-export const TORCH = { x: 644, y: 220, w: 36, h: 64 } as const
-export const PILE = { x: 100, base: 324 } as const
+export const TORCH = { x: 64, y: 190, w: 36, h: 64 } as const
+export const PILE = { x: 114, base: 324 } as const
 
 /** The figure svg covers viewBox (-34 -70 66 92), feet on y 17: this is its box at the hero's scale. */
 export const heroBox = (): CSSProperties =>

@@ -28,11 +28,15 @@ html[data-skin='ukiyoe'] .uk-scene-stage {
 html[data-skin='ukiyoe'] .uk-scene-box {
   position: absolute;
   left: 50%;
-  /* Cover the stage at the art aspect; show the lower 70 percent of what is cropped (so the sky loses more). */
+  /* Cover the stage at the art aspect; centre the crop (sky and shore lose the same). */
   width: max(100cqw, 187.17cqh);
   aspect-ratio: 700 / 374;
-  top: calc((100cqh - max(53.43cqw, 100cqh)) * 0.3);
+  top: calc((100cqh - max(53.43cqw, 100cqh)) * 0.64);
   transform: translateX(-50%);
+}
+html[data-skin='ukiyoe'] .uk-scene-slot {
+  position: absolute;
+  inset: 0;
 }
 html[data-skin='ukiyoe'] .uk-scene-art {
   position: absolute;
@@ -43,7 +47,7 @@ html[data-skin='ukiyoe'] .uk-scene-art {
 }
 html[data-skin='ukiyoe'] .uk-scene-head {
   position: absolute;
-  top: 0.5rem;
+  top: 2.3rem;
   left: 0.5rem;
   display: flex;
   flex-wrap: wrap;
@@ -58,7 +62,7 @@ html[data-skin='ukiyoe'] .uk-scene-title {
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-head);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
@@ -69,7 +73,7 @@ html[data-skin='ukiyoe'] .uk-scene-day {
   border: 1.5px solid var(--sumi);
   background: var(--washi-window);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 html[data-skin='ukiyoe'] .uk-scene-door {
@@ -100,7 +104,7 @@ html[data-skin='ukiyoe'] .uk-scene-sign {
   border: 2.5px solid var(--sumi);
   background: var(--ochre);
   color: var(--sumi);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 800;
   line-height: 1.25;
   text-align: center;
@@ -108,7 +112,7 @@ html[data-skin='ukiyoe'] .uk-scene-sign {
 }
 html[data-skin='ukiyoe'] .uk-scene-tokens {
   position: absolute;
-  top: 0.5rem;
+  top: 2.3rem;
   right: 0.5rem;
   display: inline-flex;
   padding: 0.2rem 0.4rem;
@@ -124,7 +128,7 @@ html[data-skin='ukiyoe'] .uk-scene-caption {
   border-top: 0;
   background: var(--washi-window);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 html[data-skin='ukiyoe'] .uk-scene-caption p {
@@ -214,7 +218,7 @@ html[data-skin='ukiyoe'] .uk-streak-days {
 }
 html[data-skin='ukiyoe'] .uk-streak-best {
   color: var(--ink-soft);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 html[data-skin='ukiyoe'] .uk-streak-dim .uk-streak-days {
   color: var(--ink-soft);
@@ -275,7 +279,7 @@ html[data-skin='ukiyoe'] .uk-st {
   display: grid;
   grid-template-rows: 1.4rem 5rem 1.2rem;
   justify-items: center;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-align: center;
 }
@@ -312,12 +316,12 @@ html[data-skin='ukiyoe'] .uk-st[data-even] .uk-stile {
 html[data-skin='ukiyoe'] .uk-st-hours {
   align-self: end;
   font-family: var(--font-num);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 900;
 }
 html[data-skin='ukiyoe'] .uk-st-hours small {
   margin-left: 0.1rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 html[data-skin='ukiyoe'] .uk-st[data-state='next'] .uk-st-hours,
 html[data-skin='ukiyoe'] .uk-st[data-state='ahead'] .uk-st-hours {
@@ -363,7 +367,7 @@ html[data-skin='ukiyoe'] .uk-road-table {
 html[data-skin='ukiyoe'] .uk-road-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 html[data-skin='ukiyoe'] .uk-road-table th,
 html[data-skin='ukiyoe'] .uk-road-table td {

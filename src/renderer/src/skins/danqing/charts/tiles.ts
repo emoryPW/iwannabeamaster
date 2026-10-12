@@ -45,22 +45,22 @@ function pattern(
   return real.createPattern(tile, 'repeat')
 }
 
-/** The fill lookup of one paint: slot patterns on goal colours, fog on the unlit lacquer, gilt level outline and moon marks. */
+/** The fill lookup of one paint: slot patterns on goal colours, fog on the unlit lacquer, ink level outline and paper marks. */
 export function makeFillFor(ctx: Ctx2D, css: TileColors): FillFor {
   const c = (name: string): string => css.get(name) || FALLBACK
-  const ink = c('--gilt-light')
-  const dark = c('--lacquer-deep')
-  const light = c('--moon')
+  const ink = c('--night')
+  const dark = c('--night')
+  const light = c('--cloth')
   const cache = new Map<string, Fill>()
   return (key: Slot | 'fog' | 'ink' | 'mark'): Fill => {
     if (key === 'ink') return ink
-    if (key === 'mark') return c('--moon')
+    if (key === 'mark') return c('--cloth')
     const id = String(key)
     const hit = cache.get(id)
     if (hit) return hit
     let fill: Fill
     if (key === 'fog') {
-      const base = c('--lacquer-deep')
+      const base = c('--silk-deep')
       fill = pattern(ctx, FOG_PATTERN, base, c('--line-strong'), 0.55) ?? base
     } else {
       const base = c(slotVar(key))

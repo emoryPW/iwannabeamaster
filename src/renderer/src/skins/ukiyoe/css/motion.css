@@ -1,0 +1,168 @@
+/* Ukiyo-e motion: six meaningful, finite effects on transform and opacity only.
+   start      the Start plate is pressed like a seal                 (practice event, 300 ms)
+   pause      the timer bar ebbs back like a drawn wave              (practice event, 220 ms)
+   resume     the timer bar flows forward again                      (practice event, 220 ms)
+   saved      the Today window is stamped and the goal cells settle  (practice event, 340 ms)
+   reward     the earned item rises into the ceremony stage          (state, 700 ms)
+   detail     the detail window slides in with its content           (state, 220 ms)
+   selection  a picked seal or tile settles into place               (state, 160 ms)
+   The practice events come from the attributes the shared bridge sets (never under Reduce Motion, Quiet or a hidden
+   window). The state effects read the same gates from custom properties set below, so a gated page is static. */
+@layer skin {
+  html[data-skin='ukiyoe'][data-practice-motion='start'] .uk-bar .pq-bar-start {
+    animation: uk-mo-stamp 300ms cubic-bezier(0.2, 0.9, 0.3, 1) 1;
+  }
+  html[data-skin='ukiyoe'][data-practice-motion='start'] .uk-hud-practice {
+    animation: uk-mo-press 300ms ease-out 1;
+  }
+  html[data-skin='ukiyoe'][data-practice-motion='pause'] .uk-bar [data-testid='timer-bar'] {
+    animation: uk-mo-ebb 220ms ease-out 1;
+  }
+  html[data-skin='ukiyoe'][data-practice-motion='resume'] .uk-bar [data-testid='timer-bar'] {
+    animation: uk-mo-flow 220ms ease-out 1;
+  }
+  html[data-skin='ukiyoe'][data-practice-motion='saved'] .uk-hud-today {
+    animation: uk-mo-seal 340ms cubic-bezier(0.2, 0.9, 0.3, 1) 1;
+  }
+  html[data-skin='ukiyoe'][data-practice-motion='saved'] .uk-goal {
+    animation: uk-mo-settle 340ms ease-out 1;
+  }
+
+  @keyframes uk-mo-stamp {
+    0% {
+      transform: scale(1.08);
+      opacity: 0.8;
+    }
+    55% {
+      transform: scale(0.97);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes uk-mo-press {
+    0% {
+      transform: translateY(2px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes uk-mo-ebb {
+    0% {
+      transform: translateX(0);
+    }
+    45% {
+      transform: translateX(-5px);
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes uk-mo-flow {
+    0% {
+      transform: translateX(7px);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes uk-mo-seal {
+    0% {
+      transform: scale(0.97);
+      opacity: 0.7;
+    }
+    60% {
+      transform: scale(1.012);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes uk-mo-settle {
+    0% {
+      transform: translateY(3px);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* State effects: the gates set the properties, an ungated page leaves them unset and nothing moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-skin='ukiyoe']:not([data-hidden], [data-reduce-motion='on'], [data-uk-quiet]) {
+      --uk-mo-reward: uk-mo-reveal 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1 both;
+      --uk-mo-reward-item: uk-mo-reveal-item 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1 both;
+      --uk-mo-detail: uk-mo-slide 220ms ease-out 1 both;
+      --uk-mo-select: uk-mo-pick 160ms ease-out 1;
+    }
+  }
+  html[data-skin='ukiyoe'][data-reduce-motion='off']:not([data-hidden], [data-uk-quiet]) {
+    --uk-mo-reward: uk-mo-reveal 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1 both;
+    --uk-mo-reward-item: uk-mo-reveal-item 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1 both;
+    --uk-mo-detail: uk-mo-slide 220ms ease-out 1 both;
+    --uk-mo-select: uk-mo-pick 160ms ease-out 1;
+  }
+  html[data-skin='ukiyoe'] .uk-cel-stage[data-motion='on'] .uk-cel-art > svg {
+    animation: var(--uk-mo-reward, none);
+  }
+  /* The reward item is centred by its own transform (celebration.css), so it gets its own reveal that keeps it. */
+  html[data-skin='ukiyoe'] .uk-cel-item {
+    animation: var(--uk-mo-reward-item, none);
+  }
+  html[data-skin='ukiyoe'] .uk-wall-detail {
+    animation: var(--uk-mo-detail, none);
+  }
+  html[data-skin='ukiyoe'] :is(.uk-wall-slot, .uk-wall-tile)[aria-selected='true'],
+  html[data-skin='ukiyoe'] .pq-skill-row[data-selected],
+  html[data-skin='ukiyoe'] .uk-menu-nav nav a[aria-current='page'] {
+    animation: var(--uk-mo-select, none);
+  }
+
+  @keyframes uk-mo-reveal {
+    0% {
+      transform: translateY(10px) scale(0.94);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes uk-mo-reveal-item {
+    0% {
+      transform: translate(-50%, -58%) translateY(10px) scale(0.94);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, -58%) translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes uk-mo-slide {
+    0% {
+      transform: translateX(10px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes uk-mo-pick {
+    0% {
+      transform: scale(0.96);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

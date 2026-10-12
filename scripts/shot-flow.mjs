@@ -1,4 +1,7 @@
 /* global window, document, getComputedStyle */
+// demo:true is the main-process bridge demo (English, host time); it ignores lang/now/tz/results. For those, start
+// from a route with the renderer demo instead ("home?demo=1" or "home?empty=1"), where @first/@title do not work
+// (use literal renderer ids like mastery/demo-m1). Each shot checks html.lang and data-skin against lang and skin.
 // node scripts/shot-flow.mjs <flow.json> [--out <dir>]
 // Scripted screenshots from a JSON step list (R10 builds the review pack on this).
 // The file holds one flow object, an array of flows, or { "defaults": {...}, "flows": [...] }.
@@ -129,6 +132,32 @@ export function parseStep(raw, where) {
 }
 
 /**
+ * True when the start route itself selects the renderer's own demo/empty world (`?demo=1` / `?empty=1`),
+ * the only path that honors the lang/now/tz/results startup flags. Main-process `demo:true` is a different
+ * thing: a bridge demo with English and host time.
+ * @param {string} route
+ */
+export function selectsRendererWorld(route) {
+  return /[?&](demo|empty)=1(&|$)/.test(route)
+}
+
+/**
+ * Fail when the page does not show the requested language or skin. No relabeling, no retry.
+ * @param {{ name: string, lang?: string, skin?: string }} flow
+ * @param {{ lang: string | null | undefined, skin: string | null | undefined }} actual
+ */
+export function assertAppearance(flow, actual) {
+  for (const k of /** @type {const} */ (['lang', 'skin'])) {
+    if (flow[k] !== undefined && flow[k] !== actual[k]) {
+      throw new Error(
+        `flow ${flow.name}: requested ${k} ${flow[k]} but the page has ${k} ${actual[k] || '(none)'}; ` +
+          'the startup flags were not honored (see the demo/demo:true note in scripts/shot-flow.mjs)'
+      )
+    }
+  }
+}
+
+/**
  * Turn parsed JSON into validated flows. The start state goes through parseShotArgs, so every option is
  * validated exactly like `npm run shot`.
  * @param {unknown} json
@@ -177,6 +206,18 @@ export function parseFlows(json, knownSkins) {
     ) {
       throw new Error(`${where}: timeScale must be a number from 1 to 100`)
     }
+    const startRoute = argv[0]
+    const renderer = selectsRendererWorld(startRoute)
+    if (f.demo === true && !renderer) {
+      const clash = ['lang', 'now', 'tz', 'results'].filter((k) => f[k] !== undefined)
+      if (clash.length) {
+        throw new Error(
+          `${where} (${name}): demo:true (main-process bridge demo) ignores ${clash.join(', ')}; ` +
+            'those startup flags are only honored by the renderer demo. Drop demo:true and start from ' +
+            'a route like "home?demo=1" (or "home?empty=1") to use them, or drop the flags to keep the bridge demo.'
+        )
+      }
+    }
     let shot
     try {
       shot = parseShotArgs(argv, knownSkins)
@@ -188,6 +229,15 @@ export function parseFlows(json, knownSkins) {
     const rawSteps = f.steps === undefined ? [] : f.steps
     if (!Array.isArray(rawSteps)) throw new Error(`${where}: steps must be an array`)
     const steps = rawSteps.map((s, j) => parseStep(s, `${where} step ${j + 1}`))
+    if (renderer) {
+      const alias = steps.find((s) => s.type === 'route' && s.route.startsWith('mastery/@'))
+      if (alias) {
+        throw new Error(
+          `${where} (${name}): route ${alias.route} resolves through the preload bridge, which a renderer ` +
+            'demo/empty flow does not use. Use a literal renderer id such as mastery/demo-m1.'
+        )
+      }
+    }
     const shots = steps.filter((s) => s.type === 'shot').map((s) => s.name)
     if (shots.length === 0) throw new Error(`${where} (${name}): no shot step`)
     if (new Set(shots).size !== shots.length)
@@ -198,6 +248,8 @@ export function parseFlows(json, knownSkins) {
       height: shot.height,
       dpr: shot.dpr,
       theme: shot.theme,
+      lang: shot.lang,
+      skin: shot.skin,
       hash: shot.hash,
       demo: f.demo === true,
       timeScale: f.timeScale ?? 1,
@@ -227,6 +279,28 @@ function scrollInPage(a) {
   }
   el.scrollTop = a.to ?? el.scrollTop + (a.by ?? 0)
   return el.scrollTop
+}
+
+export function pageSelector(route) {
+  const name = route.replace(/^[#/]+/, '').split('?')[0].split('/')[0] || 'home'
+  return `[data-testid="page-${name}"]`
+}
+
+export async function navigateRoute(page, route) {
+  await page.evaluate(async (r) => {
+    const hash = `#/${r}`
+    if (window.location.hash === hash) return
+    await new Promise((resolve) => {
+      window.addEventListener('hashchange', resolve, { once: true })
+      window.location.hash = hash
+    })
+  }, route)
+  // data-ready only covers the first route, not later lazy page loads.
+  await page.waitForSelector(pageSelector(route), { timeout: 10_000 })
+  await page.waitForSelector('[data-testid="page-loading"]', {
+    timeout: 10_000,
+    state: 'hidden'
+  })
 }
 
 /** Resolve @first and @title:<Title> in a route step against the live document. */
@@ -308,15 +382,22 @@ async function main() {
           })
         }
         await page.waitForSelector('html[data-ready]', { timeout: 10_000, state: 'attached' })
+        const checkAppearance = async () =>
+          assertAppearance(
+            flow,
+            await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              skin: document.documentElement.dataset.skin
+            }))
+          )
+        await checkAppearance()
         const outDir = join(base, flow.name)
         mkdirSync(outDir, { recursive: true })
         for (const step of flow.steps) {
           switch (step.type) {
             case 'route': {
               const route = await resolveRoute(page, step.route)
-              await page.evaluate((r) => {
-                window.location.hash = `#/${r}`
-              }, route)
+              await navigateRoute(page, route)
               break
             }
             case 'click':
@@ -345,6 +426,7 @@ async function main() {
               await page.waitForSelector(step.selector, { timeout: 10_000 })
               break
             case 'shot': {
+              await checkAppearance()
               const out = join(outDir, `${step.name}.png`)
               if (cdp) {
                 const s = await cdp.send('Page.captureScreenshot', { format: 'png' })

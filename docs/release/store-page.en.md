@@ -20,7 +20,7 @@ I Wanna Be A Master is a quiet desktop tracker for people who want to get very g
 
 **See progress honestly.** Statistics, a log, hour grids, benchmarks you set yourself, and a pixel character whose level, rank, outfit and camp follow your hours, from the first step to the twelfth region of the Overworld. Practice badges change material as your practice adds up, through eleven materials. Rest days are part of the design, and a few rest tokens protect your streak.
 
-**Looks.** Pixel Quest, a pixel-art adventure look, is the default. Four more looks change the whole game, not just the colours: Ukiyo-e, Danqing, Adventurer's Handbook and Card Album. Pick one in Settings at any time; your progress stays the same. An optional flashy outline mode adds a metallic shine to windows and badges, and goes still when reduced motion is on.
+**Looks.** Pixel Quest, a pixel-art adventure look, is the default. Four more looks change the whole game, not just the colours: Ukiyo-e, Danqing, Adventurer's Handbook and Card Album. Pick one in Settings at any time; your progress stays the same. An optional flashy outline mode adds a metallic shine to windows and badges. Pixel Quest also lets an occasional highlight sweep across; with reduced motion on, only the static outline stays.
 
 **Easy to read.** Readable text swaps the decorative lettering for a plain, easy-to-read font, and the UI scale runs from 80 to 200 percent. The game works with the keyboard and follows your system's reduced-motion setting.
 

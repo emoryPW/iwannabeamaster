@@ -8,7 +8,7 @@
  * Skin rule: a skin's font subset covers the shared namespaces plus its OWN `skin-<id>` namespace, never another skin's.
  * `collectChars(root)` reads shared namespaces only; `collectChars(root, 'ukiyoe')` adds `skin-ukiyoe.json`.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 export interface CharEntry {
@@ -22,6 +22,7 @@ export interface CharGroups {
   'locales-zh-CN': CharEntry[]
   'locales-en': CharEntry[]
   'data-modules': CharEntry[]
+  'renderer-code': CharEntry[]
 }
 
 type GroupName = keyof CharGroups
@@ -76,7 +77,8 @@ export function collectChars(root: string, ownSkin?: string): CharGroups {
   const maps: Record<GroupName, Map<string, { n: number; where: Set<string> }>> = {
     'locales-zh-CN': new Map(),
     'locales-en': new Map(),
-    'data-modules': new Map()
+    'data-modules': new Map(),
+    'renderer-code': new Map()
   }
 
   // Locale files
@@ -91,27 +93,34 @@ export function collectChars(root: string, ownSkin?: string): CharGroups {
     }
   }
 
-  // Bilingual data modules
-  const dataFiles = [
-    'src/shared/ranks.ts',
-    'src/shared/achievementData.ts',
-    'src/shared/achievements.ts',
-    'src/core/demo/titles.ts'
-  ]
-  for (const f of dataFiles) {
-    add(maps, 'data-modules', readFileSync(join(root, f), 'utf8'), f)
-  }
-  walk(join(root, 'src/shared/templates'), (p) =>
-    add(maps, 'data-modules', readFileSync(p, 'utf8'), relative(root, p))
-  )
-  walk(join(root, 'src/core/demo'), (p) => {
-    if (p.endsWith('.ts') && !p.endsWith('.test.ts'))
-      add(maps, 'data-modules', readFileSync(p, 'utf8'), relative(root, p))
-  })
+  // Bilingual data modules: every non-test TypeScript source under src/shared and src/core (regions, ranks,
+  // achievements, templates, demo data ...), found by walking so a new bilingual module cannot be forgotten the way
+  // src/shared/regions.ts once was (RankTrack renders regionName[lang]). Must match docs/design/pixel-quest/tools/collect-chars.mjs.
+  const isSource = (p: string): boolean =>
+    /\.tsx?$/.test(p) && !/\.(test|spec)\.tsx?$/.test(p) && !/\.d\.ts$/.test(p)
+  for (const dir of ['src/shared', 'src/core'])
+    walk(join(root, dir), (p) => {
+      if (relative(root, p).startsWith('src/shared/locales/')) return
+      if (isSource(p)) add(maps, 'data-modules', readFileSync(p, 'utf8'), relative(root, p))
+    })
+
+  // Shipped renderer code (non-test sources under src/renderer/src): the skin's own folder only, never another skin's.
+  const skinIds = readdirSync(join(root, 'src/shared/locales/en'))
+    .filter((f) => /^skin-.+\.json$/.test(f))
+    .map((f) => f.slice(5, -5))
+  const rendererDir = join(root, 'src/renderer/src')
+  if (existsSync(rendererDir))
+    walk(rendererDir, (p) => {
+      const rel = relative(root, p)
+      if (skinIds.some((id) => id !== ownSkin && rel.startsWith(`src/renderer/src/skins/${id}/`)))
+        return
+      if (isSource(p)) add(maps, 'renderer-code', readFileSync(p, 'utf8'), rel)
+    })
 
   return {
     'locales-zh-CN': toEntries(maps['locales-zh-CN']),
     'locales-en': toEntries(maps['locales-en']),
-    'data-modules': toEntries(maps['data-modules'])
+    'data-modules': toEntries(maps['data-modules']),
+    'renderer-code': toEntries(maps['renderer-code'])
   }
 }

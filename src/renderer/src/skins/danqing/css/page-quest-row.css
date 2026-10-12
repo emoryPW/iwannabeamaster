@@ -2,7 +2,7 @@
 @layer skin {
   html[data-skin='danqing'] .pq-quest-row {
     border-radius: 0;
-    border: var(--px) solid var(--track);
+    border: 1px solid var(--line);
     border-left: calc(2 * var(--px)) solid var(--pq-slate);
     background: var(--deep);
     padding: calc(2 * var(--px));

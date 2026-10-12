@@ -14,17 +14,17 @@ const R = (index: number, minHours: number, en: string, zh: string): Rank => ({
 })
 
 export const RANKS: readonly Rank[] = [
-  R(0, 0, 'Newcomer', '初出茅庐'),
-  R(1, 10, 'Explorer', '初窥门径'),
-  R(2, 50, 'Learner', '渐入佳境'),
-  R(3, 100, 'Apprentice', '小有所成'),
-  R(4, 250, 'Practitioner', '登堂入室'),
-  R(5, 500, 'Journeyman', '驾轻就熟'),
-  R(6, 1000, 'Adept', '得心应手'),
-  R(7, 2500, 'Specialist', '融会贯通'),
-  R(8, 5000, 'Expert', '炉火纯青'),
-  R(9, 7500, 'Virtuoso', '登峰造极'),
-  R(10, 9000, 'Luminary', '出神入化'),
+  R(0, 0, 'Newcomer', '新手'),
+  R(1, 10, 'Explorer', '探路者'),
+  R(2, 50, 'Learner', '入门者'),
+  R(3, 100, 'Apprentice', '学徒'),
+  R(4, 250, 'Practitioner', '熟手'),
+  R(5, 500, 'Journeyman', '工匠'),
+  R(6, 1000, 'Adept', '能手'),
+  R(7, 2500, 'Specialist', '行家'),
+  R(8, 5000, 'Expert', '专家'),
+  R(9, 7500, 'Virtuoso', '妙手'),
+  R(10, 9000, 'Luminary', '名家'),
   R(11, 10000, 'Master', '大师')
 ]
 

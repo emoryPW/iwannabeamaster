@@ -7,7 +7,7 @@
   "hero": {
     "open": "打开{{title}}：{{level}}，{{rank}}",
     "none": "还没有目标",
-    "noneHint": "开始一个目标，你的等级就会显示在这里。",
+    "noneHint": "新建一个目标，你的等级就会显示在这里。",
     "line": "{{into}}/{{span}} {{unit}}，距 Lv {{next}} 还差 {{left}} {{unit}}",
     "xp": "（{{done}} / {{total}} {{xp}}）",
     "xpBar": "等级 {{level}}：{{done}} / {{total}} 点经验",
@@ -17,7 +17,7 @@
   "practice": {
     "title": "练习等级 {{level}}",
     "allTime": "累计",
-    "help": "你全部的练习小时加在一起，含已有经验。等级是小时数的平方根，向下取整。"
+    "help": "你所有练习时长的总和，包括已有经验。等级是小时数的平方根，向下取整。"
   },
   "others": {
     "more": "更多目标",
@@ -38,7 +38,7 @@
     "label": "接下来的目标",
     "level": "下一等级",
     "rank": "下一段位",
-    "item": "下一件成就",
+    "item": "下一件物品",
     "levelTip": "再练 {{time}}，升到 Lv {{next}}",
     "rankTip": "再练 {{time}}，到达{{rank}}",
     "itemTip": "{{name}}：还差 {{time}}",

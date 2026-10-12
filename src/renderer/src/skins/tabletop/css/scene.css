@@ -1,17 +1,14 @@
-/* Tabletop scene parts: the night-camp HomeScene, the dungeon-map RankTrack, the torch, camp tokens, the compass dial
-   and the adventurer portrait. Static pictures: no animation, so Reduce Motion, Quiet and html[data-hidden] have nothing
-   to stop. Colours come from the tokens; the art's own inks are literals in scene/palette.ts. */
+/* Tabletop scene parts: the atlas-plate HomeScene, the journey-map RankTrack, the torch, camp tokens, the compass dial
+   and the adventurer portrait. Static pictures: no animation here (the event motion lives in motion.css). Colours come from the tokens; the art's own inks are literals in scene/palette.ts. */
 
 /* ---------- HomeScene ---------- */
-/* A leather title bar, then a print in a frame: the stage takes the height the row gives it (the plan window decides),
-   and its art box covers it at the 700 : 360 art aspect, cropping the sky first. Overlays sit in percent of the art box. */
+/* A paper title line, then the atlas page (see the stage rule below), then the caption. */
 html[data-skin='tabletop'] .tt-scene {
   display: grid;
-  grid-template-rows: auto minmax(14rem, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
   width: 100%;
   min-width: 0;
   height: 100%;
-  min-height: 24rem;
 }
 html[data-skin='tabletop'] .tt-scene-bar {
   display: flex;
@@ -19,61 +16,120 @@ html[data-skin='tabletop'] .tt-scene-bar {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.1rem 0.75rem;
-  padding: 0.4rem 0.75rem 0.4rem 1.9rem;
-  background-color: var(--leather-dk);
-  background-image: linear-gradient(rgb(255 255 255 / 0.07), rgb(0 0 0 / 0.18));
-  border-bottom: 2px solid var(--ink);
-  box-shadow: inset 0 -2px 0 var(--brass);
-  color: var(--parchment-lt);
+  margin: 0 0.875rem;
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  border-bottom: 1px solid var(--ink-soft);
+  box-shadow:
+    0 3px 0 -2px var(--paper-raised),
+    0 3px 0 -1px var(--line-strong);
+  color: var(--ink);
   position: relative;
 }
 html[data-skin='tabletop'] .tt-scene-bar::before {
   content: '';
   position: absolute;
-  left: 0.8rem;
+  left: 0.15rem;
   top: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.45rem;
+  height: 0.45rem;
   background: var(--brass);
-  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--ink-soft);
   transform: translateY(-50%) rotate(45deg);
 }
 html[data-skin='tabletop'] .tt-scene-title {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 html[data-skin='tabletop'] .tt-scene-day {
   margin: 0;
-  color: var(--brass-lt);
-  font-size: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 600;
 }
+/* The atlas page: leather margins round one sheet of paper. The map box is contained (never cropped, so the neatline stays
+   whole) at the 700 : 360 art aspect and centred; the stage is a little wider than tall, so a hair of paper shows at the sides. The camp inset, the
+   sign cartouche and the rest tokens are placed in percent of the map box. */
 html[data-skin='tabletop'] .tt-scene-stage {
   position: relative;
   min-height: 0;
   container-type: size;
+  box-sizing: content-box;
+  aspect-ratio: 700 / 346;
   overflow: hidden;
-  margin: 0.4rem 0.4rem 0;
-  border: 2px solid var(--ink);
-  background: var(--plum);
+  margin: 0.35rem 0.875rem 0;
+  border: 0.25rem solid var(--leather);
+  border-inline-start-width: 0.45rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgb(75 53 42 / 0.22), transparent 1.4rem), var(--paper);
   box-shadow:
-    0 0 0 2px var(--paper-raised),
-    0 0 0 3px rgb(43 30 22 / 0.6);
+    0 0 0 1px var(--walnut-2),
+    inset 0 0 0 1px var(--brass),
+    0 8px 14px -8px rgb(50 40 32 / 0.6);
+}
+/* Leather corner guards, like the corners of a bound atlas. */
+html[data-skin='tabletop'] .tt-scene-stage::before,
+html[data-skin='tabletop'] .tt-scene-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  background: var(--leather-dk);
+  border: 1px solid var(--brass);
+}
+html[data-skin='tabletop'] .tt-scene-stage::before {
+  top: 0;
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+html[data-skin='tabletop'] .tt-scene-stage::after {
+  right: 0;
+  bottom: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 html[data-skin='tabletop'] .tt-scene-box {
   position: absolute;
   left: 50%;
-  /* Cover the stage at the art aspect; show the lower 70 percent of what is cropped (so the sky loses more). */
-  width: max(100cqw, 194.44cqh);
+  top: 50%;
+  width: min(100cqw, calc(100cqh * 700 / 360));
   aspect-ratio: 700 / 360;
-  top: calc((100cqh - max(51.43cqw, 100cqh)) * 0.7);
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
-html[data-skin='tabletop'] .tt-scene-art {
+html[data-skin='tabletop'] .tt-scene-art,
+html[data-skin='tabletop'] .tt-art-fill,
+html[data-skin='tabletop'] .tt-art-svg,
+html[data-skin='tabletop'] .tt-camp-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The camp inset: a small framed vignette mounted on the map (about a third of its width, lower left). Its own
+   coordinates are the camp crop in scene/layout.ts; everything on it stays on its anchors in percent. */
+html[data-skin='tabletop'] .tt-scene-inset {
+  position: absolute;
+  left: 2.4%;
+  bottom: 4.4%;
+  width: 33%;
+  aspect-ratio: 520 / 320;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: #3f4568;
+  box-shadow:
+    0 0 0 2px var(--paper-raised),
+    0 0 0 3px var(--leather),
+    0 5px 9px -3px rgb(50 40 32 / 0.65);
+}
+html[data-skin='tabletop'] .tt-inset-art {
+  position: absolute;
+  inset: 0;
+}
+html[data-skin='tabletop'] .tt-inset-art svg {
   position: absolute;
   inset: 0;
   display: block;
@@ -82,13 +138,13 @@ html[data-skin='tabletop'] .tt-scene-art {
 }
 html[data-skin='tabletop'] .tt-scene-more {
   position: absolute;
-  padding: 0 0.4rem;
-  border: 1.5px solid var(--brass);
+  padding: 0 0.3rem;
+  border: 1px solid var(--brass-lt);
   border-radius: 3px;
-  background: var(--ink);
-  color: var(--brass-lt);
+  background: var(--leather-dk);
+  color: var(--parchment-lt);
   font-family: var(--font-num);
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.25;
   transform: translateY(-50%);
@@ -112,64 +168,72 @@ html[data-skin='tabletop'] .tt-scene-hero .tt-portrait {
   width: 100%;
   height: 100%;
 }
+/* The signboard is a paper tag on the map margin beside the inset (outside it, so no word runs over the camp). */
 html[data-skin='tabletop'] .tt-scene-sign {
   position: absolute;
+  left: 36.8%;
+  bottom: 5.6%;
   display: grid;
   width: max-content;
-  max-width: 36%;
-  padding: 0.2rem 0.55rem;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
+  max-width: 24%;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   background: var(--paper-raised);
-  box-shadow: 0 2px 0 var(--leather-dk);
+  box-shadow:
+    0 0 0 2px var(--paper-raised),
+    0 0 0 3px var(--leather),
+    0 4px 8px -3px rgb(50 40 32 / 0.5);
   color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1.25;
-  text-align: center;
-  transform: translate(-50%, -100%);
 }
 html[data-skin='tabletop'] .tt-scene-sign > span + span {
   color: var(--accent);
 }
 html[data-skin='tabletop'] .tt-scene-tokens {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
+  top: 5%;
+  left: 2.4%;
   display: inline-flex;
   padding: 0.2rem 0.45rem;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   background: var(--paper-raised);
-  box-shadow: 0 2px 0 var(--leather-dk);
+  box-shadow:
+    0 0 0 2px var(--paper-raised),
+    0 0 0 3px var(--leather);
 }
 html[data-skin='tabletop'] .tt-scene-caption {
   display: flex;
   flex: none;
   flex-wrap: wrap;
   gap: 0.1rem 0.75rem;
-  margin: 0.4rem;
-  padding: 0.35rem 0.65rem;
-  border: 1.5px solid var(--brass);
-  border-radius: 3px;
-  background: var(--ink);
-  color: var(--parchment-lt);
-  font-size: 0.78rem;
+  margin: 0.4rem 0.875rem 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-inline-start: 3px solid var(--brass);
+  background: var(--paper-sunken);
+  color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 html[data-skin='tabletop'] .tt-scene-caption p {
   margin: 0;
 }
 html[data-skin='tabletop'] .tt-scene-invite {
-  color: var(--brass-lt);
-  font-weight: 800;
+  color: var(--oxblood);
+  font-weight: 700;
 }
 /* One column (Medium): the window is as wide as the page, so the print gets its own height. */
 html[data-skin='tabletop'] .tt-shell--medium .tt-scene-stage,
 html[data-skin='tabletop'] .tt-shell--compact .tt-scene-stage,
 html[data-skin='tabletop'] .tt-shell--tight .tt-scene-stage {
   flex: none;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  width: auto;
   height: clamp(15rem, 44vw, 24rem);
 }
 html[data-skin='tabletop'] .tt-shell--medium .tt-scene,
@@ -204,22 +268,20 @@ html[data-skin='tabletop'] .tt-portrait[data-size='token'] {
   border-radius: 2px;
 }
 html[data-skin='tabletop'] .tt-portrait[data-size='hero'] {
-  width: 4.4rem;
-  height: 6.14rem;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 html[data-skin='tabletop'] .tt-portrait[data-size='sheet'] {
   display: block;
-  height: calc(84 * var(--px));
-  max-height: calc(84 * var(--px));
+  height: calc(64 * var(--px));
+  max-height: calc(64 * var(--px));
   aspect-ratio: 120 / 150;
   max-width: 100%;
   margin-inline: auto;
-  border: 3px solid var(--leather-dk);
+  border: 2px solid var(--leather-dk);
   border-radius: 3px;
-  box-shadow:
-    0 0 0 1px var(--ink),
-    inset 0 0 0 2px var(--brass);
+  box-shadow: inset 0 0 0 2px var(--brass-lt);
 }
 html[data-skin='tabletop'] .tt-portrait[data-size='sheet'] svg {
   height: 100%;
@@ -271,7 +333,7 @@ html[data-skin='tabletop'] .tt-streak-days {
 }
 html[data-skin='tabletop'] .tt-streak-best {
   color: var(--ink-soft);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 html[data-skin='tabletop'] .tt-streak-dim .tt-streak-days {
   color: var(--ink-soft);
@@ -315,6 +377,35 @@ html[data-skin='tabletop'] .tt-map-pic {
   min-width: calc(var(--tt-n, 12) * var(--tt-col, 5rem));
   padding: 1.6rem 0 1.2rem;
 }
+html[data-skin='tabletop'] .tt-map-pic {
+  isolation: isolate;
+  margin-inline: 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 3px var(--paper-raised),
+    inset 0 0 0 4px var(--line);
+  overflow: hidden;
+}
+html[data-skin='tabletop'] .tt-map-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.8;
+}
+/* The labels sit on a paper fade, so the engraving never runs under a word. */
+html[data-skin='tabletop'] .tt-map-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 42%, var(--paper-raised) 78%);
+}
+html[data-skin='tabletop'] .tt-map-art > svg,
+html[data-skin='tabletop'] .tt-map-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 html[data-skin='tabletop'] .tt-map-line {
   position: absolute;
   top: 1.6rem;
@@ -346,7 +437,7 @@ html[data-skin='tabletop'] .tt-room-tile {
   opacity: var(--tt-tint, 1);
 }
 html[data-skin='tabletop'] .tt-room-rank {
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
   padding: 0 0.3rem;
   border: 1px solid transparent;
   border-radius: 2px;
@@ -368,13 +459,13 @@ html[data-skin='tabletop'] .tt-room[data-state='ahead'] .tt-room-rank {
 html[data-skin='tabletop'] .tt-room-hours {
   color: var(--ink-soft);
   font-family: var(--font-num);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.2;
 }
 html[data-skin='tabletop'] .tt-room-hours small {
   margin-left: 0.1rem;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 /* The hero token stands on the corridor at the position, just above its room's tile. */
 html[data-skin='tabletop'] .tt-map-token {
@@ -443,15 +534,7 @@ html[data-skin='tabletop'] .tt-map-table tr[data-state='ahead'] > * {
   color: var(--ink-soft);
 }
 
-/* Short viewports (1280x800): a lower print, so Home keeps the map meters above the dock. */
 @media (max-height: 880px) {
-  html[data-skin='tabletop'] .tt-shell--full .tt-scene {
-    min-height: 20.4rem;
-    grid-template-rows: auto minmax(8rem, 1fr) auto;
-  }
-  html[data-skin='tabletop'] .tt-shell--full .tt-scene-box {
-    top: calc((100cqh - max(51.43cqw, 100cqh)) * 0.27);
-  }
   /* styles/base.css sets line-height 1.65 on every zh-CN element (unlayered), so the plan lines are set here too. */
   html[data-skin='tabletop'] .tt-shell--full .pq-home-plan :lang(zh-CN) {
     line-height: 1.15;

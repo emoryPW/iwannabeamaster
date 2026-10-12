@@ -179,7 +179,7 @@ html[data-skin='ukiyoe'] .uk-mat-flake {
   left: calc(6% + var(--n) * 7.5%);
   width: 0.4rem;
   height: 0.3rem;
-  background: linear-gradient(135deg, #fff3b8, #c99a3b 60%, #8a5a14);
+  background: linear-gradient(135deg, #fff3b8, #b48a4e 60%, #8a5a14);
   clip-path: polygon(0 20%, 60% 0, 100% 45%, 70% 100%, 15% 85%);
   opacity: 0;
   animation: uk-mat-flake 1.5s ease-in var(--d) 1 both;
@@ -224,7 +224,7 @@ html[data-skin='ukiyoe'][data-flashy] .uk-mat:not([data-art='none'])::after {
       #8a5a14,
       #e9c15a 14%,
       #fff3b8 26%,
-      #c99a3b 40%,
+      #b48a4e 40%,
       #7a4e10 54%,
       #f0cd6c 70%,
       #fff0b0 80%,

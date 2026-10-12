@@ -15,18 +15,18 @@ export interface TtMetrics {
   bar: number
   menu: number
   gap: number
-  /** Padding of the table around the grid (the walnut rim). */
+  /** Padding of the table around the book (the walnut rim). */
   pad: number
 }
 
 /** Row and column sizes in CSS px per layout; `short` is the under-720-high flag. */
 export function ttMetrics(tier: TtTier, short: boolean): TtMetrics {
   return {
-    hud: short ? 62 : 70,
-    bar: short ? 54 : 62,
-    menu: tier === 'full' ? 200 : 168,
-    gap: 8,
-    pad: 10
+    hud: short ? 62 : 72,
+    bar: short ? 54 : 64,
+    menu: tier === 'full' ? 208 : 172,
+    gap: short ? 8 : 10,
+    pad: short ? 12 : 14
   }
 }
 
@@ -79,7 +79,7 @@ export function useFrameVars(tier: TtTier, short: boolean): TtInsets {
   const insets = ttInsets(tier, short)
   const m = ttMetrics(tier, short)
   const { top, right, bottom, left } = insets
-  const { hud, bar, menu } = m
+  const { hud, bar, menu, gap, pad } = m
   useEffect(() => {
     const style = document.documentElement.style
     style.setProperty('--frame-top', px(top))
@@ -89,12 +89,15 @@ export function useFrameVars(tier: TtTier, short: boolean): TtInsets {
     style.setProperty('--hud-h', px(hud))
     style.setProperty('--bar-h', px(bar))
     style.setProperty('--tt-menu-w', px(menu))
-  }, [top, right, bottom, left, hud, bar, menu])
+    style.setProperty('--tt-gap', px(gap))
+    style.setProperty('--tt-pad', px(pad))
+  }, [top, right, bottom, left, hud, bar, menu, gap, pad])
   useEffect(
     () => () => {
       const style = document.documentElement.style
       for (const k of ['top', 'right', 'bottom', 'left']) style.removeProperty(`--frame-${k}`)
-      for (const k of ['--hud-h', '--bar-h', '--tt-menu-w']) style.removeProperty(k)
+      for (const k of ['--hud-h', '--bar-h', '--tt-menu-w', '--tt-gap', '--tt-pad'])
+        style.removeProperty(k)
     },
     []
   )

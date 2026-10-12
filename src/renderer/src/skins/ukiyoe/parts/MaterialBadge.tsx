@@ -73,7 +73,7 @@ function MaterialBadge({
       data-size={size}
       className={`uk-mat uk-mat-${size}`}
     >
-      {art === null ? <MaterialSocket /> : <MaterialArt art={art} />}
+      {art === null ? <MaterialSocket /> : <MaterialArt art={art} emblem={emblem} />}
       {animated && (
         <span
           className={`uk-mat-fx uk-mat-${effective}`}

@@ -1,23 +1,22 @@
 // Hand-drawn SVG pieces of the danqing celebration stage, ported from the approved mockup (art.js): night sky,
 // blue-green ridges with gilt outlines, 祥云 clouds, the paifang gate, the summit pavilion, lanterns, the scholar and
-// the flying ribbons (飞天飘带). Colours are skin variables with the palette hex as fallback; all pieces are decorative.
+// the flying ribbons (飞天飘带). The stage keeps its own night palette; all pieces are decorative.
 
-const v = (name: string, hex: string): string => `var(--${name}, ${hex})`
-
+/** The reveal stage is always a night festival (dark sky, lit lanterns), whatever the page theme: literal pigments. */
 export const K = {
-  lacquer: v('lacquer', '#1a1210'),
-  deep: v('lacquer-deep', '#150e0c'),
-  panel: v('lacquer-panel', '#241713'),
-  moon: v('moon', '#eae2cf'),
-  mute: v('mute', '#b8ac94'),
-  cinnabar: v('cinnabar', '#c2412d'),
-  cinnabarFill: v('cinnabar-fill', '#a3301e'),
-  jade: v('mineral', '#3e9c7a'),
-  azurite: v('azurite', '#2f6f8f'),
-  ochre: v('ochre', '#b8742e'),
-  gilt: v('gilt', '#d9b45a'),
-  giltDeep: v('gilt-deep', '#8a6a22'),
-  giltLight: v('gilt-light', '#f6e3a0')
+  lacquer: '#1a1210',
+  deep: '#150e0c',
+  panel: '#241713',
+  moon: '#eae2cf',
+  mute: '#b8ac94',
+  cinnabar: '#c2412d',
+  cinnabarFill: '#a3301e',
+  jade: '#3e9c7a',
+  azurite: '#2f6f8f',
+  ochre: '#b8742e',
+  gilt: '#d9b45a',
+  giltDeep: '#8a6a22',
+  giltLight: '#f6e3a0'
 } as const
 
 /** A flying ribbon path: a travelling wave from x0 to x1 around y. Points are rounded so the markup is stable. */

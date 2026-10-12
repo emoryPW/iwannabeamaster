@@ -3,7 +3,7 @@
   /* New-mastery dialog (Dialog variant="flat", G-15): the wizard brings its own windows, so the dialog drops the
      raised window frame for a 1 art px line; the title bar stays. Other dialogs keep the frame. */
   html[data-skin='tabletop'] [data-ui='dialog'][data-variant='flat'] {
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     border-image: none;
     background: var(--deep);
   }
@@ -81,7 +81,7 @@
     align-items: center;
     padding: calc(2 * var(--px));
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
   }
   html[data-skin='tabletop'] .pq-onb-hero-portrait {
     flex: none;
@@ -128,7 +128,7 @@
     min-height: calc(30 * var(--px));
     padding: calc(2 * var(--px));
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     color: var(--pq-white);
     font-family: var(--font-text);
     cursor: pointer;
@@ -182,7 +182,7 @@
     min-height: var(--target);
     padding: 0;
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     cursor: pointer;
   }
   html[data-skin='tabletop'] .pq-onb-swatch[aria-pressed='true'] {

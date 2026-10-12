@@ -1,21 +1,22 @@
-/* Danqing base: lacquer page, moon-white text, gilt focus ring, buttons and disabled controls.
+/* Danqing base: warm paper page, green-black ink, a stone-blue focus ring, buttons and disabled controls.
    Part CSS (shell, panel, ...) comes with the parts. */
 html[data-skin='danqing'] {
   background: var(--paper);
 }
 html[data-skin='danqing'] body {
   background-color: var(--paper);
-  /* Two soft glows (cinnabar top left, mineral green bottom right), static. */
+  /* A mounting-silk wash: two static glows (cinnabar top left, stone green bottom right) and fine paper fibre. */
   background-image:
-    radial-gradient(900px 400px at 15% -10%, rgb(194 65 45 / 0.13), transparent 70%),
-    radial-gradient(700px 400px at 100% 100%, rgb(62 156 122 / 0.09), transparent 70%);
+    radial-gradient(900px 420px at 12% -12%, rgb(164 61 52 / 0.07), transparent 70%),
+    radial-gradient(760px 420px at 100% 100%, rgb(59 130 100 / 0.09), transparent 70%),
+    repeating-linear-gradient(97deg, rgb(138 106 44 / 0.035) 0 1px, transparent 1px 7px);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
 }
 html[data-skin='danqing'] ::selection {
-  background: var(--gilt-deep);
-  color: var(--moon);
+  background: var(--gilt-light);
+  color: var(--ink);
 }
 html[data-skin='danqing'] :focus-visible {
   outline: 2px solid var(--focus);
@@ -27,80 +28,83 @@ html[data-skin='danqing'] h3 {
   font-family: var(--font-head);
 }
 
-/* Buttons: a lacquer block with a gilt-brown rim and a hard black shadow (a raised plaque); primary is cinnabar with a
-   gilt rim, ghost keeps a thinner rim so it never reads as plain text. */
+/* Buttons: a paper tab with a bronze hairline and a small lower edge; primary is a cinnabar seal block, ghost is the
+   hairline alone so it never reads as plain text. */
 @layer skin {
   html[data-skin='danqing'] [data-ui='button'] {
     min-width: var(--target);
     min-height: var(--target);
     box-sizing: border-box;
-    border: 2px solid var(--gilt-deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    background: var(--lacquer-panel2);
+    background: var(--silk);
     color: var(--ink);
     font-weight: 700;
     line-height: 1.2;
     box-shadow:
-      inset 0 1px 0 rgb(246 227 160 / 0.18),
-      0 2px 0 #000000;
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 1.5px 0 rgb(138 106 44 / 0.45);
     transition: none;
     cursor: pointer;
   }
   html[data-skin='danqing'] [data-ui='button']:hover:not(:disabled) {
-    background: #3a251e;
-    border-color: var(--gilt);
+    background: var(--silk-2);
+    border-color: var(--gilt-deep);
     opacity: 1;
   }
   html[data-skin='danqing'] [data-ui='button']:active:not(:disabled) {
-    transform: translateY(2px);
+    transform: translateY(1.5px);
     box-shadow: none;
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='primary'] {
     background: var(--cinnabar-fill);
-    border-color: var(--gilt);
-    color: var(--moon);
+    border-color: #7e2a24;
+    color: var(--cloth);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 1.5px 0 #6c231e;
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='primary']:hover:not(:disabled) {
-    background: var(--cinnabar);
+    background: #b4463c;
+    border-color: #7e2a24;
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='ghost'] {
     background: transparent;
-    border-width: 1.5px;
     border-color: var(--line-strong);
     box-shadow: none;
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='ghost']:hover:not(:disabled) {
-    background: var(--lacquer-panel2);
-    border-color: var(--gilt);
+    background: var(--silk-2);
+    border-color: var(--gilt-deep);
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='danger'] {
-    background: #5e1a10;
+    background: #f6e1d6;
     border-color: var(--danger);
     color: var(--danger);
   }
   html[data-skin='danqing'] [data-ui='button'][data-variant='danger']:hover:not(:disabled) {
-    background: #7a2214;
+    background: #efcdbf;
   }
   html[data-skin='danqing'] [data-ui='button'][aria-pressed='true'] {
-    background: var(--lacquer-deep);
-    border-color: var(--gilt);
-    color: var(--gilt);
-    box-shadow: inset 0 2px 0 #000000;
+    background: var(--night);
+    border-color: var(--night);
+    color: var(--cloth);
+    box-shadow: inset 0 1.5px 0 rgb(0 0 0 / 0.35);
   }
-  /* Fields and selects: a sunken lacquer well with a gilt-brown rim (the Tailwind classes only set the surface). */
+  /* Fields and selects: a sunken paper well with a bronze rim (the Tailwind classes only set the surface). */
   html[data-skin='danqing'] :is(input, textarea, select):not([type='checkbox'], [type='radio']),
   html[data-skin='danqing'] [data-ui='select'] {
     border-color: var(--line-strong);
-    background-color: var(--lacquer-deep);
+    background-color: var(--paper-raised);
     color: var(--ink);
   }
-  /* Disabled controls: dimmer moon on the deep lacquer and a dotted rim, never opacity (text stays >= 4.5:1). */
+  /* Disabled controls: faded ink on the sunken paper and a dotted rim, never opacity (text stays >= 4.5:1). */
   html[data-skin='danqing'] [data-ui='button']:disabled,
   html[data-skin='danqing'] [data-ui='select']:disabled,
   html[data-skin='danqing'] :is(input, textarea, select):disabled {
-    color: #928672;
-    background: var(--lacquer-deep);
-    border: 1.5px dotted var(--line-strong);
+    color: #5f5a48;
+    background: var(--silk-deep);
+    border: 1px dotted var(--line-strong);
     box-shadow: none;
     opacity: 1;
     cursor: not-allowed;

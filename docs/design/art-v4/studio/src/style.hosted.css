@@ -1,0 +1,43 @@
+/* Hosted page only: the panel that shows what a download would have produced (a preview or selectable text). */
+.out {
+  scroll-margin-top: 12px;
+}
+.out:focus {
+  outline: none;
+}
+.out:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.outimg {
+  max-width: 100%;
+  overflow-x: auto;
+  background-color: var(--stage);
+  background-image: linear-gradient(45deg, var(--stage-grid) 25%, transparent 25%, transparent 75%, var(--stage-grid) 75%),
+    linear-gradient(45deg, var(--stage-grid) 25%, transparent 25%, transparent 75%, var(--stage-grid) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.outimg img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.outimg.actual img {
+  max-width: none;
+  margin-inline: 0;
+}
+.out textarea {
+  width: 100%;
+  min-height: 12rem;
+  font: 0.85rem/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace;
+  resize: vertical;
+}
+.outbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

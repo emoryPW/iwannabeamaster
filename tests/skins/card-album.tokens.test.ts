@@ -1,7 +1,7 @@
 /**
- * Card Album tokens (task S1): the palette of the BRIEF maps onto every standard token, the SKN-12 gates hold on the
- * three cream surfaces (the standard tokens describe the cards; the page itself is green felt), the three prescribed
- * selectors carry identical dark-only values, cream and mist text passes on the felt, ink passes on every candy fill, and the skin declares per-material
+ * Card Album tokens: the palette of the art-v4 BRIEF maps onto every standard token, the SKN-12 gates hold on the
+ * three card surfaces (the standard tokens describe the cards; the page itself is dark slate), the three prescribed
+ * selectors carry identical dark-only values, cream and mist text passes on the slate, ink passes on every candy fill, and the skin declares per-material
  * tokens for the 11 materials.
  */
 import { readFileSync } from 'node:fs'
@@ -49,11 +49,11 @@ const STANDARD = [
 ]
 
 describe('card-album tokens', () => {
-  it('is a dark-only smooth skin whose window background is the green felt', () => {
+  it('is a dark-only smooth skin whose window background is the slate table', () => {
     expect(SKIN_META['card-album']).toEqual({
       grain: 'smooth',
       themes: ['dark'],
-      background: '#0F3D35'
+      background: '#1F2733'
     })
     expect(get('felt').toLowerCase()).toBe(SKIN_META['card-album'].background.toLowerCase())
   })
@@ -74,21 +74,23 @@ describe('card-album tokens', () => {
   it('palette: the BRIEF colours are present, at least five clearly used, blue is not dominant', () => {
     const lower = css.toLowerCase()
     for (const c of [
-      '#0f3d35',
-      '#0a2b26',
-      '#124a3f',
-      '#f4ecda',
-      '#e4d9bc',
-      '#d8cdb0',
-      '#25201a',
-      '#5b5240',
-      '#f06a5a',
-      '#f3c53a',
-      '#46b890',
-      '#b09dee',
-      '#f08a2c',
-      '#bfd8cb',
-      '#c79a3a'
+      '#1f2733',
+      '#f7f3e8',
+      '#cf6a58',
+      '#3d8d8a',
+      '#8477ad',
+      '#c8a65f',
+      '#161d27',
+      '#28323f',
+      '#e9e2cf',
+      '#dad1b9',
+      '#191d24',
+      '#4f5560',
+      '#ddbf72',
+      '#62b3ae',
+      '#a798cc',
+      '#e3905a',
+      '#b9c9d0'
     ])
       expect(lower, c).toContain(c)
     const goals = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t[`goal-${n}`])
@@ -126,7 +128,7 @@ describe('card-album tokens', () => {
     expect(ratio(t['accent-ink'], t.accent)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('text on felt: cream, mist and lemon pass 4.5, the lemon focus band passes 3', () => {
+  it('text on the slate: cream, mist and lemon pass 4.5, the lemon focus band passes 3', () => {
     for (const f of ['felt', 'felt-deep'])
       for (const c of ['cream', 'mist', 'lemon'])
         expect(ratio(get(c), get(f)), `${c} on ${f}`).toBeGreaterThanOrEqual(4.5)

@@ -41,8 +41,8 @@ export const patternOf = (slot: Slot): PatternDef =>
 export const slotVar = (slot: Slot): string =>
   slot === 'baseline' ? '--ink-soft' : `--goal-${String((((slot % 8) + 8) % 8) + 1)}`
 
-/** Dark bases (cinnabar, azurite, amethyst) take moon-white pattern lines, the rest lacquer lines. */
-const LIGHT_LINES = new Set<Slot>([2, 3, 5])
+/** Dark bases (stone blue, wisteria, cinnabar, indigo) take paper-white pattern lines, the rest ink lines. */
+const LIGHT_LINES = new Set<Slot>([1, 3, 4, 6])
 export const lightLines = (slot: Slot): boolean => LIGHT_LINES.has(slot)
 
 /** Pattern slot of a branch view: the palette slot of its colour, else its index modulo 8. */

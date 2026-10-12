@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "iwbam-art-submission.schema.json",
+  "title": "iwbam art submission manifest",
+  "description": "Describes the image files a designer sends back. It is data for a human reviewer and for scripts/ingest-art.mjs. It installs nothing and never changes the game by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "designer",
+    "items"
+  ],
+  "properties": {
+    "format": {
+      "const": "iwbam-art-submission"
+    },
+    "version": {
+      "const": 1
+    },
+    "datasetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+      "description": "Optional. The screenshot set the designer worked from (shown at the top of the studio export)."
+    },
+    "designer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001f<>]*$"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skin",
+        "slot",
+        "targetSize",
+        "referenceOnly",
+        "license",
+        "file"
+      ],
+      "properties": {
+        "skin": {
+          "enum": [
+            "ukiyoe",
+            "danqing",
+            "tabletop",
+            "card-album"
+          ],
+          "description": "Pixel is the kept version and takes no art submissions."
+        },
+        "slot": {
+          "type": "string",
+          "pattern": "^(ukiyoe|danqing|tabletop|card-album)\\.(home|route|portrait|badge|card)$",
+          "description": "An id from art-slots.json. The slot must start with the same skin."
+        },
+        "targetSize": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096
+            }
+          },
+          "description": "Pixel size of the delivered file. For a literal replacement it must equal the slot size or keep its aspect ratio and be at least that large."
+        },
+        "referenceOnly": {
+          "type": "boolean",
+          "description": "true: a drawing suggestion the team redraws in code. false: a finished image offered as the literal game asset."
+        },
+        "license": {
+          "enum": [
+            "unspecified",
+            "project-only",
+            "CC0-1.0",
+            "CC-BY-4.0",
+            "CC-BY-SA-4.0"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,60}(\\.[A-Za-z0-9_-]{1,20})?\\.(png|jpg|jpeg|webp)$",
+          "description": "A bare file name in the same folder. No folders, no spaces, no '..', no SVG or HTML."
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[^\\u0000-\\u001f<>]*$",
+          "description": "Optional. Defaults to designer.name."
+        },
+        "transparent": {
+          "type": "boolean",
+          "description": "true when the PNG keeps a transparent background (portrait, badge)."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f<>]*$",
+          "description": "Plain text only. Where the image is used, what to keep, what you are unsure about."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "referenceOnly": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "license": {
+                "not": {
+                  "const": "unspecified"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

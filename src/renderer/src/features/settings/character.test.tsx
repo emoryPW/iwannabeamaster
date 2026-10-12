@@ -268,7 +268,7 @@ describe('Character section', () => {
       within(screen.getByTestId('character-headwear'))
         .getAllByRole('option')
         .map((o) => o.textContent)
-    ).toEqual(['装束头饰', '不佩戴头饰'])
+    ).toEqual(['装备头饰', '不佩戴头饰'])
     await expectNoAxeViolations(container)
   })
 })

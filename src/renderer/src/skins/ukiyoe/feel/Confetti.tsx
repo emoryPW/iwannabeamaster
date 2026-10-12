@@ -8,8 +8,8 @@ import type { ConfettiProps } from '@renderer/feel/Confetti'
 
 export const MAX_PIECES = 90
 const LIFE = 4.2 // seconds
-const GOLD = ['#c99a3b', '#ecc766']
-const DEFAULT_COLORS = ['#c8432b', '#e7a9a2', '#c99a3b', '#fbf5e6', '#3f6b4a']
+const GOLD = ['#b48a4e', '#ecc766']
+const DEFAULT_COLORS = ['#ab3f32', '#e7a9a2', '#b48a4e', '#fcf6ea', '#507a68']
 
 export interface Piece {
   x: number

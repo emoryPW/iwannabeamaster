@@ -87,8 +87,8 @@ interface Case {
 }
 const cases: Case[] = [
   { name: 'plain', caption: '旧装束参考', hero: null },
-  { name: '9', caption: '登峰造极 7500小时', hero: hero(9) },
-  { name: '10', caption: '出神入化 9000小时', hero: hero(10) },
+  { name: '9', caption: '妙手 7500小时', hero: hero(9) },
+  { name: '10', caption: '名家 9000小时', hero: hero(10) },
   { name: '11', caption: '大师 10000小时', hero: hero(11) },
   { name: '11 archived', caption: '大师归档示例', hero: hero(11, true) }
 ]

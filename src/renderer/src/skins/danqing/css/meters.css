@@ -1,5 +1,5 @@
 /* Danqing: segmented meters for every shared ProgressBar variant. The DOM is unchanged (the fill keeps its inline width);
-   the track is lacquer with a gilt rim, the fill is gilt (or the caller's --meter-color) and 1 CSS px ink dividers cut
+   the track is sunken paper with a bronze rim, the fill is ochre gold (or the caller's --meter-color) and 1 CSS px paper dividers cut
    it into cells. Wrapped in :where() so the window-specific rules (HUD, wall, results) keep winning. */
 @layer skin {
   html[data-skin='danqing'] :where([role='progressbar'][data-variant]) {
@@ -8,9 +8,9 @@
     width: 100%;
     max-width: 100%;
     height: 0.75rem;
-    border: 1.5px solid var(--gilt-deep);
+    border: 1px solid var(--line-strong);
     border-radius: 0;
-    background: var(--lacquer-deep);
+    background: var(--silk-deep);
     overflow: hidden;
   }
   html[data-skin='danqing'] :where([role='progressbar'][data-variant][data-size='S']) {
@@ -34,7 +34,7 @@
     :where([role='progressbar'][data-variant] > [data-testid='progress-fill']) {
     height: 100%;
     border-radius: 0;
-    background: var(--meter-color, linear-gradient(180deg, var(--gilt-light), var(--gilt)));
+    background: var(--meter-color, linear-gradient(180deg, #d4b36a, var(--gilt)));
   }
   html[data-skin='danqing'] :where([role='progressbar'][data-variant])::after {
     content: '';
@@ -44,7 +44,7 @@
     background: repeating-linear-gradient(
       90deg,
       transparent 0 calc(100% / var(--pips, var(--segments, 10)) - 1px),
-      var(--lacquer-deep) calc(100% / var(--pips, var(--segments, 10)) - 1px)
+      var(--silk) calc(100% / var(--pips, var(--segments, 10)) - 1px)
         calc(100% / var(--pips, var(--segments, 10)))
     );
   }

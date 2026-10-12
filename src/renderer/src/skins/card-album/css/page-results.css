@@ -51,7 +51,7 @@
     background: var(--lemon);
     color: var(--ink);
     font-weight: 800;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 999px;
     white-space: nowrap;
   }

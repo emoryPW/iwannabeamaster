@@ -148,10 +148,10 @@ export interface Outfit {
 
 /** Four outfits for the four tiers: plain homespun, the vermilion robe, a trimmed robe, the full gold-and-red. */
 export const OUTFITS: readonly Outfit[] = [
-  { robe: '#8A7E6E', obi: '#5A4E43', hat: '#C99A3B', trim: false },
-  { robe: '#C8432B', obi: '#C99A3B', hat: '#C99A3B', trim: false },
-  { robe: '#C8432B', obi: '#ECC766', hat: '#C99A3B', trim: true },
-  { robe: '#A83420', obi: '#ECC766', hat: '#ECC766', trim: true }
+  { robe: '#8A7E6E', obi: '#4F5862', hat: '#B48A4E', trim: false },
+  { robe: '#AB3F32', obi: '#B48A4E', hat: '#B48A4E', trim: false },
+  { robe: '#AB3F32', obi: '#ECC766', hat: '#B48A4E', trim: true },
+  { robe: '#8F3025', obi: '#ECC766', hat: '#ECC766', trim: true }
 ]
 
 export const outfitOf = (tier: number): Outfit =>

@@ -1,5 +1,5 @@
-// Card album RankTrack: the twelve rank cards in a row (a gentle fan at wide widths). Collected cards are candy
-// coloured, the current card is raised under a "Current" tab, the next one wears a dashed rim and a "Next" tab, and the
+// Card album RankTrack: the twelve rank cards in a row (a gentle fan at wide widths). Each card holds its own small
+// landscape (scene/RankScene.tsx); collected cards show it in full colour, the current card is raised under a "Current" tab, the next one wears a dashed rim and a "Next" tab, and the
 // rest lie face down with a padlock; every card keeps the real rank name and its hours. A horizon bar below holds the
 // true-scale strip with a pawn at the position. The picture is aria-hidden; an ordered list of real text and, on
 // request, a table (with the card state as an extra column) carry the same content.
@@ -7,9 +7,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatNumber } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
+import { ArtSlot } from '../../_kit/ArtSlot'
 import type { RankTrackProps } from '../../types'
+import { ARTWORK } from '../assets/artwork'
 import { CARD_GLYPHS, candyOf, cardState, currentCard, markerPct, tintOf } from '../model'
 import { Glyph } from '../scene/Glyph'
+import { RankScene } from '../scene/RankScene'
 
 function RankTrack({
   regions,
@@ -63,6 +66,36 @@ function RankTrack({
         ['--ca-col' as string]: lang === 'zh-CN' ? '4.2rem' : '4.7rem'
       }}
     >
+      <ArtSlot
+        id="card-album.route"
+        src={ARTWORK.route}
+        className="ca-rk-route"
+        fallback={
+          <svg
+            viewBox="0 0 2048 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M0 250C240 190 360 280 600 230S980 170 1240 236 1700 280 2048 200"
+              fill="none"
+              stroke="#C8A65F"
+              strokeOpacity=".28"
+              strokeWidth="3"
+              strokeDasharray="2 14"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0 270C260 220 380 300 640 252S1000 196 1260 258 1720 300 2048 226"
+              fill="none"
+              stroke="#B9C9D0"
+              strokeOpacity=".14"
+              strokeWidth="2"
+            />
+          </svg>
+        }
+      />
       <div className="ca-rk-row">
         {regions.map((r) => {
           const state = cardState(r.index, cur)
@@ -88,7 +121,7 @@ function RankTrack({
                 </span>
               ) : null}
               <span className="ca-rank-card-win" data-candy={candyOf(r.index)}>
-                <Glyph
+                <RankScene
                   name={CARD_GLYPHS[r.index % CARD_GLYPHS.length]}
                   className="ca-rank-card-glyph"
                 />

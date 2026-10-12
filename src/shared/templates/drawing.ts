@@ -15,7 +15,7 @@ export const DRAWING: Template = {
     {
       key: 'figure',
       parentKey: null,
-      title: { en: 'Figure drawing', 'zh-CN': '人体' },
+      title: { en: 'Figure drawing', 'zh-CN': '人体绘画' },
       targetMin: h(2000)
     },
     {

@@ -1,6 +1,6 @@
-/* Tabletop shell (shell/ShellGrid.tsx; SKINS.md section 6): the walnut table. HUD row of parchment cards on top, the menu
-   column (a leather-bound table of contents) on the left, `main` in the middle and the timer bar (a leather strap with
-   brass fittings) with the three goal cells below. Sizes are CSS px (Electron zoom already carries the UI scale). The
+/* Tabletop shell (shell/ShellGrid.tsx; SKINS.md section 6): an open atlas on a walnut table. The wood shows only as the
+   margin around the book; the page body is paper. HUD row of paper cards on top, the menu column (the leather spine
+   with bookmarks) on the left, `main` in the middle and the timer bar (a leather strap) with the three goal cells below. Sizes are CSS px (Electron zoom already carries the UI scale). The
    grid sizes come from shell/useFrameVars.ts (--hud-h, --bar-h, --tt-menu-w), so the numbers live in one place with the
    --frame-* insets. Layouts: full (>= 1180 wide, the 1280 x 800 mockup), medium (960 to 1179: narrower menu, one More
    chip, bare goals) and short (under 720 high: lower rows, no Today window).
@@ -11,24 +11,54 @@
     box-sizing: border-box;
     height: 100%;
     display: grid;
-    grid-template-columns: var(--tt-menu-w, 200px) minmax(0, 1fr);
-    grid-template-rows: var(--hud-h, 70px) minmax(0, 1fr) var(--bar-h, 62px);
-    gap: 8px;
-    padding: 10px;
+    grid-template-columns: var(--tt-menu-w, 208px) minmax(0, 1fr);
+    grid-template-rows: var(--hud-h, 72px) minmax(0, 1fr) var(--bar-h, 64px);
+    gap: var(--tt-gap, 12px);
+    /* Wide windows keep the book at about 1640 px; the table runs on to the edges. */
+    padding: var(--tt-pad, 20px) max(var(--tt-pad, 20px), calc((100% - 1640px) / 2));
     overflow: hidden;
-    color: var(--parchment);
-    /* The table edge: a dark rim with a faint brass line and a vignette toward the corners (static). */
+    isolation: isolate;
+    color: var(--ink);
+    /* The table: walnut planks and grain, static. Only this margin shows wood. */
+    background-color: var(--walnut);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 318px,
+        rgb(0 0 0 / 0.4) 318px 320px,
+        rgb(255 190 120 / 0.05) 320px 321px
+      ),
+      repeating-linear-gradient(
+        92deg,
+        rgb(0 0 0 / 0.16) 0 2px,
+        transparent 2px 9px,
+        rgb(255 200 140 / 0.04) 9px 12px,
+        transparent 12px 21px
+      );
+  }
+  /* The open book: paper with a fine leather edge and a centre fold shadow far from the text. */
+  html[data-skin='tabletop'] .tt-shell::before {
+    content: '';
+    position: absolute;
+    inset: 5px max(5px, calc((100% - 1640px) / 2 - 12px));
+    z-index: -1;
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(120 90 50 / 0.035) 0 1px, transparent 1px 5px),
+      radial-gradient(ellipse at 50% 15%, rgb(255 250 235 / 0.6), transparent 70%);
+    border: 1px solid var(--leather-dk);
+    border-radius: 5px;
     box-shadow:
-      inset 0 0 0 3px var(--walnut-2),
-      inset 0 0 0 4px rgb(199 154 58 / 0.3),
-      inset 0 0 90px rgb(0 0 0 / 0.5);
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      inset 0 0 60px rgb(120 90 50 / 0.18),
+      0 4px 16px rgb(0 0 0 / 0.5);
   }
   html[data-skin='tabletop'] .tt-header {
     display: contents;
   }
   html[data-skin='tabletop'] .tt-figs {
     font-family: var(--font-num);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* ---- Skip button: visible only while focused ------------------------------------------------------ */
@@ -65,7 +95,7 @@
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    padding: 4px 6px 6px 4px;
+    padding: 2px 8px 8px 4px;
   }
   html[data-skin='tabletop'] .tt-main:focus {
     outline: none;
@@ -86,21 +116,27 @@
     color: var(--parchment);
     background-color: var(--leather-dk);
     background-image:
-      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 6px),
-      linear-gradient(90deg, #4a2f1b, var(--leather-dk));
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 7px),
+      linear-gradient(90deg, #5b4030, var(--leather) 14%, var(--leather-dk));
+    border: 1px solid var(--walnut-2);
     box-shadow:
-      inset 0 0 0 2px var(--brass),
-      inset 0 0 0 3px var(--ink),
-      0 5px 14px rgb(0 0 0 / 0.55);
+      inset 0 0 0 1px rgb(205 170 103 / 0.5),
+      0 6px 14px -8px rgb(0 0 0 / 0.7);
   }
   html[data-skin='tabletop'] .tt-menu > .tt-title {
-    min-height: 32px;
-    margin: 6px 12px 0;
+    min-height: 36px;
+    margin: 6px 14px 0;
     padding: 0 2px;
+    color: var(--parchment-lt);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--brass);
+    border-bottom: 1px solid var(--brass-lt);
+    box-shadow: none;
     border-radius: 0;
+  }
+  html[data-skin='tabletop'] .tt-menu > .tt-title > .tt-title-text {
+    color: var(--parchment-lt);
+    font-size: 15px;
   }
   html[data-skin='tabletop'] .tt-side > .tt-menu {
     display: flex;
@@ -118,7 +154,8 @@
   }
   html[data-skin='tabletop'] .tt-menu-nav nav {
     display: grid;
-    grid-auto-rows: minmax(34px, 1fr);
+    grid-auto-rows: minmax(36px, 64px);
+    align-content: start;
     gap: 3px;
   }
   html[data-skin='tabletop'] .tt-menu-nav nav a {
@@ -129,12 +166,12 @@
     gap: 10px;
     min-height: 34px;
     padding: 0 10px;
-    border: 2px solid transparent;
+    border: 1px solid transparent;
     border-radius: 3px;
-    color: var(--parchment);
-    font-size: 15px;
+    color: var(--parchment-lt);
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-decoration: none;
     background: transparent;
   }
@@ -149,7 +186,7 @@
     color: var(--brass-lt);
   }
   html[data-skin='tabletop'] .tt-menu-nav nav a:hover {
-    background: rgb(234 217 181 / 0.12);
+    background: rgb(247 240 220 / 0.14);
   }
   /* The active entry is the page the bookmark is in: a parchment slip with a red ribbon hanging from its top edge. */
   html[data-skin='tabletop'] .tt-menu-nav nav a[aria-current='page'] {
@@ -157,8 +194,8 @@
     padding-inline-start: 12px;
     color: var(--ink);
     background-color: var(--paper-raised);
-    border-color: var(--ink);
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
   }
   html[data-skin='tabletop'] .tt-menu-nav nav a[aria-current='page'] .tt-icon {
     color: var(--oxblood);
@@ -189,16 +226,16 @@
   html[data-skin='tabletop'] .tt-hud-portrait {
     flex: none;
     box-sizing: border-box;
-    width: calc(var(--hud-h, 70px) - 4px);
+    width: calc(var(--hud-h, 72px) - 4px);
     display: grid;
     place-items: center;
     overflow: hidden;
     background: var(--leather);
-    border: 2px solid var(--ink);
-    border-radius: 4px;
+    border: 1px solid var(--walnut-2);
+    border-radius: 3px;
     box-shadow:
       inset 0 0 0 2px var(--brass),
-      0 5px 14px rgb(0 0 0 / 0.55);
+      0 6px 12px -8px rgb(0 0 0 / 0.7);
   }
   html[data-skin='tabletop'] .tt-hud-portrait > * {
     max-width: 100%;
@@ -210,19 +247,13 @@
     flex-direction: column;
     min-width: 0;
     overflow: visible;
-    box-shadow:
-      inset 0 0 0 3px var(--paper-raised),
-      inset 0 0 0 4px rgb(43 30 22 / 0.4),
-      inset 0 0 14px rgb(107 68 40 / 0.2),
-      0 0 0 1px var(--leather),
-      0 5px 14px rgb(0 0 0 / 0.55);
   }
   html[data-skin='tabletop'] .tt-hudwin > .tt-window-body {
     flex: 1;
     display: grid;
     align-content: center;
     min-width: 0;
-    padding: 4px 10px;
+    padding: 4px 12px;
   }
   html[data-skin='tabletop'] .tt-hud-lines {
     display: grid;
@@ -259,17 +290,17 @@
   html[data-skin='tabletop'] .tt-hud-name {
     min-width: 0;
     overflow: hidden;
-    font-family: var(--font-head);
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
   html[data-skin='tabletop']:lang(en) .tt-hud-name,
   html[data-skin='tabletop'][data-readable] .tt-hud-name {
-    font-size: 18px;
-    letter-spacing: 0.01em;
+    font-size: 19px;
+    letter-spacing: 0;
   }
   html[data-skin='tabletop'] .tt-hud-lv {
     flex: none;
@@ -297,13 +328,13 @@
   }
   html[data-skin='tabletop'] .tt-hud-cap {
     flex: none;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-soft);
   }
   html[data-skin='tabletop'] .tt-hud-small {
     margin: 0;
     overflow: hidden;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--ink-soft);
     white-space: nowrap;
@@ -388,13 +419,9 @@
     padding: 0 12px;
     color: var(--ink);
     background-color: var(--paper-raised);
-    border: 2px solid var(--ink);
-    border-radius: 4px;
-    box-shadow:
-      inset 0 0 0 3px var(--paper-raised),
-      inset 0 0 0 4px rgb(43 30 22 / 0.4),
-      0 0 0 1px var(--leather),
-      0 5px 14px rgb(0 0 0 / 0.55);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    box-shadow: 0 8px 16px -10px rgb(50 40 32 / 0.5);
   }
   html[data-skin='tabletop'] .tt-hud [data-testid='steam-dot'] {
     flex: none;
@@ -436,9 +463,9 @@
     padding: 6px;
     color: var(--ink);
     background: var(--paper-raised);
-    border: 2px solid var(--ink);
-    border-radius: 4px;
-    box-shadow: 0 5px 14px rgb(0 0 0 / 0.6);
+    border: 1px solid var(--ink-soft);
+    border-radius: 3px;
+    box-shadow: 0 10px 20px -8px rgb(50 40 32 / 0.6);
   }
   html[data-skin='tabletop'] .tt-hud-morerow {
     display: grid;
@@ -474,7 +501,7 @@
   }
   html[data-skin='tabletop'] .tt-hud-status {
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
 
@@ -486,7 +513,7 @@
     margin: 3px 0;
     border: 1.5px solid var(--ink);
     border-radius: 0;
-    background: #cdb98f;
+    background: var(--paper-sunken);
   }
   html[data-skin='tabletop'] .tt-hud [role='progressbar'] > [data-testid='progress-fill'] {
     height: 100%;
@@ -509,8 +536,8 @@
       90deg,
       transparent 0,
       transparent calc(100% / var(--pips, var(--segments, 10)) - 1px),
-      rgb(43 30 22 / 0.4) calc(100% / var(--pips, var(--segments, 10)) - 1px),
-      rgb(43 30 22 / 0.4) calc(100% / var(--pips, var(--segments, 10)))
+      rgb(50 40 32 / 0.4) calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      rgb(50 40 32 / 0.4) calc(100% / var(--pips, var(--segments, 10)))
     );
   }
 
@@ -525,18 +552,17 @@
     display: flex;
     align-items: stretch;
     gap: 8px;
-    padding: 6px 10px;
+    padding: 6px 12px;
     color: var(--parchment);
     background-color: var(--leather-dk);
     background-image:
-      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 6px),
-      linear-gradient(90deg, #4a2f1b, var(--leather-dk));
-    border: 2px solid var(--ink);
-    border-radius: 4px;
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 7px),
+      linear-gradient(90deg, var(--leather-dk), var(--leather) 50%, var(--leather-dk));
+    border: 1px solid var(--walnut-2);
+    border-radius: 3px;
     box-shadow:
-      inset 0 0 0 2px var(--brass),
-      inset 0 0 0 3px var(--ink),
-      0 5px 14px rgb(0 0 0 / 0.55);
+      inset 0 0 0 1px rgb(205 170 103 / 0.5),
+      0 6px 14px -8px rgb(0 0 0 / 0.7);
   }
   html[data-skin='tabletop'] .tt-bar [data-testid='timer-bar'] {
     position: relative;
@@ -564,22 +590,22 @@
     font-weight: 800;
     letter-spacing: 0.14em;
     color: var(--ink);
-    background: linear-gradient(var(--brass-lt), var(--brass));
-    border: 2px solid var(--ink);
+    background: linear-gradient(#dcc48c, var(--brass-lt));
+    border: 1px solid var(--walnut-2);
     border-radius: 3px;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.45),
-      0 2px 0 var(--ink);
+      0 1px 0 var(--walnut-2);
   }
   html[data-skin='tabletop'] .tt-bar .pq-bar-start[data-variant='secondary'] {
     background: linear-gradient(var(--parchment-lt), var(--paper-mute));
   }
   html[data-skin='tabletop'] .tt-bar .pq-bar-start:not(:disabled):hover {
-    background: linear-gradient(#f2d386, var(--brass-lt));
+    background: linear-gradient(#e6d09c, #d6b877);
   }
   html[data-skin='tabletop'] .tt-bar .pq-bar-start:disabled {
     color: #d9c9a6;
-    background: #4f3320;
+    background: #5a4132;
     border: 2px dashed var(--brass);
     box-shadow: none;
     cursor: not-allowed;
@@ -638,7 +664,7 @@
     color: var(--parchment);
   }
   html[data-skin='tabletop'] .pq-elapsed-label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
   }
   html[data-skin='tabletop'] .pq-elapsed-clock {
@@ -741,16 +767,16 @@
     min-width: var(--target);
     min-height: var(--target);
     padding: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--ink);
     background: linear-gradient(var(--parchment-lt), var(--paper-mute));
-    border: 2px solid var(--ink);
+    border: 1px solid var(--walnut-2);
     border-radius: 3px;
-    box-shadow: 0 2px 0 var(--ink);
+    box-shadow: 0 1px 0 var(--walnut-2);
   }
   html[data-skin='tabletop'] .tt-bar .pq-bar-slot[data-variant='primary'] {
-    background: linear-gradient(var(--brass-lt), var(--brass));
+    background: linear-gradient(#dcc48c, var(--brass-lt));
   }
   html[data-skin='tabletop'] .tt-bar .pq-bar-slot:not(:disabled):hover {
     background: var(--parchment-lt);
@@ -782,21 +808,19 @@
     width: 112px;
     padding: 0 6px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--parchment);
     background: rgb(0 0 0 / 0.22);
-    border: 2px solid var(--brass);
+    border: 1px solid var(--brass-lt);
     border-radius: 3px;
-    box-shadow:
-      inset 0 0 0 2px var(--leather-dk),
-      inset 0 0 0 3px rgb(199 154 58 / 0.4);
+    box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.18);
   }
   html[data-skin='tabletop'] .tt-goal-value {
     font-family: var(--font-num);
     font-size: 21px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     color: var(--parchment-lt);
   }
   html[data-skin='tabletop'] .tt-goal-value[data-kind='text'],
@@ -867,7 +891,7 @@
     padding: 0 3px;
   }
   html[data-skin='tabletop'] .tt-shell--medium .tt-goal-label {
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
   html[data-skin='tabletop'] .tt-shell--medium .tt-goal-value {
     font-size: 17px;

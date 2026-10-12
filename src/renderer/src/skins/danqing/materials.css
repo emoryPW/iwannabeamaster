@@ -2,6 +2,8 @@
    Kept out of tokens.css so that file holds exactly the three SKN-12 blocks. Non-gated: decoration only.
    The values come from the mockup's finishes (docs/design/skins-v3/danqing/art.js, FIN). */
 html[data-skin='danqing'] {
+  /* heat grid: the dark end of the one-hue cinnabar ramp */
+  --heat-deep: #5a1b17;
   /* silver ingot */
   --mat-silver-1: #7c808a;
   --mat-silver-2: #9ca0a8;

@@ -16,7 +16,7 @@
     height: auto;
     aspect-ratio: 1;
     background: var(--paper-raised);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
     box-shadow: 0 3px 0 var(--line-strong);
   }
@@ -83,12 +83,30 @@
     width: 20px;
     height: 20px;
   }
+  /* A skill row's chip carries its glyph inside it: one grid cell, the glyph centred on the chip. */
+  html[data-skin='card-album'] .cac-branch-row {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+  }
+  html[data-skin='card-album'] .cac-branch-row > .cac-branch-swatch,
+  html[data-skin='card-album'] .cac-branch-row > .cac-branch-none,
+  html[data-skin='card-album'] .cac-branch-row > .cac-branch-glyph {
+    grid-area: 1 / 1;
+  }
+  html[data-skin='card-album'] .cac-branch-glyph {
+    display: inline-flex;
+    color: var(--ink);
+    padding: 2px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--paper-raised, #fffaf0) 82%, transparent);
+  }
 
   /* ---- Graph: cream cards pinned on a felt board, joined by red string ---- */
   html[data-skin='card-album'] svg[role='tree'] {
     display: block;
     background: var(--felt-page);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
   }
   html[data-skin='card-album'] svg[role='tree'] > g > path {

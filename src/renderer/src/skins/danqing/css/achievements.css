@@ -1,6 +1,6 @@
 /* Danqing achievements (task S4): the seal wall (AchievementItem, AchievementWall) and the practice-badge section
    of the Achievements page. Layout tiers come from data-tier on .dq-wall (measured in script, CSS px), not from
-   media queries. Seals are vermilion lacquer by grade; a locked item is a blind-embossed paper outline. */
+   media queries. Pieces are bronze, silver, jade and gilt-jade by grade; a locked item is a blind-embossed paper outline. */
 
 /* ---- pieces (shared by all item sizes): coin, token, bi disc, pendant; colours by grade ---- */
 html[data-skin='danqing'] .dq-seal {
@@ -54,8 +54,8 @@ html[data-skin='danqing'] .dq-item[data-size='mini'] .dq-seal {
   min-width: 2.25rem;
 }
 html[data-skin='danqing'] .dq-seal-body {
-  stroke: var(--lacquer-deep);
-  stroke-width: 2;
+  stroke: var(--ink);
+  stroke-width: 1.6;
   stroke-linejoin: round;
 }
 html[data-skin='danqing'] .dq-seal-core {
@@ -80,30 +80,35 @@ html[data-skin='danqing'] .dq-seal-mark .dq-seal-tassel {
   stroke-width: 3;
   stroke-linecap: round;
 }
+html[data-skin='danqing'] .dq-seal-mark .dq-seal-patina {
+  fill: var(--dq-rim-2);
+  stroke: none;
+  opacity: 0.45;
+}
 html[data-skin='danqing'] .dq-seal-leaf {
   display: none;
   fill: none;
-  stroke: var(--gilt-light);
+  stroke: var(--gilt);
   stroke-width: 3;
   stroke-linejoin: round;
 }
-/* the glyph plate: a small lacquer tablet with a gilt rim in the lower right, as in the mockup */
+/* the glyph plate: a small paper tablet with an ink rim in the lower right */
 html[data-skin='danqing'] .dq-seal-plate {
-  fill: var(--lacquer-deep);
-  stroke: var(--gilt);
-  stroke-width: 2.5;
+  fill: var(--silk);
+  stroke: var(--ink);
+  stroke-width: 2;
 }
 html[data-skin='danqing'] .dq-seal-glyph {
-  stroke: var(--moon);
+  stroke: var(--ink);
 }
 /* locked and hidden: an unlit lacquer silhouette with a dotted rim, a light edge up-left */
 html[data-skin='danqing'] .dq-seal-lit {
   fill: none;
-  stroke: rgb(246 227 160 / 0.22);
+  stroke: rgb(255 255 255 / 0.7);
   stroke-width: 2;
 }
 html[data-skin='danqing'] .dq-seal-blind {
-  fill: var(--lacquer-panel2);
+  fill: var(--silk-2);
   stroke: var(--line-strong);
   stroke-width: 2.4;
   stroke-dasharray: 5 4;
@@ -114,7 +119,7 @@ html[data-skin='danqing'] .dq-seal:not([data-state='earned']) .dq-seal-plate {
   stroke-width: 2;
 }
 html[data-skin='danqing'] .dq-seal:not([data-state='earned']) .dq-seal-glyph {
-  stroke: var(--mute);
+  stroke: var(--ink-mute);
 }
 /* next: the same outline in gilt, so it reads as the one to reach */
 html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-blind,
@@ -122,7 +127,7 @@ html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-plate {
   stroke: var(--gilt);
 }
 html[data-skin='danqing'] .dq-seal[data-state='next'] .dq-seal-glyph {
-  stroke: var(--gilt-light);
+  stroke: var(--gilt-text);
 }
 
 /* ---- item cards ---- */
@@ -141,12 +146,14 @@ html[data-skin='danqing'] .dq-item[data-size='slot'] {
   min-height: 8.75rem;
   padding: 0.55rem 0.35rem 0.45rem;
   text-align: center;
-  background: var(--lacquer-panel);
-  border: 1.5px solid var(--gilt-deep);
+  background: var(--silk);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  box-shadow: 0 1.5px 0 rgb(138 106 44 / 0.3);
 }
 html[data-skin='danqing'] .dq-item[data-state='locked'],
 html[data-skin='danqing'] .dq-item[data-state='hidden'] {
-  background: var(--lacquer-deep);
+  background: var(--silk-deep);
 }
 html[data-skin='danqing'] .dq-item[data-state='locked'] .dq-item-name,
 html[data-skin='danqing'] .dq-item[data-state='hidden'] .dq-item-name {
@@ -160,7 +167,7 @@ html[data-skin='danqing'] .dq-item-art {
 html[data-skin='danqing'] .dq-item-name {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.3;
@@ -169,8 +176,8 @@ html[data-skin='danqing'] .dq-item-name {
 html[data-skin='danqing'] .dq-item-line {
   margin: 0;
   min-height: 1rem;
-  font-size: 0.75rem;
-  line-height: 1.3;
+  font-size: 0.8125rem;
+  line-height: 1.35;
   color: var(--ink-soft);
 }
 html[data-skin='danqing'] .dq-item-meter {
@@ -252,24 +259,25 @@ html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'] {
   box-sizing: border-box;
   min-height: 1.25rem;
   padding: 0 0.4rem;
-  border: 1.5px solid var(--gilt-deep);
-  background: var(--lacquer-panel2);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--silk-2);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.2;
 }
 html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='lime'] {
-  background: #1f3d33;
+  background: #dbe8d4;
 }
 html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='cyan'] {
-  background: #1c3442;
+  background: #d5e3e6;
 }
 html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='yellow'] {
-  background: #3a2c14;
+  background: #efe2bc;
 }
 html[data-skin='danqing'] :is(.dq-wall, .pq-bdg) [data-ui='chip'][data-tone='rose'] {
-  background: #43212a;
+  background: #f2d8d2;
 }
 
 /* ProgressBar variant blocks: ten ink-lined cells filled in vermilion (a woodblock bar) */
@@ -277,9 +285,9 @@ html[data-skin='danqing'] :is(.dq-wall, .dq-item, .pq-bdg) [role='progressbar'][
   position: relative;
   box-sizing: border-box;
   height: 0.75rem;
-  border: 1.5px solid var(--gilt-deep);
+  border: 1px solid var(--line-strong);
   border-radius: 1px;
-  background: var(--lacquer-panel2);
+  background: var(--silk-deep);
   overflow: hidden;
 }
 html[data-skin='danqing'] :is(.dq-wall, .dq-item, .pq-bdg) [role='progressbar'][data-size='S'] {
@@ -303,7 +311,7 @@ html[data-skin='danqing']
   background: repeating-linear-gradient(
     90deg,
     transparent 0 calc(100% / var(--segments, 10) - 1px),
-    rgb(21 14 12 / 0.75) calc(100% / var(--segments, 10) - 1px) calc(100% / var(--segments, 10))
+    var(--silk) calc(100% / var(--segments, 10) - 1px) calc(100% / var(--segments, 10))
   );
 }
 
@@ -371,15 +379,15 @@ html[data-skin='danqing'] .dq-wall [data-ui='button'] {
   padding: 0.1rem 0.6rem;
   font-size: 0.8125rem;
 }
-/* the pressed view toggle is a gilt plate with lacquer text (the global button look and its disabled look stay) */
+/* the pressed view toggle is an ink plate with paper text (the global button look and its disabled look stay) */
 html[data-skin='danqing'] .dq-wall [data-ui='button'][aria-pressed='true'],
 html[data-skin='danqing'] .dq-wall [data-ui='button'][aria-pressed='true']:hover:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--gilt-light);
-  color: var(--accent-ink);
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--cloth);
 }
 
-/* tabs: gilt-rimmed lacquer plates, the active one a gilt plate */
+/* tabs: bronze-rimmed paper plates, the active one an ink plate */
 html[data-skin='danqing'] .dq-wall [data-ui='tablist'] {
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -390,17 +398,17 @@ html[data-skin='danqing'] .dq-wall [data-ui='tab'] {
   min-height: var(--target);
   margin: 0;
   padding: 0.2rem 0.75rem;
-  border: 1.5px solid var(--gilt-deep);
-  border-radius: 0;
-  background: var(--lacquer-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--silk-deep);
   color: var(--ink);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 html[data-skin='danqing'] .dq-wall [data-ui='tab'][data-active='true'] {
-  background: var(--accent);
-  border-color: var(--gilt-light);
-  color: var(--accent-ink);
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--cloth);
   font-weight: 700;
 }
 html[data-skin='danqing'] .dq-wall [role='tabpanel'] {
@@ -424,11 +432,11 @@ html[data-skin='danqing'] .dq-wall-slot {
   cursor: pointer;
 }
 html[data-skin='danqing'] .dq-wall-slot[aria-selected='true'] {
-  outline: 3px solid var(--gilt);
-  outline-offset: 1px;
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
 }
 html[data-skin='danqing'] .dq-wall-slot[aria-selected='true'] .dq-item {
-  background: var(--lacquer-panel2);
+  background: var(--silk-2);
 }
 html[data-skin='danqing'] .dq-wall-slot:focus-visible,
 html[data-skin='danqing'] .dq-wall-tile:focus-visible {
@@ -477,7 +485,7 @@ html[data-skin='danqing'] .dq-wall-table table {
   font-size: 0.8125rem;
 }
 html[data-skin='danqing'] .dq-wall-table th {
-  background: var(--lacquer-deep);
+  background: var(--silk-deep);
   font-weight: 700;
 }
 html[data-skin='danqing'] .dq-wall-table th,
@@ -492,7 +500,7 @@ html[data-skin='danqing'] .dq-wall-table h4 {
   font: inherit;
 }
 html[data-skin='danqing'] .dq-wall-table tr[aria-current='true'] {
-  background: #3a251e;
+  background: rgb(164 61 52 / 0.1);
 }
 html[data-skin='danqing'] .dq-wall-link {
   min-width: var(--target);
@@ -533,9 +541,9 @@ html[data-skin='danqing'] .dq-wall-tile {
   cursor: pointer;
 }
 html[data-skin='danqing'] .dq-wall-tile[aria-selected='true'] {
-  outline: 2px solid var(--gilt-deep);
+  outline: 2px solid var(--cinnabar);
   outline-offset: -2px;
-  background: #3a251e;
+  background: rgb(164 61 52 / 0.1);
 }
 html[data-skin='danqing'] .dq-wall-pickwrap {
   position: relative;
@@ -563,7 +571,7 @@ html[data-skin='danqing'] .dq-wall-pip {
   height: 0.8rem;
   border: 1.5px solid var(--gilt-deep);
   border-radius: 50%;
-  background: var(--lacquer-panel2);
+  background: var(--silk-2);
   pointer-events: none;
 }
 /* grade by shape: round, square, gourd, gold seal (a turned square) */
@@ -597,7 +605,7 @@ html[data-skin='danqing']
     .dq-wall-pip[data-state='earned'][data-tier='3'],
     .dq-wall-tile[data-state='earned'][data-tier='3'] .dq-wall-pip
   ) {
-  background: radial-gradient(circle, var(--lacquer-deep) 0 22%, #58c79e 26%);
+  background: radial-gradient(circle, var(--silk-deep) 0 22%, #58c79e 26%);
 }
 html[data-skin='danqing']
   :is(
@@ -608,22 +616,18 @@ html[data-skin='danqing']
 }
 html[data-skin='danqing']
   :is(.dq-wall-pip[data-state='next'], .dq-wall-tile[data-state='next'] .dq-wall-pip) {
-  border: 2.5px solid var(--gilt);
-  background: var(--lacquer-panel2);
+  border: 2.5px solid var(--cinnabar);
+  background: var(--silk-2);
 }
 html[data-skin='danqing']
   :is(.dq-wall-pip[data-state='locked'], .dq-wall-tile[data-state='locked'] .dq-wall-pip) {
   border: 1.5px dashed var(--line-strong);
-  background: var(--lacquer-deep);
+  background: var(--silk-deep);
 }
 html[data-skin='danqing']
   :is(.dq-wall-pip[data-state='hidden'], .dq-wall-tile[data-state='hidden'] .dq-wall-pip) {
   border: 1.5px dashed var(--line-strong);
-  background: repeating-linear-gradient(
-    45deg,
-    var(--line-strong) 0 1px,
-    var(--lacquer-deep) 1px 3px
-  );
+  background: repeating-linear-gradient(45deg, var(--line-strong) 0 1px, var(--silk-deep) 1px 3px);
 }
 
 /* ---- labels, legend, strip ---- */
@@ -763,7 +767,7 @@ html[data-skin='danqing'] .pq-bdg {
 }
 html[data-skin='danqing'] .pq-bdg-lead {
   margin: 0 0 0.6rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 html[data-skin='danqing'] .pq-bdg-grid {
@@ -786,14 +790,16 @@ html[data-skin='danqing'] .pq-bdg-card {
   padding: 0.7rem 0.55rem 0.6rem;
   text-align: center;
   cursor: pointer;
-  background: var(--lacquer-panel);
-  border: 1.5px solid var(--gilt-deep);
-  font-size: 0.8125rem;
+  background: var(--silk);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  box-shadow: 0 1.5px 0 rgb(138 106 44 / 0.3);
+  font-size: 0.875rem;
 }
 html[data-skin='danqing'] .pq-bdg-card[data-focus] {
-  outline: 3px solid var(--gilt);
-  outline-offset: 1px;
-  background: var(--lacquer-panel2);
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
+  background: var(--silk-2);
 }
 html[data-skin='danqing'] .pq-bdg .pq-bdg-card .pq-bdg-name {
   min-height: var(--target);
@@ -810,7 +816,7 @@ html[data-skin='danqing'] .pq-bdg .pq-bdg-card .pq-bdg-name {
 }
 html[data-skin='danqing'] .pq-bdg-rule {
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -821,13 +827,15 @@ html[data-skin='danqing'] .pq-bdg-count {
 }
 html[data-skin='danqing'] .pq-bdg-mat {
   padding: 0 0.5rem;
-  border: 1.5px solid var(--gilt-deep);
-  background: #3a251e;
-  font-size: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--silk-2);
+  color: var(--ink);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 html[data-skin='danqing'] .pq-bdg-next {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 html[data-skin='danqing'] .pq-bdg-card > [role='progressbar'] {
@@ -887,14 +895,15 @@ html[data-skin='danqing'] .pq-bdg-ladder li {
   align-items: center;
   text-align: center;
   padding: 0.4rem;
-  border: 1.5px solid var(--gilt-deep);
-  background: var(--lacquer-panel);
-  font-size: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--silk);
+  font-size: 0.8125rem;
 }
 html[data-skin='danqing'] .pq-bdg-ladder li[data-state='current'] {
-  outline: 3px solid var(--gilt);
-  outline-offset: 1px;
-  background: var(--lacquer-panel2);
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
+  background: var(--silk-2);
 }
 html[data-skin='danqing'] .pq-bdg-ladder li[data-state='todo'] {
   color: var(--ink-soft);
@@ -910,7 +919,7 @@ html[data-skin='danqing'] .pq-bdg-table table {
   font-size: 0.8125rem;
 }
 html[data-skin='danqing'] .pq-bdg-table th {
-  background: var(--lacquer-deep);
+  background: var(--silk-deep);
 }
 html[data-skin='danqing'] .pq-bdg-table th,
 html[data-skin='danqing'] .pq-bdg-table td {

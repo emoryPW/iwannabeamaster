@@ -57,7 +57,7 @@
     "bar": "{{scale}}：{{after}}",
     "delta": "+{{delta}}",
     "deltaTiny": "不到 {{min}}",
-    "deltaHint": "百分点的变化"
+    "deltaHint": "变化（百分点）"
   },
   "chip": {
     "progress": "仅计进度"

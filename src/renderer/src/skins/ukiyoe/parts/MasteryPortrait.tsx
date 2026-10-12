@@ -4,7 +4,8 @@ import { DEFAULT_COSMETICS } from '@shared/cosmetics'
 import { useSkin } from '../../context'
 import type { MasteryPortraitProps } from '../../types'
 import { travellerLook } from '../model'
-import { TravellerBust, TravellerFigure, TravellerPrint } from '../scene/Traveller'
+import { TravellerBust, TravellerPrint } from '../scene/Prints'
+import { TravellerFigure } from '../scene/Traveller'
 
 function MasteryPortrait({
   hero,

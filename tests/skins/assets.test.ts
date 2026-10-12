@@ -2,7 +2,7 @@
  * ABT-03  Every vendored folder under S/<skin>/assets/* holds an OFL* or
  *         LICENSE* file and its folder name appears in CREDITS.
  */
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CREDITS } from '@renderer/features/about/credits'
@@ -54,6 +54,36 @@ describe('ABT-03 vendored assets', () => {
       // - 'game-icons' -> at least one credit with role 'icons' whose name
       //                    starts with the directory name (game-icons.net)
       const cat = category.toLowerCase()
+
+      // Reviewed raster artwork (skins-v4): no CREDITS row (that list is for fonts, icons and libraries); each file
+      // carries its own rights record, written by scripts/ingest-art.mjs --apply.
+      if (cat === 'art') {
+        const files = readdirSync(dir).filter((f) => /\.(png|webp)$/.test(f))
+        const records = (
+          JSON.parse(readFileSync(join(dir, 'ART-CREDITS.json'), 'utf8')) as {
+            items: {
+              file: string
+              author: string
+              source: string
+              license: string
+              holder: string
+              authorization: { reviewer: string; record: string } | null
+            }[]
+          }
+        ).items
+        expect(files.length, `${label} has no images (remove the folder)`).toBeGreaterThan(0)
+        for (const f of files) {
+          const r = records.find((x) => x.file === `${skin}/assets/art/${f}`)
+          expect(r, `${label}/${f} has no record in ART-CREDITS.json`).toBeDefined()
+          for (const k of ['author', 'source', 'license', 'holder'] as const)
+            expect(r?.[k]?.trim(), `${label}/${f} record lacks ${k}`).toBeTruthy()
+          expect(
+            r?.authorization?.reviewer && r.authorization.record,
+            `${label}/${f} is bundled without a commercial authorisation`
+          ).toBeTruthy()
+        }
+        return
+      }
 
       if (cat === 'fonts') {
         // Each vendored font must have a CREDITS entry by name.

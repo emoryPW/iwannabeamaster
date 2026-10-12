@@ -70,8 +70,8 @@ const hero = (over: Partial<HeroView> = {}): HeroView => ({
   color: null,
   archived: false,
   rankIndex: 4,
-  rankName: { en: 'Practitioner', 'zh-CN': '登堂入室' },
-  nextRankName: { en: 'Journeyman', 'zh-CN': '驾轻就熟' },
+  rankName: { en: 'Practitioner', 'zh-CN': '熟手' },
+  nextRankName: { en: 'Journeyman', 'zh-CN': '工匠' },
   rankFraction: 0.09,
   rankIntoSec: 82800,
   rankSpanSec: 900000,
@@ -158,7 +158,7 @@ describe('HomeScene', () => {
   it('speaks Chinese from the skin namespace', () => {
     render(wrap(<HomeScene view={view(7, 24)} labels={labels} />, 'zh-CN'))
     expect(screen.getByTestId('camp-fire').textContent).toBe(
-      '茶屋：点亮了 7 盏灯笼，再点 17 盏就追平最佳（24）'
+      '茶屋：点亮了 7 盏灯笼，再点 17 盏就追平你的最好纪录（24）'
     )
   })
 

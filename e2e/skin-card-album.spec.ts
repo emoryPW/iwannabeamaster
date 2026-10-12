@@ -1,5 +1,6 @@
 // E2E-SKIN-CARD-ALBUM: pick the card-album skin in Settings, visit every route under it, and keep it after a relaunch.
 import { createAi, expect, go, nodeId, test } from './support/fixture'
+import { configureViewport } from './support/shell-layout'
 
 const PAGES: readonly (readonly [string, string])[] = [
   ['home', 'page-home'],
@@ -50,6 +51,50 @@ test('the card-album skin is selectable, renders every route, and survives a rel
     )
     expect(overflow, `${route}: no horizontal page scroll`).toBeLessThanOrEqual(1)
   }
+
+  await go(page, 'achievements')
+  const card = page.getByTestId('inv-grid').getByRole('gridcell').first().locator('.ca-ach')
+  await expect(card.locator('svg.ca-card-win')).toBeVisible()
+  await expect(card.locator('.ca-card-no')).toHaveText(/^\d{3}$/)
+
+  await go(page, 'home')
+  await expect(page.locator('[data-art-slot="card-album.home"]')).toHaveAttribute(
+    'data-art-state',
+    'fallback'
+  )
+  await expect(page.locator('[data-art-slot="card-album.route"]')).toHaveAttribute(
+    'data-art-state',
+    'fallback'
+  )
+
+  await configureViewport(first.app, page, { width: 1280, height: 800, dpr: 1 })
+  await go(page, `mastery/${await nodeId(page, 'AI')}`)
+  const tree = await page.getByTestId('goal-tree').boundingBox()
+  expect(tree, 'the goal tree is on the page').not.toBeNull()
+  expect(tree?.y ?? 9999, 'the goal tree starts in the first viewport').toBeLessThan(560)
+
+  await go(page, 'home')
+  await page.evaluate(() => {
+    const seen: string[] = []
+    ;(window as unknown as { __motion: string[] }).__motion = seen
+    new MutationObserver(() => {
+      const v = document.documentElement.getAttribute('data-practice-motion')
+      if (v && seen.at(-1) !== v) seen.push(v)
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-practice-motion']
+    })
+  })
+  await page.getByTestId('timer-start').click()
+  await expect(page.getByTestId('timer-elapsed')).toBeVisible()
+  await page.getByTestId('timer-pause').click()
+  await page.getByTestId('timer-resume').click()
+  const events = (): Promise<string[]> =>
+    page.evaluate(() => (window as unknown as { __motion: string[] }).__motion)
+  await expect
+    .poll(async () => (await events()).filter((e) => e !== 'saved'))
+    .toEqual(['start', 'pause', 'resume'])
+  await expect(root).not.toHaveAttribute('data-practice-motion', /.+/)
 
   await first.close()
   const second = await run.launch({ userData })

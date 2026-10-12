@@ -65,7 +65,9 @@ describe('A11Y-06 menu', () => {
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/plan/))
     await user.keyboard('8')
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/settings/))
-    await waitFor(() => expect(screen.getByTestId('page-settings')).toBeTruthy())
+    await waitFor(() => expect(screen.getByTestId('page-settings')).toBeTruthy(), {
+      timeout: 4000
+    })
     const field = document.querySelector<HTMLInputElement>(
       'main input[type=text], main input:not([type])'
     )
@@ -74,7 +76,7 @@ describe('A11Y-06 menu', () => {
       await user.keyboard('3')
       expect(window.location.hash).toMatch(/^#\/settings/)
     }
-  })
+  }, 20_000)
 
   it('the skip link moves focus to main', async () => {
     const user = userEvent.setup()

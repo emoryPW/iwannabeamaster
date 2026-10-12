@@ -188,7 +188,7 @@ describe('STA-UI-05 projection states', () => {
     pct: 0.06,
     rank: {
       index: 5,
-      name: { en: 'Adept', 'zh-CN': '熟手' },
+      name: { en: 'Adept', 'zh-CN': '能手' },
       fraction: 0.2,
       nextName: { en: 'Expert', 'zh-CN': '专家' },
       remainingSec: 1,

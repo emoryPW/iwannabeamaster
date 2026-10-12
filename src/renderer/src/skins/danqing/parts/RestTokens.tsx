@@ -1,7 +1,7 @@
 // Danqing RestTokens: one token per slot of the cap, drawn like the double-gourd jade pendants of the mockup. A gilt-bronze
 // token with a cinnabar bead is an available one, a dashed empty outline a slot not earned; `data-full` says which.
 import type { RestTokensProps } from '../../types'
-import { CIN_FILL, DIM, GILT, GILT_LIGHT } from '../scene/palette'
+import { CIN, DIM, OCHRE, OCHRE_PALE } from '../scene/palette'
 
 const TOKEN = 'M0 3C8 3 9 11 5 14C9 17 8 25 0 25C-8 25 -9 17 -5 14C-9 11 -8 3 0 3Z'
 
@@ -10,12 +10,12 @@ function Token({ full }: { full: boolean }): React.JSX.Element {
     <svg className="dq-token" viewBox="-10 1 20 26" aria-hidden="true" focusable="false">
       <path
         d={TOKEN}
-        fill={full ? GILT : 'none'}
-        stroke={full ? GILT_LIGHT : DIM}
+        fill={full ? OCHRE : 'none'}
+        stroke={full ? OCHRE_PALE : DIM}
         strokeWidth="1.6"
         strokeDasharray={full ? undefined : '3 2'}
       />
-      {full ? <circle cx="0" cy="14" r="3" fill={CIN_FILL} /> : null}
+      {full ? <circle cx="0" cy="14" r="3" fill={CIN} /> : null}
     </svg>
   )
 }

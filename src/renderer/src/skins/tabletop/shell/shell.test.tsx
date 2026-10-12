@@ -159,3 +159,33 @@ describe('tabletop frame metrics', () => {
     expect(ttMetrics('medium', false).menu).toBeLessThan(m.menu)
   })
 })
+
+describe('tabletop Quiet gate', { timeout: TEST_TIMEOUT }, () => {
+  const mountQuiet = (quiet: boolean): ReturnType<typeof renderWithCore> =>
+    renderWithCore(
+      <SkinProvider skin="tabletop">
+        <Shell router={createRouter({ routes: stub })} />
+      </SkinProvider>,
+      { core: createTestCore({ demo: true, lang: 'en', prefs: { quiet } }), lang: 'en' }
+    )
+  beforeEach(() => {
+    window.location.hash = '#/home'
+  })
+  afterEach(() => {
+    window.location.hash = ''
+  })
+
+  it('sets html[data-tt-quiet] under Quiet and clears it on unmount', async () => {
+    const view = mountQuiet(true)
+    await ready()
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-tt-quiet'), READY)
+    view.unmount()
+    expect(document.documentElement).not.toHaveAttribute('data-tt-quiet')
+  })
+
+  it('leaves the attribute off when Quiet is off', async () => {
+    mountQuiet(false)
+    await ready()
+    expect(document.documentElement).not.toHaveAttribute('data-tt-quiet')
+  })
+})

@@ -39,7 +39,7 @@ const ukiyoe = defineSkin({
   celebration: { lightIcons: true, heroLabel: true },
   feel: {
     Confetti: UkiyoeConfetti,
-    confetti: ['#c8432b', '#e7a9a2', '#c99a3b', '#fbf5e6', '#3f6b4a']
+    confetti: ['#ab3f32', '#e7a9a2', '#b48a4e', '#fcf6ea', '#507a68']
   }
 })
 

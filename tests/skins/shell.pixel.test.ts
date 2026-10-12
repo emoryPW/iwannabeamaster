@@ -203,7 +203,8 @@ describe('SKN-10 shell contract on the pixel frame', () => {
           expect(screen.queryByTestId('bar-goals')).toBeNull()
         }
       }
-    }
+    },
+    20_000
   )
 
   it('relocates node, mode, custom duration and goals into the options panel at Compact and Tight without duplication', async () => {

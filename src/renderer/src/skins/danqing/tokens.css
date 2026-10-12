@@ -1,173 +1,182 @@
 /* Danqing skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
-   Dark only (SKIN_META.danqing.themes = ['dark']): all three blocks are identical and data-theme stays set.
-   Palette: docs/design/skins-v3/danqing/BRIEF.md. The per-material tokens live in materials.css. */
+   Light only (SKIN_META.danqing.themes = ['light']): all three blocks are identical and data-theme stays set.
+   Palette: docs/design/art-v4/BRIEF.zh-CN.md (danqing). The per-material tokens live in materials.css. */
 html:root[data-skin='danqing'] {
-  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
-  --paper: #1a1210;
-  --paper-raised: #241713;
-  --paper-sunken: #150e0c;
-  --ink: #eae2cf;
-  --ink-soft: #b8ac94;
-  --line: #4a3328;
-  --line-strong: #9a8a6c;
-  --vermilion: #c2412d;
-  --accent: #d9b45a;
-  --accent-ink: #1a1210;
-  --jade: #3e9c7a;
-  --jade-ink: #62c9a0;
-  --gold: #d9b45a;
-  --focus: #d9b45a;
-  --danger: #ee8a74;
-  --shadow: 0 2px 0 #000000;
-  --scrim: rgba(10, 6, 5, 0.72);
+  /* Standard tokens (SKN-12 gated). Warm paper scroll, green-black ink, ochre-gold text accent, cinnabar seal, stone green. */
+  --paper: #efe3c8;
+  --paper-raised: #f6ecd6;
+  --paper-sunken: #e4d6b6;
+  --ink: #283932;
+  --ink-soft: #4c5a52;
+  --line: #cdbe98;
+  --line-strong: #857550;
+  --vermilion: #a43d34;
+  --accent: #725418;
+  --accent-ink: #fbf3df;
+  --jade: #3b8264;
+  --jade-ink: #1f6148;
+  --gold: #af8848;
+  --focus: #28657a;
+  --danger: #9a3027;
+  --shadow: 0 1px 0 rgb(40 57 50 / 0.16);
+  --scrim: rgba(40, 57, 50, 0.55);
 
-  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
-  --goal-1: #d9b45a;
-  --goal-2: #3e9c7a;
-  --goal-3: #c2412d;
-  --goal-4: #3a82a3;
-  --goal-5: #b8742e;
-  --goal-6: #9b7bc4;
-  --goal-7: #d08b94;
-  --goal-8: #b8ac94;
+  /* Goal colours: amber, stone blue, stone green, plum, cinnabar, ochre, indigo, rose (checked with the dataviz validator on the
+     paper: lightness band, chroma floor and contrast pass; the deutan neighbours stay apart by their swatch and name). */
+  --goal-1: #b06a1c;
+  --goal-2: #2368a8;
+  --goal-3: #2f8a62;
+  --goal-4: #8a3f9a;
+  --goal-5: #b33a2f;
+  --goal-6: #9a7a10;
+  --goal-7: #4a4aa0;
+  --goal-8: #c0457a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --lacquer: #1a1210;
-  --lacquer-deep: #150e0c;
-  --lacquer-panel: #241713;
-  --lacquer-panel2: #2e1d18;
-  --moon: #eae2cf;
-  --mute: #b8ac94;
-  --cinnabar: #c2412d;
-  --cinnabar-fill: #a3301e;
-  --cinnabar-text: #ee8a74;
-  --mineral: #3e9c7a;
-  --mineral-text: #62c9a0;
-  --azurite: #2f6f8f;
-  --azurite-fill: #285f7b;
-  --azurite-text: #86bcd6;
+  --silk-base: #efe3c8;
+  --silk: #f6ecd6;
+  --silk-2: #eadbba;
+  --silk-deep: #e4d6b6;
+  --cloth: #fbf3df;
+  --ink-mute: #4c5a52;
+  --night: #283932;
+  --cinnabar: #a43d34;
+  --cinnabar-fill: #a43d34;
+  --cinnabar-text: #9a372e;
+  --mineral: #3b8264;
+  --mineral-text: #1f6148;
+  --azurite: #28657a;
+  --azurite-fill: #28657a;
+  --azurite-text: #1f566b;
   --ochre: #b8742e;
-  --ochre-text: #d8924a;
-  --gilt: #d9b45a;
-  --gilt-deep: #8a6a22;
-  --gilt-light: #f6e3a0;
+  --ochre-text: #7c5418;
+  --gilt: #af8848;
+  --gilt-deep: #8a6a2c;
+  --gilt-light: #e6cd8e;
+  --gilt-text: #725418;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
   --radius: 3px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html:root[data-skin='danqing'][data-theme='dark'] {
-  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
-  --paper: #1a1210;
-  --paper-raised: #241713;
-  --paper-sunken: #150e0c;
-  --ink: #eae2cf;
-  --ink-soft: #b8ac94;
-  --line: #4a3328;
-  --line-strong: #9a8a6c;
-  --vermilion: #c2412d;
-  --accent: #d9b45a;
-  --accent-ink: #1a1210;
-  --jade: #3e9c7a;
-  --jade-ink: #62c9a0;
-  --gold: #d9b45a;
-  --focus: #d9b45a;
-  --danger: #ee8a74;
-  --shadow: 0 2px 0 #000000;
-  --scrim: rgba(10, 6, 5, 0.72);
+  /* Standard tokens (SKN-12 gated). Warm paper scroll, green-black ink, ochre-gold text accent, cinnabar seal, stone green. */
+  --paper: #efe3c8;
+  --paper-raised: #f6ecd6;
+  --paper-sunken: #e4d6b6;
+  --ink: #283932;
+  --ink-soft: #4c5a52;
+  --line: #cdbe98;
+  --line-strong: #857550;
+  --vermilion: #a43d34;
+  --accent: #725418;
+  --accent-ink: #fbf3df;
+  --jade: #3b8264;
+  --jade-ink: #1f6148;
+  --gold: #af8848;
+  --focus: #28657a;
+  --danger: #9a3027;
+  --shadow: 0 1px 0 rgb(40 57 50 / 0.16);
+  --scrim: rgba(40, 57, 50, 0.55);
 
-  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
-  --goal-1: #d9b45a;
-  --goal-2: #3e9c7a;
-  --goal-3: #c2412d;
-  --goal-4: #3a82a3;
-  --goal-5: #b8742e;
-  --goal-6: #9b7bc4;
-  --goal-7: #d08b94;
-  --goal-8: #b8ac94;
+  /* Goal colours: amber, stone blue, stone green, plum, cinnabar, ochre, indigo, rose (checked with the dataviz validator on the
+     paper: lightness band, chroma floor and contrast pass; the deutan neighbours stay apart by their swatch and name). */
+  --goal-1: #b06a1c;
+  --goal-2: #2368a8;
+  --goal-3: #2f8a62;
+  --goal-4: #8a3f9a;
+  --goal-5: #b33a2f;
+  --goal-6: #9a7a10;
+  --goal-7: #4a4aa0;
+  --goal-8: #c0457a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --lacquer: #1a1210;
-  --lacquer-deep: #150e0c;
-  --lacquer-panel: #241713;
-  --lacquer-panel2: #2e1d18;
-  --moon: #eae2cf;
-  --mute: #b8ac94;
-  --cinnabar: #c2412d;
-  --cinnabar-fill: #a3301e;
-  --cinnabar-text: #ee8a74;
-  --mineral: #3e9c7a;
-  --mineral-text: #62c9a0;
-  --azurite: #2f6f8f;
-  --azurite-fill: #285f7b;
-  --azurite-text: #86bcd6;
+  --silk-base: #efe3c8;
+  --silk: #f6ecd6;
+  --silk-2: #eadbba;
+  --silk-deep: #e4d6b6;
+  --cloth: #fbf3df;
+  --ink-mute: #4c5a52;
+  --night: #283932;
+  --cinnabar: #a43d34;
+  --cinnabar-fill: #a43d34;
+  --cinnabar-text: #9a372e;
+  --mineral: #3b8264;
+  --mineral-text: #1f6148;
+  --azurite: #28657a;
+  --azurite-fill: #28657a;
+  --azurite-text: #1f566b;
   --ochre: #b8742e;
-  --ochre-text: #d8924a;
-  --gilt: #d9b45a;
-  --gilt-deep: #8a6a22;
-  --gilt-light: #f6e3a0;
+  --ochre-text: #7c5418;
+  --gilt: #af8848;
+  --gilt-deep: #8a6a2c;
+  --gilt-light: #e6cd8e;
+  --gilt-text: #725418;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
   --radius: 3px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html:root[data-skin='danqing']:not([data-theme='light']) {
-  /* Standard tokens (SKN-12 gated). Lacquer pages, moon-white text, gilt accent, cinnabar frame, mineral jade. */
-  --paper: #1a1210;
-  --paper-raised: #241713;
-  --paper-sunken: #150e0c;
-  --ink: #eae2cf;
-  --ink-soft: #b8ac94;
-  --line: #4a3328;
-  --line-strong: #9a8a6c;
-  --vermilion: #c2412d;
-  --accent: #d9b45a;
-  --accent-ink: #1a1210;
-  --jade: #3e9c7a;
-  --jade-ink: #62c9a0;
-  --gold: #d9b45a;
-  --focus: #d9b45a;
-  --danger: #ee8a74;
-  --shadow: 0 2px 0 #000000;
-  --scrim: rgba(10, 6, 5, 0.72);
+  /* Standard tokens (SKN-12 gated). Warm paper scroll, green-black ink, ochre-gold text accent, cinnabar seal, stone green. */
+  --paper: #efe3c8;
+  --paper-raised: #f6ecd6;
+  --paper-sunken: #e4d6b6;
+  --ink: #283932;
+  --ink-soft: #4c5a52;
+  --line: #cdbe98;
+  --line-strong: #857550;
+  --vermilion: #a43d34;
+  --accent: #725418;
+  --accent-ink: #fbf3df;
+  --jade: #3b8264;
+  --jade-ink: #1f6148;
+  --gold: #af8848;
+  --focus: #28657a;
+  --danger: #9a3027;
+  --shadow: 0 1px 0 rgb(40 57 50 / 0.16);
+  --scrim: rgba(40, 57, 50, 0.55);
 
-  /* Goal colours: gilt, jade, cinnabar, azurite, ochre, amethyst, rose, bronze-grey (blue is one of eight, never dominant). */
-  --goal-1: #d9b45a;
-  --goal-2: #3e9c7a;
-  --goal-3: #c2412d;
-  --goal-4: #3a82a3;
-  --goal-5: #b8742e;
-  --goal-6: #9b7bc4;
-  --goal-7: #d08b94;
-  --goal-8: #b8ac94;
+  /* Goal colours: amber, stone blue, stone green, plum, cinnabar, ochre, indigo, rose (checked with the dataviz validator on the
+     paper: lightness band, chroma floor and contrast pass; the deutan neighbours stay apart by their swatch and name). */
+  --goal-1: #b06a1c;
+  --goal-2: #2368a8;
+  --goal-3: #2f8a62;
+  --goal-4: #8a3f9a;
+  --goal-5: #b33a2f;
+  --goal-6: #9a7a10;
+  --goal-7: #4a4aa0;
+  --goal-8: #c0457a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --lacquer: #1a1210;
-  --lacquer-deep: #150e0c;
-  --lacquer-panel: #241713;
-  --lacquer-panel2: #2e1d18;
-  --moon: #eae2cf;
-  --mute: #b8ac94;
-  --cinnabar: #c2412d;
-  --cinnabar-fill: #a3301e;
-  --cinnabar-text: #ee8a74;
-  --mineral: #3e9c7a;
-  --mineral-text: #62c9a0;
-  --azurite: #2f6f8f;
-  --azurite-fill: #285f7b;
-  --azurite-text: #86bcd6;
+  --silk-base: #efe3c8;
+  --silk: #f6ecd6;
+  --silk-2: #eadbba;
+  --silk-deep: #e4d6b6;
+  --cloth: #fbf3df;
+  --ink-mute: #4c5a52;
+  --night: #283932;
+  --cinnabar: #a43d34;
+  --cinnabar-fill: #a43d34;
+  --cinnabar-text: #9a372e;
+  --mineral: #3b8264;
+  --mineral-text: #1f6148;
+  --azurite: #28657a;
+  --azurite-fill: #28657a;
+  --azurite-text: #1f566b;
   --ochre: #b8742e;
-  --ochre-text: #d8924a;
-  --gilt: #d9b45a;
-  --gilt-deep: #8a6a22;
-  --gilt-light: #f6e3a0;
+  --ochre-text: #7c5418;
+  --gilt: #af8848;
+  --gilt-deep: #8a6a2c;
+  --gilt-light: #e6cd8e;
+  --gilt-text: #725418;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
   --radius: 3px;
-  color-scheme: dark;
+  color-scheme: light;
 }

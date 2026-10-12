@@ -3,6 +3,7 @@
 // `stop-color` and `fill` so the finishes follow the tokens. Decorative: the badge names itself (aria-label).
 import { useId } from 'react'
 import type { MaterialArtId } from '../../types'
+import { BadgeSubject, badgeSubjectId } from './badgeSubjects'
 
 type Stop = [offset: number, token: string]
 
@@ -15,7 +16,7 @@ interface Finish {
   deco: (m: (n: number) => string) => React.ReactNode
 }
 
-const INK = 'var(--sumi, #1e1a17)'
+const INK = 'var(--sumi, #242b34)'
 
 /** Small gold-leaf flecks scattered over a face, in a fixed pattern. */
 const FLECKS = [
@@ -352,6 +353,31 @@ const FINISH: Record<MaterialArtId, Finish> = {
   }
 }
 
+/** One engraved motif per material, drawn in the centre of the face (a subject, not a tint). */
+const MOTIFS: Record<MaterialArtId, string> = {
+  silver:
+    'M30 66Q44 56 54 44T70 30M38 59l-3-3M47 52l-2-4M58 41l3-1M42 56a2.4 2.4 0 1 0 .1 0M54 44a2.4 2.4 0 1 0 .1 0M64 35a2.2 2.2 0 1 0 .1 0',
+  gold: 'M50 70V44M37 62L50 51L63 62M40 54L50 45L60 54M43 47L50 39L57 47M44 70h12',
+  diamond: 'M50 28V72M31 39L69 61M31 61L69 39M46 33L50 37L54 33M46 67L50 63L54 67',
+  obsidian: 'M28 64Q38 44 52 49Q62 53 67 40Q70 51 62 60M32 68h34M44 55q4-4 8 0',
+  crystal: 'M30 66L45 38L54 52L61 42L72 66ZM45 38L50 54L54 52M38 66L45 52',
+  starlight:
+    'M50 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM37 56l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4zM63 54l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z',
+  master: 'M32 60Q48 52 66 34M50 47Q58 41 55 31M45 53L36 68M47 50L40 44',
+  grandmaster: 'M34 68Q44 55 50 36Q56 55 66 68M50 48Q42 51 37 58M50 48Q58 51 63 58M50 56v12',
+  legend: 'M50 68C37 62 39 48 49 38C49 47 54 49 57 43C64 52 63 62 50 68ZM50 62C45 58 46 53 50 49',
+  myth: 'M50 52a3 3 0 1 1 3 3a7 7 0 1 1-7-7a12 12 0 1 1 12 12M36 66q6 4 12 0M54 36q4-4 9 0',
+  eternal:
+    'M50 68Q38 59 43 47Q50 54 50 44Q50 54 57 47Q62 59 50 68ZM34 62Q44 57 50 68M66 62Q56 57 50 68'
+}
+
+const RIM_TICKS = Array.from({ length: 60 }, (_, i) => {
+  const a = (i / 60) * Math.PI * 2
+  const c = Math.cos(a)
+  const sn = Math.sin(a)
+  return `M${(50 + c * 40.2).toFixed(1)} ${(50 + sn * 40.2).toFixed(1)}L${(50 + c * 43).toFixed(1)} ${(50 + sn * 43).toFixed(1)}`
+}).join('')
+
 function Gradient({
   id,
   stops,
@@ -374,7 +400,13 @@ function Gradient({
 }
 
 /** One material as a round seal; `empty` draws the blind-embossed socket of a badge not earned yet. */
-export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element {
+export function MaterialArt({
+  art,
+  emblem
+}: {
+  art: MaterialArtId
+  emblem?: string | undefined
+}): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const rim = `uk-rim-${uid}`
   const face = `uk-face-${uid}`
@@ -397,6 +429,41 @@ export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element 
       <circle cx="50" cy="50" r="45" fill={`url(#${rim})`} stroke={INK} strokeWidth="2.5" />
       <circle cx="50" cy="50" r="37" fill={`url(#${face})`} stroke={INK} strokeWidth="1.6" />
       <g clipPath={`url(#uk-clip-${uid})`}>{f.deco((n) => `var(--mat-${art}-${n})`)}</g>
+      <path d={RIM_TICKS} stroke={INK} strokeWidth=".7" opacity=".38" fill="none" />
+      <circle cx="50" cy="50" r="33" fill="none" stroke={INK} strokeWidth=".7" opacity=".4" />
+      {badgeSubjectId(emblem) ? (
+        <BadgeSubject emblem={emblem} />
+      ) : (
+        <>
+          <path
+            d={MOTIFS[art]}
+            fill="none"
+            stroke={INK}
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity=".16"
+            transform="translate(.8 1)"
+          />
+          <path
+            d={MOTIFS[art]}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity=".62"
+          />
+        </>
+      )}
+      <path
+        d="M22 36A31 31 0 0 1 40 20"
+        stroke="#fff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity=".5"
+        fill="none"
+      />
     </svg>
   )
 }

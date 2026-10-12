@@ -113,7 +113,7 @@ html[data-skin='tabletop'] .tt-item[data-size='slot'] {
   padding: 0.55rem 0.35rem 0.45rem;
   text-align: center;
   background: var(--paper);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
 }
 html[data-skin='tabletop'] .tt-item[data-state='locked'],
 html[data-skin='tabletop'] .tt-item[data-state='hidden'] {
@@ -140,7 +140,7 @@ html[data-skin='tabletop'] .tt-item-name {
 html[data-skin='tabletop'] .tt-item-line {
   margin: 0;
   min-height: 1rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--ink-soft);
 }
@@ -188,7 +188,7 @@ html[data-skin='tabletop'] .tt-item-tier {
   align-items: center;
   gap: 0.4rem;
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -201,7 +201,7 @@ html[data-skin='tabletop'] .tt-item-pips i {
   height: 0.55rem;
   box-sizing: border-box;
   background: var(--wax);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 50%;
 }
 html[data-skin='tabletop'] .tt-item-badges {
@@ -223,10 +223,10 @@ html[data-skin='tabletop'] :is(.tt-wall, .pq-bdg) [data-ui='chip'] {
   box-sizing: border-box;
   min-height: 1.25rem;
   padding: 0 0.4rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   background: var(--paper-raised);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -248,7 +248,7 @@ html[data-skin='tabletop'] :is(.tt-wall, .tt-item, .pq-bdg) [role='progressbar']
   position: relative;
   box-sizing: border-box;
   height: 0.75rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 1px;
   background: var(--paper-raised);
   overflow: hidden;
@@ -336,13 +336,13 @@ html[data-skin='tabletop'] .tt-wall-view {
 }
 html[data-skin='tabletop'] .tt-figs {
   font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 html[data-skin='tabletop'] .tt-wall :is([data-ui='button']) {
   min-width: var(--target);
   min-height: var(--target);
   padding: 0.1rem 0.6rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 2px;
   background: var(--paper-raised);
   color: var(--ink);
@@ -374,7 +374,7 @@ html[data-skin='tabletop'] .tt-wall [data-ui='tab'] {
   min-height: var(--target);
   margin: 0;
   padding: 0.2rem 0.75rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 0;
   background: var(--paper-sunken);
   color: var(--ink);
@@ -433,7 +433,7 @@ html[data-skin='tabletop'] .tt-wall-hidden,
 html[data-skin='tabletop'] .tt-wall-legend,
 html[data-skin='tabletop'] .tt-wall-setlabels {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--ink-soft);
 }
@@ -543,7 +543,7 @@ html[data-skin='tabletop'] .tt-wall-pip {
   flex: none;
   width: 0.8rem;
   height: 0.8rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 50%;
   background: var(--paper-raised);
   pointer-events: none;
@@ -668,7 +668,7 @@ html[data-skin='tabletop'] .tt-wall-togo {
 }
 html[data-skin='tabletop'] .tt-wall-sub {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
@@ -752,7 +752,7 @@ html[data-skin='tabletop'] .pq-bdg-card {
   text-align: center;
   cursor: pointer;
   background: var(--paper);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   font-size: 0.8125rem;
 }
 html[data-skin='tabletop'] .pq-bdg-card[data-focus] {
@@ -775,7 +775,7 @@ html[data-skin='tabletop'] .pq-bdg .pq-bdg-card .pq-bdg-name {
 }
 html[data-skin='tabletop'] .pq-bdg-rule {
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -786,13 +786,13 @@ html[data-skin='tabletop'] .pq-bdg-count {
 }
 html[data-skin='tabletop'] .pq-bdg-mat {
   padding: 0 0.5rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   background: var(--paper-mute);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 800;
 }
 html[data-skin='tabletop'] .pq-bdg-next {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 html[data-skin='tabletop'] .pq-bdg-card > [role='progressbar'] {
@@ -852,9 +852,9 @@ html[data-skin='tabletop'] .pq-bdg-ladder li {
   align-items: center;
   text-align: center;
   padding: 0.4rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   background: var(--paper);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 html[data-skin='tabletop'] .pq-bdg-ladder li[data-state='current'] {
   outline: 3px solid var(--brass-lt);

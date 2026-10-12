@@ -1,0 +1,219 @@
+<!--@@OFFLINE--><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<!--@@/OFFLINE--><title>美术批注台</title>
+<style>
+/*@@STYLE@@*/
+</style>
+<!--@@HOSTED--><style>
+/*@@STYLE_HOSTED@@*/
+</style>
+<!--@@/HOSTED--><!--@@OFFLINE--></head>
+<body>
+<!--@@/OFFLINE--><main class="app">
+  <header class="top">
+    <h1>美术批注台</h1>
+    <p>I Wanna Be A Master 的画面批注工具。打开就能用,不用安装,不用写代码。</p>
+  </header>
+
+  <div class="notice" role="note">
+<!--@@OFFLINE-->    <strong>这不是在线同步。</strong>你在这里画的、写的只存在这个页面里,没有发给任何人。点“导出”下载文件,再把文件发给游戏主人,才算交出去。关闭页面前请先导出。
+<!--@@/OFFLINE--><!--@@HOSTED-->    <strong>这不是在线同步,网页版也没有下载功能。</strong>你在这里画的、写的只存在这个页面里,没有发给任何人,也不会自动保存到网上。要交出去,请复制文字,图片则先点“显示合成图”,再长按保存或截图,最后亲手发给游戏主人。关闭页面前请先复制。页面里的截图用的是示例数据,不是真实学习记录。这里写下的只是画面建议,游戏本身不会变。
+<!--@@/HOSTED-->  </div>
+
+  <div class="banner" id="banner" hidden>
+    <p id="bannerText"></p>
+    <button type="button" class="btn primary small" id="bannerYes">确定</button>
+    <button type="button" class="btn small" id="bannerNo">取消</button>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite">示例截图已载入。选一个皮肤,直接在画面上画就行。</div>
+  <ul class="problems" id="problems" hidden></ul>
+
+  <div class="picker">
+    <fieldset>
+      <legend>皮肤</legend>
+      <div class="chips" id="skinChips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>页面</legend>
+      <div class="chips" id="pageChips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>工作方式</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="view" value="draw" checked><span>画批注</span></label>
+        <label class="chip"><input type="radio" name="view" value="cmp"><span>对比图片</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="work">
+    <div class="col">
+      <section id="drawView" aria-label="画批注" class="col">
+        <div class="keep" id="keepNote" hidden>
+          <strong>像素版是保留版。</strong>它的美术已经定稿,这里不能提配色或改版方案。仍然可以在截图上写备注和批注,例如文字看不清、按钮太小,但不提供配色或主题修改。
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="绘图工具">
+          <fieldset>
+            <legend>工具</legend>
+            <div class="chips" id="toolChips"></div>
+          </fieldset>
+          <div class="brush">
+            <label for="brushSize" class="hint">笔画粗细 <output id="brushVal" for="brushSize">6</output> 像素</label>
+            <input type="range" id="brushSize" min="1" max="40" step="1" value="6">
+          </div>
+          <fieldset>
+            <legend>颜色</legend>
+            <div class="group" id="swatches"></div>
+          </fieldset>
+          <div class="group">
+            <button type="button" class="btn" id="undoBtn" disabled>撤销</button>
+            <button type="button" class="btn" id="redoBtn" disabled>重做</button>
+            <button type="button" class="btn danger" id="clearBtn">清空本页</button>
+          </div>
+          <label class="field" for="textInput" style="min-width:9rem;flex:1 1 9rem;max-width:16rem">文字内容(选“文字”工具后点画面)<input type="text" id="textInput" maxlength="80" autocomplete="off"></label>
+          <div class="readout" id="readout" aria-hidden="true">位置 --</div>
+        </div>
+        <div class="group" style="display:flex;flex-wrap:wrap;gap:6px 18px">
+          <label class="hint"><input type="checkbox" id="actualSize"> 按原图大小显示(可滚动,画细节用)</label>
+          <label class="hint"><input type="checkbox" id="fingerScroll"> 手指用来滚动页面(此时用触控笔或鼠标画)</label>
+        </div>
+        <div class="stage" id="stage">
+          <div class="sheet" id="sheet">
+            <canvas id="baseCv" aria-hidden="true"></canvas>
+            <canvas id="annCv" tabindex="0" role="img" aria-label="绘图区。用鼠标、手指或触控笔直接画。只用键盘时,请用右侧的“在画面中央添加编号备注”。"></canvas>
+            <div class="pinlayer" id="frameLayer"></div>
+            <div class="pinlayer" id="pinLayer"></div>
+          </div>
+        </div>
+        <p class="hint">画在单独的透明图层上,不会改动原截图。坐标按原图像素记录,在任何屏幕宽度下位置都一致。</p>
+      </section>
+
+      <section id="cmpView" aria-label="对比图片" class="col" hidden>
+        <div class="cmp-bar">
+          <label class="field" for="cmpA">左边(A)<select id="cmpA"></select></label>
+          <label class="field" for="cmpB">右边(B)<select id="cmpB"></select></label>
+          <label class="hint"><input type="checkbox" id="cmpSide"> 并排显示</label>
+        </div>
+        <div class="cmp" id="cmp">
+          <div class="pair" id="cmpPair">
+            <canvas id="cmpCvA" aria-label="图片 A"></canvas>
+            <canvas id="cmpCvB" aria-label="图片 B"></canvas>
+            <div class="cut" aria-hidden="true"></div>
+          </div>
+          <label class="field slider" for="cmpCut">拖动分界线<input type="range" id="cmpCut" min="0" max="100" value="50"></label>
+          <div class="legend"><span id="legA"></span><span id="legB"></span></div>
+        </div>
+        <p class="hint">对比用的是原始截图和你上传的参考图,不会修改它们。</p>
+      </section>
+
+      <details class="how">
+        <summary>怎么用(四步)</summary>
+        <ol>
+          <li>选皮肤和页面(或“空白素材模板”,用来画图标、头像、徽章的草图;标“仅作提案”的模板只是给开发团队的绘图建议,不会直接放进游戏),在画面上用笔、箭头、文字、布局框标出想改的地方,或用“编号”工具点一下写说明。</li>
+          <li>有参考图就上传(PNG、JPEG、WebP),用“对比图片”和原截图放在一起看。</li>
+<!--@@OFFLINE-->          <li>点“下载合成图”和“下载反馈文件”,可以再点“下载透明覆盖层”。反馈文件已包含你的参考图。</li>
+          <li>把下载的文件发给游戏主人。这个页面不会自动发送。</li>
+<!--@@/OFFLINE--><!--@@HOSTED-->          <li>点“复制批注摘要”,粘贴到发给游戏主人的消息里。再点“复制反馈 JSON”,同样粘贴发给他(内容较长)。想附上画面,点“显示合成图”,长按图片保存,或直接截图。</li>
+          <li>把摘要、JSON 和图片亲手发给游戏主人。这个页面不会自动发送。JSON 里不含参考图,请把参考图的原文件另外发给他。</li>
+<!--@@/HOSTED-->        </ol>
+      </details>
+    </div>
+
+    <aside class="side" aria-label="备注、配色和导出">
+      <section class="card" aria-labelledby="hNotes">
+        <h2 id="hNotes">编号备注</h2>
+        <button type="button" class="btn" id="addNoteBtn">在画面中央添加编号备注</button>
+        <ol class="notes" id="notesList"></ol>
+        <p class="hint" id="notesEmpty">还没有备注。选“编号”工具再点画面,或点上面的按钮。</p>
+      </section>
+
+      <section class="card" aria-labelledby="hFr">
+        <h2 id="hFr">布局框</h2>
+        <ul class="notes" id="frameList"></ul>
+        <p class="hint" id="framesEmpty">选“布局框”工具,在画面上拖出一个方框,用来标出某个区域该放什么。拖动框左上角的标签可以移动它。</p>
+      </section>
+
+      <section class="card" id="palCard" aria-labelledby="hPal">
+        <h2 id="hPal">配色建议</h2>
+        <p class="hint">改颜色就是在提建议,游戏本身不会变。下面的小样展示你的配色。</p>
+        <div class="pal" id="palRows"></div>
+        <div class="pv" id="pv">
+          <div class="raised"><strong>修习计时</strong><p class="soft">今天 45 分钟</p></div>
+          <span class="go">开始</span>
+        </div>
+        <ul class="ratios" id="ratios"></ul>
+        <button type="button" class="btn small" id="resetPal">还原此皮肤的当前配色</button>
+      </section>
+
+      <section class="card" aria-labelledby="hRef">
+        <h2 id="hRef">参考图</h2>
+        <div class="drop" id="drop">
+          <label for="refInput" class="hint">把图片拖到这里,或选择文件(PNG、JPEG、WebP,每张不超过 10 MB,边长不超过 4096)</label>
+          <input type="file" id="refInput" accept="image/png,image/jpeg,image/webp" multiple>
+        </div>
+        <ul class="refs" id="refList"></ul>
+<!--@@OFFLINE-->        <p class="hint">参考图会被重新编码成 PNG 或 WebP(去掉拍摄信息,最长边 1600 像素),并随“反馈文件”一起打包。以后把这个反馈文件重新导入,参考图和批注会一起恢复。想让主人拿到最高清的原图,请另外发送原文件。</p>
+<!--@@/OFFLINE--><!--@@HOSTED-->        <p class="hint">参考图只在这个页面里用来对比,会被重新编码并去掉拍摄信息(最长边 1600 像素)。网页版的反馈 JSON 不含参考图,请把原图文件另外发给游戏主人。</p>
+<!--@@/HOSTED-->      </section>
+
+      <section class="card" aria-labelledby="hExp">
+        <h2 id="hExp">导出和导入</h2>
+        <label class="field" for="authorName">署名(会写进文件)<input type="text" id="authorName" maxlength="60" autocomplete="name"></label>
+        <label class="field" for="license">作品授权
+          <select id="license">
+            <option value="unspecified">还没确定(发送前请和主人商量)</option>
+            <option value="project-only">我保留版权,只授权这个游戏使用</option>
+            <option value="CC0-1.0">CC0 公共领域</option>
+            <option value="CC-BY-4.0">CC BY 4.0(署名)</option>
+            <option value="CC-BY-SA-4.0">CC BY-SA 4.0(署名,相同方式共享)</option>
+          </select>
+        </label>
+        <label class="field" for="message">想对主人说的话(可不填)<textarea id="message" maxlength="1000"></textarea></label>
+<!--@@OFFLINE-->        <div class="actions">
+          <button type="button" class="btn primary" id="exportPng">下载合成图(截图加批注,当前页面)</button>
+          <button type="button" class="btn" id="exportOverlay">下载透明覆盖层(原图大小,当前页面)</button>
+          <button type="button" class="btn primary" id="exportJson">下载反馈文件(全部页面)</button>
+        </div>
+        <label class="field" for="importInput">导入自己之前导出的反馈文件<input type="file" id="importInput" accept=".json,application/json"></label>
+        <p class="hint" id="draftHint">草稿只自动保存在这台电脑的这个浏览器里,仅作方便。换电脑或清理浏览器数据后会消失,不等于已发送。</p>
+<!--@@/OFFLINE--><!--@@HOSTED-->        <div class="actions">
+          <button type="button" class="btn primary" id="exportSummary">复制批注摘要(全部页面,给主人读)</button>
+          <button type="button" class="btn primary" id="exportJson">复制反馈 JSON(全部页面,内容较长)</button>
+          <button type="button" class="btn" id="exportPng">显示合成图(截图加批注,当前页面)</button>
+          <button type="button" class="btn" id="exportOverlay">显示透明覆盖层(原图大小,当前页面)</button>
+        </div>
+        <label class="field" for="importInput">导入离线版导出的反馈文件(没有就不用管)<input type="file" id="importInput" accept=".json,application/json"></label>
+        <p class="hint" id="draftHint">浏览器允许时,草稿会暂存在这个浏览器里,仅作方便。换设备或清理浏览器数据后会消失,不等于已发送。</p>
+<!--@@/HOSTED-->      </section>
+    </aside>
+  </div>
+<!--@@HOSTED-->  <section class="card out" id="out" aria-labelledby="hOut" tabindex="-1" hidden>
+    <h2 id="hOut"></h2>
+    <p class="hint" id="outHelp"></p>
+    <div class="status" id="outStatus" role="status" aria-live="polite"></div>
+    <label class="hint" id="outActualLabel" hidden><input type="checkbox" id="outActual"> 按原图大小显示(可滚动)</label>
+    <div class="outimg" id="outImgWrap" hidden><img id="outImg" alt=""></div>
+    <label class="field" for="outText" id="outTextLabel" hidden>选中下面的文字,再复制<textarea id="outText" readonly rows="12" spellcheck="false"></textarea></label>
+    <div class="outbtns">
+      <button type="button" class="btn small" id="outCopy">再复制一次</button>
+      <button type="button" class="btn small" id="outClose">关闭</button>
+    </div>
+  </section>
+<!--@@/HOSTED--></main>
+
+<script type="application/json" id="studio-data">@@DATA@@</script>
+<script>
+/*@@CORE@@*/
+</script>
+<script>
+/*@@APP@@*/
+</script>
+<!--@@OFFLINE--></body>
+</html>
+<!--@@/OFFLINE-->

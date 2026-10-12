@@ -48,7 +48,7 @@
     font-weight: 800;
   }
   html[data-skin='card-album'] .pq-mastery-tree [data-ui='tab']:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 1px solid var(--rim);
     outline-offset: 1px;
   }
 

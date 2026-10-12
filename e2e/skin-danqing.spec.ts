@@ -1,4 +1,5 @@
-// E2E-SKIN-UKIYOE: pick the danqing skin in Settings, visit every route under it, and keep it after a relaunch.
+// E2E-SKIN-DANQING: pick the danqing skin in Settings, visit every route under it (a light paper page with replaceable art
+// slots and a practice-start motion), and keep it after a relaunch.
 import { createAi, expect, go, nodeId, test } from './support/fixture'
 
 const PAGES: readonly (readonly [string, string])[] = [
@@ -47,6 +48,36 @@ test('the danqing skin is selectable, renders every route, and survives a relaun
     )
     expect(overflow, `${route}: no horizontal page scroll`).toBeLessThanOrEqual(1)
   }
+
+  await go(page, 'home')
+  await expect(page.locator('[data-art-slot="danqing.home"]')).toHaveAttribute(
+    'data-art-state',
+    'fallback'
+  )
+  await expect(page.locator('[data-art-slot="danqing.route"]')).toHaveAttribute(
+    'data-art-state',
+    'fallback'
+  )
+  const page_bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  expect(page_bg, 'the page is warm paper, not lacquer').toBe('rgb(239, 227, 200)')
+
+  // Starting the timer shows one practice-start event on <html> (an attribute that goes away by itself).
+  await page.evaluate(() => {
+    const w = window as unknown as { __dqMotion: string[] }
+    w.__dqMotion = []
+    new MutationObserver(() => {
+      const v = document.documentElement.getAttribute('data-practice-motion')
+      if (v) w.__dqMotion.push(v)
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-practice-motion']
+    })
+  })
+  await page.getByTestId('timer-start').click()
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __dqMotion: string[] }).__dqMotion))
+    .toContain('start')
+  await expect(root).not.toHaveAttribute('data-practice-motion', /.+/)
 
   await first.close()
   const second = await run.launch({ userData })

@@ -1,4 +1,4 @@
-// Tabletop skin definition (冒险手册, smooth grain, dark theme: parchment windows on a walnut table).
+// Tabletop skin definition (冒险手册, smooth grain, light theme: an open atlas, paper pages on a walnut table).
 // Lazy: the skin's CSS (tokens, fonts, css/*.css) loads through `styles`, parts are glob-registered.
 // A part with no file in parts/ falls back to the base part.
 

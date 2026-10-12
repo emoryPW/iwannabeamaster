@@ -6,7 +6,9 @@
 export const SHEEN_EVERY_MS = 10000
 export const SHEEN_MS = 1000
 const PANEL = "[data-ui='panel']"
-const WATCHED = ['data-flashy', 'data-hidden', 'data-reduce-motion']
+const WATCHED = ['data-flashy', 'data-hidden', 'data-reduce-motion', 'data-skin']
+/** The skins with event-driven motion instead of an idle sheen (skins-v4); Pixel and the un-skinned frame keep the schedule. */
+const NO_IDLE_SHEEN = new Set(['ukiyoe', 'danqing', 'tabletop', 'card-album'])
 
 export interface SheenOptions {
   root?: HTMLElement
@@ -14,7 +16,8 @@ export interface SheenOptions {
   sheenMs?: number
 }
 
-function reduced(root: HTMLElement): boolean {
+/** Reduce Motion as the page sees it: the explicit html[data-reduce-motion] first, else the OS query. */
+export function reduced(root: HTMLElement): boolean {
   const s = root.dataset.reduceMotion
   if (s === 'on') return true
   if (s === 'off') return false
@@ -42,6 +45,7 @@ export function startSheen(opts: SheenOptions = {}): () => void {
 
   const eligible = (): boolean =>
     root.hasAttribute('data-flashy') &&
+    !NO_IDLE_SHEEN.has(root.dataset.skin ?? '') &&
     !doc.hidden &&
     !root.hasAttribute('data-hidden') &&
     !reduced(root)

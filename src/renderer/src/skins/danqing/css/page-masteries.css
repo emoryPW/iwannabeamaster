@@ -22,7 +22,7 @@
     min-width: 0;
     padding: calc(4 * var(--px));
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     color: var(--ink);
   }
   html[data-skin='danqing'] .pq-mcard-portrait {

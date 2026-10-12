@@ -31,8 +31,8 @@ if (!['pixel', 'ukiyoe', 'danqing', 'tabletop', 'card-album'].includes(SKIN)) {
   )
   process.exit(2)
 }
-// Pixel, danqing and tabletop are dark skins (cyan or gold focus ring); ukiyoe is light with an ink or vermilion ring (any colour, 2 px).
-const THEME = SKIN === 'ukiyoe' ? 'light' : 'dark'
+// Pixel and card-album are dark skins (cyan or gold focus ring); ukiyoe, danqing and tabletop are light (any colour, 2 px).
+const THEME = SKIN === 'ukiyoe' || SKIN === 'danqing' || SKIN === 'tabletop' ? 'light' : 'dark'
 const jsonOut = listArg('json', [null])[0]
 const axeSource = readFileSync(join(root, 'node_modules/axe-core/axe.min.js'), 'utf8')
 

@@ -124,7 +124,7 @@ const SKIN: Readonly<Record<SkinId, string>> = {
   deep: '#A06A47'
 }
 const HAIR: Readonly<Record<HairId, string>> = {
-  side: '#7C8794',
+  side: '#7D8896',
   short: '#5B3A22',
   curly: '#3C271D',
   tied: '#B5651D'
@@ -156,36 +156,36 @@ export interface Outfit {
 /** Four outfits for the four tiers: homespun, steel, steel with a cape, gold plate with a cape. */
 export const OUTFITS: readonly Outfit[] = [
   {
-    armor: '#B8AD8E',
-    armorShade: '#9A8F72',
+    armor: '#C2B79A',
+    armorShade: '#8E8368',
     belt: '#5B3A22',
-    shield: '#B09DEE',
+    shield: '#A798CC',
     cape: null,
-    gem: '#46B890'
+    gem: '#62B3AE'
   },
   {
-    armor: '#9CA6B3',
-    armorShade: '#7C8794',
-    belt: '#F3C53A',
-    shield: '#F06A5A',
+    armor: '#A9B3C0',
+    armorShade: '#7D8896',
+    belt: '#DDBF72',
+    shield: '#CF6A58',
     cape: null,
-    gem: '#F06A5A'
+    gem: '#CF6A58'
   },
   {
-    armor: '#9CA6B3',
-    armorShade: '#7C8794',
-    belt: '#F3C53A',
-    shield: '#F06A5A',
-    cape: '#B09DEE',
-    gem: '#46B890'
+    armor: '#A9B3C0',
+    armorShade: '#7D8896',
+    belt: '#DDBF72',
+    shield: '#CF6A58',
+    cape: '#A798CC',
+    gem: '#62B3AE'
   },
   {
-    armor: '#E3B84A',
-    armorShade: '#C79A3A',
-    belt: '#F06A5A',
-    shield: '#46B890',
-    cape: '#F06A5A',
-    gem: '#B09DEE'
+    armor: '#E0BE6A',
+    armorShade: '#B38C3E',
+    belt: '#CF6A58',
+    shield: '#62B3AE',
+    cape: '#CF6A58',
+    gem: '#A798CC'
   }
 ]
 

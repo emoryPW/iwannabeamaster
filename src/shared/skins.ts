@@ -36,22 +36,22 @@ export interface SkinMeta {
 }
 export const SKIN_META: Record<Skin, SkinMeta> = {
   pixel: { grain: 'pixel', themes: ['dark'], background: '#1A1C2C' },
-  ukiyoe: { grain: 'smooth', themes: ['light'], background: '#F3E9D2' },
-  danqing: { grain: 'smooth', themes: ['dark'], background: '#1A1210' },
-  tabletop: { grain: 'smooth', themes: ['dark'], background: '#2A1D14' },
+  ukiyoe: { grain: 'smooth', themes: ['light'], background: '#F5EBDD' },
+  danqing: { grain: 'smooth', themes: ['light'], background: '#EFE3C8' },
+  tabletop: { grain: 'smooth', themes: ['light'], background: '#E9DDC3' },
   summit: { grain: 'smooth', themes: ['light'], background: '#DCE9F5' },
-  'card-album': { grain: 'smooth', themes: ['dark'], background: '#0F3D35' },
+  'card-album': { grain: 'smooth', themes: ['dark'], background: '#1F2733' },
   'guild-forge': { grain: 'smooth', themes: ['dark'], background: '#15100D' },
   classic: { grain: 'smooth', themes: ['light', 'dark'], background: '#F6F1E7' }
 }
 /** Three decorative swatches per skin for the Settings card (never used as text or UI colours). */
 export const SKIN_PREVIEW: Record<Exclude<Skin, 'classic'>, readonly [string, string, string]> = {
   pixel: ['#1A1C2C', '#29366F', '#FFCD75'],
-  ukiyoe: ['#F3E9D2', '#2B4C7E', '#C8432B'],
-  danqing: ['#1A1210', '#C2412D', '#D9B45A'],
-  tabletop: ['#2A1D14', '#EAD9B5', '#C79A3A'],
+  ukiyoe: ['#F5EBDD', '#2B4C7E', '#AB3F32'],
+  danqing: ['#EFE3C8', '#28657A', '#3B8264'],
+  tabletop: ['#E9DDC3', '#4B352A', '#A78445'],
   summit: ['#14213D', '#FFC83D', '#7FB4E2'],
-  'card-album': ['#0F3D35', '#F4ECDA', '#F2C14E'],
+  'card-album': ['#1F2733', '#F7F3E8', '#C8A65F'],
   'guild-forge': ['#15100D', '#FF7A1A', '#C9A24A']
 }
 /** The factor for Electron's zoom: pixel skins pin it to 1 so the grain engine is the only scaler. */

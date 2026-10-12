@@ -11,11 +11,18 @@ import type { MaterialArtId } from '../../types'
 import { Gradient, type Finish } from './material-kit'
 import { FINISH_A } from './material-a'
 import { FINISH_B } from './material-b'
+import { BadgeSubject } from './badgeSubjects'
 
 const FINISH = { ...FINISH_A, ...FINISH_B } as Record<MaterialArtId, Finish>
 
 /** One material as an object; the viewBox is 100 x 100 and every object is centred in it. */
-export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element {
+export function MaterialArt({
+  art,
+  emblem
+}: {
+  art: MaterialArtId
+  emblem?: string | undefined
+}): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const f = FINISH[art]
   const id = (n: string): string => `dq-face-${n}${uid}`
@@ -35,6 +42,7 @@ export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element 
         </defs>
       )}
       {f.draw((n) => `url(#${id(n)})`)}
+      <BadgeSubject emblem={emblem} />
     </svg>
   )
 }

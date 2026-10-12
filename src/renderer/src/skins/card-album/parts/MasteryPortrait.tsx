@@ -1,11 +1,18 @@
 // Card album MasteryPortrait: the adventurer as a hero card. hud and token are the bust card, hero the full figure
-// (on the camp), sheet the hero card print. The foil frame (a colour by rank band) is CSS on the card; the effective
+// (on the camp), sheet the hero card print (a backdrop slot under an always-vector figure). The foil frame (a colour by rank band) is CSS on the card; the effective
 // cosmetic look recolours face, hair and crown, and the outfit tier recolours the armour.
 import { DEFAULT_COSMETICS } from '@shared/cosmetics'
+import { ArtSlot } from '../../_kit/ArtSlot'
 import { useSkin } from '../../context'
 import type { MasteryPortraitProps } from '../../types'
+import { ARTWORK } from '../assets/artwork'
 import { adventurerLook, frameBand } from '../model'
-import { AdventurerBust, AdventurerFigure, AdventurerPrint } from '../scene/Adventurer'
+import {
+  AdventurerBust,
+  AdventurerFigure,
+  AdventurerPrintBackdrop,
+  AdventurerPrintFigure
+} from '../scene/Adventurer'
 
 function MasteryPortrait({
   hero,
@@ -31,7 +38,16 @@ function MasteryPortrait({
   }
   const art =
     size === 'sheet' ? (
-      <AdventurerPrint look={look} tier={tier} candy={rank} />
+      // The slot may replace the print's scenery only; the figure (face, hair, crown, outfit tier) is always vector on top.
+      <div className="ca-print-stack">
+        <ArtSlot
+          id="card-album.portrait"
+          src={ARTWORK.portrait}
+          className="ca-portrait-slot"
+          fallback={<AdventurerPrintBackdrop candy={rank} />}
+        />
+        <AdventurerPrintFigure look={look} tier={tier} />
+      </div>
     ) : size === 'hero' ? (
       <AdventurerFigure look={look} tier={tier} />
     ) : (

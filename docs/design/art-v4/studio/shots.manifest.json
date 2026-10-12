@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "datasetId": "baseline-2026-10-12",
+  "note": "Baseline screenshots (seeded Chinese UI) from the real Electron app at 1280x800. Replace the PNG files in shots/ with final real screenshots and re-run: node scripts/build-art-studio.mjs. Never use mockups. Blank templates (blank:true) are transparent canvases at 2x asset sizes.",
+  "skins": [
+    {
+      "id": "pixel",
+      "label": "像素 (保留版)",
+      "keep": true
+    },
+    {
+      "id": "ukiyoe",
+      "label": "浮世绘",
+      "keep": false,
+      "defaultPalette": {
+        "paper": "#f5ebdd",
+        "raised": "#fcf6ea",
+        "ink": "#242b34",
+        "inkSoft": "#4f5862",
+        "accent": "#ab3f32",
+        "accentInk": "#ffffff"
+      }
+    },
+    {
+      "id": "danqing",
+      "label": "丹青",
+      "keep": false,
+      "defaultPalette": {
+        "paper": "#efe3c8",
+        "raised": "#f6ecd6",
+        "ink": "#283932",
+        "inkSoft": "#4c5a52",
+        "accent": "#725418",
+        "accentInk": "#fbf3df"
+      }
+    },
+    {
+      "id": "tabletop",
+      "label": "冒险手册",
+      "keep": false,
+      "defaultPalette": {
+        "paper": "#e9ddc3",
+        "raised": "#f3ead3",
+        "ink": "#322820",
+        "inkSoft": "#54463a",
+        "accent": "#783b41",
+        "accentInk": "#f7f0dc"
+      }
+    },
+    {
+      "id": "card-album",
+      "label": "卡册",
+      "keep": false,
+      "defaultPalette": {
+        "paper": "#f7f3e8",
+        "raised": "#fcf9f0",
+        "ink": "#191d24",
+        "inkSoft": "#4f5560",
+        "accent": "#a5402f",
+        "accentInk": "#fff8ea"
+      }
+    },
+    {
+      "id": "assets",
+      "label": "空白素材模板",
+      "keep": false,
+      "noPalette": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "pixel-home",
+      "skin": "pixel",
+      "page": "home",
+      "pageLabel": "首页",
+      "file": "shots/pixel-home.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "pixel-achievements",
+      "skin": "pixel",
+      "page": "achievements",
+      "pageLabel": "成就页",
+      "file": "shots/pixel-achievements.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "ukiyoe-home",
+      "skin": "ukiyoe",
+      "page": "home",
+      "pageLabel": "首页",
+      "file": "shots/ukiyoe-home.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "ukiyoe-achievements",
+      "skin": "ukiyoe",
+      "page": "achievements",
+      "pageLabel": "成就页",
+      "file": "shots/ukiyoe-achievements.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "danqing-home",
+      "skin": "danqing",
+      "page": "home",
+      "pageLabel": "首页",
+      "file": "shots/danqing-home.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "danqing-achievements",
+      "skin": "danqing",
+      "page": "achievements",
+      "pageLabel": "成就页",
+      "file": "shots/danqing-achievements.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "tabletop-home",
+      "skin": "tabletop",
+      "page": "home",
+      "pageLabel": "首页",
+      "file": "shots/tabletop-home.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "tabletop-achievements",
+      "skin": "tabletop",
+      "page": "achievements",
+      "pageLabel": "成就页",
+      "file": "shots/tabletop-achievements.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "card-album-home",
+      "skin": "card-album",
+      "page": "home",
+      "pageLabel": "首页",
+      "file": "shots/card-album-home.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "card-album-achievements",
+      "skin": "card-album",
+      "page": "achievements",
+      "pageLabel": "成就页",
+      "file": "shots/card-album-achievements.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "tpl-ukiyoe-banner",
+      "skin": "assets",
+      "page": "ukiyoe-banner",
+      "pageLabel": "浮世绘横幅 1400×748(可替换成品)",
+      "blank": true,
+      "width": 1400,
+      "height": 748,
+      "slots": ["ukiyoe.home"],
+      "status": "wired"
+    },
+    {
+      "id": "tpl-danqing-scroll",
+      "skin": "assets",
+      "page": "danqing-scroll",
+      "pageLabel": "丹青长卷 1408×692(可替换成品)",
+      "blank": true,
+      "width": 1408,
+      "height": 692,
+      "slots": ["danqing.home"],
+      "status": "wired"
+    },
+    {
+      "id": "tpl-tabletop-map",
+      "skin": "assets",
+      "page": "tabletop-map",
+      "pageLabel": "冒险手册地图 1400×720(可替换成品)",
+      "blank": true,
+      "width": 1400,
+      "height": 720,
+      "slots": ["tabletop.home"],
+      "status": "wired"
+    },
+    {
+      "id": "tpl-card-album-cover",
+      "skin": "assets",
+      "page": "card-album-cover",
+      "pageLabel": "卡册封面 1400×600(可替换成品)",
+      "blank": true,
+      "width": 1400,
+      "height": 600,
+      "slots": ["card-album.home"],
+      "status": "wired"
+    },
+    {
+      "id": "tpl-route",
+      "skin": "assets",
+      "page": "route",
+      "pageLabel": "路线条 2048×320(丹青、冒险手册、卡册可替换;浮世绘仅作提案)",
+      "blank": true,
+      "width": 2048,
+      "height": 320,
+      "slots": ["ukiyoe.route", "danqing.route", "tabletop.route", "card-album.route"],
+      "status": "mixed"
+    },
+    {
+      "id": "tpl-portrait",
+      "skin": "assets",
+      "page": "portrait",
+      "pageLabel": "人物头像 512×640(只有卡册可换背景,人物永远是矢量;其余仅作提案)",
+      "blank": true,
+      "width": 512,
+      "height": 640,
+      "slots": ["ukiyoe.portrait", "danqing.portrait", "tabletop.portrait", "card-album.portrait"],
+      "status": "mixed"
+    },
+    {
+      "id": "tpl-badge",
+      "skin": "assets",
+      "page": "badge",
+      "pageLabel": "徽章 256×256(仅作提案,不能直接替换)",
+      "blank": true,
+      "width": 256,
+      "height": 256,
+      "slots": ["ukiyoe.badge", "danqing.badge", "tabletop.badge", "card-album.badge"],
+      "status": "reserved"
+    },
+    {
+      "id": "tpl-card-art",
+      "skin": "assets",
+      "page": "card-art",
+      "pageLabel": "卡面插画 480×360(仅作提案,不能直接替换)",
+      "blank": true,
+      "width": 480,
+      "height": 360,
+      "slots": ["card-album.card"],
+      "status": "reserved"
+    }
+  ],
+  "paletteKeys": [
+    {
+      "key": "paper",
+      "label": "纸面底色"
+    },
+    {
+      "key": "raised",
+      "label": "卡片底色"
+    },
+    {
+      "key": "ink",
+      "label": "正文文字"
+    },
+    {
+      "key": "inkSoft",
+      "label": "次要文字"
+    },
+    {
+      "key": "accent",
+      "label": "强调色"
+    },
+    {
+      "key": "accentInk",
+      "label": "强调色上的字"
+    }
+  ]
+}

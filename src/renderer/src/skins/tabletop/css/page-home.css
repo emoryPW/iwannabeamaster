@@ -36,6 +36,10 @@
     height: 100%;
     box-sizing: border-box;
   }
+  html[data-skin='tabletop'] [data-slot='home-plan'] > .tt-window {
+    height: 100%;
+    box-sizing: border-box;
+  }
   html[data-skin='tabletop'] .pq-home-camp > .tt-window-body {
     padding: 0;
     height: 100%;
@@ -159,7 +163,7 @@
     text-align: left;
     color: var(--ink);
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     cursor: pointer;
   }
   html[data-skin='tabletop'] .pq-home-card[data-archived] {

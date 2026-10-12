@@ -19,7 +19,7 @@ export function box(x: number, y: number, w: number, h: number): CSSProperties {
 }
 
 /** Anchors of the scene (art units): where the traveller stands and where the signpost's plate ends. */
-export const HERO = { x: 350, feet: 292, scale: 1.18 } as const
+export const HERO = { x: 350, feet: 284, scale: 1.25 } as const
 export const SIGN = { x: 486, foot: 316, top: -120 } as const
 export const POST = { x: 486, plateBottom: 242 } as const
 

@@ -62,5 +62,6 @@ Irreversible after release: the App ID, the folder name `IWannaBeAMaster`, the C
 | Screen reader pass (VoiceOver, Narrator or NVDA)                                                      | Mac, Windows 11          | open   |
 | Real Steam client: Steam dot, unlock toast, overlay, Cloud sync, offline then online                  | `beta` install           | open   |
 | Packaged app on a second Mac (Gatekeeper)                                                             | second Mac               | open   |
+| Native-speaker review of the 2026-10-12 Chinese rewrite (153 strings, new rank names)                 | Native reader            | open   |
 
 Automated gates run in CI and locally (`docs/dev/CI.md`). Run CI on the branch by hand before merging (HANDOFF.md, "CI on GitHub"): pull requests did not start runs on PR #1.

@@ -12,7 +12,7 @@
     aspect-ratio: 360 / 200;
     margin-inline: auto;
     overflow: hidden;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 12px;
     background: var(--felt-page);
     box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
@@ -107,7 +107,7 @@
     position: absolute;
     inset: 0;
     box-sizing: border-box;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 0.9em;
     backface-visibility: hidden;
     box-shadow: 0 0.3em 0.9em rgb(0 0 0 / 0.38);
@@ -125,7 +125,7 @@
     min-height: 0;
     display: grid;
     place-items: center;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 0.55em;
     background: var(--c);
     color: var(--ink);
@@ -138,7 +138,7 @@
     display: grid;
     place-items: center;
     min-height: 2.4em;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 0.5em;
     background: var(--cream-dim);
   }
@@ -326,7 +326,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.8em;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 1em;
     background: var(--cream);
     box-shadow: 0 0.4em 1em rgb(0 0 0 / 0.38);
@@ -452,7 +452,7 @@
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(2, 1fr);
     gap: 0.9em;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 1em;
     background: var(--cream);
     box-shadow: 0 0.4em 1em rgb(0 0 0 / 0.38);
@@ -545,7 +545,7 @@
 
   /* ---- motion: every animation under .ca-anim, run once or twice ---- */
   html[data-skin='card-album'] .ca-anim .ca-flip {
-    animation: ca-flip 1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.35s 1 both;
+    animation: ca-flip 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) 0.1s 1 both;
   }
   @keyframes ca-flip {
     from {
@@ -666,7 +666,7 @@
     height: 100%;
     padding: 2px;
     background: var(--cream);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 6px;
     box-shadow: 0 1px 0 var(--ink);
     color: var(--ink);

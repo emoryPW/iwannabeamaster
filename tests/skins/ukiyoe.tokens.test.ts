@@ -47,7 +47,7 @@ const STANDARD = [
 
 describe('ukiyoe tokens', () => {
   it('is a light-only smooth skin with the washi window background', () => {
-    expect(SKIN_META.ukiyoe).toEqual({ grain: 'smooth', themes: ['light'], background: '#F3E9D2' })
+    expect(SKIN_META.ukiyoe).toEqual({ grain: 'smooth', themes: ['light'], background: '#F5EBDD' })
     expect(t.paper.toLowerCase()).toBe(SKIN_META.ukiyoe.background.toLowerCase())
   })
 
@@ -65,17 +65,17 @@ describe('ukiyoe tokens', () => {
   it('palette: the BRIEF colours are present, at least five clearly used, blue is not dominant', () => {
     const css = readFileSync(TOKENS, 'utf8').toLowerCase()
     for (const c of [
-      '#f3e9d2',
-      '#fbf5e6',
-      '#e8dbb9',
-      '#1e1a17',
-      '#5a4e43',
-      '#c8432b',
-      '#a83420',
-      '#c99a3b'
+      '#f5ebdd',
+      '#fcf6ea',
+      '#ebdec3',
+      '#242b34',
+      '#4f5862',
+      '#ab3f32',
+      '#8f3025',
+      '#b48a4e'
     ])
       expect(css, c).toContain(c)
-    for (const c of ['#3f6b4a', '#e7a9a2', '#2b4c7e', '#e3c98a']) expect(css, c).toContain(c)
+    for (const c of ['#507a68', '#e7a9a2', '#2b4c7e', '#e3c98a']) expect(css, c).toContain(c)
     const goals = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t[`goal-${n}`])
     const blue = goals.filter((h) => {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))

@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "Operator approvals for commercial inclusion of delivered raster art. Empty on purpose: nothing is approved by default, so every delivered image stays reference-only. Only the project owner adds a record here, in a reviewed change, AFTER checking the licence. A record approves ONE file: slot + SHA-256 of the exact bytes as submitted + licence + holder, by a reviewer listed in trusted-reviewers.json. Fields: slot, sha256, scope ('commercial'), license, holder, reviewer, date (YYYY-MM-DD), record (where the licence proof is kept). Nothing a sender writes in submission.json can create or change a record. This file is never read from the incoming folder.",
+  "approvals": []
+}

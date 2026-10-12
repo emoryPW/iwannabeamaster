@@ -22,7 +22,7 @@
 
   /* ---- Full: row 1 sheet 210 and skills; row 2 tree 284 and edit window ------------------------------ */
   html[data-skin='tabletop'] .tt-shell--full .pq-mastery-top {
-    grid-template-columns: calc(210 * var(--px)) minmax(0, 1fr);
+    grid-template-columns: calc(190 * var(--px)) minmax(0, 1fr);
     align-items: stretch;
   }
   html[data-skin='tabletop'] .tt-shell--full .pq-mastery-work {
@@ -30,7 +30,7 @@
     align-items: stretch;
   }
   html[data-skin='tabletop'] .tt-shell--full .pq-mastery-top > .pq-mastery-slot {
-    height: calc(184 * var(--px));
+    height: auto;
   }
   html[data-skin='tabletop'] .tt-shell--medium .pq-mastery-top > .pq-mastery-slot {
     min-height: calc(184 * var(--px));
@@ -84,7 +84,7 @@
   /* ---- Character sheet ------------------------------------------------------------------------------- */
   html[data-skin='tabletop'] .pq-sheet-grid {
     display: grid;
-    grid-template-columns: calc(92 * var(--px)) minmax(0, 1fr);
+    grid-template-columns: calc(62 * var(--px)) minmax(0, 1fr);
     gap: calc(4 * var(--px));
     align-items: start;
   }
@@ -178,7 +178,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(2 * var(--px));
-    max-height: calc(145 * var(--px));
+    max-height: calc(120 * var(--px));
     overflow-y: auto;
   }
   html[data-skin='tabletop'] .pq-skill-row {
@@ -189,7 +189,7 @@
     align-items: center;
     gap: calc(2 * var(--px));
     width: 100%;
-    min-height: max(var(--target), calc(22 * var(--px)));
+    min-height: max(var(--target), calc(15 * var(--px)));
     padding: 0;
     border: 0;
     background: transparent;

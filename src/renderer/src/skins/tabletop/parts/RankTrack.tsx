@@ -1,4 +1,4 @@
-// Tabletop RankTrack: the dungeon map. Twelve room tiles joined by a dotted corridor (solid green up to the current room),
+// Tabletop RankTrack: the journey map, drawn over the replaceable `tabletop.route` plate. Twelve rank shields joined by a dotted road (solid green up to the current room),
 // the real rank name under each tile and its hours below, the hero token on the corridor at the current position. The
 // picture is aria-hidden; an ordered list of real text and, on request, a table (with the themed floor names as an extra
 // column) carry the same content.
@@ -9,7 +9,10 @@ import type { Lang } from '@shared/types'
 import { useSkin } from '../../context'
 import type { RankTrackProps } from '../../types'
 import { adventurerLook, currentRoom, markerAt, pathY, roomOpacity, roomState } from '../model'
+import { ArtSlot } from '../../_kit/ArtSlot'
+import { ARTWORK } from '../assets/artwork'
 import { AdventurerBust } from '../scene/Adventurer'
+import { RouteArt } from '../scene/RouteArt'
 import { RoomTile } from '../scene/RoomTile'
 import { FOREST, INK2 } from '../scene/palette'
 
@@ -88,6 +91,12 @@ function RankTrack({
         ['--tt-col' as string]: lang === 'zh-CN' ? '4.4rem' : '5rem'
       }}
     >
+      <ArtSlot
+        id="tabletop.route"
+        src={ARTWORK.route}
+        fallback={<RouteArt />}
+        className="tt-map-art"
+      />
       <svg
         className="tt-map-line"
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}

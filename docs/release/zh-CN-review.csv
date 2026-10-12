@@ -1,27 +1,27 @@
 ﻿key,EN,ZH,where used
 about:about.artCredit,"Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors, game-icons.net, CC BY 3.0, redrawn to suit each skin.",图标作者：Lorc、Delapouite、Carl Olsen、Skoll、Lord Berandas 及其他贡献者，来自 game-icons.net，CC BY 3.0，已按各套外观的风格重绘。,src/shared/locales/*/about.json (about)
 about:about.creditsHeading,Credits,致谢,src/shared/locales/*/about.json (about)
-about:about.creditsIntro,"The pictures are drawn in code, apart from the icons from game-icons.net, which were redrawn to suit each skin. No third-party music or samples ship with the game. These fonts, icons and libraries do.",图片都是用代码画的，只有来自 game-icons.net 的图标例外，它们按各套外观的风格重绘过。游戏里没有任何第三方的音乐或采样。下面这些字体、图标和库是用到了的。,src/shared/locales/*/about.json (about)
-about:about.honest,Read the honest page,读读实话实说,src/shared/locales/*/about.json (about)
+about:about.creditsIntro,"The pictures are drawn in code, apart from the icons from game-icons.net, which were redrawn to suit each skin. No third-party music or samples ship with the game. These fonts, icons and libraries do.",图片都是用代码画的，只有来自 game-icons.net 的图标例外，它们按各套外观的风格重绘过。游戏里没有任何第三方的音乐或采样。游戏用到了下面这些字体、图标和库。,src/shared/locales/*/about.json (about)
+about:about.honest,Read the honest page,看看“实话实说”页面,src/shared/locales/*/about.json (about)
 about:about.license,License: {{license}},许可证：{{license}},src/shared/locales/*/about.json (about)
 about:about.logs,Open logs folder,打开日志文件夹,src/shared/locales/*/about.json (about)
 about:about.role.font,Font,字体,src/shared/locales/*/about.json (about)
 about:about.role.icons,Icons,图标,src/shared/locales/*/about.json (about)
 about:about.role.library,Library,库,src/shared/locales/*/about.json (about)
 about:about.role.runtime,Runtime,运行环境,src/shared/locales/*/about.json (about)
-about:about.tagline,"Ten thousand hours, one honest minute at a time.",一万小时，从诚实的一分钟开始。,src/shared/locales/*/about.json (about)
+about:about.tagline,"Ten thousand hours, one honest minute at a time.",一万小时，一分钟一分钟老老实实地攒。,src/shared/locales/*/about.json (about)
 about:about.title,About,关于,src/shared/locales/*/about.json (about)
 about:about.version,Version {{version}},版本 {{version}},src/shared/locales/*/about.json (about)
 achievements:achievements.count,{{earned}} of {{total}},{{earned}} / {{total}},src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.earnedOn,Earned {{date}},获得于 {{date}},src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.edited,history edited,历史已编辑,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.edited,history edited,记录有改动,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.DAYS,Practice days,练习日,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.HOURS,Hours on a single mastery,单个目标的小时数,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.OTHER,Discovery,探索,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.PLAN,Plan,计划,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.STREAK,Streaks,连续练习,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.family.TOTAL_HOURS,Total hours,总小时数,src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.honestLink,"How credit works, on the honest page",哪些练习时间计入成就？见“实话实说”页面,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.honestLink,"How credit works, on the honest page",练习时间怎么计入，见“实话实说”页面,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inGameOnly,In-game only,仅限游戏内,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inGameOnlyNote,Steam allows 100 achievements for a new game. This one is kept here and goes to Steam when the limit is lifted.,新游戏在 Steam 上最多只能有 100 个成就。这个先留在游戏里，等上限放开后再同步到 Steam。,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.cell,"{{name}}, {{set}}, {{tier}}, {{state}}",{{name}}，{{set}}，{{tier}}，{{state}},src/shared/locales/*/achievements.json (achievements)
@@ -49,7 +49,7 @@ achievements:achievements.inv.pager.prev,Previous page,上一页,src/shared/loca
 achievements:achievements.inv.recent.none,Nothing found yet.,还没有获得任何成就。,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.recent.title,Recently found,最近获得,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.set.count,{{earned}}/{{total}},{{earned}}/{{total}},src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.inv.set.days,Days and specials,日常与特别,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.inv.set.days,Days and specials,练习日与特别成就,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.set.flame,Flame,火焰,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.set.hours,Hours,小时,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.set.water,Water,流水,src/shared/locales/*/achievements.json (achievements)
@@ -66,18 +66,18 @@ achievements:achievements.inv.table.progress,Progress,进度,src/shared/locales/
 achievements:achievements.inv.table.set,Set,分组,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.table.status,Status,状态,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.table.steam,Steam,Steam,src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.inv.table.tier,Tier,品阶,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.inv.table.tier,Tier,档位,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.tabs.label,Sets of achievements,成就分组,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.threshold.days_one,{{count}} day,,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.threshold.days_other,{{count}} days,{{count}} 天,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.threshold.hours,{{value}} h,{{value}} 小时,src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.inv.tier,Tier {{tier}},品阶 {{tier}},src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.inv.tier,Tier {{tier}},第 {{tier}} 档,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.tierLine,"{{tier}}, {{metal}}",{{tier}}（{{metal}}）,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.toGo.days_one,{{count}} day to go,,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.toGo.days_other,{{count}} days to go,还差 {{count}} 天,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.toGo.hours,{{value}} h to go,还差 {{value}} 小时,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.toGo.minutes,{{value}} min to go,还差 {{value}} 分钟,src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.inv.view.grid,Grid,格子,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.inv.view.grid,Grid,网格,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.view.label,View,视图,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.inv.view.list,List,列表,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.noneYet,Your first one is closer than it looks.,第一个成就比你想的要近。,src/shared/locales/*/achievements.json (achievements)
@@ -88,7 +88,7 @@ achievements:achievements.progress.streak,best chain {{value}} of {{target}} day
 achievements:achievements.showAll,Show all {{count}} rungs,显示全部 {{count}} 档,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.showFewer,Show fewer rungs,收起,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.summary,{{earned}} of {{total}} earned.,已获得 {{earned}} / {{total}}。,src/shared/locales/*/achievements.json (achievements)
-achievements:achievements.sync.found,Found on Steam,已在 Steam 上找到,src/shared/locales/*/achievements.json (achievements)
+achievements:achievements.sync.found,Found on Steam,已在 Steam 找到,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.sync.sent,Sent to Steam,已发送到 Steam,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.sync.waiting,Waiting for Steam,等待同步到 Steam,src/shared/locales/*/achievements.json (achievements)
 achievements:achievements.title,Achievements,成就,src/shared/locales/*/achievements.json (achievements)
@@ -100,7 +100,7 @@ benchmarks:editor.date,Target date (optional),目标日期（可选）,src/share
 benchmarks:editor.dateHint,Leave it empty for no date.,留空表示不设日期。,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:editor.label,Label,名称,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:editor.node,Goal,目标,src/shared/locales/*/benchmarks.json (benchmarks)
-benchmarks:editor.steamHint,For Steam it counts when you set it at least 1 h above your hours at the time.,设定时比当时的进度至少多 1 小时，才会计入成就。,src/shared/locales/*/benchmarks.json (benchmarks)
+benchmarks:editor.steamHint,For Steam it counts when you set it at least 1 h above your hours at the time.,设定的时长要比你当时已有的时长至少多 1 小时，Steam 才会计入。,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:editor.threshold,Reach at,达到时长,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:editor.titleAdd,Add a benchmark,添加里程碑,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:editor.titleEdit,Edit benchmark,编辑里程碑,src/shared/locales/*/benchmarks.json (benchmarks)
@@ -120,13 +120,13 @@ benchmarks:row.rung,It also unlocks the achievement {{name}}.,它也会解锁成
 benchmarks:row.target,Target date: {{date}}.,目标日期：{{date}}。,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:status.overdue,Past target date,已过目标日期,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:status.reached,Reached,已达成,src/shared/locales/*/benchmarks.json (benchmarks)
-benchmarks:status.upcoming,Upcoming,即将到达,src/shared/locales/*/benchmarks.json (benchmarks)
-benchmarks:steam.no,Counts for Steam: no,计入成就：否,src/shared/locales/*/benchmarks.json (benchmarks)
+benchmarks:status.upcoming,Upcoming,待达成,src/shared/locales/*/benchmarks.json (benchmarks)
+benchmarks:steam.no,Counts for Steam: no,计入 Steam：否,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:steam.reason.counts,"You set it at least 1 h above your hours at the time, and you reached it.",设定时比当时的进度至少多 1 小时，而且你已经达成。,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:steam.reason.notReached,You set it at least 1 h above your hours at the time. It counts once you reach it.,设定时比当时的进度至少多 1 小时，达成后就会计入。,src/shared/locales/*/benchmarks.json (benchmarks)
-benchmarks:steam.reason.progressOnly,"Only time that counts for Steam is measured here, and that time has not reached it yet.",这里只统计计入成就的时间，而这部分时间还没有达到它。,src/shared/locales/*/benchmarks.json (benchmarks)
+benchmarks:steam.reason.progressOnly,"Only time that counts for Steam is measured here, and that time has not reached it yet.",这里只统计计入 Steam 的时间，这部分时间还没达到要求。,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:steam.reason.tooClose,"It was set less than 1 h above your hours at the time, so it only tracks progress.",设定时比当时的进度多不到 1 小时，所以只记录进度。,src/shared/locales/*/benchmarks.json (benchmarks)
-benchmarks:steam.yes,Counts for Steam: yes,计入成就：是,src/shared/locales/*/benchmarks.json (benchmarks)
+benchmarks:steam.yes,Counts for Steam: yes,计入 Steam：是,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:title,Benchmarks,里程碑,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:unit.h,h,小时,src/shared/locales/*/benchmarks.json (benchmarks)
 benchmarks:unit.min,min,分钟,src/shared/locales/*/benchmarks.json (benchmarks)
@@ -140,31 +140,31 @@ celebrations:days.heading,Practice days,练习天数,src/shared/locales/*/celebr
 celebrations:digest.title_one,Nice. {{count}} thing worth noting.,,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:digest.title_other,Nice. {{count}} things worth noting.,不错。有 {{count}} 件值得一提的事。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:dismiss,Dismiss,关闭,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:grand.body,"That is a lifetime of small, honest sessions. It is yours.",这是无数个小而诚实的练习累积起来的。它属于你。,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:grand.body,"That is a lifetime of small, honest sessions. It is yours.",这是无数次小而踏实的练习攒下来的。它属于你。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:grand.bonsai,"The bonsai, in gold",金色的盆景,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:grand.heading,Ten thousand hours,一万小时,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:grand.hero,"The hero, in gold",金色的英雄,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:hours.heading,A milestone of hours,小时数的里程碑,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:hours.heading,A milestone of hours,练习时长里程碑,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:level.detail,{{left}} to level {{next}}.,距离 {{next}} 级还差 {{left}}。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:level.heading,New level,新等级,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:level.sigil,Level {{level}},{{level}} 级,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:level.title,You reached level {{level}}.,你升到了 {{level}} 级。,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:material.heading,A badge grew,徽章升级,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:material.heading,A badge grew,徽章进阶了,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:material.sigil,Badge medal,徽章奖牌,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:material.title,{{badge}} is now {{material}}.,{{badge}}升级为{{material}}。,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:material.title,{{badge}} is now {{material}}.,{{badge}}进阶为{{material}}。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:milestone.heading,A milestone,一个里程碑,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:node.title,A goal is complete. Worth a pause.,一个目标完成了。值得停下来看一眼。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:outfit.0,Cloth,布衣,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:outfit.1,Leather and mail,皮甲,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:outfit.1,Leather and mail,皮甲与锁甲,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:outfit.2,Plate,板甲,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:outfit.3,Gold,金辉,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:outfit.3,Gold,金色,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.alsoLevel,That also made you level {{level}}.,同时你升到了 {{level}} 级。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.heading,New rank,新段位,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.mastery,{{title}},{{title}},src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.outfit,New outfit: {{outfit}},新装备：{{outfit}},src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.region,Region: {{region}},区域：{{region}},src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.sigil,Rank sigil: {{rank}},段位徽记：{{rank}},src/shared/locales/*/celebrations.json (celebrations)
-celebrations:rankUp.title,You reached {{rank}}. That took {{hours}} of real practice.,你到达了“{{rank}}”。这是 {{hours}} 的真实练习换来的。,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:rankUp.title,You reached {{rank}}. That took {{hours}} of real practice.,你升到了“{{rank}}”。这是 {{hours}} 实打实的练习换来的。,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:rankUp.why,Why you started: {{why}},你的初衷：{{why}},src/shared/locales/*/celebrations.json (celebrations)
 celebrations:region,Celebrations,庆祝,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:restToken.earned,You earned a Rest Token. Rest days are part of the work.,你得到了一张休息券。休息日也是练习的一部分。,src/shared/locales/*/celebrations.json (celebrations)
@@ -172,7 +172,7 @@ celebrations:restToken.used,A Rest Token covered yesterday. Your chain carries o
 celebrations:skip,Skip,跳过,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:streak.days_one,{{count}} day in a row. Rest days count too.,,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:streak.days_other,{{count}} days in a row. Rest days count too.,已经连续 {{count}} 天。休息日也算数。,src/shared/locales/*/celebrations.json (celebrations)
-celebrations:streak.flame,"Chain flame, {{count}} days",连续练习火焰，{{count}} 天,src/shared/locales/*/celebrations.json (celebrations)
+celebrations:streak.flame,"Chain flame, {{count}} days",连续练习之火，{{count}} 天,src/shared/locales/*/celebrations.json (celebrations)
 celebrations:streak.heading,Your chain,你的连续练习,src/shared/locales/*/celebrations.json (celebrations)
 common:action.add,Add,添加,src/shared/locales/*/common.json (common)
 common:action.back,Back,返回,src/shared/locales/*/common.json (common)
@@ -196,12 +196,12 @@ common:duration.echoShort,= {{minutes}},= {{minutes}},src/shared/locales/*/commo
 common:duration.hintBigMinutes,That's {{full}}. Did you mean hours?,这是 {{full}}。你是想填小时吗？,src/shared/locales/*/common.json (common)
 common:duration.hours_one,{{count}} hour,,src/shared/locales/*/common.json (common)
 common:duration.hours_other,{{count}} hours,{{count}} 小时,src/shared/locales/*/common.json (common)
-common:duration.invalid,"Try something like 90, 1h30 or 1.5h.",试试 90、1小时30 或 1.5小时。,src/shared/locales/*/common.json (common)
+common:duration.invalid,"Try something like 90, 1h30 or 1.5h.",试试 90、1h30 或 1.5h。,src/shared/locales/*/common.json (common)
 common:duration.minutes_one,{{count}} minute,,src/shared/locales/*/common.json (common)
 common:duration.minutes_other,{{count}} minutes,{{count}} 分钟,src/shared/locales/*/common.json (common)
 common:duration.range,Pick between {{min}} and {{max}} minutes.,请填 {{min}} 到 {{max}} 分钟之间。,src/shared/locales/*/common.json (common)
 common:duration.unit,Unit,单位,src/shared/locales/*/common.json (common)
-common:error.boundaryBody,"Your time is safe. Try again, or head back home.",你的练习时间是安全的。再试一次，或者回到首页。,src/shared/locales/*/common.json (common)
+common:error.boundaryBody,"Your time is safe. Try again, or head back home.",你记录的练习时间不会丢。再试一次，或者回到首页。,src/shared/locales/*/common.json (common)
 common:error.boundaryHome,Back to Home,回到首页,src/shared/locales/*/common.json (common)
 common:error.boundaryTitle,Something went wrong on this page.,这个页面出了点问题。,src/shared/locales/*/common.json (common)
 common:error.details,Technical details,技术细节,src/shared/locales/*/common.json (common)
@@ -214,18 +214,18 @@ common:unit.minutes,min,分钟,src/shared/locales/*/common.json (common)
 common:xp.hint,1 XP is 1 minute of practice.,1 点经验就是 1 分钟的练习。,src/shared/locales/*/common.json (common)
 common:xp.unit,XP,点经验,src/shared/locales/*/common.json (common)
 errors:errors.BENCHMARK_LIMIT,This goal already has as many benchmarks as it can hold.,这里的里程碑已经到上限了。,src/shared/locales/*/errors.json (errors)
-errors:errors.CHILD_EXCEEDS_PARENT,A goal can't be bigger than the goal it sits under.,子目标不能比它所属的上级更大。,src/shared/locales/*/errors.json (errors)
+errors:errors.CHILD_EXCEEDS_PARENT,A goal can't be bigger than the goal it sits under.,子目标不能比它上一级的目标更大。,src/shared/locales/*/errors.json (errors)
 errors:errors.CHILD_LIMIT,This goal already holds as many sub-goals as it can.,这里的子目标已经到上限了。,src/shared/locales/*/errors.json (errors)
 errors:errors.CONFIRM_MISMATCH,The name you typed doesn't match.,输入的名称对不上。,src/shared/locales/*/errors.json (errors)
-errors:errors.CROSS_MASTERY,Goals can't move to a different mastery.,不能移到另一个目标下面。,src/shared/locales/*/errors.json (errors)
+errors:errors.CROSS_MASTERY,Goals can't move to a different mastery.,目标不能移到另一个修习目标里。,src/shared/locales/*/errors.json (errors)
 errors:errors.CYCLE,A goal can't be moved inside itself.,不能移到它自己里面。,src/shared/locales/*/errors.json (errors)
 errors:errors.DEPTH_LIMIT,That's as deep as goals go. Try a flatter layout.,层级已经到最深了，换个扁平点的结构吧。,src/shared/locales/*/errors.json (errors)
 errors:errors.EDITION_LIMIT,The demo doesn't include that. The full game does.,试玩版没有这个功能，完整版才有。,src/shared/locales/*/errors.json (errors)
 errors:errors.FUTURE,That time hasn't happened yet.,这段时间还没到呢。,src/shared/locales/*/errors.json (errors)
 errors:errors.IMPORT_INVALID,That file isn't a valid save or import.,这个文件不是有效的存档或导入文件。,src/shared/locales/*/errors.json (errors)
-errors:errors.INTERNAL,Something went wrong on our side.,出了点内部问题。,src/shared/locales/*/errors.json (errors)
+errors:errors.INTERNAL,Something went wrong on our side.,是我们这边出了点问题。,src/shared/locales/*/errors.json (errors)
 errors:errors.INVALID_INPUT,Something in that entry isn't valid.,填写的内容有点问题。,src/shared/locales/*/errors.json (errors)
-errors:errors.MASTERY_LIMIT,You've reached the limit of masteries.,目标的数量已经到上限了。,src/shared/locales/*/errors.json (errors)
+errors:errors.MASTERY_LIMIT,You've reached the limit of masteries.,修习目标的数量已经到上限了。,src/shared/locales/*/errors.json (errors)
 errors:errors.NODE_ARCHIVED,That goal is archived. Restore it to log time.,这一项已归档，先恢复它才能记时间。,src/shared/locales/*/errors.json (errors)
 errors:errors.NODE_DELETED,That goal was deleted.,这一项已经被删除了。,src/shared/locales/*/errors.json (errors)
 errors:errors.NODE_LIMIT,This mastery has reached its limit of goals.,这个目标下的子目标数量已经到上限了。,src/shared/locales/*/errors.json (errors)
@@ -233,15 +233,15 @@ errors:errors.OVERLAP,That overlaps time you already logged.,这段时间和你�
 errors:errors.PLAN_LIMIT,That would go over the limit of planned blocks.,这样会超过计划块的数量上限。,src/shared/locales/*/errors.json (errors)
 errors:errors.PLAN_PAST,"Plans can start from yesterday, not earlier.",计划最早只能从昨天开始。,src/shared/locales/*/errors.json (errors)
 errors:errors.READONLY,The app is read-only right now. Restore a backup to edit.,应用现在是只读的，恢复一份备份后才能编辑。,src/shared/locales/*/errors.json (errors)
-errors:errors.ROOT_IMMOVABLE,A mastery can't be moved.,目标本身不能移动。,src/shared/locales/*/errors.json (errors)
+errors:errors.ROOT_IMMOVABLE,A mastery can't be moved.,修习目标不能移动。,src/shared/locales/*/errors.json (errors)
 errors:errors.ROOT_TARGET_FIXED,"A mastery always aims at 10,000 hours. You can rename it or change its colour.",目标固定为一万小时，只能改名字和颜色。,src/shared/locales/*/errors.json (errors)
 errors:errors.STORAGE,Couldn't save to disk. Retrying.,没能写入磁盘，正在重试。,src/shared/locales/*/errors.json (errors)
 errors:errors.TARGET_BELOW_CHILD,This goal can't be smaller than the biggest goal inside it.,这一项不能比它里面最大的子目标更小。,src/shared/locales/*/errors.json (errors)
-errors:errors.TIMER_STATE,The timer isn't in a state where that works.,计时器现在的状态不能这样操作。,src/shared/locales/*/errors.json (errors)
-errors:errors.TOO_LONG,That's longer than a single entry can be.,超过了单条记录能容纳的时长。,src/shared/locales/*/errors.json (errors)
+errors:errors.TIMER_STATE,The timer isn't in a state where that works.,计时器现在没法这样操作。,src/shared/locales/*/errors.json (errors)
+errors:errors.TOO_LONG,That's longer than a single entry can be.,时长超过了单条记录的上限。,src/shared/locales/*/errors.json (errors)
 errors:errors.TOO_SHORT,That's too short to save.,时间太短，没法保存。,src/shared/locales/*/errors.json (errors)
 home:home.achievements.barLabel,{{name}}: {{pct}} of the way,{{name}}：已完成 {{pct}},src/shared/locales/*/home.json (home)
-home:home.achievements.heading,Next up,接下来,src/shared/locales/*/home.json (home)
+home:home.achievements.heading,Next up,接下来的成就,src/shared/locales/*/home.json (home)
 home:home.achievements.none,Your first one is closer than it looks.,第一个成就比你想的要近。,src/shared/locales/*/home.json (home)
 home:home.achievements.progress,{{pct}} of the way,已完成 {{pct}},src/shared/locales/*/home.json (home)
 home:home.atRisk,Practise {{minutes}} minutes today and your chain stays secure,今天练 {{minutes}} 分钟，连续记录就能保住,src/shared/locales/*/home.json (home)
@@ -264,7 +264,7 @@ home:home.chain.flame_one,"Chain, {{count}} day",,src/shared/locales/*/home.json
 home:home.chain.flame_other,"Chain, {{count}} days",连续练习，{{count}} 天,src/shared/locales/*/home.json (home)
 home:home.chain.label,Practice chain,连续练习,src/shared/locales/*/home.json (home)
 home:home.chain.none,No chain yet,还没有连续练习,src/shared/locales/*/home.json (home)
-home:home.chain.secured,Today counts. Your chain is secure.,今天已经算数，连续记录安全。,src/shared/locales/*/home.json (home)
+home:home.chain.secured,Today counts. Your chain is secure.,今天已算上，连续记录保住了。,src/shared/locales/*/home.json (home)
 home:home.continue.button,Start timer,开始计时,src/shared/locales/*/home.json (home)
 home:home.continue.none,Nothing to continue yet. Pick a mastery below.,暂时没有可继续的内容。先在下面选一个目标吧。,src/shared/locales/*/home.json (home)
 home:home.continue.title,Continue,继续练习,src/shared/locales/*/home.json (home)
@@ -290,7 +290,7 @@ home:home.plan.markDone,Mark done,标记完成,src/shared/locales/*/home.json (h
 home:home.plan.noTime,Any time,全天均可,src/shared/locales/*/home.json (home)
 home:home.plan.overlap,Overlaps another block,与另一个计划块重叠,src/shared/locales/*/home.json (home)
 home:home.plan.planned,{{count}} min planned,计划 {{count}} 分钟,src/shared/locales/*/home.json (home)
-home:home.plan.plannedShort,{{count}} min,计划 {{count}} 分钟,src/shared/locales/*/home.json (home)
+home:home.plan.plannedShort,{{count}} min,{{count}} 分钟,src/shared/locales/*/home.json (home)
 home:home.plan.progress,Progress of {{path}},{{path}} 的进度,src/shared/locales/*/home.json (home)
 home:home.plan.start,Start timer,开始计时,src/shared/locales/*/home.json (home)
 home:home.plan.startShort,Start,开始,src/shared/locales/*/home.json (home)
@@ -314,7 +314,7 @@ home:home.road.bar.tiny,less than 0.1%,不到 0.1%,src/shared/locales/*/home.jso
 home:home.road.current,You are here,你在这里,src/shared/locales/*/home.json (home)
 home:home.road.here,You are in: {{region}} ({{rank}}),你在：{{region}}（{{rank}}）,src/shared/locales/*/home.json (home)
 home:home.road.list,Ranks on the road,路上的各个段位,src/shared/locales/*/home.json (home)
-home:home.road.none,Start a mastery to walk the road.,开始一个目标，就能在这张地图上前进。,src/shared/locales/*/home.json (home)
+home:home.road.none,Start a mastery to walk the road.,新建一个目标，就能踏上这条路。,src/shared/locales/*/home.json (home)
 home:home.road.scale,The whole road at true scale,整条路按真实比例,src/shared/locales/*/home.json (home)
 home:home.road.state.ahead,Ahead,前方,src/shared/locales/*/home.json (home)
 home:home.road.state.current,You are here,你在这里,src/shared/locales/*/home.json (home)
@@ -334,26 +334,26 @@ honest:honest.credit.cap,Credited time is capped at {{cap}} per practice day.,�
 honest:honest.credit.heading,How credit works,练习时间怎么计入,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.intro,Every minute you log adds to your progress. A smaller set also counts for Steam achievements. The rules below are the ones this build uses.,你记下的每一分钟都会计入进度。其中一部分还会计入 Steam 成就。下面是这个版本用的规则。,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.manualAll,"Manual entries count whenever you add them, if they are {{max}} h or shorter.",手动补记的时间无论何时添加，只要不超过 {{max}} 小时就计入。,src/shared/locales/*/honest.json (honest)
-honest:honest.credit.manualTimerOnly,Manual entries are progress only. Only timer time counts for Steam.,手动补记的时间仅计进度，只有计时器的时间计入成就。,src/shared/locales/*/honest.json (honest)
+honest:honest.credit.manualTimerOnly,Manual entries are progress only. Only timer time counts for Steam.,手动补记的时间只计进度。只有计时器的时间计入 Steam。,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.manualWindow,Manual entries count when they ended within the last {{window}} h and are {{max}} h or shorter.,手动补记的时间，如果在最近 {{window}} 小时内结束，并且不超过 {{max}} 小时，就计入。,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.noRestTokens,There are no Rest Tokens in this build: a chain is strictly consecutive practice days.,这个版本没有休息券：连续练习必须是严格连着的练习日。,src/shared/locales/*/honest.json (honest)
-honest:honest.credit.plan,Plan progress counts timer and manual time. The plan achievement counts credited time only.,计划进度会把计时器和手动补记的时间都算上。计划成就只算计入成就的时间。,src/shared/locales/*/honest.json (honest)
-honest:honest.credit.practiceDay,A practice day needs {{minutes}} minutes of credited time.,一个练习日需要 {{minutes}} 分钟的计入时间。,src/shared/locales/*/honest.json (honest)
-honest:honest.credit.progressOnly,"Progress only, never counted for Steam: imported sessions, prior-experience hours, overlapping sessions, sessions dated in the future and sessions logged while the system clock disagrees with Steam. They still move your hours, level and rank.",仅计进度、不计入成就的有：导入的记录、已有经验的小时、互相重叠的记录、日期在未来的记录，以及系统时钟和 Steam 对不上时记下的记录。它们仍会增加你的小时数、等级和段位。,src/shared/locales/*/honest.json (honest)
+honest:honest.credit.plan,Plan progress counts timer and manual time. The plan achievement counts credited time only.,计划进度会把计时器和手动补记的时间都算上。计划成就只算计入 Steam 的时间。,src/shared/locales/*/honest.json (honest)
+honest:honest.credit.practiceDay,A practice day needs {{minutes}} minutes of credited time.,计入的时间满 {{minutes}} 分钟，才算一个练习日。,src/shared/locales/*/honest.json (honest)
+honest:honest.credit.progressOnly,"Progress only, never counted for Steam: imported sessions, prior-experience hours, overlapping sessions, sessions dated in the future and sessions logged while the system clock disagrees with Steam. They still move your hours, level and rank.",仅计进度、不计入 Steam 的有：导入的记录、以前已有的练习时长、互相重叠的记录、日期在未来的记录，以及系统时钟和 Steam 对不上时记下的记录。它们仍会增加你的小时数、等级和段位。,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.restTokens,Rest Tokens: you earn one every {{every}} practice days and can hold {{cap}}. A token covers one day off in your chain.,休息券：每 {{every}} 个练习日得到一张，最多持有 {{cap}} 张。一张休息券可以补上连续练习里缺的一天。,src/shared/locales/*/honest.json (honest)
 honest:honest.credit.timer,"Timer time counts, unless it falls in a case listed below.",计时器记下的时间会计入，除非属于下面列出的情况。,src/shared/locales/*/honest.json (honest)
-honest:honest.glance.counts,"Counts for Steam: credited time. It moves your hours, level and rank, and it can unlock Steam achievements.",计入成就：被计入的时间。它会增加你的小时数、等级和段位，也可以解锁 Steam 成就。,src/shared/locales/*/honest.json (honest)
+honest:honest.glance.counts,"Counts for Steam: credited time. It moves your hours, level and rank, and it can unlock Steam achievements.",计入 Steam：被计入的时间。它会增加你的小时数、等级和段位，也可以解锁 Steam 成就。,src/shared/locales/*/honest.json (honest)
 honest:honest.glance.progress,"Progress only: it moves your hours, level and rank, but never unlocks a Steam achievement.",仅计进度：它会增加你的小时数、等级和段位，但不会解锁 Steam 成就。,src/shared/locales/*/honest.json (honest)
 honest:honest.glance.title,At a glance,一眼看懂,src/shared/locales/*/honest.json (honest)
 honest:honest.inGame.heading,"Why some achievements say ""in-game only""",为什么有些成就标着“仅限游戏内”,src/shared/locales/*/honest.json (honest)
 honest:honest.inGame.p1,"Steam allows {{cap}} achievements for a new game. This game has {{total}}, so {{count}} are kept in the game only and marked that way.",Steam 对新游戏最多允许 {{cap}} 个成就。这个游戏有 {{total}} 个，所以有 {{count}} 个只留在游戏里，并且做了标记。,src/shared/locales/*/honest.json (honest)
-honest:honest.inGame.p2,They are earned and shown here like any other. Streak rungs above {{days}} days are among them. They go to Steam if the limit is lifted.,它们在这里和别的成就一样获得、展示。超过 {{days}} 天的连续练习档位就在其中。限制放开后，它们会发往 Steam。,src/shared/locales/*/honest.json (honest)
-honest:honest.inGame.p3,Nothing is lost: progress toward them is tracked the whole time.,不会丢失任何东西：通往它们的进度一直在记录。,src/shared/locales/*/honest.json (honest)
+honest:honest.inGame.p2,They are earned and shown here like any other. Streak rungs above {{days}} days are among them. They go to Steam if the limit is lifted.,它们在这里和别的成就一样获得、展示。超过 {{days}} 天的连续练习档位就在其中。如果限制放开，它们会同步到 Steam。,src/shared/locales/*/honest.json (honest)
+honest:honest.inGame.p3,Nothing is lost: progress toward them is tracked the whole time.,什么都不会丢：朝它们推进的进度一直都有记录。,src/shared/locales/*/honest.json (honest)
 honest:honest.intro,"Short and plain: what this game measures, what it does not, and where your data goes.",简单直说：这个游戏量的是什么，不量什么，以及你的数据去了哪里。,src/shared/locales/*/honest.json (honest)
 honest:honest.level.heading,How levels and ranks work,等级和段位怎么算,src/shared/locales/*/honest.json (honest)
 honest:honest.level.p1,"Your level is the square root of your hours, rounded down. Level 16 runs from 256 to 289 hours, so each level takes two hours more than the last: level L is 2L + 1 hours long.",你的等级是小时数的平方根，向下取整。16 级从 256 小时到 289 小时，所以每一级都比上一级多两个小时：L 级需要 2L + 1 小时。,src/shared/locales/*/honest.json (honest)
-honest:honest.level.p2,"Ranks start at fixed hour marks: {{marks}}. Outfits, regions and the campfire are pictures of those numbers and nothing else. Nothing in the game can be bought or boosted.",段位从固定的小时数开始：{{marks}}。装备、区域和篝火只是这些数字的画面，没有别的含义。游戏里没有任何东西可以购买或加速。,src/shared/locales/*/honest.json (honest)
-honest:honest.level.p3,"Level and rank count every hour you log, prior experience included. Only credited time can unlock a Steam achievement.",等级和段位会把你记下的每一个小时都算上，包括已有经验。只有计入成就的时间才能解锁 Steam 成就。,src/shared/locales/*/honest.json (honest)
+honest:honest.level.p2,"Ranks start at fixed hour marks: {{marks}}. Outfits, regions and the campfire are pictures of those numbers and nothing else. Nothing in the game can be bought or boosted.",段位从固定的小时数开始：{{marks}}。装备、区域和篝火只是把这些数字画出来，没有别的含义。游戏里没有任何东西可以购买或加速。,src/shared/locales/*/honest.json (honest)
+honest:honest.level.p3,"Level and rank count every hour you log, prior experience included. Only credited time can unlock a Steam achievement.",等级和段位会把你记下的每一个小时都算上，包括已有经验。只有计入 Steam 的时间才能解锁 Steam 成就。,src/shared/locales/*/honest.json (honest)
 honest:honest.myth.heading,Ten thousand hours is not a rule,一万小时不是定律,src/shared/locales/*/honest.json (honest)
 honest:honest.myth.p1,"The number comes from a 1993 study by Ericsson and colleagues of violin students. It reported an average of about ten thousand hours for the best group, not a threshold. Half of that group had not reached it by the time they were studied.",这个数字出自艾利克森等人 1993 年对小提琴学生的研究。研究报告的是最好那组的平均值，约一万小时，并不是门槛。那一组里有一半人在被研究时还没到这个数。,src/shared/locales/*/honest.json (honest)
 honest:honest.myth.p2,"Gladwell's book Outliers turned the average into a rule. Ericsson's own book, Peak, says the opposite: how you practise matters more than the count.",格拉德威尔的《异类》把平均值讲成了定律。艾利克森自己的《刻意练习》说的恰恰相反：怎么练，比练了多少更要紧。,src/shared/locales/*/honest.json (honest)
@@ -363,9 +363,9 @@ honest:honest.privacy.heading,What stays on your machine,哪些数据只留在�
 honest:honest.privacy.p1,"Your goals, sessions and notes are saved in files on this computer. The game has no account and sends nothing to us.",你的目标、练习记录和备注都存成这台电脑上的文件。游戏没有账号，也不会向我们发送任何东西。,src/shared/locales/*/honest.json (honest)
 honest:honest.privacy.p2,"Steam receives only achievement unlocks and a few totals. If Steam Cloud is on, Steam copies your save file between your own computers.",Steam 只会收到成就解锁和少量合计数。如果开着 Steam 云存档，Steam 会在你自己的几台电脑之间复制存档文件。,src/shared/locales/*/honest.json (honest)
 honest:honest.steamHours.heading,Steam hours are not practice hours,Steam 游戏时长不等于练习时长,src/shared/locales/*/honest.json (honest)
-honest:honest.steamHours.p1,The play time Steam shows is how long this app was open. Practice hours here are only the time you logged. Leaving the game open earns nothing.,Steam 显示的游戏时长是这个程序开着的时间。这里的练习小时只算你记下的时间。让游戏开着不会得到任何东西。,src/shared/locales/*/honest.json (honest)
+honest:honest.steamHours.p1,The play time Steam shows is how long this app was open. Practice hours here are only the time you logged. Leaving the game open earns nothing.,Steam 显示的游戏时长是这个程序开着的时间。这里的练习时长只算你记下的时间。光开着游戏什么也得不到。,src/shared/locales/*/honest.json (honest)
 honest:honest.title,The honest page,实话实说,src/shared/locales/*/honest.json (honest)
-hud:goals.item,Next item,下一件成就,src/shared/locales/*/hud.json (hud)
+hud:goals.item,Next item,下一件物品,src/shared/locales/*/hud.json (hud)
 hud:goals.itemTip,{{name}}: {{time}} to go,{{name}}：还差 {{time}},src/shared/locales/*/hud.json (hud)
 hud:goals.label,Next goals,接下来的目标,src/shared/locales/*/hud.json (hud)
 hud:goals.level,Next level,下一等级,src/shared/locales/*/hud.json (hud)
@@ -378,7 +378,7 @@ hud:group,Status,状态,src/shared/locales/*/hud.json (hud)
 hud:hero.label,"{{title}}, {{level}}, {{rank}}. {{line}}",{{title}}，{{level}}，{{rank}}。{{line}},src/shared/locales/*/hud.json (hud)
 hud:hero.line,{{into}}/{{span}} {{unit}} to Lv {{next}}: {{left}} {{unit}},{{into}}/{{span}} {{unit}}，距 Lv {{next}} 还差 {{left}} {{unit}},src/shared/locales/*/hud.json (hud)
 hud:hero.none,No mastery yet,还没有目标,src/shared/locales/*/hud.json (hud)
-hud:hero.noneHint,Start one and your level shows up here.,开始一个目标，你的等级就会显示在这里。,src/shared/locales/*/hud.json (hud)
+hud:hero.noneHint,Start one and your level shows up here.,新建一个目标，你的等级就会显示在这里。,src/shared/locales/*/hud.json (hud)
 hud:hero.open,"Open {{title}}: {{level}}, {{rank}}",打开{{title}}：{{level}}，{{rank}},src/shared/locales/*/hud.json (hud)
 hud:hero.pip_one,1 pip = {{count}} {{unit}},,src/shared/locales/*/hud.json (hud)
 hud:hero.pip_other,1 pip = {{count}} {{unit}},1 格 = {{count}} {{unit}},src/shared/locales/*/hud.json (hud)
@@ -391,7 +391,7 @@ hud:others.moreCount_one,{{count}} more mastery,,src/shared/locales/*/hud.json (
 hud:others.moreCount_other,{{count}} more masteries,另有 {{count}} 个目标,src/shared/locales/*/hud.json (hud)
 hud:others.toRank,{{time}} to {{rank}},距{{rank}}还差 {{time}},src/shared/locales/*/hud.json (hud)
 hud:practice.allTime,all time,累计,src/shared/locales/*/hud.json (hud)
-hud:practice.help,"All your practice added up, prior experience included. Level is the square root of the hours, rounded down.",你全部的练习小时加在一起，含已有经验。等级是小时数的平方根，向下取整。,src/shared/locales/*/hud.json (hud)
+hud:practice.help,"All your practice added up, prior experience included. Level is the square root of the hours, rounded down.",你所有练习时长的总和，包括已有经验。等级是小时数的平方根，向下取整。,src/shared/locales/*/hud.json (hud)
 hud:practice.title,Practice Lv {{level}},练习等级 {{level}},src/shared/locales/*/hud.json (hud)
 hud:skip,Skip to the page,跳到页面内容,src/shared/locales/*/hud.json (hud)
 hud:streak.best,Best: {{count}},最长 {{count}} 天,src/shared/locales/*/hud.json (hud)
@@ -403,13 +403,13 @@ hud:today.title,Today,今天,src/shared/locales/*/hud.json (hud)
 log:action.addBaseline,Prior experience,已有经验,src/shared/locales/*/log.json (log)
 log:action.addManual,Add time,补记时间,src/shared/locales/*/log.json (log)
 log:action.more,Show older sessions,显示更早的记录,src/shared/locales/*/log.json (log)
-log:badge.counts,Counts for Steam,计入成就,src/shared/locales/*/log.json (log)
+log:badge.counts,Counts for Steam,计入 Steam,src/shared/locales/*/log.json (log)
 log:badge.link,{{badge}}: {{reason}} How credit works.,{{badge}}：{{reason}}了解计入规则。,src/shared/locales/*/log.json (log)
 log:badge.progress,Progress only,仅计进度,src/shared/locales/*/log.json (log)
 log:baseline.added,Prior experience added.,已添加已有经验。,src/shared/locales/*/log.json (log)
 log:baseline.cancel,Cancel,取消,src/shared/locales/*/log.json (log)
 log:baseline.caption,"Hours you already have. They raise your rank and level, nothing else.",你已有的练习小时数。只会提高段位和等级，不影响别的。,src/shared/locales/*/log.json (log)
-log:baseline.duration,How much,数量,src/shared/locales/*/log.json (log)
+log:baseline.duration,How much,时长,src/shared/locales/*/log.json (log)
 log:baseline.editTitle,Edit prior experience,编辑已有经验,src/shared/locales/*/log.json (log)
 log:baseline.edited,Prior experience updated.,已更新已有经验。,src/shared/locales/*/log.json (log)
 log:baseline.goal,Goal,目标,src/shared/locales/*/log.json (log)
@@ -434,22 +434,22 @@ log:manual.save,Save,保存,src/shared/locales/*/log.json (log)
 log:manual.start,Started at,开始时间,src/shared/locales/*/log.json (log)
 log:manual.title,Add time,补记时间,src/shared/locales/*/log.json (log)
 log:manual.warnOld_one,"This ended more than {{count}} hour ago, so it will count for progress only, not for Steam.",,src/shared/locales/*/log.json (log)
-log:manual.warnOld_other,"This ended more than {{count}} hours ago, so it will count for progress only, not for Steam.",这段时间在 {{count}} 小时之前就结束了，所以只计进度，不计入成就。,src/shared/locales/*/log.json (log)
-log:manual.warnTimerOnly,"Manual entries count for progress only, not for Steam.",手动补记只计进度，不计入成就。,src/shared/locales/*/log.json (log)
+log:manual.warnOld_other,"This ended more than {{count}} hours ago, so it will count for progress only, not for Steam.",这段练习结束已超过 {{count}} 小时，所以只计入进度，不计入 Steam。,src/shared/locales/*/log.json (log)
+log:manual.warnTimerOnly,"Manual entries count for progress only, not for Steam.",手动补记只计进度，不计入 Steam。,src/shared/locales/*/log.json (log)
 log:paging.showing_one,Showing {{shown}} of {{count}} session,,src/shared/locales/*/log.json (log)
 log:paging.showing_other,Showing {{shown}} of {{count}} sessions,显示 {{shown}} / {{count}} 条记录,src/shared/locales/*/log.json (log)
 log:readonly,"This save is read-only, so the log cannot change.",这份存档是只读的，所以不能修改记录。,src/shared/locales/*/log.json (log)
 log:reason.baseline,Prior experience raises your rank and level only.,已有经验只会提高段位和等级。,src/shared/locales/*/log.json (log)
 log:reason.clockSkew,The clock looked off when this was saved.,保存时系统时钟看起来不对。,src/shared/locales/*/log.json (log)
-log:reason.import,Imported time never counts for Steam.,导入的时间不会计入成就。,src/shared/locales/*/log.json (log)
+log:reason.import,Imported time never counts for Steam.,导入的时间不会计入 Steam。,src/shared/locales/*/log.json (log)
 log:reason.manualAll,Entered by hand; every manual entry counts.,手动补记；所有手动补记都计入。,src/shared/locales/*/log.json (log)
 log:reason.manualInWindow_one,Entered within {{count}} hour of when it ended.,,src/shared/locales/*/log.json (log)
 log:reason.manualInWindow_other,Entered within {{count}} hours of when it ended.,在结束后 {{count}} 小时内补记的。,src/shared/locales/*/log.json (log)
 log:reason.manualOld_one,Entered more than {{count}} hour after it ended.,,src/shared/locales/*/log.json (log)
 log:reason.manualOld_other,Entered more than {{count}} hours after it ended.,在结束 {{count}} 小时之后才补记的。,src/shared/locales/*/log.json (log)
-log:reason.manualTimerOnly,Only timer sessions count for Steam.,只有计时器的记录才计入成就。,src/shared/locales/*/log.json (log)
+log:reason.manualTimerOnly,Only timer sessions count for Steam.,只有用计时器记下的练习才计入 Steam。,src/shared/locales/*/log.json (log)
 log:reason.manualTooLong_one,Longer than {{count}} hour.,,src/shared/locales/*/log.json (log)
-log:reason.manualTooLong_other,Longer than {{count}} hours.,超过了 {{count}} 小时。,src/shared/locales/*/log.json (log)
+log:reason.manualTooLong_other,Longer than {{count}} hours.,时长超过了 {{count}} 小时。,src/shared/locales/*/log.json (log)
 log:reason.other,Kept as progress.,只作为进度保留。,src/shared/locales/*/log.json (log)
 log:reason.overlap,It overlapped other logged time.,和已记下的时间重叠了。,src/shared/locales/*/log.json (log)
 log:reason.timer,Timed with the timer.,用计时器记下的。,src/shared/locales/*/log.json (log)
@@ -486,11 +486,11 @@ main:quit.save,Save and quit,保存并退出,src/shared/locales/*/main.json (mai
 main:quit.title,A timer is running,计时正在运行,src/shared/locales/*/main.json (main)
 main:timer.chime.body,Your countdown on {{node}} reached zero. The timer keeps counting.,“{{node}}”的倒计时已归零，计时仍在继续。,src/shared/locales/*/main.json (main)
 main:timer.chime.title,Time is up,时间到了,src/shared/locales/*/main.json (main)
-main:timer.clockSkew.body,Your system clock differs from Steam's time. New time counts as progress only.,系统时钟与 Steam 时间不一致，新记录只计入进度。,src/shared/locales/*/main.json (main)
+main:timer.clockSkew.body,Your system clock differs from Steam's time. New time counts as progress only.,系统时钟与 Steam 时间不一致，新增的时长只计入进度。,src/shared/locales/*/main.json (main)
 main:timer.clockSkew.title,Check your clock,请检查系统时钟,src/shared/locales/*/main.json (main)
 main:timer.missingTime.body,About {{minutes}} min on {{node}} could not be verified and was not counted.,“{{node}}”约 {{minutes}} 分钟无法核实，未计入。,src/shared/locales/*/main.json (main)
 main:timer.missingTime.title,Some time was left out,有一段时间未计入,src/shared/locales/*/main.json (main)
-main:timer.prompt.body,Your timer on {{node}} has been running for a while. Open the app to keep going or stop.,“{{node}}”的计时已经运行了一段时间。打开应用继续或停止。,src/shared/locales/*/main.json (main)
+main:timer.prompt.body,Your timer on {{node}} has been running for a while. Open the app to keep going or stop.,“{{node}}”的计时已经运行了一段时间。打开应用，选择继续练习或停止计时。,src/shared/locales/*/main.json (main)
 main:timer.prompt.title,Still practicing?,还在练习吗？,src/shared/locales/*/main.json (main)
 main:timer.recovered.body,The app closed unexpectedly. {{minutes}} min on {{node}} were saved.,应用意外关闭，已保存“{{node}}”的 {{minutes}} 分钟。,src/shared/locales/*/main.json (main)
 main:timer.recovered.bodyShort,The app closed unexpectedly. Less than a minute on {{node}} was saved.,应用意外关闭，已保存“{{node}}”不到一分钟的时间。,src/shared/locales/*/main.json (main)
@@ -508,7 +508,7 @@ masteries:card.progress,Progress of {{title}},{{title}}的进度,src/shared/loca
 masteries:card.unarchive,Unarchive,取消归档,src/shared/locales/*/masteries.json (masteries)
 masteries:delete.confirm,Delete mastery,删除目标,src/shared/locales/*/masteries.json (masteries)
 masteries:delete.done,Deleted {{title}}.,已删除“{{title}}”。,src/shared/locales/*/masteries.json (masteries)
-masteries:delete.message,This deletes the mastery with all of its practice. Archive it instead to keep the hours. A backup is kept and Undo works for a few seconds.,这会把整个目标连同全部练习一起删除。想保留小时，请选归档。系统会留一份备份，几秒内还能撤销。,src/shared/locales/*/masteries.json (masteries)
+masteries:delete.message,This deletes the mastery with all of its practice. Archive it instead to keep the hours. A backup is kept and Undo works for a few seconds.,这会把整个目标连同全部练习一起删除。想保留练习时长，可以改成归档。系统会留一份备份，几秒内还能撤销。,src/shared/locales/*/masteries.json (masteries)
 masteries:delete.title,Delete {{title}}?,删除“{{title}}”？,src/shared/locales/*/masteries.json (masteries)
 masteries:empty.body,Pick something you want to be good at.,选一件你想练好的事吧。,src/shared/locales/*/masteries.json (masteries)
 masteries:empty.title,Nothing here yet.,这里还空着。,src/shared/locales/*/masteries.json (masteries)
@@ -523,7 +523,7 @@ mastery:alloc.allocated,Planned,已规划,src/shared/locales/*/mastery.json (mas
 mastery:alloc.block,1 block = {{time}},1 格 = {{time}},src/shared/locales/*/mastery.json (mastery)
 mastery:alloc.distribute,Distribute evenly,平均分配,src/shared/locales/*/mastery.json (mastery)
 mastery:alloc.distributed,Sub-goal targets spread evenly.,子目标的时间已平均分配。,src/shared/locales/*/mastery.json (mastery)
-mastery:alloc.fill,Fill unplanned,填满未规划,src/shared/locales/*/mastery.json (mastery)
+mastery:alloc.fill,Fill unplanned,补满未规划的时间,src/shared/locales/*/mastery.json (mastery)
 mastery:alloc.over,Sub-goals add up to {{over}} more than this goal,子目标合计比这个目标多 {{over}},src/shared/locales/*/mastery.json (mastery)
 mastery:alloc.summary,"{{allocated}} planned, {{unplanned}} unplanned",已规划 {{allocated}}，未规划 {{unplanned}},src/shared/locales/*/mastery.json (mastery)
 mastery:alloc.title,Allocation,时间规划,src/shared/locales/*/mastery.json (mastery)
@@ -558,7 +558,7 @@ mastery:graph.table,Goals with practice and target,各目标的练习与时间�
 mastery:graph.zoom,Zoom {{level}}x,缩放 {{level}} 倍,src/shared/locales/*/mastery.json (mastery)
 mastery:graph.zoomIn,Zoom in,放大,src/shared/locales/*/mastery.json (mastery)
 mastery:graph.zoomOut,Zoom out,缩小,src/shared/locales/*/mastery.json (mastery)
-mastery:header.archived,Archived. The hours still count; no new timers.,已归档。小时照常计入，但不能再开计时器。,src/shared/locales/*/mastery.json (mastery)
+mastery:header.archived,Archived. The hours still count; no new timers.,已归档。小时照常计入，但不能再开始计时。,src/shared/locales/*/mastery.json (mastery)
 mastery:header.chain_one,Chain: {{count}} day,,src/shared/locales/*/mastery.json (mastery)
 mastery:header.chain_other,Chain: {{count}} days,连续练习：{{count}} 天,src/shared/locales/*/mastery.json (mastery)
 mastery:header.etaUnknown,Keep going and an estimate will show up here,再练一阵，这里就会出现预估,src/shared/locales/*/mastery.json (mastery)
@@ -574,7 +574,7 @@ mastery:mosaic.legendItem,{{label}}: {{hours}} h,{{label}}：{{hours}} 小时,sr
 mastery:mosaic.overflow,{{hours}} more hours than the mosaic can show.,还有 {{hours}} 小时超出了方格能显示的范围。,src/shared/locales/*/mastery.json (mastery)
 mastery:mosaic.table,Hours by top-level goal,各一级目标的小时数,src/shared/locales/*/mastery.json (mastery)
 mastery:move.go,Move,移动,src/shared/locales/*/mastery.json (mastery)
-mastery:move.label,Move under,移到下面,src/shared/locales/*/mastery.json (mastery)
+mastery:move.label,Move under,移到…下面,src/shared/locales/*/mastery.json (mastery)
 mastery:move.placeholder,Pick a new parent,选一个新的上级,src/shared/locales/*/mastery.json (mastery)
 mastery:node.newTitle,New goal,新子目标,src/shared/locales/*/mastery.json (mastery)
 mastery:notFound.back,Back to Masteries,回到目标列表,src/shared/locales/*/mastery.json (mastery)
@@ -633,9 +633,9 @@ mastery:row.progressLabel,Progress of {{title}},{{title}}的进度,src/shared/lo
 mastery:sheet.barLabel,{{scale}}: {{pct}} ({{detail}}),{{scale}}：{{pct}}（{{detail}}）,src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.barLevel,Level {{from}} to {{to}},等级 {{from}} 到 {{to}},src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.barMaster,Master,大师,src/shared/locales/*/mastery.json (mastery)
-mastery:sheet.barRank,Rank to {{rank}},段位到{{rank}},src/shared/locales/*/mastery.json (mastery)
+mastery:sheet.barRank,Rank to {{rank}},升到{{rank}},src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.collapse,Fold the character sheet and skills into one line,把角色面板和技能折成一行,src/shared/locales/*/mastery.json (mastery)
-mastery:sheet.credited,{{hours}} count for Steam.,其中 {{hours}} 计入成就。,src/shared/locales/*/mastery.json (mastery)
+mastery:sheet.credited,{{hours}} count for Steam.,其中 {{hours}} 计入 Steam。,src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.equivalent_one,= {{count}} day of nonstop practice,,src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.equivalent_other,= {{count}} days of nonstop practice,相当于不间断练习 {{count}} 天,src/shared/locales/*/mastery.json (mastery)
 mastery:sheet.expand,Show the character sheet and skills,展开角色面板和技能,src/shared/locales/*/mastery.json (mastery)
@@ -674,14 +674,14 @@ mastery:tabs.mosaic,Mosaic,小时方格,src/shared/locales/*/mastery.json (maste
 mastery:tabs.outline,Outline,大纲,src/shared/locales/*/mastery.json (mastery)
 mastery:tabs.title,Goal tree,目标树,src/shared/locales/*/mastery.json (mastery)
 materials:badge.benchmark.name,Breakthrough,突破,src/shared/locales/*/materials.json (materials)
-materials:badge.benchmark.rule,A benchmark you have beaten.,超过了一个里程碑。,src/shared/locales/*/materials.json (materials)
+materials:badge.benchmark.rule,A benchmark you have beaten.,你超越过的一个标杆。,src/shared/locales/*/materials.json (materials)
 materials:badge.cleared.name,Conquest,攻克,src/shared/locales/*/materials.json (materials)
 materials:badge.cleared.rule,A goal of 10 hours or more that you have completed.,完成了一个 10 小时以上的目标。,src/shared/locales/*/materials.json (materials)
 materials:badge.focus.name,Focus session,专注时段,src/shared/locales/*/materials.json (materials)
-materials:badge.focus.rule,"One timer run of at least 25 minutes, pauses included.",一次计时连续练满至少 25 分钟，暂停和恢复算同一次。,src/shared/locales/*/materials.json (materials)
+materials:badge.focus.rule,"One timer run of at least 25 minutes, pauses included.",单次计时满 25 分钟，中途暂停也算同一次。,src/shared/locales/*/materials.json (materials)
 materials:badge.long-day.name,Long day,长练日,src/shared/locales/*/materials.json (materials)
 materials:badge.long-day.rule,A day with at least an hour of credited practice.,某一天累计练习至少 1 小时。,src/shared/locales/*/materials.json (materials)
-materials:badge.plan-day.name,Plan kept,守约日,src/shared/locales/*/materials.json (materials)
+materials:badge.plan-day.name,Plan kept,计划达成,src/shared/locales/*/materials.json (materials)
 materials:badge.plan-day.rule,A planned day where the blocks were practiced as planned.,某个计划日里，按计划完成了练习。,src/shared/locales/*/materials.json (materials)
 materials:badge.practice-day.name,Practice day,练习日,src/shared/locales/*/materials.json (materials)
 materials:badge.practice-day.rule,A day with at least 15 minutes of credited practice.,某一天累计练习至少 15 分钟。,src/shared/locales/*/materials.json (materials)
@@ -691,7 +691,7 @@ materials:ladder.for,Ladder for {{badge}},{{badge}} 的阶梯,src/shared/locales
 materials:ladder.hide,Hide ladder,收起阶梯,src/shared/locales/*/materials.json (materials)
 materials:ladder.show,Show ladder,展开阶梯,src/shared/locales/*/materials.json (materials)
 materials:ladder.title,Material ladder,材质阶梯,src/shared/locales/*/materials.json (materials)
-materials:material.crystal,Crystal,晶钻,src/shared/locales/*/materials.json (materials)
+materials:material.crystal,Crystal,水晶,src/shared/locales/*/materials.json (materials)
 materials:material.diamond,Diamond,钻石,src/shared/locales/*/materials.json (materials)
 materials:material.eternal,Eternal,永恒,src/shared/locales/*/materials.json (materials)
 materials:material.gold,Gold,金,src/shared/locales/*/materials.json (materials)
@@ -701,7 +701,7 @@ materials:material.master,Master,大师,src/shared/locales/*/materials.json (mat
 materials:material.myth,Myth,神话,src/shared/locales/*/materials.json (materials)
 materials:material.obsidian,Obsidian,黑曜,src/shared/locales/*/materials.json (materials)
 materials:material.silver,Silver,银,src/shared/locales/*/materials.json (materials)
-materials:material.starlight,Starlight,星耀,src/shared/locales/*/materials.json (materials)
+materials:material.starlight,Starlight,星光,src/shared/locales/*/materials.json (materials)
 materials:none,Not earned yet,尚未获得,src/shared/locales/*/materials.json (materials)
 materials:over,"{{count}} times, past the top",已获得 {{count}} 次，超过最高档,src/shared/locales/*/materials.json (materials)
 materials:progress,{{badge}}: progress to the next material,{{badge}}：距下一材质的进度,src/shared/locales/*/materials.json (materials)
@@ -727,12 +727,12 @@ nav:nav.label,Main navigation,主导航,src/shared/locales/*/nav.json (nav)
 nav:nav.log,Log,练习记录,src/shared/locales/*/nav.json (nav)
 nav:nav.masteries,Masteries,目标,src/shared/locales/*/nav.json (nav)
 nav:nav.mastery,Mastery,目标,src/shared/locales/*/nav.json (nav)
-nav:nav.onboarding,Start a mastery,开始一个目标,src/shared/locales/*/nav.json (nav)
+nav:nav.onboarding,Start a mastery,新建目标,src/shared/locales/*/nav.json (nav)
 nav:nav.plan,Plan,计划,src/shared/locales/*/nav.json (nav)
 nav:nav.results,Results,本次成果,src/shared/locales/*/nav.json (nav)
 nav:nav.settings,Settings,设置,src/shared/locales/*/nav.json (nav)
 nav:nav.stats,Stats,统计,src/shared/locales/*/nav.json (nav)
-onboarding:onboarding.failed,Couldn't create that yet. Your time is safe; try again.,暂时没能创建。你的练习时间是安全的，再试一次。,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.failed,Couldn't create that yet. Your time is safe; try again.,暂时没能创建。你的练习时间不会丢，再试一次吧。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.more.color,Colour,颜色,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.more.colorOption,Colour {{n}},颜色 {{n}},src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.more.pace,Daily pace,每日节奏,src/shared/locales/*/onboarding.json (onboarding)
@@ -744,8 +744,8 @@ onboarding:onboarding.more.priorInvalid,"Enter a number of hours from 0 to 10,00
 onboarding:onboarding.more.priorStart,"That starts you at {{level}}, {{rank}}.",这会让你从 {{level}}（{{rank}}）开始。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.more.toggle,More options,更多选项,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.more.why,Why this matters to you,为什么这对你重要,src/shared/locales/*/onboarding.json (onboarding)
-onboarding:onboarding.more.whyHint,Optional. You'll see it again when you reach a new rank.,可不填。升到新段位时会再给你看到它。,src/shared/locales/*/onboarding.json (onboarding)
-onboarding:onboarding.plant,Start my mastery,开始这个目标,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.more.whyHint,Optional. You'll see it again when you reach a new rank.,可不填。升到新段位时会再拿给你看。,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.plant,Start my mastery,创建这个目标,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.planting,Setting up camp,正在搭建营地,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.preview.blank,Just the goal. You add the branches.,只有目标本身，分支由你来加。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.preview.heading,What the tree looks like,目标树的样子,src/shared/locales/*/onboarding.json (onboarding)
@@ -753,10 +753,10 @@ onboarding:onboarding.preview.subgoals_one,{{count}} sub-goal,,src/shared/locale
 onboarding:onboarding.preview.subgoals_other,{{count}} sub-goals,{{count}} 个子目标,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.scene.label,Your camp is being set up,你的营地正在搭建,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.sentence.examples,"Guitar, Japanese, AI",吉他、日语、人工智能,src/shared/locales/*/onboarding.json (onboarding)
-onboarding:onboarding.sentence.label,I wanna be a master of,我想成为 大师,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.sentence.label,I wanna be a master of,我想精通,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.sentence.placeholder,Guitar,吉他,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.sentence.prefix,I wanna be a master of,我想成为,src/shared/locales/*/onboarding.json (onboarding)
-onboarding:onboarding.sentence.stripped,"Typed ""{{typed}}""? We'll keep ""{{kept}}"".",输入“{{typed}}”？我们只留“{{kept}}”。,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.sentence.stripped,"Typed ""{{typed}}""? We'll keep ""{{kept}}"".",你输入的是“{{typed}}”？我们会保留“{{kept}}”。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.sentence.suffix,,大师,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.sentence.tooShort,A name needs at least {{min}} characters.,名称至少需要 {{min}} 个字。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.skip,Skip,跳过,src/shared/locales/*/onboarding.json (onboarding)
@@ -767,7 +767,7 @@ onboarding:onboarding.templates.branches_other,{{count}} branches,{{count}} 个�
 onboarding:onboarding.templates.heading,Start from a template,从模板开始,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.templates.hint,Templates only suggest a tree. You can change every branch later.,模板只是建议的结构，之后每个分支都能改。,src/shared/locales/*/onboarding.json (onboarding)
 onboarding:onboarding.templates.pick,Pick {{name}},选择“{{name}}”,src/shared/locales/*/onboarding.json (onboarding)
-onboarding:onboarding.title,Start a mastery,开启一个新目标,src/shared/locales/*/onboarding.json (onboarding)
+onboarding:onboarding.title,Start a mastery,新建一个目标,src/shared/locales/*/onboarding.json (onboarding)
 plan:add,Add a block,添加计划块,src/shared/locales/*/plan.json (plan)
 plan:block.anyTime,Any time,任意时间,src/shared/locales/*/plan.json (plan)
 plan:block.archived,This goal is archived. Restore it to start a timer.,这个目标已归档。恢复后才能开始计时。,src/shared/locales/*/plan.json (plan)
@@ -785,7 +785,7 @@ plan:block.progress,Progress of {{path}},{{path}} 的进度,src/shared/locales/*
 plan:block.series,Part of a repeating series,属于一个重复系列,src/shared/locales/*/plan.json (plan)
 plan:block.start,Start timer,开始计时,src/shared/locales/*/plan.json (plan)
 plan:block.unmarkDone,Mark not done,标为未完成,src/shared/locales/*/plan.json (plan)
-plan:board.empty,No blocks yet. Add one and it will show up on the board.,还没有计划块。添加一个，它就会出现在这块板上。,src/shared/locales/*/plan.json (plan)
+plan:board.empty,No blocks yet. Add one and it will show up on the board.,还没有计划块。添加一个，就会显示在计划板上。,src/shared/locales/*/plan.json (plan)
 plan:board.pinEmpty,{{date}}: nothing planned,{{date}}：还没有安排,src/shared/locales/*/plan.json (plan)
 plan:board.pin_one,"{{date}}: {{count}} block, {{done}} done",,src/shared/locales/*/plan.json (plan)
 plan:board.pin_other,"{{date}}: {{count}} blocks, {{done}} done",{{date}}：{{count}} 个计划块，已完成 {{done}} 个,src/shared/locales/*/plan.json (plan)
@@ -800,7 +800,7 @@ plan:day.today,Today,今天,src/shared/locales/*/plan.json (plan)
 plan:day.totals,{{logged}} logged of {{planned}} planned,计划 {{planned}}，已记录 {{logged}},src/shared/locales/*/plan.json (plan)
 plan:delete.body,This block belongs to a repeating series.,这个计划块属于一个重复系列。,src/shared/locales/*/plan.json (plan)
 plan:delete.cancel,Keep it,保留,src/shared/locales/*/plan.json (plan)
-plan:delete.following,This and the following,此计划块及之后的,src/shared/locales/*/plan.json (plan)
+plan:delete.following,This and the following,这个及之后的计划块,src/shared/locales/*/plan.json (plan)
 plan:delete.only,This block only,仅此计划块,src/shared/locales/*/plan.json (plan)
 plan:delete.title,Delete this block?,删除这个计划块？,src/shared/locales/*/plan.json (plan)
 plan:editor.date,Date,日期,src/shared/locales/*/plan.json (plan)
@@ -814,7 +814,7 @@ plan:editor.titleAdd,Add a block,添加计划块,src/shared/locales/*/plan.json 
 plan:editor.titleEdit,Edit block,编辑计划块,src/shared/locales/*/plan.json (plan)
 plan:group.ahead,Today and ahead,今天及以后,src/shared/locales/*/plan.json (plan)
 plan:group.earlier,Earlier,更早,src/shared/locales/*/plan.json (plan)
-plan:intro,"Pick when you want to practise. Blocks are a gentle plan, not a promise.",选好想练习的时间。计划块只是个温和的安排，不是承诺。,src/shared/locales/*/plan.json (plan)
+plan:intro,"Pick when you want to practise. Blocks are a gentle plan, not a promise.",选好想练习的时间。计划块只是个宽松的安排，不是承诺。,src/shared/locales/*/plan.json (plan)
 plan:nav.label,Choose the weeks to show,选择要显示的周,src/shared/locales/*/plan.json (plan)
 plan:nav.next,Next week,下一周,src/shared/locales/*/plan.json (plan)
 plan:nav.previous,Previous week,上一周,src/shared/locales/*/plan.json (plan)
@@ -893,7 +893,7 @@ results:rank.up,Rank: {{rank}},段位：{{rank}},src/shared/locales/*/results.js
 results:title,This session,本次成果,src/shared/locales/*/results.json (results)
 results:zoom.bar,{{scale}}: {{after}},{{scale}}：{{after}},src/shared/locales/*/results.json (results)
 results:zoom.delta,+{{delta}},+{{delta}},src/shared/locales/*/results.json (results)
-results:zoom.deltaHint,Change in percentage points,百分点的变化,src/shared/locales/*/results.json (results)
+results:zoom.deltaHint,Change in percentage points,变化（百分点）,src/shared/locales/*/results.json (results)
 results:zoom.deltaTiny,under {{min}},不到 {{min}},src/shared/locales/*/results.json (results)
 results:zoom.heading,How far it moved,这次推进了多少,src/shared/locales/*/results.json (results)
 results:zoom.level,Level,等级,src/shared/locales/*/results.json (results)
@@ -907,7 +907,7 @@ settings:settings.character.accessory.bell-tassel,Bell tassel,铃穗,src/shared/
 settings:settings.character.accessory.cloth-knot,Cloth knot,布结,src/shared/locales/*/settings.json (settings)
 settings:settings.character.accessory.crystal-star,Crystal star,晶星,src/shared/locales/*/settings.json (settings)
 settings:settings.character.accessory.label,Accessories,挂件,src/shared/locales/*/settings.json (settings)
-settings:settings.character.accessory.leaf-pin,Leaf pin,叶针,src/shared/locales/*/settings.json (settings)
+settings:settings.character.accessory.leaf-pin,Leaf pin,叶子胸针,src/shared/locales/*/settings.json (settings)
 settings:settings.character.accessory.none,None,无,src/shared/locales/*/settings.json (settings)
 settings:settings.character.accessory.silver-moon,Silver moon,银月,src/shared/locales/*/settings.json (settings)
 settings:settings.character.accessory.sky-tassel,Sky tassel,天穗,src/shared/locales/*/settings.json (settings)
@@ -935,8 +935,8 @@ settings:settings.character.hair.tied,Tied up,束发,src/shared/locales/*/settin
 settings:settings.character.heading,Character,角色,src/shared/locales/*/settings.json (settings)
 settings:settings.character.headwear.label,Headwear,头饰,src/shared/locales/*/settings.json (settings)
 settings:settings.character.headwear.none,No headwear,不佩戴头饰,src/shared/locales/*/settings.json (settings)
-settings:settings.character.headwear.rank,Outfit headwear,装束头饰,src/shared/locales/*/settings.json (settings)
-settings:settings.character.intro,"Pick a face, hair and skin tone for your character. Accessories unlock as you practice.",为你的角色选择脸型、发型和肤色。练习得越多，解锁的挂件越高级。,src/shared/locales/*/settings.json (settings)
+settings:settings.character.headwear.rank,Outfit headwear,装备头饰,src/shared/locales/*/settings.json (settings)
+settings:settings.character.intro,"Pick a face, hair and skin tone for your character. Accessories unlock as you practice.",为你的角色选择脸型、发型和肤色。随着练习，会陆续解锁挂件。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.locked,Locked,未解锁,src/shared/locales/*/settings.json (settings)
 settings:settings.character.lockedKept,"Your chosen accessory is locked right now, so none is shown. The choice is kept and returns when it unlocks again.",你选的挂件目前未解锁，所以不会显示。选择仍然保留，重新解锁后会恢复。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.nextBar,Progress to the next accessory,距离下一个挂件的进度,src/shared/locales/*/settings.json (settings)
@@ -950,7 +950,7 @@ settings:settings.character.previewTry,Trying on: {{name}},试戴：{{name}},src
 settings:settings.character.readonly,"The save is read-only right now, so the look cannot be changed.",存档目前是只读的，所以无法更改外观。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.removeAll,Remove all,全部卸下,src/shared/locales/*/settings.json (settings)
 settings:settings.character.removeAllHint,"Takes off the headwear and the accessory. Face, hair and skin stay.",卸下头饰和挂件，脸型、发型和肤色不变。,src/shared/locales/*/settings.json (settings)
-settings:settings.character.rule,"A practice day counts when your saved, credited practice adds up to at least 15 minutes within that practice day (across all masteries, so several shorter sessions can add up), one per day. Unlocks are cumulative and nothing is spent. Credits are counted from the records you have now, so deleting, importing or recounting records can change them. Your look is stored on this device only.",一个游戏练习日内，已保存并计入的练习时间（所有精通合计，多次较短的练习可以累加）达到 15 分钟，就算一个练习日，每天最多计一次。解锁按累计天数进行，不会扣除任何东西。天数按你当前的记录重新计算，所以删除、导入或重算记录可能改变它。外观只保存在这台设备上。,src/shared/locales/*/settings.json (settings)
+settings:settings.character.rule,"A practice day counts when your saved, credited practice adds up to at least 15 minutes within that practice day (across all masteries, so several shorter sessions can add up), one per day. Unlocks are cumulative and nothing is spent. Credits are counted from the records you have now, so deleting, importing or recounting records can change them. Your look is stored on this device only.",一个练习日内，已保存并计入的练习时间（所有目标合计，多次较短的练习可以累加）达到 15 分钟，就算一个练习日，每天最多计一次。解锁按累计天数进行，不会扣除任何东西。天数按你当前的记录计算，所以删除、导入或重算记录可能改变它。外观只保存在这台设备上。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.saveFailed,Could not save the change. Your look was not changed.,保存失败，外观没有改变。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.saved,Saved on this device.,已保存在这台设备上。,src/shared/locales/*/settings.json (settings)
 settings:settings.character.skin.deep,Deep,深色,src/shared/locales/*/settings.json (settings)
@@ -979,7 +979,7 @@ settings:settings.data.imported,"Imported {{nodes}} goals, {{sessions}} sessions
 settings:settings.data.openBackups,Open backups folder,打开备份文件夹,src/shared/locales/*/settings.json (settings)
 settings:settings.data.openData,Open data folder,打开数据文件夹,src/shared/locales/*/settings.json (settings)
 settings:settings.data.openLogs,Open logs folder,打开日志文件夹,src/shared/locales/*/settings.json (settings)
-settings:settings.data.readonly,"This save was made by a newer version of the game, so it is open read-only. Update the game to change it.",这份存档来自更新的游戏版本，所以只能只读打开。更新游戏后才能修改。,src/shared/locales/*/settings.json (settings)
+settings:settings.data.readonly,"This save was made by a newer version of the game, so it is open read-only. Update the game to change it.",这份存档来自更新的游戏版本，所以现在只能查看，不能修改。请更新游戏后再做改动。,src/shared/locales/*/settings.json (settings)
 settings:settings.data.replaceBody,"Your current data is backed up first, then replaced by the contents of {{file}}.",会先备份你现在的数据，再用 {{file}} 的内容替换。,src/shared/locales/*/settings.json (settings)
 settings:settings.data.replaceConfirm,Replace,替换,src/shared/locales/*/settings.json (settings)
 settings:settings.data.replaceTitle,Replace everything with this file?,用这个文件替换全部数据？,src/shared/locales/*/settings.json (settings)
@@ -994,7 +994,7 @@ settings:settings.data.verifyHeading,Verify,检查,src/shared/locales/*/settings
 settings:settings.data.verifyOk,Checked {{checked}} items. Nothing wrong found.,已检查 {{checked}} 项，没有发现问题。,src/shared/locales/*/settings.json (settings)
 settings:settings.data.verifyProblems,Checked {{checked}} items. Found {{count}} to look at:,已检查 {{checked}} 项，有 {{count}} 处需要看一下：,src/shared/locales/*/settings.json (settings)
 settings:settings.general.flashy,Flashy outlines,炫彩模式,src/shared/locales/*/settings.json (settings)
-settings:settings.general.flashyHint,"Window and badge outlines get a metallic shine, with an occasional highlight sweeping across. With reduced motion, only the static outline stays.",窗口和徽章的轮廓带金属光泽，偶尔有一道高光扫过。减少动效时只保留静态描边。,src/shared/locales/*/settings.json (settings)
+settings:settings.general.flashyHint,"Window and badge outlines get a metallic shine. Pixel Quest also lets an occasional highlight sweep across. With reduced motion, only the static outline stays.",窗口和徽章的轮廓带金属光泽，Pixel Quest 下还会偶尔有一道高光扫过。减少动效时只保留静态描边。,src/shared/locales/*/settings.json (settings)
 settings:settings.general.heading,General,通用,src/shared/locales/*/settings.json (settings)
 settings:settings.general.language,Language,语言,src/shared/locales/*/settings.json (settings)
 settings:settings.general.languageAuto,"Automatic (Steam, then system)",自动（先看 Steam，再看系统）,src/shared/locales/*/settings.json (settings)
@@ -1016,7 +1016,7 @@ settings:settings.general.scaleCompact,80% and 90% use a compact layout.,80% 和
 settings:settings.general.scaleHint,"Pixel skins draw at 1x, 2x or 3x pixel size, so this picks the closest size.",像素皮肤按 1 倍、2 倍或 3 倍像素绘制，所以这里会选择最接近的大小。,src/shared/locales/*/settings.json (settings)
 settings:settings.general.scaleHintSmooth,This scales the whole interface smoothly.,整个界面会平滑缩放。,src/shared/locales/*/settings.json (settings)
 settings:settings.general.scaleOption,{{percent}}%,{{percent}}%,src/shared/locales/*/settings.json (settings)
-settings:settings.general.scaleSmall,Pixel text is drawn smaller than your system asks. Readable text sizes it smoothly.,像素字比系统要求的小。“易读文字”可以平滑调整大小。,src/shared/locales/*/settings.json (settings)
+settings:settings.general.scaleSmall,Pixel text is drawn smaller than your system asks. Readable text sizes it smoothly.,像素字会比系统缩放设置显示得更小。“易读文字”会平滑缩放。,src/shared/locales/*/settings.json (settings)
 settings:settings.general.skin,Skin,皮肤,src/shared/locales/*/settings.json (settings)
 settings:settings.general.skinCardAlbum,Card Album,卡册,src/shared/locales/*/settings.json (settings)
 settings:settings.general.skinClassic,Classic (paper and ink),经典（纸与墨）,src/shared/locales/*/settings.json (settings)
@@ -1072,7 +1072,7 @@ skin-card-album:card.locked,Face down,未翻开,src/shared/locales/*/skin-card-a
 skin-card-album:card.next,Next,下一张,src/shared/locales/*/skin-card-album.json (skin-card-album)
 skin-card-album:name,Card Album,卡册,src/shared/locales/*/skin-card-album.json (skin-card-album)
 skin-card-album:road.card,Card,卡片,src/shared/locales/*/skin-card-album.json (skin-card-album)
-skin-card-album:road.hoursShort,h,h,src/shared/locales/*/skin-card-album.json (skin-card-album)
+skin-card-album:road.hoursShort,h,小时,src/shared/locales/*/skin-card-album.json (skin-card-album)
 skin-card-album:route.title,Rank route,段位路线,src/shared/locales/*/skin-card-album.json (skin-card-album)
 skin-card-album:tagline,"A card album on green felt, one card at a time.",绿色毡面上的卡册，一张一张翻开。,src/shared/locales/*/skin-card-album.json (skin-card-album)
 skin-danqing:gate.label,Gate {{n}} of {{total}},第 {{n}} 座山门，共 {{total}} 座,src/shared/locales/*/skin-danqing.json (skin-danqing)
@@ -1093,18 +1093,18 @@ skin-danqing:pavilion.fireBest_one,"Lanterns: {{count}} lit, your best so far",,
 skin-danqing:pavilion.fireBest_other,"Lanterns: {{count}} lit, your best so far",灯笼：点亮了 {{count}} 盏，目前最佳,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.fireNone,Lanterns: none lit yet,灯笼：还没有点亮,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.fire_one,"Lanterns: {{count}} lit, {{more}} more to match your best ({{best}})",,src/shared/locales/*/skin-danqing.json (skin-danqing)
-skin-danqing:pavilion.fire_other,"Lanterns: {{count}} lit, {{more}} more to match your best ({{best}})",灯笼：点亮了 {{count}} 盏，再点 {{more}} 盏就追平最佳（{{best}}）,src/shared/locales/*/skin-danqing.json (skin-danqing)
+skin-danqing:pavilion.fire_other,"Lanterns: {{count}} lit, {{more}} more to match your best ({{best}})",灯笼：点亮了 {{count}} 盏，再点 {{more}} 盏就追平你的最好纪录（{{best}}）,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.lit,{{count}} lanterns lit,已点亮 {{count}} 盏灯笼,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.perLog_one,1 lantern = {{count}} day,,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.perLog_other,1 lantern = {{count}} days,1 盏灯笼 = {{count}} 天,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:pavilion.title,Mountain pavilion,山亭,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:road.gate,Gate,山门,src/shared/locales/*/skin-danqing.json (skin-danqing)
-skin-danqing:road.here,You are here,你在此,src/shared/locales/*/skin-danqing.json (skin-danqing)
+skin-danqing:road.here,You are here,你在这里,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:road.hoursShort,h,小时,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:road.title,Mountain road,山路,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-danqing:tagline,"A mountain road in lacquer and mineral green, one gate at a time.",漆色与青绿的山路，一座山门一座山门地走上去。,src/shared/locales/*/skin-danqing.json (skin-danqing)
 skin-tabletop:camp.fireBest_one,"Campfire: {{count}} log lit, your best so far",,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
-skin-tabletop:camp.fireBest_other,"Campfire: {{count}} logs lit, your best so far",营火：点燃了 {{count}} 根木柴，这是你的最佳,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
+skin-tabletop:camp.fireBest_other,"Campfire: {{count}} logs lit, your best so far",营火：点燃了 {{count}} 根木柴，是你目前的最好纪录,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
 skin-tabletop:camp.fireNone,Campfire: no logs lit yet,营火：还没有点燃木柴,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
 skin-tabletop:camp.fire_one,"Campfire: {{count}} log lit, {{more}} more to match your best ({{best}})",,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
 skin-tabletop:camp.fire_other,"Campfire: {{count}} logs lit, {{more}} more to match your best ({{best}})",营火：点燃了 {{count}} 根木柴，再点 {{more}} 根就追平最佳（{{best}}）,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
@@ -1134,27 +1134,27 @@ skin-tabletop:map.title,Dungeon map,地下城地图,src/shared/locales/*/skin-ta
 skin-tabletop:name,Adventurer's Handbook,冒险手册,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
 skin-tabletop:tagline,"A dungeon map on a walnut table, one floor at a time.",胡桃木桌上的地下城地图，一层一层往下走。,src/shared/locales/*/skin-tabletop.json (skin-tabletop)
 skin-ukiyoe:name,Ukiyo-e,浮世绘,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:road.hoursShort,h,h,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:road.station,Station,站名,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:road.hoursShort,h,小时,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:road.station,Station,驿站,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.label,Station {{n}} of {{total}},第 {{n}} 站，共 {{total}} 站,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.0,Teahouse,茶屋,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.1,Crossroads,路口,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:station.name.10,Cloud Pass,云峰,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:station.name.10,Cloud Pass,云关,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.11,Summit,山顶,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:station.name.2,Rivermouth,川口,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:station.name.2,Rivermouth,河口,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.3,Shrine Gate,神门,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.4,Shinagawa,品川,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.5,Yoshiwara,吉原,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:station.name.6,Ferry Landing,船站,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:station.name.7,Wave Shore,海浪,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:station.name.6,Ferry Landing,渡口,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:station.name.7,Wave Shore,浪岸,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:station.name.8,The Barrier,关口,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:station.name.9,Lantern Row,点灯,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:station.name.9,Lantern Row,灯笼街,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:tagline,"A journey along the Tokaido, one station at a time.",沿着东海道，一站一站走下去。,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.fireBest_one,"Teahouse: {{count}} lantern lit, your best so far",,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:teahouse.fireBest_other,"Teahouse: {{count}} lanterns lit, your best so far",茶屋：点亮了 {{count}} 盏灯笼，目前最佳,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:teahouse.fireBest_other,"Teahouse: {{count}} lanterns lit, your best so far",茶屋：点亮了 {{count}} 盏灯笼，是你目前的最好纪录,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.fireNone,Teahouse: no lanterns lit yet,茶屋：灯笼还没有点亮,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.fire_one,"Teahouse: {{count}} lantern lit, {{more}} more to match your best ({{best}})",,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
-skin-ukiyoe:teahouse.fire_other,"Teahouse: {{count}} lanterns lit, {{more}} more to match your best ({{best}})",茶屋：点亮了 {{count}} 盏灯笼，再点 {{more}} 盏就追平最佳（{{best}}）,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
+skin-ukiyoe:teahouse.fire_other,"Teahouse: {{count}} lanterns lit, {{more}} more to match your best ({{best}})",茶屋：点亮了 {{count}} 盏灯笼，再点 {{more}} 盏就追平你的最好纪录（{{best}}）,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.lit,{{count}} lanterns lit,已点亮 {{count}} 盏灯笼,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.perLog_one,1 lantern = {{count}} day,,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
 skin-ukiyoe:teahouse.perLog_other,1 lantern = {{count}} days,1 盏灯笼 = {{count}} 天,src/shared/locales/*/skin-ukiyoe.json (skin-ukiyoe)
@@ -1177,11 +1177,11 @@ stats:eta.months_other,about {{count}} months,约 {{count}} 个月,src/shared/lo
 stats:eta.years_one,about {{count}} year,,src/shared/locales/*/stats.json (stats)
 stats:eta.years_other,about {{count}} years,约 {{count}} 年,src/shared/locales/*/stats.json (stats)
 stats:garden.best,"Best day: {{date}}, {{time}}",最长的一天：{{date}}，{{time}},src/shared/locales/*/stats.json (stats)
-stats:garden.empty,Nothing to chart yet. Your first session plants the first crop.,还没有可画的内容。第一次练习会种下第一株作物。,src/shared/locales/*/stats.json (stats)
+stats:garden.empty,Nothing to chart yet. Your first session plants the first crop.,这里还空着。第一次练习会种下第一株作物。,src/shared/locales/*/stats.json (stats)
 stats:garden.readout,{{date}}: {{time}},{{date}}：{{time}},src/shared/locales/*/stats.json (stats)
 stats:garden.readoutNone,{{date}}: no practice,{{date}}：没有练习,src/shared/locales/*/stats.json (stats)
-stats:garden.rule,"Each square is one day. Its brightness is relative heat, 0 to 100, on a log scale where your longest ordinary day is full. A day far beyond your usual range is drawn full with a notch and does not darken the rest. Exact time is always shown.",每个方块是一天。亮度是相对热度（0 到 100），以你最长的一个正常练习日为满格，按对数刻度显示；远超平常的日子按满格显示并带缺口标记，不会把其他天压暗。精确时长始终会显示。,src/shared/locales/*/stats.json (stats)
-stats:garden.showAll,Show the full year,显示完整一年,src/shared/locales/*/stats.json (stats)
+stats:garden.rule,"Each square is one day. Its brightness is relative heat, 0 to 100, on a log scale where your longest ordinary day is full. A day far beyond your usual range is drawn full with a notch and does not darken the rest. Exact time is always shown.",每个方块是一天，越亮表示这天练得相对越多（0 到 100）。亮度按对数刻度显示，以你平常练得最久的那天为满格。远超平常的日子也按满格显示，并带一个小缺口，不会让其他天变暗。具体时长一直都能看到。,src/shared/locales/*/stats.json (stats)
+stats:garden.showAll,Show the full year,显示整年,src/shared/locales/*/stats.json (stats)
 stats:heat.capped,"far beyond your usual days, drawn at full heat; the time shown is exact",远超平常的一天，按满格显示；显示的时长是精确值,src/shared/locales/*/stats.json (stats)
 stats:heat.column,Relative heat,相对热度,src/shared/locales/*/stats.json (stats)
 stats:heat.relative,relative heat {{percent}}%,相对热度 {{percent}}%,src/shared/locales/*/stats.json (stats)
@@ -1191,12 +1191,12 @@ stats:heatmap.label,Practice heatmap of the past 371 days: {{days}} days with pr
 stats:heatmap.less,Less,少,src/shared/locales/*/stats.json (stats)
 stats:heatmap.more,More,多,src/shared/locales/*/stats.json (stats)
 stats:heatmap.title,The past year,过去一年,src/shared/locales/*/stats.json (stats)
-stats:road.equiv,"{{hours}} is {{days}} days nonstop, or {{weeks}} forty-hour work weeks.",{{hours}}相当于连续 {{days}} 天不停，或 {{weeks}} 个每周 40 小时的工作周。,src/shared/locales/*/stats.json (stats)
+stats:road.equiv,"{{hours}} is {{days}} days nonstop, or {{weeks}} forty-hour work weeks.",{{hours}}相当于不停歇地连续 {{days}} 天，或者上 {{weeks}} 周每周 40 小时的班。,src/shared/locales/*/stats.json (stats)
 stats:road.explore,Explore a pace,试试不同的节奏,src/shared/locales/*/stats.json (stats)
 stats:road.for,"Road to 10,000: {{title}}","通往 10,000 小时：{{title}}",src/shared/locales/*/stats.json (stats)
 stats:road.hours,{{done}} of {{total}} ({{pct}}).,{{done}} / {{total}}（{{pct}}）。,src/shared/locales/*/stats.json (stats)
-stats:road.master,"Master in {{eta}}, around {{date}}, at that pace.",按这个节奏，{{eta}}后成为大师，约在 {{date}}。,src/shared/locales/*/stats.json (stats)
-stats:road.masterFar,At this pace Master is more than 50 years away. These what-ifs show what a steadier pace could do.,按这个节奏，成为大师还要 50 年以上。下面的假设展示了更稳的节奏会怎样。,src/shared/locales/*/stats.json (stats)
+stats:road.master,"Master in {{eta}}, around {{date}}, at that pace.",按这个节奏，{{eta}}后达到“大师”，约在 {{date}}。,src/shared/locales/*/stats.json (stats)
+stats:road.masterFar,At this pace Master is more than 50 years away. These what-ifs show what a steadier pace could do.,按这个节奏，到达“大师”还要 50 年以上。下面的假设展示了节奏更稳一些会怎样。,src/shared/locales/*/stats.json (stats)
 stats:road.mode.airship,By airship,乘飞艇,src/shared/locales/*/stats.json (stats)
 stats:road.mode.horse,On horseback,骑马,src/shared/locales/*/stats.json (stats)
 stats:road.mode.ship,By ship,乘船,src/shared/locales/*/stats.json (stats)
@@ -1208,8 +1208,8 @@ stats:road.progress,"Progress towards 10,000 hours","10,000 小时的进度",src
 stats:road.rank,Current rank: {{rank}}.,当前段位：{{rank}}。,src/shared/locales/*/stats.json (stats)
 stats:road.scrollHint,Scroll sideways to see the whole road.,左右滚动，可以看到整条路。,src/shared/locales/*/stats.json (stats)
 stats:road.title,"Road to 10,000","通往 10,000 小时",src/shared/locales/*/stats.json (stats)
-stats:road.whatIf,What if you practiced,如果每天练习,src/shared/locales/*/stats.json (stats)
-stats:road.whatIfRow,{{hours}} h a day: Master in {{eta}},每天 {{hours}} 小时：{{eta}}后成为大师,src/shared/locales/*/stats.json (stats)
+stats:road.whatIf,What if you practiced,如果你这样练,src/shared/locales/*/stats.json (stats)
+stats:road.whatIfRow,{{hours}} h a day: Master in {{eta}},每天 {{hours}} 小时：{{eta}}后到达“大师”,src/shared/locales/*/stats.json (stats)
 stats:scope.auto,The one with the most time,练习时间最多的那个,src/shared/locales/*/stats.json (stats)
 stats:scope.label,Mastery,目标,src/shared/locales/*/stats.json (stats)
 stats:table.day,Day,日期,src/shared/locales/*/stats.json (stats)
@@ -1230,7 +1230,7 @@ timer:announce.started,Timer started,计时已开始,src/shared/locales/*/timer.
 timer:announce.stopped,Timer stopped,计时已停止,src/shared/locales/*/timer.json (timer)
 timer:bar.countdownProgress,Countdown progress,倒计时进度,src/shared/locales/*/timer.json (timer)
 timer:bar.custom,Countdown length,倒计时时长,src/shared/locales/*/timer.json (timer)
-timer:bar.customOpen,Set the countdown length,设置倒计时长度,src/shared/locales/*/timer.json (timer)
+timer:bar.customOpen,Set the countdown length,设置倒计时时长,src/shared/locales/*/timer.json (timer)
 timer:bar.elapsed,Elapsed time,已用时间,src/shared/locales/*/timer.json (timer)
 timer:bar.elapsedShort,Elapsed,已用,src/shared/locales/*/timer.json (timer)
 timer:bar.label,Timer,计时器,src/shared/locales/*/timer.json (timer)
@@ -1241,16 +1241,16 @@ timer:bar.modeMinutes,{{count}} min countdown,倒计时 {{count}} 分钟,src/sha
 timer:bar.modeMinutesShort,{{count}} min,{{count}} 分钟,src/shared/locales/*/timer.json (timer)
 timer:bar.modeStopwatch,Stopwatch,正向计时,src/shared/locales/*/timer.json (timer)
 timer:bar.node,What are you practicing?,你在练习什么？,src/shared/locales/*/timer.json (timer)
-timer:bar.nodeNone,Add a goal to start the timer,先添加一个目标再开始计时,src/shared/locales/*/timer.json (timer)
+timer:bar.nodeNone,Add a goal to start the timer,先新建一个目标，再开始计时,src/shared/locales/*/timer.json (timer)
 timer:bar.nodePlaceholder,Search goals,搜索目标,src/shared/locales/*/timer.json (timer)
 timer:bar.optionsShort,Options,选项,src/shared/locales/*/timer.json (timer)
 timer:bar.over,Past the goal by {{time}},已超出目标 {{time}},src/shared/locales/*/timer.json (timer)
 timer:bar.overShort,Past goal,超出目标,src/shared/locales/*/timer.json (timer)
 timer:bar.pause,Pause,暂停,src/shared/locales/*/timer.json (timer)
 timer:bar.paused,Paused,已暂停,src/shared/locales/*/timer.json (timer)
-timer:bar.pausedGap,Paused (the clock jumped),已暂停（时钟跳变）,src/shared/locales/*/timer.json (timer)
+timer:bar.pausedGap,Paused (the clock jumped),已暂停（系统时间突然变了）,src/shared/locales/*/timer.json (timer)
 timer:bar.pausedShort,Paused,已暂停,src/shared/locales/*/timer.json (timer)
-timer:bar.pausedSleep,Paused (sleep),已暂停（睡眠）,src/shared/locales/*/timer.json (timer)
+timer:bar.pausedSleep,Paused (sleep),已暂停（电脑睡眠）,src/shared/locales/*/timer.json (timer)
 timer:bar.remaining,Time left,剩余时间,src/shared/locales/*/timer.json (timer)
 timer:bar.remainingShort,Time left,剩余,src/shared/locales/*/timer.json (timer)
 timer:bar.resume,Resume,继续,src/shared/locales/*/timer.json (timer)
@@ -1259,33 +1259,33 @@ timer:bar.start,Start,开始,src/shared/locales/*/timer.json (timer)
 timer:bar.startSub,practice,练习,src/shared/locales/*/timer.json (timer)
 timer:bar.stop,Stop,停止,src/shared/locales/*/timer.json (timer)
 timer:bar.switch,Switch here,切换到这里,src/shared/locales/*/timer.json (timer)
-timer:goal.body,You hit your {{time}} on {{node}}. Nice work.,你在 {{node}} 上完成了 {{time}}，干得好。,src/shared/locales/*/timer.json (timer)
+timer:goal.body,You hit your {{time}} on {{node}}. Nice work.,你在 {{node}} 上完成了 {{time}} 的目标，干得好。,src/shared/locales/*/timer.json (timer)
 timer:goal.keep,Keep going,继续,src/shared/locales/*/timer.json (timer)
 timer:goal.stop,Stop,停止,src/shared/locales/*/timer.json (timer)
 timer:goal.title,Goal reached,目标达成,src/shared/locales/*/timer.json (timer)
 timer:lessThanMinute,less than a minute,不到一分钟,src/shared/locales/*/timer.json (timer)
 timer:missing.add,Add the missing time,补上缺少的时间,src/shared/locales/*/timer.json (timer)
-timer:missing.body,"Nobody answered for a while, so we saved the time up to the question. About {{time}} after that isn't counted.",一段时间没有回应，所以我们保存到提问时为止的时间。之后约 {{time}} 没有计入。,src/shared/locales/*/timer.json (timer)
-timer:missing.dismiss,Not now,暂不,src/shared/locales/*/timer.json (timer)
+timer:missing.body,"Nobody answered for a while, so we saved the time up to the question. About {{time}} after that isn't counted.",有一段时间没人回应，所以我们只保存到提问那一刻。之后大约 {{time}} 没有算进去。,src/shared/locales/*/timer.json (timer)
+timer:missing.dismiss,Not now,以后再说,src/shared/locales/*/timer.json (timer)
 timer:missing.title,The timer stopped on its own,计时自动停止了,src/shared/locales/*/timer.json (timer)
 timer:node.unknown,your goal,你的目标,src/shared/locales/*/timer.json (timer)
-timer:prompt.body,"You've been going for {{time}} on {{node}}. Tell us when to stop, or keep going.",你在 {{node}} 上已经练了 {{time}}。告诉我们什么时候停，或者继续。,src/shared/locales/*/timer.json (timer)
+timer:prompt.body,"You've been going for {{time}} on {{node}}. Tell us when to stop, or keep going.",你在 {{node}} 上已经练了 {{time}}。告诉我们什么时候停，或者继续练。,src/shared/locales/*/timer.json (timer)
 timer:prompt.keep,Keep going,继续,src/shared/locales/*/timer.json (timer)
-timer:prompt.stopAt,Stop at,停在,src/shared/locales/*/timer.json (timer)
+timer:prompt.stopAt,Stop at,停止时间,src/shared/locales/*/timer.json (timer)
 timer:prompt.stopAtLabel,Time you stopped,你停下的时间,src/shared/locales/*/timer.json (timer)
 timer:prompt.stopAtTime,Stop at this time,停在这个时间,src/shared/locales/*/timer.json (timer)
 timer:prompt.stopNow,Stop now,现在停止,src/shared/locales/*/timer.json (timer)
 timer:prompt.title,Still practicing?,还在练习吗？,src/shared/locales/*/timer.json (timer)
-timer:recovered.body,The app closed while the timer ran. We saved {{time}} of {{node}}.,计时进行时应用关闭了。我们保存了 {{node}} 的 {{time}}。,src/shared/locales/*/timer.json (timer)
+timer:recovered.body,The app closed while the timer ran. We saved {{time}} of {{node}}.,计时的时候应用关掉了，我们帮你保存了 {{node}} 的 {{time}}。,src/shared/locales/*/timer.json (timer)
 timer:recovered.ok,OK,好的,src/shared/locales/*/timer.json (timer)
 timer:recovered.title,We saved your time,时间已保存,src/shared/locales/*/timer.json (timer)
 timer:slept.body,"The timer paused when your computer went to sleep, and the time before that is saved.",电脑休眠时计时已暂停，之前的时间已保存。,src/shared/locales/*/timer.json (timer)
 timer:slept.ok,OK,好的,src/shared/locales/*/timer.json (timer)
 timer:slept.resume,Resume timer,继续计时,src/shared/locales/*/timer.json (timer)
 timer:slept.title,Your computer slept,电脑休眠了,src/shared/locales/*/timer.json (timer)
-timer:toast.switched,Saved {{minutes}} min on {{from}}. Now timing {{to}}.,已在 {{from}} 记录 {{minutes}} 分钟，现在开始计时 {{to}}。,src/shared/locales/*/timer.json (timer)
-timer:toast.switchedSec,Saved {{seconds}} sec on {{from}}. Now timing {{to}}.,已保存 {{from}} 的 {{seconds}} 秒，现在开始计时 {{to}}。,src/shared/locales/*/timer.json (timer)
-timer:toast.switchedShort,Now timing {{to}}.,现在开始计时 {{to}}。,src/shared/locales/*/timer.json (timer)
+timer:toast.switched,Saved {{minutes}} min on {{from}}. Now timing {{to}}.,已为 {{from}} 保存 {{minutes}} 分钟，现在开始为 {{to}} 计时。,src/shared/locales/*/timer.json (timer)
+timer:toast.switchedSec,Saved {{seconds}} sec on {{from}}. Now timing {{to}}.,已为 {{from}} 保存 {{seconds}} 秒，现在开始为 {{to}} 计时。,src/shared/locales/*/timer.json (timer)
+timer:toast.switchedShort,Now timing {{to}}.,现在开始为 {{to}} 计时。,src/shared/locales/*/timer.json (timer)
 achievement.HOURS_1.name,The First Hour,第一小时,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_1.description,Practice 1 hour on a single mastery.,在同一个目标上累计练习 1 小时。,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_10.name,Warming Up,热身完毕,"Achievements (HOURS), src/shared/achievements.ts"
@@ -1298,11 +1298,11 @@ achievement.HOURS_200.name,Rain or Shine,风雨无阻,"Achievements (HOURS), src
 achievement.HOURS_200.description,Practice 200 hours on a single mastery.,在同一个目标上累计练习 200 小时。,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_300.name,Three Hundred Strong,三百壮士,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_300.description,Practice 300 hours on a single mastery.,在同一个目标上累计练习 300 小时。,"Achievements (HOURS), src/shared/achievements.ts"
-achievement.HOURS_500.name,Half a Thousand,半千,"Achievements (HOURS), src/shared/achievements.ts"
+achievement.HOURS_500.name,Half a Thousand,五百小时,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_500.description,Practice 500 hours on a single mastery.,在同一个目标上累计练习 500 小时。,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_1000.name,Four Digits,四位数,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_1000.description,"Practice 1,000 hours on a single mastery.","在同一个目标上累计练习 1,000 小时。","Achievements (HOURS), src/shared/achievements.ts"
-achievement.HOURS_2500.name,Quarter-Master,四分之一大师,"Achievements (HOURS), src/shared/achievements.ts"
+achievement.HOURS_2500.name,Quarter-Master,走完四分之一,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_2500.description,"Practice 2,500 hours on a single mastery.","在同一个目标上累计练习 2,500 小时。","Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_5000.name,Halfway Up the Mountain,半山腰,"Achievements (HOURS), src/shared/achievements.ts"
 achievement.HOURS_5000.description,"Practice 5,000 hours on a single mastery.","在同一个目标上累计练习 5,000 小时。","Achievements (HOURS), src/shared/achievements.ts"
@@ -1342,128 +1342,128 @@ achievement.STREAK_3.name,Three in a Row,连续三天,"Achievements (STREAK), sr
 achievement.STREAK_3.description,Practice 3 days in a row (15+ min each).,连续练习 3 天，每天至少 15 分钟。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_4.name,4-Day Chain,连续 4 天,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_4.description,Practice 4 days in a row (15+ min each).,连续练习 4 天，每天至少 15 分钟。,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_5.name,High Five,击掌五天,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_5.name,High Five,练满五天,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_5.description,Practice 5 days in a row (15+ min each).,连续练习 5 天，每天至少 15 分钟。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_6.name,6-Day Chain,连续 6 天,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_6.description,Practice 6 days in a row (15+ min each).,连续练习 6 天，每天至少 15 分钟。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_7.name,One Full Week,整整一周,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_7.description,"Practice 7 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 7 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_7.description,"Practice 7 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 7 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_8.name,8-Day Chain,连续 8 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_8.description,"Practice 8 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 8 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_8.description,"Practice 8 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 8 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_9.name,9-Day Chain,连续 9 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_9.description,"Practice 9 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 9 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_9.description,"Practice 9 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 9 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_10.name,Double Digits,迈入两位数,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_10.description,"Practice 10 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 10 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_10.description,"Practice 10 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 10 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_15.name,15-Day Chain,连续 15 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_15.description,"Practice 15 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 15 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_15.description,"Practice 15 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 15 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_20.name,20-Day Chain,连续 20 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_20.description,"Practice 20 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 20 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_20.description,"Practice 20 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 20 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_25.name,25-Day Chain,连续 25 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_25.description,"Practice 25 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 25 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_30.name,Thirty Days Strong,三十而立,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_30.description,"Practice 30 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 30 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_25.description,"Practice 25 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 25 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_30.name,Thirty Days Strong,坚持三十天,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_30.description,"Practice 30 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 30 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_35.name,35-Day Chain,连续 35 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_35.description,"Practice 35 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 35 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_35.description,"Practice 35 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 35 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_40.name,40-Day Chain,连续 40 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_40.description,"Practice 40 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 40 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_40.description,"Practice 40 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 40 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_45.name,45-Day Chain,连续 45 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_45.description,"Practice 45 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 45 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_45.description,"Practice 45 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 45 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_50.name,Halfway to a Hundred,百日过半,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_50.description,"Practice 50 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 50 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_50.description,"Practice 50 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 50 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_55.name,55-Day Chain,连续 55 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_55.description,"Practice 55 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 55 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_55.description,"Practice 55 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 55 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_60.name,It's Becoming a Habit,渐成习惯,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_60.description,"Practice 60 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 60 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_60.description,"Practice 60 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 60 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_65.name,65-Day Chain,连续 65 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_65.description,"Practice 65 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 65 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_65.description,"Practice 65 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 65 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_70.name,70-Day Chain,连续 70 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_70.description,"Practice 70 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 70 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_70.description,"Practice 70 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 70 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_75.name,75-Day Chain,连续 75 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_75.description,"Practice 75 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 75 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_75.description,"Practice 75 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 75 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_80.name,80-Day Chain,连续 80 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_80.description,"Practice 80 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 80 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_80.description,"Practice 80 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 80 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_85.name,85-Day Chain,连续 85 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_85.description,"Practice 85 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 85 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_85.description,"Practice 85 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 85 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_90.name,A Full Season,整整一季,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_90.description,"Practice 90 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 90 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_90.description,"Practice 90 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 90 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_95.name,95-Day Chain,连续 95 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_95.description,"Practice 95 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 95 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_95.description,"Practice 95 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 95 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_100.name,Hundred-Day Flame,百日不熄,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_100.description,"Practice 100 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 100 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_100.description,"Practice 100 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 100 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_150.name,150-Day Chain,连续 150 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_150.description,"Practice 150 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 150 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_150.description,"Practice 150 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 150 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_200.name,Two-Hundred-Day Flame,两百日不熄,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_200.description,"Practice 200 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 200 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_200.description,"Practice 200 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 200 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_250.name,250-Day Chain,连续 250 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_250.description,"Practice 250 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 250 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_250.description,"Practice 250 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 250 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_300.name,Three-Hundred-Day Flame,三百日不熄,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_300.description,"Practice 300 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 300 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_300.description,"Practice 300 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 300 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_350.name,350-Day Chain,连续 350 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_350.description,"Practice 350 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 350 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_350.description,"Practice 350 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 350 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_365.name,Once Around the Sun,绕日一周,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_365.description,"Practice 365 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 365 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_365.description,"Practice 365 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 365 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_400.name,400-Day Chain,连续 400 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_400.description,"Practice 400 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 400 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_400.description,"Practice 400 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 400 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_450.name,450-Day Chain,连续 450 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_450.description,"Practice 450 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 450 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_450.description,"Practice 450 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 450 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_500.name,Five Hundred Sunrises,五百个日出,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_500.description,"Practice 500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_500.description,"Practice 500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_550.name,550-Day Chain,连续 550 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_550.description,"Practice 550 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 550 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_550.description,"Practice 550 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 550 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_600.name,600-Day Chain,连续 600 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_600.description,"Practice 600 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 600 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_600.description,"Practice 600 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 600 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_650.name,650-Day Chain,连续 650 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_650.description,"Practice 650 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 650 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_650.description,"Practice 650 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 650 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_700.name,700-Day Chain,连续 700 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_700.description,"Practice 700 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 700 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_700.description,"Practice 700 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 700 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_750.name,750-Day Chain,连续 750 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_750.description,"Practice 750 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 750 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_750.description,"Practice 750 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 750 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_800.name,800-Day Chain,连续 800 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_800.description,"Practice 800 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 800 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_800.description,"Practice 800 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 800 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_850.name,850-Day Chain,连续 850 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_850.description,"Practice 850 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 850 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_850.description,"Practice 850 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 850 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_900.name,900-Day Chain,连续 900 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_900.description,"Practice 900 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 900 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_900.description,"Practice 900 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 900 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_950.name,950-Day Chain,连续 950 天,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_950.description,"Practice 950 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 950 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。,"Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_950.description,"Practice 950 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.",连续练习 950 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。,"Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_1000.name,Thousand-Day Flame,千日不熄,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_1000.description,"Practice 1,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 1,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_1000.description,"Practice 1,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 1,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_1500.name,"1,500-Day Chain","连续 1,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_1500.description,"Practice 1,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 1,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_1500.description,"Practice 1,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 1,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_2000.name,The Long Haul,长路漫漫,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_2000.description,"Practice 2,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 2,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_2000.description,"Practice 2,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 2,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_2500.name,"2,500-Day Chain","连续 2,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_2500.description,"Practice 2,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 2,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_2500.description,"Practice 2,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 2,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_3000.name,"3,000-Day Chain","连续 3,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_3000.description,"Practice 3,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 3,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_3000.description,"Practice 3,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 3,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_3500.name,"3,500-Day Chain","连续 3,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_3500.description,"Practice 3,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 3,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_3500.description,"Practice 3,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 3,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_4000.name,"4,000-Day Chain","连续 4,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_4000.description,"Practice 4,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 4,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_4000.description,"Practice 4,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 4,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_4500.name,"4,500-Day Chain","连续 4,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_4500.description,"Practice 4,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 4,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_4500.description,"Practice 4,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 4,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_5000.name,Deep Roots,根深叶茂,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_5000.description,"Practice 5,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 5,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_5000.description,"Practice 5,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 5,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_5500.name,"5,500-Day Chain","连续 5,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_5500.description,"Practice 5,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 5,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_5500.description,"Practice 5,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 5,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_6000.name,"6,000-Day Chain","连续 6,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_6000.description,"Practice 6,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 6,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_6000.description,"Practice 6,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 6,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_6500.name,"6,500-Day Chain","连续 6,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_6500.description,"Practice 6,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 6,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_6500.description,"Practice 6,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 6,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_7000.name,"7,000-Day Chain","连续 7,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_7000.description,"Practice 7,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 7,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_7000.description,"Practice 7,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 7,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_7500.name,"7,500-Day Chain","连续 7,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_7500.description,"Practice 7,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 7,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_7500.description,"Practice 7,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 7,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_8000.name,"8,000-Day Chain","连续 8,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_8000.description,"Practice 8,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 8,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_8000.description,"Practice 8,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 8,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_8500.name,"8,500-Day Chain","连续 8,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_8500.description,"Practice 8,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 8,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_8500.description,"Practice 8,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 8,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_9000.name,"9,000-Day Chain","连续 9,000 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_9000.description,"Practice 9,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 9,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_9000.description,"Practice 9,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 9,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_9500.name,"9,500-Day Chain","连续 9,500 天","Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_9500.description,"Practice 9,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 9,500 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_9500.description,"Practice 9,500 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 9,500 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.STREAK_10000.name,Ten-Thousand-Day Flame,万日不熄,"Achievements (STREAK), src/shared/achievements.ts"
-achievement.STREAK_10000.description,"Practice 10,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 10,000 天，每天至少 15 分钟。休息券能补上休息的那一天，但被补上的那天不计入天数。","Achievements (STREAK), src/shared/achievements.ts"
+achievement.STREAK_10000.description,"Practice 10,000 days in a row (15+ min each). A Rest Token can cover one day off, but covered days do not count.","连续练习 10,000 天，每天至少 15 分钟。休息券能让休息的那天不打断连续记录，但这一天不算进天数。","Achievements (STREAK), src/shared/achievements.ts"
 achievement.DAYS_30.name,A Month of Practice,练满一个月,"Achievements (DAYS), src/shared/achievements.ts"
 achievement.DAYS_30.description,Practice on 30 different days (15+ minutes each).,累计 30 个练习日（每天至少 15 分钟）。,"Achievements (DAYS), src/shared/achievements.ts"
 achievement.DAYS_100.name,A Hundred Practice Days,百日之功,"Achievements (DAYS), src/shared/achievements.ts"
@@ -1473,7 +1473,7 @@ achievement.DAYS_365.description,Practice on 365 different days (15+ minutes eac
 achievement.PLAN_FIRST.name,Penciled In,排上日程,"Achievements (PLAN), src/shared/achievements.ts"
 achievement.PLAN_FIRST.description,Schedule your first plan block.,安排你的第一个计划块。,"Achievements (PLAN), src/shared/achievements.ts"
 achievement.PLAN_DAY_KEPT.name,Just as Planned,照计划行事,"Achievements (PLAN), src/shared/achievements.ts"
-achievement.PLAN_DAY_KEPT.description,"Meet every block of a day's plan (2+ blocks, 30+ planned minutes) with credited practice.",某天的计划块（至少 2 个、合计 30 分钟以上）全部用计入成就的练习练满。,"Achievements (PLAN), src/shared/achievements.ts"
+achievement.PLAN_DAY_KEPT.description,"Meet every block of a day's plan (2+ blocks, 30+ planned minutes) with credited practice.",某天的计划块（至少 2 个、合计 30 分钟以上）全部用计入 Steam 的练习练满。,"Achievements (PLAN), src/shared/achievements.ts"
 achievement.FIRST_WISH.name,I Wanna Be...,我想成为……,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.FIRST_WISH.description,Create your first mastery.,创建你的第一个目标。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.DAY_ONE.name,Day One,第一天,"Achievements (OTHER), src/shared/achievements.ts"
@@ -1481,7 +1481,7 @@ achievement.DAY_ONE.description,Finish a 15-minute timed session.,用计时器�
 achievement.DIVIDE_CONQUER.name,Divide and Conquer,分而治之,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.DIVIDE_CONQUER.description,Add 3 sub-goals of your own.,亲手添加 3 个子目标。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.TO_THE_MINUTE.name,Down to the Minute,精确到分钟,"Achievements (OTHER), src/shared/achievements.ts"
-achievement.TO_THE_MINUTE.description,Fill a sub-goal you planned in under an hour.,练满一个计划不足一小时的子目标。,"Achievements (OTHER), src/shared/achievements.ts"
+achievement.TO_THE_MINUTE.description,Fill a sub-goal you planned in under an hour.,练满一个计划时长不到一小时的子目标。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.NODE_CLEARED.name,Sub-goal Cleared,关卡通过,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.NODE_CLEARED.description,Fill the hour budget of a sub-goal (10+ hours).,练满一个子目标的小时预算（10 小时以上）。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.ALL_ACCOUNTED.name,Every Hour Accounted For,每一小时都有去处,"Achievements (OTHER), src/shared/achievements.ts"
@@ -1495,7 +1495,7 @@ achievement.MILESTONE_MAKER.description,Reach 5 of your own benchmarks (set the 
 achievement.DAILY_HOUR.name,A Solid Hour,扎实一小时,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.DAILY_HOUR.description,Practice 60 minutes in one day.,单日练习满 60 分钟。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.DEEP_DIVE.name,Deep Dive,深潜,"Achievements (OTHER), src/shared/achievements.ts"
-achievement.DEEP_DIVE.description,Run the timer for 90 minutes without pausing.,一次不暂停的 90 分钟计时。,"Achievements (OTHER), src/shared/achievements.ts"
+achievement.DEEP_DIVE.description,Run the timer for 90 minutes without pausing.,连续计时 90 分钟，中途不暂停。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.REST_WELL.name,Rest Is Part of the Plan,休息也是计划,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.REST_WELL.description,A Rest Token saved your chain.,休息券守住了你的连续练习。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.SECRET_FINE_PRINT.name,Read the Fine Print,细读小字,"Achievements (OTHER), src/shared/achievements.ts"
@@ -1505,20 +1505,20 @@ achievement.SECRET_ROOSTER.description,Practice 30 minutes in a session that sta
 achievement.SECRET_COMEBACK.name,Back in the Saddle,重整旗鼓,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.SECRET_COMEBACK.description,Practice again after 30+ days away.,离开 30 天以上后重新开始练习。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.SECRET_PIVOT.name,A Wise Pivot,及时转向,"Achievements (OTHER), src/shared/achievements.ts"
-achievement.SECRET_PIVOT.description,Archive a mastery with 10+ hours and start another. That is not quitting.,归档已练 10 小时以上的目标并开启新目标。这不叫放弃。,"Achievements (OTHER), src/shared/achievements.ts"
+achievement.SECRET_PIVOT.description,Archive a mastery with 10+ hours and start another. That is not quitting.,归档已练 10 小时以上的目标并新建一个目标。这不算放弃。,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.SECRET_WRONG_UNITS.name,"Wrong Unit, Still Counts",单位错了，也算数,"Achievements (OTHER), src/shared/achievements.ts"
 achievement.SECRET_WRONG_UNITS.description,"Reach 10,000 minutes on one mastery.","在一个目标上累计 10,000 分钟。","Achievements (OTHER), src/shared/achievements.ts"
-rank.0,Newcomer,初出茅庐,"Rank names, src/shared/ranks.ts"
-rank.1,Explorer,初窥门径,"Rank names, src/shared/ranks.ts"
-rank.2,Learner,渐入佳境,"Rank names, src/shared/ranks.ts"
-rank.3,Apprentice,小有所成,"Rank names, src/shared/ranks.ts"
-rank.4,Practitioner,登堂入室,"Rank names, src/shared/ranks.ts"
-rank.5,Journeyman,驾轻就熟,"Rank names, src/shared/ranks.ts"
-rank.6,Adept,得心应手,"Rank names, src/shared/ranks.ts"
-rank.7,Specialist,融会贯通,"Rank names, src/shared/ranks.ts"
-rank.8,Expert,炉火纯青,"Rank names, src/shared/ranks.ts"
-rank.9,Virtuoso,登峰造极,"Rank names, src/shared/ranks.ts"
-rank.10,Luminary,出神入化,"Rank names, src/shared/ranks.ts"
+rank.0,Newcomer,新手,"Rank names, src/shared/ranks.ts"
+rank.1,Explorer,探路者,"Rank names, src/shared/ranks.ts"
+rank.2,Learner,入门者,"Rank names, src/shared/ranks.ts"
+rank.3,Apprentice,学徒,"Rank names, src/shared/ranks.ts"
+rank.4,Practitioner,熟手,"Rank names, src/shared/ranks.ts"
+rank.5,Journeyman,工匠,"Rank names, src/shared/ranks.ts"
+rank.6,Adept,能手,"Rank names, src/shared/ranks.ts"
+rank.7,Specialist,行家,"Rank names, src/shared/ranks.ts"
+rank.8,Expert,专家,"Rank names, src/shared/ranks.ts"
+rank.9,Virtuoso,妙手,"Rank names, src/shared/ranks.ts"
+rank.10,Luminary,名家,"Rank names, src/shared/ranks.ts"
 rank.11,Master,大师,"Rank names, src/shared/ranks.ts"
 template.blank.title,Blank,空白,"Template picker (blank), src/shared/templates/"
 template.ai.title,Artificial Intelligence,人工智能,"Template picker (ai), src/shared/templates/"
@@ -1537,7 +1537,7 @@ template.ai.node.ml,Machine learning,机器学习,"Template picker (ai), src/sha
 template.ai.node.projects,Applied projects,应用项目,"Template picker (ai), src/shared/templates/"
 template.ai.node.research,Research reading and reproduction,论文阅读与复现,"Template picker (ai), src/shared/templates/"
 template.ai.node.mlops,Data and MLOps,数据与 MLOps,"Template picker (ai), src/shared/templates/"
-template.ai.node.domain,Domain specialty,领域专精,"Template picker (ai), src/shared/templates/"
+template.ai.node.domain,Domain specialty,细分领域,"Template picker (ai), src/shared/templates/"
 template.ai.node.teaching,Communication and teaching,交流与教学,"Template picker (ai), src/shared/templates/"
 template.software.title,Software Engineering,软件工程,"Template picker (software), src/shared/templates/"
 template.software.node.fundamentals,Fundamentals,计算机基础,"Template picker (software), src/shared/templates/"
@@ -1562,10 +1562,10 @@ template.music.node.repertoire,Repertoire,曲目,"Template picker (music), src/s
 template.music.node.theory,Theory and ear training,乐理与听音,"Template picker (music), src/shared/templates/"
 template.music.node.sight,Sight-reading,视奏,"Template picker (music), src/shared/templates/"
 template.music.node.performance,Performance,演出,"Template picker (music), src/shared/templates/"
-template.music.node.improv,Improvisation,即兴,"Template picker (music), src/shared/templates/"
+template.music.node.improv,Improvisation,即兴演奏,"Template picker (music), src/shared/templates/"
 template.drawing.title,Drawing,绘画,"Template picker (drawing), src/shared/templates/"
 template.drawing.node.fundamentals,Fundamentals,基础,"Template picker (drawing), src/shared/templates/"
-template.drawing.node.figure,Figure drawing,人体,"Template picker (drawing), src/shared/templates/"
+template.drawing.node.figure,Figure drawing,人体绘画,"Template picker (drawing), src/shared/templates/"
 template.drawing.node.color,Color and light,色彩与光影,"Template picker (drawing), src/shared/templates/"
 template.drawing.node.composition,Composition,构图,"Template picker (drawing), src/shared/templates/"
 template.drawing.node.digital,Digital tools,数字工具,"Template picker (drawing), src/shared/templates/"

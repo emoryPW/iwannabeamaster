@@ -26,7 +26,7 @@ function hero(sec: number): HeroView {
     color: null,
     archived: false,
     rankIndex: 3,
-    rankName: { en: 'Practitioner', 'zh-CN': '实践者' },
+    rankName: { en: 'Practitioner', 'zh-CN': '熟手' },
     nextRankName: { en: 'Journeyman', 'zh-CN': '熟练者' },
     rankFraction: 0.09,
     rankIntoSec: 23 * H,
@@ -47,8 +47,8 @@ const other = (id: string, title: string, lv: number, sec: number, archived: boo
   color: null,
   level: lv,
   rolledSec: sec,
-  rankName: { en: archived ? 'Explorer' : 'Apprentice', 'zh-CN': archived ? '探索者' : '学徒' },
-  nextRankName: archived ? null : { en: 'Practitioner', 'zh-CN': '实践者' },
+  rankName: { en: archived ? 'Explorer' : 'Apprentice', 'zh-CN': archived ? '探路者' : '学徒' },
+  nextRankName: archived ? null : { en: 'Practitioner', 'zh-CN': '熟手' },
   archived,
   toNextRankSec: archived ? null : 43.25 * H
 })
@@ -111,7 +111,7 @@ describe('HUD-01 demo goldens', () => {
   it('zh renders the same data', () => {
     render(wrap(<HudRow hud={demoHud()} />, 'zh-CN'))
     expect(screen.getByTestId('hud-practice')).toHaveTextContent('练习等级 22')
-    expect(screen.getByTestId('hud-hero')).toHaveTextContent('实践者')
+    expect(screen.getByTestId('hud-hero')).toHaveTextContent('熟手')
   })
 })
 

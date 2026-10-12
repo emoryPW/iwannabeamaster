@@ -1,4 +1,4 @@
-// CHT-01 to CHT-04, SKN-07c: the danqing heatmap (cinnabar-to-gilt wash grid), bars (gilt), mosaic and branch chip through the facade.
+// CHT-01 to CHT-04, SKN-07c: the danqing heatmap (cinnabar-to-madder wash grid), bars (gilt), mosaic and branch chip through the facade.
 import { describe, expect, it } from 'vitest'
 import { fireEvent, screen, within } from '@testing-library/react'
 import { expectNoAxeViolations, renderWithCore } from '@renderer/data/testing'
@@ -79,11 +79,11 @@ describe('danqing heatmap', () => {
     })
     expect(new Set(hs).size).toBeGreaterThan(20)
     expect(new Set(cs.map((c) => c.style.fill)).size).toBeGreaterThan(20)
-    expect(washFill(0)).toBe('var(--lacquer-panel2)')
-    expect(washFill(1)).toContain('var(--gilt) 100.00%')
+    expect(washFill(0)).toBe('var(--silk-2)')
+    expect(washFill(1)).toContain('var(--heat-deep) 100.00%')
     expect(washFill(0.5)).toContain('var(--cinnabar) 100.00%')
     expect(washFill(0.25)).toContain('var(--cinnabar) 65.00%')
-    expect(washFill(0.75)).toContain('var(--gilt) 50.00%')
+    expect(washFill(0.75)).toContain('var(--heat-deep) 50.00%')
   })
   it('a capped day carries one cinnabar seal dot', () => {
     heat()

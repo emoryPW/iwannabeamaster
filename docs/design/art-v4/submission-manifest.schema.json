@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "iwbam-art-submission-manifest",
+  "title": "I Wanna Be A Master art submission manifest",
+  "description": "Describes files a designer hands over. Reviewed by a person before anything enters the game. Nothing here is loaded at runtime; there is no theme installation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "author", "license", "items"],
+  "properties": {
+    "version": { "const": 1 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^\\u0000-\\u001f<>]+$" },
+    "license": { "enum": ["project-only", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"] },
+    "notes": { "type": "string", "maxLength": 1000 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "skin", "slot", "targetSize", "referenceOnly", "license"],
+        "properties": {
+          "file": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,100}\\.(png|jpg|jpeg|webp)$", "description": "Raster only. No SVG, no HTML." },
+          "skin": { "enum": ["ukiyoe", "danqing", "tabletop", "card-album", "shared"], "description": "Pixel is kept as is and cannot be a target." },
+          "slot": { "enum": ["hero", "route", "portrait", "badge", "card-art", "icon", "texture", "other"] },
+          "targetSize": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["width", "height"],
+            "properties": {
+              "width": { "type": "integer", "minimum": 16, "maximum": 4096 },
+              "height": { "type": "integer", "minimum": 16, "maximum": 4096 }
+            }
+          },
+          "referenceOnly": { "type": "boolean", "description": "true: a drawing suggestion the coder redraws. false: a literal game asset, still reviewed before use." },
+          "license": { "enum": ["project-only", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"] },
+          "colorSpace": { "const": "sRGB" },
+          "transparent": { "type": "boolean" },
+          "notes": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  }
+}

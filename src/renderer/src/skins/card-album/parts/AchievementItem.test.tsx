@@ -5,6 +5,7 @@ import { expectNoAxeViolations } from '@renderer/data/testing'
 import type { AchievementItemView } from '@shared/questViews'
 import { AchievementItem } from '../../parts'
 import { makeWallSets } from '../../_fallback/wallContract'
+import { entryLabel, entryNo } from '../wall/entryNo'
 import { wrapCardAlbum } from '../wall/testing'
 
 const base = makeWallSets()[0].items[0]
@@ -29,27 +30,93 @@ describe('ITM-01 every state x tier', () => {
           const root = screen.getByTestId('x')
           expect(root.getAttribute('data-state')).toBe(state)
           expect(root.getAttribute('data-size')).toBe(size)
-          const seal = container.querySelector('svg.ca-medal')
-          expect(seal?.getAttribute('aria-hidden')).toBe('true')
-          expect(seal?.getAttribute('data-grade')).toBe(state === 'hidden' ? 'bronze' : SHAPE[tier])
+          if (size === 'mini') {
+            const seal = container.querySelector('svg.ca-medal')
+            expect(seal?.getAttribute('aria-hidden')).toBe('true')
+            expect(seal?.getAttribute('data-grade')).toBe(
+              state === 'hidden' ? 'bronze' : SHAPE[tier]
+            )
+          } else {
+            const win = container.querySelector('svg.ca-card-win')
+            expect(win?.getAttribute('aria-hidden')).toBe('true')
+            expect(win?.getAttribute('data-state')).toBe(state)
+            expect(container.querySelector('svg.ca-medal')).toBeNull()
+          }
           unmount()
         }
       })
     }
   }
 
-  it('an earned medal is foil-coloured, a locked one is a card back', () => {
+  it('an earned mini seal is foil-coloured, a locked one is a card back', () => {
     const earned = render(
-      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'earned' }} size="slot" />)
+      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'earned' }} size="mini" />)
     )
     expect(earned.container.querySelector('.ca-medal-body')).toBeTruthy()
     expect(earned.container.querySelector('.ca-back-body')).toBeNull()
     earned.unmount()
     const locked = render(
-      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'locked' }} size="slot" />)
+      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'locked' }} size="mini" />)
     )
     expect(locked.container.querySelector('.ca-back-body')).toBeTruthy()
     expect(locked.container.querySelector('.ca-medal-body')).toBeNull()
+  })
+
+  it('a slot is a collector card: window, description and the catalog number', () => {
+    const { container } = render(
+      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'earned' }} size="slot" />)
+    )
+    const win = container.querySelector('.ca-card-win')
+    expect(win?.getAttribute('data-face')).toBe('front')
+    expect(win?.querySelector('.ca-subj')).toBeTruthy()
+    expect(container.querySelector('.ca-card-desc')?.textContent).toBe(base.description)
+    const no = container.querySelector('.ca-card-no')
+    expect(no?.getAttribute('aria-hidden')).toBe('true')
+    expect(no?.textContent).toBe(entryLabel(entryNo(base.key) as number))
+    expect(container.querySelector('.ca-card-name')?.textContent).toBe(base.name)
+  })
+
+  it('a locked or next slot is a ghosted card back, a hidden one only a padlock without a description', () => {
+    for (const state of ['locked', 'next'] as const) {
+      const { container, unmount } = render(
+        wrapCardAlbum(<AchievementItem item={{ ...base, state }} size="slot" />)
+      )
+      const win = container.querySelector('.ca-card-win')
+      expect(win?.getAttribute('data-face')).toBe('back')
+      expect(win?.querySelector('.ca-subj')).toBeTruthy()
+      unmount()
+    }
+    const { container } = render(
+      wrapCardAlbum(
+        <AchievementItem
+          item={{ ...base, state: 'hidden', description: 'Secret text' }}
+          size="slot"
+        />
+      )
+    )
+    expect(container.querySelector('.ca-card-win .ca-subj')).toBeNull()
+    expect(container.querySelector('.ca-card-win .ca-medal-glyph')).toBeTruthy()
+    expect(container.querySelector('.ca-card-desc')).toBeNull()
+    expect(container.querySelector('.ca-card-name')?.textContent).toBe('???')
+  })
+
+  it('the detail carries the window and the number with the full text', () => {
+    const { container } = render(
+      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'earned' }} size="detail" />)
+    )
+    expect(container.querySelector('.ca-card-win')).toBeTruthy()
+    expect(container.querySelector('.ca-card-no')?.textContent).toBe(
+      entryLabel(entryNo(base.key) as number)
+    )
+    expect(container.querySelector('.ca-ach-tier')).toBeTruthy()
+    expect(screen.getByText(base.description)).toBeTruthy()
+  })
+
+  it('mini renders no number', () => {
+    const { container } = render(
+      wrapCardAlbum(<AchievementItem item={{ ...base, state: 'earned' }} size="mini" />)
+    )
+    expect(container.querySelector('.ca-card-no')).toBeNull()
   })
 
   it('a hidden item leaks neither its tier nor its name', () => {
@@ -69,7 +136,11 @@ describe('ITM-01 every state x tier', () => {
       expect(root.hasAttribute('data-tier')).toBe(false)
       expect(container.textContent).not.toContain('Secret')
       expect(root.getAttribute('aria-label') ?? root.querySelector('h4')?.textContent).toBe('???')
-      expect(container.querySelector('svg.ca-medal')?.getAttribute('data-grade')).toBe('bronze')
+      if (size === 'mini') {
+        expect(container.querySelector('svg.ca-medal')?.getAttribute('data-grade')).toBe('bronze')
+      } else {
+        expect(container.querySelector('.ca-subj')).toBeNull()
+      }
       unmount()
     }
   })

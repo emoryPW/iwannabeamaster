@@ -23,7 +23,7 @@ html[data-skin='card-album'] .ca-mat-socket {
   overflow: visible;
 }
 html[data-skin='card-album'] .ca-mat-art {
-  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.4));
+  filter: drop-shadow(0 1px 3px rgb(8 12 18 / 0.35));
 }
 /* the empty socket: a dashed card outline with a faint lattice, like a slot of the album */
 html[data-skin='card-album'] .ca-mat-blind {
@@ -52,9 +52,9 @@ html[data-skin='card-album'] .ca-mat-plate {
   height: 1.75rem;
   padding: 0.2rem;
   background: var(--lemon);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rim);
   border-radius: 6px;
-  box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+  box-shadow: 0 1px 3px rgb(8 12 18 / 0.35);
   color: var(--ink);
   pointer-events: none;
 }
@@ -82,7 +82,7 @@ html[data-skin='card-album'] .ca-mat-fx {
   pointer-events: none;
 }
 
-/* idle: a slow foil shimmer, one soft diagonal band every nine seconds, clipped to the card */
+/* idle: the foil rests; one soft diagonal band crosses the card once when it is hovered, focused or a session is saved */
 html[data-skin='card-album'] .ca-mat-idle {
   overflow: hidden;
   border-radius: 0.6rem;
@@ -102,20 +102,18 @@ html[data-skin='card-album'] .ca-mat-glint {
     transparent
   );
   transform: translateX(-160%) skewX(-18deg);
-  animation: ca-mat-glint 9s ease-in-out infinite;
+}
+html[data-skin='card-album'] .ca-mat:hover .ca-mat-glint,
+html[data-skin='card-album'][data-practice-motion='saved'] .ca-mat-glint {
+  animation: ca-mat-glint 320ms ease-out 1;
 }
 @keyframes ca-mat-glint {
-  0%,
-  62% {
+  from {
     transform: translateX(-160%) skewX(-18deg);
   }
-  84%,
-  100% {
+  to {
     transform: translateX(300%) skewX(-18deg);
   }
-}
-html[data-skin='card-album'] .ca-mat-fx[data-paused] .ca-mat-glint {
-  animation-play-state: paused;
 }
 
 /* promotion (finite): the card back turns away, the new foil turns in, a holographic ring bursts and candy sparks fly.

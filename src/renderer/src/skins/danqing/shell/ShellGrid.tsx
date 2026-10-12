@@ -1,9 +1,9 @@
 // The danqing shell grid (SKINS.md section 6): HUD row on top, the menu column on the left, `main` in the middle
 // and the timer bar with the goal cells below, over the meander band. Lives outside `parts/` because
 // it reads the data layer (the practice day of the Today window); `parts/ShellFrame.tsx` only forwards to it.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToday } from '@renderer/data'
+import { usePrefs, useToday } from '@renderer/data'
 import { FrameLayoutContext } from '../../FrameLayout'
 import { Panel } from '../../parts'
 import type { ShellFrameProps } from '../../types'
@@ -25,7 +25,16 @@ export function ShellGrid({
   const { tier, short } = useDqLayout()
   useFrameVars(tier, short)
   const day = useToday()
+  const [prefs] = usePrefs()
+  const quiet = prefs.quiet
   const { t } = useTranslation('hud')
+  // Quiet withholds the skin's reward, detail and selection motion: the CSS gates on html[data-dq-quiet].
+  useEffect(() => {
+    const root = document.documentElement
+    if (quiet) root.setAttribute('data-dq-quiet', '')
+    else root.removeAttribute('data-dq-quiet')
+    return () => root.removeAttribute('data-dq-quiet')
+  }, [quiet])
   const main = useRef<HTMLElement>(null)
   const [railStatusTarget, setRailStatusTarget] = useState<HTMLElement | null>(null)
   const goals = useMemo(

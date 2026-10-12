@@ -1,95 +1,133 @@
-// The camp backdrop (decorative, aria-hidden): a night sky with a crescent moon and stars, hills and pines, the red tent
-// with its banner, a d20 and a compass rose in the sky, the campfire (flame size follows the flame level) with the
-// woodpile beside it (one log per campfire log) and, when there is a next rank, the post of the signpost.
-import { FIRE, PILE, SIGN, VIEWBOX } from './layout'
+// The camp inset scenery (decorative, aria-hidden). It is always vector: the `tabletop.home` ArtSlot is the atlas map, and
+// this is the small camp vignette set on it. Drawn in 700 x 360 units and shown through the crop in layout.ts: a dusk sky
+// with a moon and engraved stars, two hatched ridges with snow, a walled hamlet across a lake, a road to the camp, rows
+// of pines and broadleaf trees, a meadow, the red tent with its patch, ropes and pennant, a barrel, bedroll, d20 and
+// lantern. The data-bearing campfire, woodpile and signpost post are CampLayer.
+import { contour, inkRng, stipple } from '../../_kit/ink'
+import { Props, Tent } from './CampProps'
+import { VIEWBOX } from './layout'
+import { INK, LEATHER_DK } from './palette'
 import {
-  AMBER,
-  BRASS,
-  BRASS_LT,
-  FLAME,
-  FLAME_CORE,
-  FLAME_LT,
-  FOREST,
-  INK,
-  LEATHER,
-  LEATHER_DK,
-  OXBLOOD,
-  PARCH,
-  WAX
-} from './palette'
-import { pileSlot, type LogState } from '../model'
+  broadleaf,
+  hamlet,
+  pine,
+  polyPath,
+  ridgeCaps,
+  ridgeLine,
+  ridgePoints,
+  ridgeShade,
+  tufts,
+  type Tree
+} from './terrain'
+
+const FAR = ridgePoints(11, 178, 78, 15)
+const NEAR = ridgePoints(23, 214, 46, 12)
+const FAR_D = polyPath(FAR, 240)
+const NEAR_D = polyPath(NEAR, 262)
 
 const STARS: readonly (readonly [number, number, number])[] = [
-  [60, 40, 1.6],
-  [150, 70, 1.2],
-  [260, 30, 1.8],
-  [330, 75, 1.2],
-  [410, 40, 1.6],
-  [520, 90, 1.2],
-  [600, 30, 1.6],
-  [210, 110, 1.1],
-  [470, 120, 1.1],
-  [30, 120, 1.2],
-  [690, 110, 1.2]
+  [52, 34, 3.2],
+  [148, 62, 2],
+  [262, 26, 3.6],
+  [338, 70, 2],
+  [420, 38, 3],
+  [506, 84, 2],
+  [596, 24, 2.6],
+  [214, 104, 1.6],
+  [468, 118, 1.6],
+  [24, 112, 2],
+  [684, 108, 2.2],
+  [360, 16, 1.8],
+  [90, 78, 1.6]
 ]
+const sparkle = (x: number, y: number, s: number): string =>
+  `M${x - s} ${y}h${s * 2}M${x} ${y - s}v${s * 2}M${x - s * 0.45} ${y - s * 0.45}l${s * 0.9} ${s * 0.9}M${x + s * 0.45} ${y - s * 0.45}l${-s * 0.9} ${s * 0.9}`
+const STAR_D = STARS.map(([x, y, s]) => sparkle(x, y, s)).join('')
+const STAR_DOTS = stipple({ x: 0, y: 0, w: 700, h: 150 }, { count: 90, r: [0.35, 0.8], seed: 5 })
 
-const FLAME_SCALE = { 1: 0.8, 2: 1, 3: 1.14, 4: 1.28 } as const
+const CLOUDS = [
+  [30, 150, 90],
+  [250, 134, 120],
+  [470, 156, 100],
+  [584, 128, 70]
+]
+  .map(([x, y, w]) => `M${x} ${y}q${w / 2} ${-9} ${w} 0q${-w / 2} ${4} ${-w} 0Z`)
+  .join('')
 
-function Pile({ logs }: { logs: readonly LogState[] }): React.JSX.Element | null {
-  if (logs.length === 0) return null
+const ROAD_L = contour(
+  [
+    { x: 118, y: 232 },
+    { x: 150, y: 246 },
+    { x: 214, y: 258 },
+    { x: 268, y: 280 },
+    { x: 300, y: 330 }
+  ],
+  { wobble: 1.6, step: 14, seed: 7 }
+)
+const ROAD_R = contour(
+  [
+    { x: 346, y: 330 },
+    { x: 284, y: 276 },
+    { x: 226, y: 253 },
+    { x: 160, y: 243 },
+    { x: 126, y: 232 }
+  ],
+  { wobble: 1.6, step: 14, seed: 9 }
+)
+const ROAD_D = `${ROAD_L}${ROAD_R.replace(/^M/, 'L')}Z`
+
+const MID_TREES: Tree[] = []
+const rr = inkRng(31)
+for (let i = 0; i < 38; i++) {
+  const x = 230 + rr() * 470
+  const y = 240 + rr() * 22
+  if (x > 355 && x < 540 && y > 252) continue
+  MID_TREES.push(
+    rr() < 0.7 ? pine(x, y, 16 + rr() * 16, 100 + i) : broadleaf(x, y, 16 + rr() * 12, 200 + i)
+  )
+}
+const LEFT_TREES: Tree[] = []
+for (let i = 0; i < 16; i++) {
+  const x = 4 + rr() * 150
+  LEFT_TREES.push(pine(x, 262 + rr() * 16, 14 + rr() * 18, 300 + i))
+}
+const FRONT: Tree[] = [
+  pine(18, 360, 118, 401),
+  pine(54, 352, 86, 402),
+  pine(676, 356, 112, 403),
+  pine(642, 360, 80, 404),
+  pine(700, 340, 92, 405)
+]
+const HAM = hamlet(104, 224, 0.95)
+
+function Trees({
+  list,
+  fill,
+  rim,
+  line
+}: {
+  list: Tree[]
+  fill: string
+  rim: string
+  line: string
+}): React.JSX.Element {
   return (
-    <g
-      data-testid="camp-logs"
-      data-count={logs.length}
-      transform={`translate(${PILE.x} ${PILE.base})`}
-    >
-      {logs.map((state, i) => {
-        const p = pileSlot(i)
-        return (
-          <g key={i} data-log={state} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
-            {state === 'ghost' ? (
-              <circle
-                r="5"
-                fill="none"
-                stroke={PARCH}
-                strokeWidth="1.4"
-                strokeDasharray="2.4 2.4"
-                opacity=".6"
-              />
-            ) : (
-              <>
-                <circle r="5.2" fill={LEATHER} stroke={INK} strokeWidth="1.6" />
-                <circle
-                  r="2.4"
-                  fill={state === 'lit' ? AMBER : LEATHER_DK}
-                  stroke={INK}
-                  strokeWidth="0.8"
-                />
-                {state === 'half' ? <path d="M0 -2.4a2.4 2.4 0 0 0 0 4.8z" fill={AMBER} /> : null}
-              </>
-            )}
-          </g>
-        )
-      })}
+    <g>
+      {list.map((t, i) => (
+        <g key={i}>
+          <path d={t.trunk} fill={LEATHER_DK} />
+          <path d={t.body} fill={fill} stroke={line} strokeWidth="0.7" strokeLinejoin="round" />
+          <path d={t.rim} fill="none" stroke={rim} strokeWidth="0.6" opacity=".7" />
+        </g>
+      ))}
     </g>
   )
 }
 
-export function Backdrop({
-  logs,
-  flameLevel,
-  burning,
-  post
-}: {
-  logs: readonly LogState[]
-  flameLevel: 1 | 2 | 3 | 4
-  burning: boolean
-  post: boolean
-}): React.JSX.Element {
-  const s = FLAME_SCALE[flameLevel] ?? 1
+export function BackdropArt(): React.JSX.Element {
   return (
     <svg
-      className="tt-scene-art"
+      className="tt-art-svg"
       viewBox={VIEWBOX}
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
@@ -97,183 +135,198 @@ export function Backdrop({
     >
       <defs>
         <linearGradient id="tt-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2c1a33" />
-          <stop offset=".45" stopColor="#6b3452" />
-          <stop offset=".72" stopColor="#d98a4a" />
-          <stop offset="1" stopColor="#f0c27a" />
+          <stop offset="0" stopColor="#1f2a3d" />
+          <stop offset=".34" stopColor="#3f4568" />
+          <stop offset=".58" stopColor="#8a5f6b" />
+          <stop offset=".78" stopColor="#d79a6a" />
+          <stop offset="1" stopColor="#efc98a" />
         </linearGradient>
-        <radialGradient id="tt-glow">
-          <stop offset="0" stopColor={FLAME_LT} stopOpacity=".6" />
-          <stop offset="1" stopColor={FLAME_LT} stopOpacity="0" />
+        <linearGradient id="tt-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#efc98a" stopOpacity="0" />
+          <stop offset="1" stopColor="#efc98a" stopOpacity=".55" />
+        </linearGradient>
+        <linearGradient id="tt-lake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7d8fa0" />
+          <stop offset="1" stopColor="#3f5568" />
+        </linearGradient>
+        <linearGradient id="tt-meadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4d6a3f" />
+          <stop offset=".55" stopColor="#3f5a37" />
+          <stop offset="1" stopColor="#4a4630" />
+        </linearGradient>
+        <radialGradient id="tt-moonglow">
+          <stop offset="0" stopColor="#F7E8C4" stopOpacity=".5" />
+          <stop offset="1" stopColor="#F7E8C4" stopOpacity="0" />
         </radialGradient>
+        <clipPath id="tt-far-clip">
+          <path d={FAR_D} />
+        </clipPath>
+        <clipPath id="tt-near-clip">
+          <path d={NEAR_D} />
+        </clipPath>
       </defs>
+
+      {/* far: sky, stars, moon, cloud bands */}
       <rect width="700" height="360" fill="url(#tt-sky)" />
-      <g fill="#F7E8C4">
-        {STARS.map(([x, y, r]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
-        ))}
-      </g>
-      <circle cx="120" cy="110" r="22" fill="#F7E8C4" />
-      <circle cx="130" cy="104" r="20" fill="#5a2f50" />
+      <path d={STAR_DOTS} fill="#F7E8C4" opacity=".7" />
+      <path d={STAR_D} stroke="#F7E8C4" strokeWidth="0.8" strokeLinecap="round" opacity=".85" />
+      <circle cx="120" cy="100" r="56" fill="url(#tt-moonglow)" />
       <path
-        d="M0 215q90-60 190-12t190-8 180-26 140 24v167H0z"
-        fill="#4a2f58"
-        stroke={INK}
-        strokeWidth="2"
+        d="M120 80A20 20 0 1 0 120 120A25 25 0 0 1 120 80Z"
+        fill="#F7E8C4"
+        stroke="#EFD9A0"
+        strokeWidth="0.6"
       />
       <path
-        d="M0 250q120-45 240-10t230-8 230 12v116H0z"
-        fill="#24472d"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <g fill="#1b3623" stroke={INK} strokeWidth="1.5">
-        <path d="M40 255l14-48 14 48z" />
-        <path d="M80 262l11-38 11 38z" />
-        <path d="M600 248l14-50 14 50z" />
-        <path d="M640 256l11-36 11 36z" />
-        <path d="M560 258l10-30 10 30z" />
-      </g>
-      <path d="M0 282q200-20 400-8t300-10v96H0z" fill="#3d6a3f" stroke={INK} strokeWidth="2" />
-      <path d="M0 326q250-22 700-4v38H0z" fill={LEATHER} stroke={INK} strokeWidth="2" />
-      <g stroke={INK} strokeWidth="1.2" opacity=".5">
-        <path d="M60 340l14-4M140 346l14-4M260 338l14-4M380 348l14-4M520 342l14-4M630 346l14-4" />
-      </g>
-      <g stroke="#1f4229" strokeWidth="2" fill="none">
-        <path d="M120 300l3-8 3 8M330 296l3-8 3 8M560 300l3-8 3 8M690 292l3-8 3 8" />
-      </g>
-
-      {/* the tent with its banner pole */}
-      <path
-        d="M395 312l75-118 75 118z"
-        fill={WAX}
-        stroke={INK}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="M470 194l-18 118h36z" fill="#8a1c22" />
-      <path
-        d="M423 312l47-74 47 74z"
+        d="M113 94q-3 6 0 12M116 90q-2 4-1 7"
+        stroke="#C9B27A"
+        strokeWidth="0.6"
         fill="none"
-        stroke={PARCH}
-        strokeWidth="3"
-        strokeDasharray="7 5"
+        opacity=".7"
       />
-      <path d="M455 312l15-34 15 34z" fill={INK} stroke={INK} strokeWidth="2" />
-      <path d="M470 194V168" stroke={INK} strokeWidth="3" />
-      <path d="M470 168l22 7-22 8z" fill={BRASS} stroke={INK} strokeWidth="1.5" />
+      <path d={CLOUDS} fill="#E8B88A" opacity=".28" />
+      <path
+        d={CLOUDS}
+        fill="none"
+        stroke="#F7E8C4"
+        strokeWidth="0.6"
+        opacity=".4"
+        transform="translate(6 3)"
+      />
 
-      {/* the signpost's post (the board is HTML) */}
-      {post ? (
-        <rect
-          x={SIGN.x - 4}
-          y={SIGN.plateBottom}
-          width="8"
-          height={SIGN.foot - SIGN.plateBottom}
-          fill={LEATHER}
-          stroke={INK}
-          strokeWidth="1.6"
-        />
-      ) : null}
-
-      {/* the campfire: glow, crossed logs and, while the chain runs, the flames */}
-      {burning ? <circle cx={FIRE.x} cy="300" r={85 * s} fill="url(#tt-glow)" /> : null}
-      <g stroke={INK} strokeWidth="2">
-        <rect
-          x="158"
-          y="302"
-          width="64"
-          height="10"
-          rx="4"
-          fill={LEATHER}
-          transform="rotate(-8 190 307)"
-        />
-        <rect
-          x="158"
-          y="302"
-          width="64"
-          height="10"
-          rx="4"
-          fill="#8a5a34"
-          transform="rotate(8 190 307)"
-        />
-      </g>
-      {burning ? (
-        <g
-          data-flame={flameLevel}
-          transform={`translate(${FIRE.x} 306) scale(${s}) translate(${-FIRE.x} -306)`}
-        >
-          <path
-            d="M190 305c-24-6-30-24-14-44 2 10 8 14 12 14-4-16 2-28 10-40 4 18 24 30 18 52-3 11-12 16-26 18z"
-            fill={FLAME}
-            stroke={INK}
-            strokeWidth="2"
-          />
-          <path
-            d="M190 304c-12-4-15-14-6-26 2 6 5 8 7 8-1-9 2-15 7-21 3 10 12 17 9 30-2 6-7 8-17 9z"
-            fill={FLAME_LT}
-          />
-          <path
-            d="M190 303c-5-2-7-7-2-13 1 3 2 4 3 4 0-4 1-6 3-9 1 5 5 8 3 13-1 3-3 4-7 5z"
-            fill={FLAME_CORE}
-          />
-          {flameLevel >= 3 ? (
-            <g fill={BRASS_LT}>
-              <circle cx="168" cy="262" r="1.8" />
-              <circle cx="214" cy="270" r="1.5" />
-              <circle cx="196" cy="236" r="1.6" />
-            </g>
-          ) : null}
-          {flameLevel >= 4 ? (
-            <g fill={FLAME_CORE}>
-              <circle cx="178" cy="240" r="1.4" />
-              <circle cx="208" cy="248" r="1.8" />
-              <circle cx="188" cy="224" r="1.3" />
-            </g>
-          ) : null}
-        </g>
-      ) : (
-        <g fill="#5a2a1c" stroke={INK} strokeWidth="1">
-          <circle cx="182" cy="304" r="2.6" />
-          <circle cx="197" cy="306" r="2.2" />
-        </g>
-      )}
-      <Pile logs={logs} />
-
-      {/* a d20 and a compass rose in the sky */}
-      <g transform="translate(552 62)">
+      {/* far ridge with snow and engraved lee-side strokes */}
+      <path d={FAR_D} fill="#5C607A" />
+      <g clipPath="url(#tt-far-clip)">
         <path
-          d="M0-30l26 15v30L0 30-26 15v-30z"
-          fill={OXBLOOD}
-          stroke={BRASS}
-          strokeWidth="3"
+          d={ridgeShade(FAR, 240, 3)}
+          stroke="#33384F"
+          strokeWidth="0.7"
+          opacity=".75"
+          fill="none"
+        />
+        <rect y="150" width="700" height="90" fill="url(#tt-haze)" />
+      </g>
+      <g clipPath="url(#tt-far-clip)">
+        <path
+          d={ridgeCaps(FAR, 52, 240)}
+          fill="#F1E6C8"
+          stroke="#8A8CA0"
+          strokeWidth="0.5"
           strokeLinejoin="round"
         />
+      </g>
+      <path
+        d={ridgeLine(FAR)}
+        fill="none"
+        stroke="#2B3046"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+
+      {/* middle: near ridge, lake, hamlet */}
+      <path d={NEAR_D} fill="#4A5D62" />
+      <g clipPath="url(#tt-near-clip)">
         <path
-          d="M0-30L-12 6h24zM-26-15L-12 6M26-15L12 6M-26 15L-12 6M26 15L12 6M-12 6L0 30M12 6L0 30"
+          d={ridgeShade(NEAR, 262, 8, 3.8)}
+          stroke="#26383A"
+          strokeWidth="0.6"
+          opacity=".7"
           fill="none"
-          stroke={BRASS}
-          strokeWidth="1.5"
         />
-        <text
-          x="0"
-          y="2"
-          textAnchor="middle"
-          fontFamily="Cinzel,serif"
-          fontWeight="700"
-          fontSize="11"
-          fill="#F3D98A"
-        >
-          20
-        </text>
+        <rect y="190" width="700" height="72" fill="url(#tt-haze)" opacity=".7" />
       </g>
-      <g transform="translate(628 66)">
-        <circle r="30" fill={PARCH} stroke={INK} strokeWidth="2.5" />
-        <circle r="24" fill="none" stroke={LEATHER} strokeWidth="1" strokeDasharray="2 3" />
-        <path d="M0-26L5 0 0 26-5 0z" fill={OXBLOOD} stroke={INK} strokeWidth="1.2" />
-        <path d="M-26 0L0-5 26 0 0 5z" fill={FOREST} stroke={INK} strokeWidth="1.2" />
-        <circle r="3" fill={BRASS} stroke={INK} strokeWidth="1" />
-      </g>
+      <path d={ridgeLine(NEAR)} fill="none" stroke="#1F302F" strokeWidth="0.9" />
+      <path
+        d="M0 236q60-10 130-4t100 4q-40 12-110 14T0 250z"
+        fill="url(#tt-lake)"
+        stroke="#233a4a"
+        strokeWidth="0.7"
+      />
+      <path
+        d="M14 241h60M40 246h90M102 238h70M150 244h60"
+        stroke="#C8D4D8"
+        strokeWidth="0.6"
+        opacity=".55"
+      />
+      <path d="M118 232l1 14M122 234l-1 10" stroke="#F7E8C4" strokeWidth="0.6" opacity=".4" />
+      <path
+        d="M62 226q40-14 100-6t110 22L0 266z"
+        fill="#3F5A3C"
+        stroke="#1F302F"
+        strokeWidth="0.7"
+        opacity=".0"
+      />
+      <path
+        d="M52 232q50-14 110-4 20 3 32 8-40 4-80 2z"
+        fill="#4D6A3F"
+        stroke="#1F302F"
+        strokeWidth="0.8"
+      />
+      <path d={HAM.walls} fill="#D8C9A5" stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />
+      <path d={HAM.roofs} fill="#9A3532" stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />
+      <path d={HAM.lines} fill="none" stroke={INK} strokeWidth="0.5" />
+      <path d={HAM.lit} fill="#F5B83D" />
+      <path
+        d="M0 266q70-16 150-12t130 6q80-10 150-18t140 4q60 6 130 4v110H0z"
+        fill="url(#tt-meadow)"
+        stroke="#1F302F"
+        strokeWidth="0.9"
+      />
+
+      {/* middle: the road and the woods */}
+      <path
+        d={ROAD_D}
+        fill="#C9AE7A"
+        stroke="#6B5A3A"
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+        opacity=".92"
+      />
+      <path
+        d="M140 244q40 6 90 14M240 262q30 10 44 26"
+        stroke="#8A7650"
+        strokeWidth="0.6"
+        strokeDasharray="3 4"
+        fill="none"
+      />
+      <Trees list={LEFT_TREES} fill="#2F4C38" rim="#7FA27F" line="#1B2F22" />
+      <Trees list={MID_TREES} fill="#365A40" rim="#8FB38C" line="#1B2F22" />
+      <path
+        d={stipple({ x: 220, y: 250, w: 480, h: 30 }, { count: 160, r: [0.4, 0.9], seed: 21 })}
+        fill="#1B2F22"
+        opacity=".55"
+      />
+
+      {/* near: meadow, tufts, stones */}
+      <path
+        d={tufts({ x: 4, y: 288, w: 690, h: 66 }, 120, 41)}
+        fill="none"
+        stroke="#2D4A2E"
+        strokeWidth="0.8"
+        strokeLinecap="round"
+      />
+      <path
+        d={tufts({ x: 4, y: 300, w: 690, h: 54 }, 50, 43)}
+        fill="none"
+        stroke="#8AAE74"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+        opacity=".7"
+      />
+      <path
+        d={stipple({ x: 4, y: 296, w: 690, h: 60 }, { count: 36, r: [0.7, 1.3], seed: 47 })}
+        fill="#E3C8C0"
+        opacity=".85"
+      />
+      <path
+        d={stipple({ x: 4, y: 296, w: 690, h: 60 }, { count: 22, r: [0.7, 1.2], seed: 49 })}
+        fill="#E8C86A"
+        opacity=".85"
+      />
+
+      <Tent />
+      <Props />
+      <Trees list={FRONT} fill="#233E2C" rim="#6F9570" line="#12231A" />
     </svg>
   )
 }

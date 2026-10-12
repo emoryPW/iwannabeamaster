@@ -159,3 +159,33 @@ describe('card-album frame metrics', () => {
     expect(caMetrics('medium', false).menu).toBeLessThan(m.menu)
   })
 })
+
+describe('card-album Quiet gate', { timeout: TEST_TIMEOUT }, () => {
+  const mountQuiet = (quiet: boolean): ReturnType<typeof renderWithCore> =>
+    renderWithCore(
+      <SkinProvider skin="card-album">
+        <Shell router={createRouter({ routes: stub })} />
+      </SkinProvider>,
+      { core: createTestCore({ demo: true, lang: 'en', prefs: { quiet } }), lang: 'en' }
+    )
+  beforeEach(() => {
+    window.location.hash = '#/home'
+  })
+  afterEach(() => {
+    window.location.hash = ''
+  })
+
+  it('sets html[data-ca-quiet] under Quiet and clears it on unmount', async () => {
+    const view = mountQuiet(true)
+    await ready()
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-ca-quiet'), READY)
+    view.unmount()
+    expect(document.documentElement).not.toHaveAttribute('data-ca-quiet')
+  })
+
+  it('leaves the attribute off when Quiet is off', async () => {
+    mountQuiet(false)
+    await ready()
+    expect(document.documentElement).not.toHaveAttribute('data-ca-quiet')
+  })
+})

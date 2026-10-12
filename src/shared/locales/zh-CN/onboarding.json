@@ -1,13 +1,13 @@
 {
   "onboarding": {
-    "title": "开启一个新目标",
+    "title": "新建一个目标",
     "sentence": {
-      "label": "我想成为 大师",
+      "label": "我想精通",
       "prefix": "我想成为",
       "suffix": "大师",
       "examples": "吉他、日语、人工智能",
       "placeholder": "吉他",
-      "stripped": "输入“{{typed}}”？我们只留“{{kept}}”。",
+      "stripped": "你输入的是“{{typed}}”？我们会保留“{{kept}}”。",
       "tooShort": "名称至少需要 {{min}} 个字。"
     },
     "templates": {
@@ -31,16 +31,16 @@
       "priorHelp": "你已有的练习小时数。只会提高段位和等级，不影响别的。",
       "priorInvalid": "请填 0 到 10,000 之间的小时数。",
       "why": "为什么这对你重要",
-      "whyHint": "可不填。升到新段位时会再给你看到它。",
+      "whyHint": "可不填。升到新段位时会再拿给你看。",
       "pace": "每日节奏",
       "paceOption": "每天 {{count}} 分钟",
       "paceHelp": "每日进度环按这个节奏填满。随时可以在设置里修改。",
       "priorStart": "这会让你从 {{level}}（{{rank}}）开始。"
     },
-    "plant": "开始这个目标",
+    "plant": "创建这个目标",
     "planting": "正在搭建营地",
     "skip": "跳过",
-    "failed": "暂时没能创建。你的练习时间是安全的，再试一次。",
+    "failed": "暂时没能创建。你的练习时间不会丢，再试一次吧。",
     "scene": {
       "label": "你的营地正在搭建"
     }

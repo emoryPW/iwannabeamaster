@@ -7,6 +7,7 @@ import zhAchievements from '@shared/locales/zh-CN/achievements.json'
 import { WallHarness, makeWallSets, runWallContract } from '../../_fallback/wallContract'
 import { part } from '../parts/AchievementWall'
 import { gridTarget, mapCells, mapTarget, metricsFor } from './keys'
+import { entryLabel, entryNo } from './entryNo'
 import { wrapCardAlbum } from './testing'
 
 const Wall = part.component
@@ -119,6 +120,43 @@ describe('WALL-02 keyboard model (rendered)', () => {
   })
 })
 
+describe('WALL-02 card numbers and tab stop', () => {
+  const noOf = (key: string): string | null =>
+    screen.getByTestId(`achievement-${key}`).querySelector('.ca-card-no')?.textContent ?? null
+
+  it('prints the catalog number of a key, whatever page, set or view it is shown in', async () => {
+    mount()
+    const user = userEvent.setup()
+    // the wall harness only uses real catalog keys for HOURS_1; its other keys are not in the catalog and show no number
+    const before = noOf('HOURS_1')
+    expect(before).toBe(entryLabel(entryNo('HOURS_1') as number))
+    expect(before).toBe('001')
+    await user.click(screen.getByTestId('inv-tab-flame'))
+    await user.click(screen.getByTestId('inv-pager-next'))
+    expect(screen.getAllByTestId(/^achievement-/)[0].querySelector('.ca-card-no')).toBeNull()
+    await user.click(screen.getByTestId('inv-tab-hours'))
+    expect(noOf('HOURS_1')).toBe(before)
+    await user.click(screen.getByTestId('inv-view-list'))
+    await user.click(screen.getByTestId('inv-view-grid'))
+    expect(noOf('HOURS_1')).toBe(before)
+  })
+
+  it('keeps one tab stop in the grid and the same keyboard targets', async () => {
+    mount()
+    const user = userEvent.setup()
+    await user.click(screen.getByTestId('inv-tab-flame'))
+    const cells = within(screen.getByTestId('inv-grid')).getAllByRole('gridcell')
+    expect(cells.filter((c) => c.getAttribute('tabindex') === '0')).toHaveLength(1)
+    screen.getByTestId('achievement-FLAME_1').focus()
+    await user.keyboard('{PageDown}')
+    expect(document.activeElement).toBe(screen.getByTestId('achievement-FLAME_13'))
+    await user.keyboard('{PageUp}')
+    expect(document.activeElement).toBe(screen.getByTestId('achievement-FLAME_1'))
+    await user.keyboard('{ArrowDown}')
+    expect(screen.getByTestId('achievement-FLAME_7').getAttribute('aria-selected')).toBe('true')
+  })
+})
+
 describe('WALL-03 hidden slots', () => {
   it('shows ??? for the name and no tier', () => {
     mount()
@@ -184,7 +222,7 @@ describe('card-album wall', () => {
     expect(screen.getByTestId('inv-detail').textContent).toMatch(/How credit works/)
     expect(screen.getByTestId('inv-next').textContent).toMatch(/66 h to go/)
     expect(screen.getByTestId('inv-recent')).toBeTruthy()
-    expect(screen.getByTestId('achievement-HOURS_1').querySelector('svg.ca-medal')).toBeTruthy()
+    expect(screen.getByTestId('achievement-HOURS_1').querySelector('svg.ca-card-win')).toBeTruthy()
     expect(container.querySelector('.ca-wall')?.getAttribute('data-tier')).toBe('full')
     await expectNoAxeViolations(container)
   })

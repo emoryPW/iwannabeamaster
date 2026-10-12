@@ -2,6 +2,14 @@
 
 All notable changes. Versions follow `package.json`; the Steam build description is `v<version>+<git sha>`.
 
+## Unreleased (art redesign)
+
+- **Four looks redrawn.** Pixel Quest is unchanged. Ukiyo-e is now a coastal post-station print, Danqing a warm-paper blue-green landscape scroll, Adventurer's Handbook an engraved atlas with a live camp inset, and Card Album a collector card with name bar, illustration window and description strip. Rank, achievement and badge art now has distinct subjects instead of recoloured shapes.
+- **More motion.** Start, pause, resume, saved, reward, detail and selection each have a short one-shot effect per look. Reduce Motion, Quiet and a hidden window turn them off. The four looks no longer run an idle sheen.
+- **Chinese text reviewed.** 153 strings were rewritten and checked one by one. The twelve rank names, Steam wording and the flashy-outline name are consistent. CJK font subsets now cover every shipped character.
+- **Replaceable artwork.** Scenery can be swapped for reviewed raster art without touching the live data layer. A safe intake script and a standalone art studio page let a remote designer annotate screenshots and hand off images.
+- **Fixes.** Ukiyo-e reward icon stays centred, the Tabletop map is no longer cropped at medium widths, Card Album panels respect Reduce Motion.
+
 ## 1.0.0 (first release)
 
 The first public version of I Wanna Be A Master: a calm, offline desktop tracker for practising a skill toward 10,000 hours.

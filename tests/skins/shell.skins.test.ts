@@ -32,7 +32,10 @@ describe('SKN-10 shell contract for every available skin', () => {
             createElement(SkinProvider, { skin, children: createElement(Shell, { router }) }),
             { core: createTestCore({ demo: true, lang }), lang }
           )
-          await waitFor(() => expect(screen.getByTestId(`nav-${route}`)).toBeInTheDocument())
+          // The first load of a lazy skin chunk can take longer than the 1s default.
+          await waitFor(() => expect(screen.getByTestId(`nav-${route}`)).toBeInTheDocument(), {
+            timeout: 10_000
+          })
           await waitFor(() => expect(screen.queryByTestId('page-loading')).toBeNull(), {
             timeout: 4000
           })

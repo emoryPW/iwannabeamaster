@@ -4,7 +4,7 @@
     "label": "计时器",
     "node": "你在练习什么？",
     "nodePlaceholder": "搜索目标",
-    "nodeNone": "先添加一个目标再开始计时",
+    "nodeNone": "先新建一个目标，再开始计时",
     "mode": "模式",
     "modeStopwatch": "正向计时",
     "modeMinutes": "倒计时 {{count}} 分钟",
@@ -20,8 +20,8 @@
     "over": "已超出目标 {{time}}",
     "countdownProgress": "倒计时进度",
     "paused": "已暂停",
-    "pausedSleep": "已暂停（睡眠）",
-    "pausedGap": "已暂停（时钟跳变）",
+    "pausedSleep": "已暂停（电脑睡眠）",
+    "pausedGap": "已暂停（系统时间突然变了）",
     "running": "练习中",
     "startSub": "练习",
     "elapsedShort": "已用",
@@ -30,7 +30,7 @@
     "pausedShort": "已暂停",
     "modeMinutesShort": "{{count}} 分钟",
     "modeCustomShort": "自定义",
-    "customOpen": "设置倒计时长度",
+    "customOpen": "设置倒计时时长",
     "optionsShort": "选项"
   },
   "announce": {
@@ -40,22 +40,22 @@
     "started": "计时已开始"
   },
   "toast": {
-    "switched": "已在 {{from}} 记录 {{minutes}} 分钟，现在开始计时 {{to}}。",
-    "switchedShort": "现在开始计时 {{to}}。",
-    "switchedSec": "已保存 {{from}} 的 {{seconds}} 秒，现在开始计时 {{to}}。"
+    "switched": "已为 {{from}} 保存 {{minutes}} 分钟，现在开始为 {{to}} 计时。",
+    "switchedShort": "现在开始为 {{to}} 计时。",
+    "switchedSec": "已为 {{from}} 保存 {{seconds}} 秒，现在开始为 {{to}} 计时。"
   },
   "prompt": {
     "title": "还在练习吗？",
-    "body": "你在 {{node}} 上已经练了 {{time}}。告诉我们什么时候停，或者继续。",
+    "body": "你在 {{node}} 上已经练了 {{time}}。告诉我们什么时候停，或者继续练。",
     "keep": "继续",
     "stopNow": "现在停止",
-    "stopAt": "停在",
+    "stopAt": "停止时间",
     "stopAtTime": "停在这个时间",
     "stopAtLabel": "你停下的时间"
   },
   "goal": {
     "title": "目标达成",
-    "body": "你在 {{node}} 上完成了 {{time}}，干得好。",
+    "body": "你在 {{node}} 上完成了 {{time}} 的目标，干得好。",
     "keep": "继续",
     "stop": "停止"
   },
@@ -67,14 +67,14 @@
   },
   "recovered": {
     "title": "时间已保存",
-    "body": "计时进行时应用关闭了。我们保存了 {{node}} 的 {{time}}。",
+    "body": "计时的时候应用关掉了，我们帮你保存了 {{node}} 的 {{time}}。",
     "ok": "好的"
   },
   "missing": {
     "title": "计时自动停止了",
-    "body": "一段时间没有回应，所以我们保存到提问时为止的时间。之后约 {{time}} 没有计入。",
+    "body": "有一段时间没人回应，所以我们只保存到提问那一刻。之后大约 {{time}} 没有算进去。",
     "add": "补上缺少的时间",
-    "dismiss": "暂不"
+    "dismiss": "以后再说"
   },
   "node": {
     "unknown": "你的目标"

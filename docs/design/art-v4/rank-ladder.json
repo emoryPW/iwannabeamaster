@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-10-12T21:32:07.583Z",
+  "checker": "claude-opus-5-5",
+  "checkerEffort": "medium",
+  "translator": "gemini-3.8-flash-high",
+  "translatorEffort": "xhigh",
+  "ladder": [
+    {
+      "index": 0,
+      "hours": 0,
+      "en": "Newcomer",
+      "zh": "新手"
+    },
+    {
+      "index": 1,
+      "hours": 10,
+      "en": "Explorer",
+      "zh": "探路者"
+    },
+    {
+      "index": 2,
+      "hours": 50,
+      "en": "Learner",
+      "zh": "入门者"
+    },
+    {
+      "index": 3,
+      "hours": 100,
+      "en": "Apprentice",
+      "zh": "学徒"
+    },
+    {
+      "index": 4,
+      "hours": 250,
+      "en": "Practitioner",
+      "zh": "熟手"
+    },
+    {
+      "index": 5,
+      "hours": 500,
+      "en": "Journeyman",
+      "zh": "工匠"
+    },
+    {
+      "index": 6,
+      "hours": 1000,
+      "en": "Adept",
+      "zh": "能手"
+    },
+    {
+      "index": 7,
+      "hours": 2500,
+      "en": "Specialist",
+      "zh": "行家"
+    },
+    {
+      "index": 8,
+      "hours": 5000,
+      "en": "Expert",
+      "zh": "专家"
+    },
+    {
+      "index": 9,
+      "hours": 7500,
+      "en": "Virtuoso",
+      "zh": "妙手"
+    },
+    {
+      "index": 10,
+      "hours": 9000,
+      "en": "Luminary",
+      "zh": "名家"
+    },
+    {
+      "index": 11,
+      "hours": 10000,
+      "en": "Master",
+      "zh": "大师"
+    }
+  ],
+  "check": {
+    "verdict": "approve",
+    "ascending": true,
+    "uniformStyle": true,
+    "problems": [
+      {
+        "index": 1,
+        "issue": "Non-blocking style note: 探路者 and 入门者 (index 2) use the -者 suffix, while the rest use -手, -家 or plain nouns. All are still plain person titles, so this does not break uniform style.",
+        "suggest": "Keep as is."
+      },
+      {
+        "index": 4,
+        "issue": "Non-blocking faithfulness note: 熟手 is a looser rendering of 'Practitioner'. It conveys hands-on experience, which is acceptable for a game title, and it is not adjacent to the similar 能手 (index 6).",
+        "suggest": "Keep as is."
+      },
+      {
+        "index": 5,
+        "issue": "Non-blocking note: 工匠 can read as a job name rather than a rank, but it is a standard rendering of 'Journeyman'. Ranking it above 熟手 and below 能手 is plausible and is not an inversion.",
+        "suggest": "Keep as is."
+      },
+      {
+        "index": 7,
+        "issue": "Non-blocking faithfulness note: 行家 is a looser rendering of 'Specialist', but it is idiomatic and correctly sits between 能手 and 专家.",
+        "suggest": "Keep as is."
+      }
+    ],
+    "summary": "Prestige rises steadily: 新手 < 探路者 < 入门者 < 学徒 < 熟手 < 工匠 < 能手 < 行家 < 专家 < 妙手 < 名家 < 大师. No neighbouring rows are near-synonyms; 熟手 and 能手 are two rows apart. Every rendering is faithful or acceptably idiomatic. Because these are in-game titles for hour thresholds, 专家 and 大师 are not real-world competence claims. Notes are register-only and non-blocking. Approve."
+  }
+}

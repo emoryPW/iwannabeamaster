@@ -38,14 +38,14 @@ export const HOUR_RUNGS: readonly { n: number; hours: Bi; total: Bi; tier: Tier 
   },
   {
     n: 500,
-    hours: B('Half a Thousand', '半千'),
+    hours: B('Half a Thousand', '五百小时'),
     total: B('A Strong Current', '江河奔流'),
     tier: 3
   },
   { n: 1000, hours: B('Four Digits', '四位数'), total: B('Deep Water', '积水成渊'), tier: 3 },
   {
     n: 2500,
-    hours: B('Quarter-Master', '四分之一大师'),
+    hours: B('Quarter-Master', '走完四分之一'),
     total: B('Open Water', '海阔天空'),
     tier: 3
   },
@@ -85,10 +85,10 @@ export const STREAK_NAMED: ReadonlyMap<number, { name: Bi; tier: Tier }> = new M
   [1, { name: B('First Spark', '第一簇火苗'), tier: 1 }],
   [2, { name: B('Back to Back', '连着两天'), tier: 1 }],
   [3, { name: B('Three in a Row', '连续三天'), tier: 1 }],
-  [5, { name: B('High Five', '击掌五天'), tier: 1 }],
+  [5, { name: B('High Five', '练满五天'), tier: 1 }],
   [7, { name: B('One Full Week', '整整一周'), tier: 2 }],
   [10, { name: B('Double Digits', '迈入两位数'), tier: 2 }],
-  [30, { name: B('Thirty Days Strong', '三十而立'), tier: 2 }],
+  [30, { name: B('Thirty Days Strong', '坚持三十天'), tier: 2 }],
   [50, { name: B('Halfway to a Hundred', '百日过半'), tier: 2 }],
   [60, { name: B("It's Becoming a Habit", '渐成习惯'), tier: 2 }],
   [90, { name: B('A Full Season', '整整一季'), tier: 2 }],
@@ -205,7 +205,7 @@ export const OTHER_ACHIEVEMENTS: readonly FixedAchievement[] = [
     'TO_THE_MINUTE',
     'Down to the Minute',
     '精确到分钟',
-    B('Fill a sub-goal you planned in under an hour.', '练满一个计划不足一小时的子目标。'),
+    B('Fill a sub-goal you planned in under an hour.', '练满一个计划时长不到一小时的子目标。'),
     1,
     'tree',
     'minuteNodesCleared',
@@ -288,7 +288,7 @@ export const OTHER_ACHIEVEMENTS: readonly FixedAchievement[] = [
     'DEEP_DIVE',
     'Deep Dive',
     '深潜',
-    B('Run the timer for 90 minutes without pausing.', '一次不暂停的 90 分钟计时。'),
+    B('Run the timer for 90 minutes without pausing.', '连续计时 90 分钟，中途不暂停。'),
     1,
     'clock',
     'longestTimerSegmentSec',
@@ -347,7 +347,7 @@ export const OTHER_ACHIEVEMENTS: readonly FixedAchievement[] = [
     '及时转向',
     B(
       'Archive a mastery with 10+ hours and start another. That is not quitting.',
-      '归档已练 10 小时以上的目标并开启新目标。这不叫放弃。'
+      '归档已练 10 小时以上的目标并新建一个目标。这不算放弃。'
     ),
     1,
     'key',

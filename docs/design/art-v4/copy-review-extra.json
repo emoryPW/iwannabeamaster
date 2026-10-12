@@ -1,0 +1,3967 @@
+{
+  "models": {
+    "translator": "gemini-3.8-flash-high",
+    "translatorEffort": "xhigh",
+    "checker": "claude-opus-5-5",
+    "checkerEffort": "medium"
+  },
+  "items": {
+    "src/shared/achievementData.ts:15:31": {
+      "file": "src/shared/achievementData.ts",
+      "line": 15,
+      "quote": "'",
+      "en": "The First Hour",
+      "context": "hours: B('The First Hour', '第一小时'),",
+      "old": "第一小时",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:16:36": {
+      "file": "src/shared/achievementData.ts",
+      "line": 16,
+      "quote": "'",
+      "en": "A Drop in the Ocean",
+      "context": "total: B('A Drop in the Ocean', '沧海一粟'),",
+      "old": "沧海一粟",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:19:34": {
+      "file": "src/shared/achievementData.ts",
+      "line": 19,
+      "quote": "'",
+      "en": "Warming Up",
+      "context": "{ n: 10, hours: B('Warming Up', '热身完毕'), total: B('Drop by Drop', '点点滴滴'), tier: 2 },",
+      "old": "热身完毕",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:19:68": {
+      "file": "src/shared/achievementData.ts",
+      "line": 19,
+      "quote": "'",
+      "en": "Drop by Drop",
+      "context": "{ n: 10, hours: B('Warming Up', '热身完毕'), total: B('Drop by Drop', '点点滴滴'), tier: 2 },",
+      "old": "点点滴滴",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:22:32": {
+      "file": "src/shared/achievementData.ts",
+      "line": 22,
+      "quote": "'",
+      "en": "Getting Serious",
+      "context": "hours: B('Getting Serious', '动真格了'),",
+      "old": "动真格了",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:23:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 23,
+      "quote": "'",
+      "en": "Little by Little",
+      "context": "total: B('Little by Little', '积少成多'),",
+      "old": "积少成多",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:28:34": {
+      "file": "src/shared/achievementData.ts",
+      "line": 28,
+      "quote": "'",
+      "en": "The First Percent",
+      "context": "hours: B('The First Percent', '百分之一'),",
+      "old": "百分之一",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:29:31": {
+      "file": "src/shared/achievementData.ts",
+      "line": 29,
+      "quote": "'",
+      "en": "A Small Stream",
+      "context": "total: B('A Small Stream', '汇成小溪'),",
+      "old": "汇成小溪",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:32:38": {
+      "file": "src/shared/achievementData.ts",
+      "line": 32,
+      "quote": "'",
+      "en": "Rain or Shine",
+      "context": "{ n: 200, hours: B('Rain or Shine', '风雨无阻'), total: B('Steady Flow', '细水长流'), tier: 3 },",
+      "old": "风雨无阻",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:32:71": {
+      "file": "src/shared/achievementData.ts",
+      "line": 32,
+      "quote": "'",
+      "en": "Steady Flow",
+      "context": "{ n: 200, hours: B('Rain or Shine', '风雨无阻'), total: B('Steady Flow', '细水长流'), tier: 3 },",
+      "old": "细水长流",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:35:37": {
+      "file": "src/shared/achievementData.ts",
+      "line": 35,
+      "quote": "'",
+      "en": "Three Hundred Strong",
+      "context": "hours: B('Three Hundred Strong', '三百壮士'),",
+      "old": "三百壮士",
+      "status": "unchanged",
+      "attempts": [
+        {
+          "candidate": "三百小时",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "Fidelity: the English is a stylized achievement title that puns on the 300 Spartans, not a literal unit label. “三百小时” turns it into a plain stat and loses the character, and it likely duplicates the achievement description, which should already state the hour count. Tokens: none to preserve, so this is fine. Glossary and forbidden words: no issues. Naturalness and concision: the old “三百壮士” is already natural mainland Chinese, short, relaxed and pressure-free, and it keeps the wordplay. It is clear enough to a newcomer as a title as long as the description explains the 300 hours. It adds no promises. Recommendation: keep “三百壮士”. “三百勇士” is also acceptable, since it matches the common mainland rendering “斯巴达三百勇士”. Do not use “三百小时” as the title."
+        },
+        {
+          "candidate": "三百壮士",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "unchanged"
+        }
+      ],
+      "audited": true,
+      "reason": "三百壮士 points to the Spartan 'warriors' film. It has nothing to do with practice hours and confuses novices. Use something plain like 三百小时.",
+      "hash": "e6e479c3a2a169a2",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:36:29": {
+      "file": "src/shared/achievementData.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "Rising Water",
+      "context": "total: B('Rising Water', '水涨船高'),",
+      "old": "水涨船高",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:41:32": {
+      "file": "src/shared/achievementData.ts",
+      "line": 41,
+      "quote": "'",
+      "en": "Half a Thousand",
+      "context": "hours: B('Half a Thousand', '半千'),",
+      "old": "半千",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "五百小时",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "「五百小时」 keeps the meaning of the 500-hour milestone. The 'half a thousand' wordplay is lost, but the old 「半千」 reads archaic and unclear to novices in mainland usage, so this trade-off is acceptable. It is short, plain and natural as an achievement title, and it adds no promises or mechanics. No placeholders, markup, glossary terms or forbidden words are involved. Optional: if sibling hour titles use playful phrasing (not plain numbers), consider a light variant like 「五百小时达成」 for consistency. Otherwise fine as is."
+        }
+      ],
+      "audited": true,
+      "reason": "半千 is stiff and unnatural in modern Mandarin, so readers won't easily see it means 500 hours. Use 五百小时 or similar.",
+      "hash": "ab0a02f6d681e14e",
+      "final": "五百小时",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:42:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "A Strong Current",
+      "context": "total: B('A Strong Current', '江河奔流'),",
+      "old": "江河奔流",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:45:37": {
+      "file": "src/shared/achievementData.ts",
+      "line": 45,
+      "quote": "'",
+      "en": "Four Digits",
+      "context": "{ n: 1000, hours: B('Four Digits', '四位数'), total: B('Deep Water', '积水成渊'), tier: 3 },",
+      "old": "四位数",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:45:68": {
+      "file": "src/shared/achievementData.ts",
+      "line": 45,
+      "quote": "'",
+      "en": "Deep Water",
+      "context": "{ n: 1000, hours: B('Four Digits', '四位数'), total: B('Deep Water', '积水成渊'), tier: 3 },",
+      "old": "积水成渊",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:48:31": {
+      "file": "src/shared/achievementData.ts",
+      "line": 48,
+      "quote": "'",
+      "en": "Quarter-Master",
+      "context": "hours: B('Quarter-Master', '四分之一大师'),",
+      "old": "四分之一大师",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "走完四分之一",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "Approve. The candidate is better than the old string. The old “四分之一大师” is a literal calque that loses the quartermaster pun. It also adds “大师”, which implies the app grants mastery and conflicts with the no-promised-expertise rule. “走完四分之一” keeps the real meaning: you have reached a quarter of your hours toward the goal. It is plain, natural mainland Chinese, short enough for an achievement label, and relaxed without pressure or 鸡汤. A first-time user can understand it right away. There are no placeholders, markup, or number formats to preserve, no glossary terms are involved, it uses no forbidden words, and it adds no mechanics. The pun is untranslatable, so dropping it is acceptable. Optional: if this label appears without context showing it refers to the hours goal, consider “目标走完四分之一”. As-is it is fine for the hours achievement set."
+        }
+      ],
+      "audited": true,
+      "reason": "四分之一大师 calls the user a (quarter) 'master', which promises expertise the app never grants. It also reads awkwardly. Use something like 四分之一路程 or 走完四分之一.",
+      "hash": "b3b55e07f76f68aa",
+      "final": "走完四分之一",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:49:27": {
+      "file": "src/shared/achievementData.ts",
+      "line": 49,
+      "quote": "'",
+      "en": "Open Water",
+      "context": "total: B('Open Water', '海阔天空'),",
+      "old": "海阔天空",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:54:40": {
+      "file": "src/shared/achievementData.ts",
+      "line": 54,
+      "quote": "'",
+      "en": "Halfway Up the Mountain",
+      "context": "hours: B('Halfway Up the Mountain', '半山腰'),",
+      "old": "半山腰",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:55:36": {
+      "file": "src/shared/achievementData.ts",
+      "line": 55,
+      "quote": "'",
+      "en": "All Rivers, One Sea",
+      "context": "total: B('All Rivers, One Sea', '百川归海'),",
+      "old": "百川归海",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:60:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 60,
+      "quote": "'",
+      "en": "The Last Stretch",
+      "context": "hours: B('The Last Stretch', '登顶在望'),",
+      "old": "登顶在望",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:61:32": {
+      "file": "src/shared/achievementData.ts",
+      "line": 61,
+      "quote": "'",
+      "en": "Riding the Tide",
+      "context": "total: B('Riding the Tide', '乘风破浪'),",
+      "old": "乘风破浪",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:66:36": {
+      "file": "src/shared/achievementData.ts",
+      "line": 66,
+      "quote": "'",
+      "en": "I Wanna Be A Master",
+      "context": "hours: B('I Wanna Be A Master', '我想成为大师'),",
+      "old": "我想成为大师",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:67:32": {
+      "file": "src/shared/achievementData.ts",
+      "line": 67,
+      "quote": "'",
+      "en": "The Whole Ocean",
+      "context": "total: B('The Whole Ocean', '汪洋大海'),",
+      "old": "汪洋大海",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:85:31": {
+      "file": "src/shared/achievementData.ts",
+      "line": 85,
+      "quote": "'",
+      "en": "First Spark",
+      "context": "[1, { name: B('First Spark', '第一簇火苗'), tier: 1 }],",
+      "old": "第一簇火苗",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:86:32": {
+      "file": "src/shared/achievementData.ts",
+      "line": 86,
+      "quote": "'",
+      "en": "Back to Back",
+      "context": "[2, { name: B('Back to Back', '连着两天'), tier: 1 }],",
+      "old": "连着两天",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:87:34": {
+      "file": "src/shared/achievementData.ts",
+      "line": 87,
+      "quote": "'",
+      "en": "Three in a Row",
+      "context": "[3, { name: B('Three in a Row', '连续三天'), tier: 1 }],",
+      "old": "连续三天",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:88:29": {
+      "file": "src/shared/achievementData.ts",
+      "line": 88,
+      "quote": "'",
+      "en": "High Five",
+      "context": "[5, { name: B('High Five', '击掌五天'), tier: 1 }],",
+      "old": "击掌五天",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "连续五天",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "“连续” may add a mechanic. “High Five” only plays on the number 5 and says nothing about consecutive days. The old text “击掌五天” also does not say the days are consecutive. If this achievement counts any 5 practice days and the streak can break, “连续五天” makes a wrong promise and could confuse users who practiced 5 days with gaps. Check the unlock condition in achievementData.ts. If it really is a 5-day streak, “连续五天” is fine: accurate, natural, short and clear. Otherwise use something neutral such as “练满五天” or “五天达成”. If you want to keep the pun, try “击个掌：五天”, but don't keep the stiff “击掌五天”. Tokens and glossary: no issues, and no forbidden words."
+        },
+        {
+          "candidate": "练满五天",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "练满五天 is natural, short, and clear to a beginner. It conveys the 5-day milestone without inventing a mechanic: it doesn't add “连续”, which the source doesn't state. Dropping the “High Five” pun is acceptable because the old 击掌五天 is a literal calque that reads oddly in Chinese. There are no placeholders or markup, no forbidden words, and no glossary conflicts. The tone is relaxed and adds no pressure."
+        }
+      ],
+      "audited": true,
+      "reason": "击掌五天 is a literal take on 'High Five' and makes no sense in Chinese. Use plain wording such as 连续五天 or 五连胜.",
+      "hash": "d0e76b9812eda997",
+      "final": "练满五天",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:89:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 89,
+      "quote": "'",
+      "en": "One Full Week",
+      "context": "[7, { name: B('One Full Week', '整整一周'), tier: 2 }],",
+      "old": "整整一周",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:90:34": {
+      "file": "src/shared/achievementData.ts",
+      "line": 90,
+      "quote": "'",
+      "en": "Double Digits",
+      "context": "[10, { name: B('Double Digits', '迈入两位数'), tier: 2 }],",
+      "old": "迈入两位数",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:91:39": {
+      "file": "src/shared/achievementData.ts",
+      "line": 91,
+      "quote": "'",
+      "en": "Thirty Days Strong",
+      "context": "[30, { name: B('Thirty Days Strong', '三十而立'), tier: 2 }],",
+      "old": "三十而立",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "坚持三十天",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "Approve. “坚持三十天” is accurate, plain mainland Chinese, and clear to new users. It fits as a short achievement label and keeps the sense of sustained effort in “Strong” without adding a promise. It also avoids being too specific: “连续三十天” would assert a consecutive-day streak mechanic the source doesn't state. It is a clear improvement over “三十而立”, an idiom about turning thirty and becoming established in life. That pun can mislead novices, and its 'achieved success' meaning goes beyond the source. No placeholders, glossary terms, or forbidden words apply."
+        }
+      ],
+      "audited": true,
+      "reason": "三十而立 is a Confucian idiom about turning 30 and becoming established in life. That overreaches for a 30-day streak and implies an accomplishment. Use something plain like 坚持三十天.",
+      "hash": "b5724255dce3f70a",
+      "final": "坚持三十天",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:92:41": {
+      "file": "src/shared/achievementData.ts",
+      "line": 92,
+      "quote": "'",
+      "en": "Halfway to a Hundred",
+      "context": "[50, { name: B('Halfway to a Hundred', '百日过半'), tier: 2 }],",
+      "old": "百日过半",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:93:42": {
+      "file": "src/shared/achievementData.ts",
+      "line": 93,
+      "quote": "'",
+      "en": "It's Becoming a Habit",
+      "context": "[60, { name: B(\"It's Becoming a Habit\", '渐成习惯'), tier: 2 }],",
+      "old": "渐成习惯",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:94:34": {
+      "file": "src/shared/achievementData.ts",
+      "line": 94,
+      "quote": "'",
+      "en": "A Full Season",
+      "context": "[90, { name: B('A Full Season', '整整一季'), tier: 2 }],",
+      "old": "整整一季",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:95:39": {
+      "file": "src/shared/achievementData.ts",
+      "line": 95,
+      "quote": "'",
+      "en": "Hundred-Day Flame",
+      "context": "[100, { name: B('Hundred-Day Flame', '百日不熄'), tier: 3 }],",
+      "old": "百日不熄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:96:43": {
+      "file": "src/shared/achievementData.ts",
+      "line": 96,
+      "quote": "'",
+      "en": "Two-Hundred-Day Flame",
+      "context": "[200, { name: B('Two-Hundred-Day Flame', '两百日不熄'), tier: 3 }],",
+      "old": "两百日不熄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:97:45": {
+      "file": "src/shared/achievementData.ts",
+      "line": 97,
+      "quote": "'",
+      "en": "Three-Hundred-Day Flame",
+      "context": "[300, { name: B('Three-Hundred-Day Flame', '三百日不熄'), tier: 3 }],",
+      "old": "三百日不熄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:98:41": {
+      "file": "src/shared/achievementData.ts",
+      "line": 98,
+      "quote": "'",
+      "en": "Once Around the Sun",
+      "context": "[365, { name: B('Once Around the Sun', '绕日一周'), tier: 3 }],",
+      "old": "绕日一周",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:99:43": {
+      "file": "src/shared/achievementData.ts",
+      "line": 99,
+      "quote": "'",
+      "en": "Five Hundred Sunrises",
+      "context": "[500, { name: B('Five Hundred Sunrises', '五百个日出'), tier: 3 }],",
+      "old": "五百个日出",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:100:41": {
+      "file": "src/shared/achievementData.ts",
+      "line": 100,
+      "quote": "'",
+      "en": "Thousand-Day Flame",
+      "context": "[1000, { name: B('Thousand-Day Flame', '千日不熄'), tier: 4 }],",
+      "old": "千日不熄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:101:36": {
+      "file": "src/shared/achievementData.ts",
+      "line": 101,
+      "quote": "'",
+      "en": "The Long Haul",
+      "context": "[2000, { name: B('The Long Haul', '长路漫漫'), tier: 3 }],",
+      "old": "长路漫漫",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:102:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 102,
+      "quote": "'",
+      "en": "Deep Roots",
+      "context": "[5000, { name: B('Deep Roots', '根深叶茂'), tier: 3 }],",
+      "old": "根深叶茂",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:103:46": {
+      "file": "src/shared/achievementData.ts",
+      "line": 103,
+      "quote": "'",
+      "en": "Ten-Thousand-Day Flame",
+      "context": "[10000, { name: B('Ten-Thousand-Day Flame', '万日不熄'), tier: 4 }]",
+      "old": "万日不熄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:113:42": {
+      "file": "src/shared/achievementData.ts",
+      "line": 113,
+      "quote": "'",
+      "en": "A Month of Practice",
+      "context": "{ n: 30, name: B('A Month of Practice', '练满一个月'), tier: 2 },",
+      "old": "练满一个月",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:114:47": {
+      "file": "src/shared/achievementData.ts",
+      "line": 114,
+      "quote": "'",
+      "en": "A Hundred Practice Days",
+      "context": "{ n: 100, name: B('A Hundred Practice Days', '百日之功'), tier: 3 },",
+      "old": "百日之功",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:115:42": {
+      "file": "src/shared/achievementData.ts",
+      "line": 115,
+      "quote": "'",
+      "en": "A Year of Practice",
+      "context": "{ n: 365, name: B('A Year of Practice', '一年之功'), tier: 3 }",
+      "old": "一年之功",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:156:2": {
+      "file": "src/shared/achievementData.ts",
+      "line": 156,
+      "quote": "'",
+      "en": "",
+      "context": "'排上日程',",
+      "old": "排上日程",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:157:39": {
+      "file": "src/shared/achievementData.ts",
+      "line": 157,
+      "quote": "'",
+      "en": "Schedule your first plan block.",
+      "context": "B('Schedule your first plan block.', '安排你的第一个计划块。'),",
+      "old": "安排你的第一个计划块。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:165:29": {
+      "file": "src/shared/achievementData.ts",
+      "line": 165,
+      "quote": "'",
+      "en": "Just as Planned",
+      "context": "name: B('Just as Planned', '照计划行事'),",
+      "old": "照计划行事",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:177:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 177,
+      "quote": "'",
+      "en": "",
+      "context": "'我想成为……',",
+      "old": "我想成为……",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:178:36": {
+      "file": "src/shared/achievementData.ts",
+      "line": 178,
+      "quote": "'",
+      "en": "Create your first mastery.",
+      "context": "B('Create your first mastery.', '创建你的第一个目标。'),",
+      "old": "创建你的第一个目标。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:187:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 187,
+      "quote": "'",
+      "en": "",
+      "context": "'第一天',",
+      "old": "第一天",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:188:43": {
+      "file": "src/shared/achievementData.ts",
+      "line": 188,
+      "quote": "'",
+      "en": "Finish a 15-minute timed session.",
+      "context": "B('Finish a 15-minute timed session.', '用计时器完成一次 15 分钟的练习。'),",
+      "old": "用计时器完成一次 15 分钟的练习。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:197:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 197,
+      "quote": "'",
+      "en": "",
+      "context": "'分而治之',",
+      "old": "分而治之",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:198:38": {
+      "file": "src/shared/achievementData.ts",
+      "line": 198,
+      "quote": "'",
+      "en": "Add 3 sub-goals of your own.",
+      "context": "B('Add 3 sub-goals of your own.', '亲手添加 3 个子目标。'),",
+      "old": "亲手添加 3 个子目标。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:207:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 207,
+      "quote": "'",
+      "en": "",
+      "context": "'精确到分钟',",
+      "old": "精确到分钟",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:208:55": {
+      "file": "src/shared/achievementData.ts",
+      "line": 208,
+      "quote": "'",
+      "en": "Fill a sub-goal you planned in under an hour.",
+      "context": "B('Fill a sub-goal you planned in under an hour.', '练满一个计划不足一小时的子目标。'),",
+      "old": "练满一个计划不足一小时的子目标。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "练满一个计划时长不到一小时的子目标。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The text is accurate and natural, and there are no placeholders or tags to keep. Adding 时长 makes clear that the sub-goal's planned duration is under an hour, which is easier for new users to follow than the old 计划不足一小时. 练满 matches the 'fill' idea. The glossary term 子目标 is consistent with 目标. The wording is concise, adds no new promises or mechanics, avoids forbidden words, and keeps the full-width 。. One check: the English could also be read as 'fill it within an hour'. The old and new versions both read it as planned duration, so please confirm that against the achievement's actual trigger logic."
+        }
+      ],
+      "audited": true,
+      "reason": "练满一个计划不足一小时的子目标 is hard to parse: it's unclear what is 'under an hour'. Clearer: 练满一个计划时长不到一小时的子目标.",
+      "hash": "163e6acc85500e19",
+      "final": "练满一个计划时长不到一小时的子目标。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:217:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 217,
+      "quote": "'",
+      "en": "",
+      "context": "'关卡通过',",
+      "old": "关卡通过",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:220:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 220,
+      "quote": "'",
+      "en": "",
+      "context": "'练满一个子目标的小时预算（10 小时以上）。'",
+      "old": "练满一个子目标的小时预算（10 小时以上）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:230:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 230,
+      "quote": "'",
+      "en": "",
+      "context": "'每一小时都有去处',",
+      "old": "每一小时都有去处",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:233:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 233,
+      "quote": "'",
+      "en": "",
+      "context": "'把全部 10,000 小时分给你自己建的 4 个以上子目标，每个不少于 100 小时。'",
+      "old": "把全部 10,000 小时分给你自己建的 4 个以上子目标，每个不少于 100 小时。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:243:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 243,
+      "quote": "'",
+      "en": "",
+      "context": "'自定标尺',",
+      "old": "自定标尺",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:244:33": {
+      "file": "src/shared/achievementData.ts",
+      "line": 244,
+      "quote": "'",
+      "en": "Set a custom benchmark.",
+      "context": "B('Set a custom benchmark.', '设定你的第一个里程碑。'),",
+      "old": "设定你的第一个里程碑。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:253:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 253,
+      "quote": "'",
+      "en": "",
+      "context": "'说到做到',",
+      "old": "说到做到",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:256:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 256,
+      "quote": "'",
+      "en": "",
+      "context": "'达成一个你自己设定的里程碑（设定时须比当时的进度至少多 1 小时）。'",
+      "old": "达成一个你自己设定的里程碑（设定时须比当时的进度至少多 1 小时）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:266:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 266,
+      "quote": "'",
+      "en": "",
+      "context": "'里程碑收藏家',",
+      "old": "里程碑收藏家",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:269:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 269,
+      "quote": "'",
+      "en": "",
+      "context": "'达成 5 个你自设的里程碑（条件同上）。'",
+      "old": "达成 5 个你自设的里程碑（条件同上）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:280:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 280,
+      "quote": "'",
+      "en": "",
+      "context": "'扎实一小时',",
+      "old": "扎实一小时",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:281:41": {
+      "file": "src/shared/achievementData.ts",
+      "line": 281,
+      "quote": "'",
+      "en": "Practice 60 minutes in one day.",
+      "context": "B('Practice 60 minutes in one day.', '单日练习满 60 分钟。'),",
+      "old": "单日练习满 60 分钟。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:290:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 290,
+      "quote": "'",
+      "en": "",
+      "context": "'深潜',",
+      "old": "深潜",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:291:55": {
+      "file": "src/shared/achievementData.ts",
+      "line": 291,
+      "quote": "'",
+      "en": "Run the timer for 90 minutes without pausing.",
+      "context": "B('Run the timer for 90 minutes without pausing.', '一次不暂停的 90 分钟计时。'),",
+      "old": "一次不暂停的 90 分钟计时。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "连续计时 90 分钟，中途不暂停。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "Accurate and natural mainland phrasing, and it fixes the old noun phrase so it reads as a clear goal statement. No placeholders or tags to keep. Uses the 计时 terminology, avoids forbidden words, and adds no new mechanics or promises. “连续” and “中途不暂停” overlap slightly, but the repetition makes the no-pause condition clear for new users, so it can stay."
+        }
+      ],
+      "audited": true,
+      "reason": "一次不暂停的 90 分钟计时 is a bare noun phrase with no instruction verb, so it reads stiffly as a task description. Better: 连续计时 90 分钟，中途不暂停。",
+      "hash": "a62a5619709f93ef",
+      "final": "连续计时 90 分钟，中途不暂停。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:300:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 300,
+      "quote": "'",
+      "en": "",
+      "context": "'休息也是计划',",
+      "old": "休息也是计划",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:301:40": {
+      "file": "src/shared/achievementData.ts",
+      "line": 301,
+      "quote": "'",
+      "en": "A Rest Token saved your chain.",
+      "context": "B('A Rest Token saved your chain.', '休息券守住了你的连续练习。'),",
+      "old": "休息券守住了你的连续练习。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:311:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 311,
+      "quote": "'",
+      "en": "",
+      "context": "'细读小字',",
+      "old": "细读小字",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:312:31": {
+      "file": "src/shared/achievementData.ts",
+      "line": 312,
+      "quote": "'",
+      "en": "Open the Honest Page.",
+      "context": "B('Open the Honest Page.', '打开“实话实说”页面。'),",
+      "old": "打开“实话实说”页面。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:322:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 322,
+      "quote": "'",
+      "en": "",
+      "context": "'闻鸡起舞',",
+      "old": "闻鸡起舞",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:325:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 325,
+      "quote": "'",
+      "en": "",
+      "context": "'05:00 到 07:00 之间开始并练满 30 分钟。'",
+      "old": "05:00 到 07:00 之间开始并练满 30 分钟。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:336:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 336,
+      "quote": "'",
+      "en": "",
+      "context": "'重整旗鼓',",
+      "old": "重整旗鼓",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:337:45": {
+      "file": "src/shared/achievementData.ts",
+      "line": 337,
+      "quote": "'",
+      "en": "Practice again after 30+ days away.",
+      "context": "B('Practice again after 30+ days away.', '离开 30 天以上后重新开始练习。'),",
+      "old": "离开 30 天以上后重新开始练习。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:347:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 347,
+      "quote": "'",
+      "en": "",
+      "context": "'及时转向',",
+      "old": "及时转向",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:350:6": {
+      "file": "src/shared/achievementData.ts",
+      "line": 350,
+      "quote": "'",
+      "en": "",
+      "context": "'归档已练 10 小时以上的目标并开启新目标。这不叫放弃。'",
+      "old": "归档已练 10 小时以上的目标并开启新目标。这不叫放弃。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "归档已练 10 小时以上的目标并新建一个目标。这不算放弃。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The meaning is faithful: archive a goal with 10+ hours, then make a new one, and this isn't giving up. There are no placeholders or tags to preserve. “新建一个目标” follows the glossary rule that creating a goal is 新建, so it's more consistent than “开启新目标”. “这不算放弃” is natural mainland usage, relaxed, and not preachy. It uses no forbidden words, adds no mechanics, and makes no promises. Length is fine."
+        }
+      ],
+      "audited": true,
+      "reason": "“开启新目标” uses the wrong glossary verb. Creating a goal should be 新建/创建, e.g. “新建一个目标”. Also, “这不叫放弃” reads slightly lecturing; a softer phrasing like “这不算放弃” fits the relaxed tone better.",
+      "hash": "a0f7bc9e01c6015f",
+      "final": "归档已练 10 小时以上的目标并新建一个目标。这不算放弃。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievementData.ts:361:4": {
+      "file": "src/shared/achievementData.ts",
+      "line": 361,
+      "quote": "'",
+      "en": "",
+      "context": "'单位错了，也算数',",
+      "old": "单位错了，也算数",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievementData.ts:362:46": {
+      "file": "src/shared/achievementData.ts",
+      "line": 362,
+      "quote": "'",
+      "en": "Reach 10,000 minutes on one mastery.",
+      "context": "B('Reach 10,000 minutes on one mastery.', '在一个目标上累计 10,000 分钟。'),",
+      "old": "在一个目标上累计 10,000 分钟。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:48:8": {
+      "file": "src/shared/achievements.ts",
+      "line": 48,
+      "quote": "`",
+      "en": "",
+      "context": "? `在所有目标上合计练习 ${fmt(n)} 小时。`",
+      "old": "在所有目标上合计练习 ${fmt(n)} 小时。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:49:8": {
+      "file": "src/shared/achievements.ts",
+      "line": 49,
+      "quote": "`",
+      "en": "",
+      "context": ": `在同一个目标上累计练习 ${fmt(n)} 小时。`",
+      "old": "在同一个目标上累计练习 ${fmt(n)} 小时。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:58:15": {
+      "file": "src/shared/achievements.ts",
+      "line": 58,
+      "quote": "`",
+      "en": "zh-CN",
+      "context": "'zh-CN': `完成一个练习日（至少 ${m} 分钟）。`",
+      "old": "完成一个练习日（至少 ${m} 分钟）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:67:6": {
+      "file": "src/shared/achievements.ts",
+      "line": 67,
+      "quote": "`",
+      "en": "",
+      "context": "`连续练习 ${fmt(n)} 天，每天至少 ${m} 分钟。` +",
+      "old": "连续练习 ${fmt(n)} 天，每天至少 ${m} 分钟。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:68:15": {
+      "file": "src/shared/achievements.ts",
+      "line": 68,
+      "quote": "'",
+      "en": "",
+      "context": "(token ? '休息券能补上休息的那一天，但被补上的那天不计入天数。' : '')",
+      "old": "休息券能补上休息的那一天，但被补上的那天不计入天数。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "休息券能让休息的那天不打断连续记录，但这一天不算进天数。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The meaning matches. 补上 already implies the rest day doesn't break the streak, and the candidate states it more directly, which helps new users. No mechanics are added or removed. There are no placeholders or tags, the punctuation is unchanged, and no forbidden words appear. The wording is natural mainland Chinese, relaxed, and concise. One optional tweak: 连续记录 could be read as 'continuous recording', so 连续天数 would be slightly clearer if it fits the rest of the achievements copy. Not a blocker."
+        }
+      ],
+      "audited": true,
+      "reason": "“补上休息的那一天”和“被补上的那天不计入天数”放在一起读着矛盾，新手看不懂休息券到底有什么用。建议直接说明效果，比如：“休息券能让休息的那天不打断连续记录，但这一天不算进天数。”",
+      "hash": "38a8aa323d8b1641",
+      "final": "休息券能让休息的那天不打断连续记录，但这一天不算进天数。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/achievements.ts:76:13": {
+      "file": "src/shared/achievements.ts",
+      "line": 76,
+      "quote": "`",
+      "en": "zh-CN",
+      "context": "'zh-CN': `累计 ${fmt(n)} 个练习日（每天至少 ${m} 分钟）。`",
+      "old": "累计 ${fmt(n)} 个练习日（每天至少 ${m} 分钟）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/achievements.ts:85:13": {
+      "file": "src/shared/achievements.ts",
+      "line": 85,
+      "quote": "`",
+      "en": "zh-CN",
+      "context": "'zh-CN': `某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入成就的练习练满。`",
+      "old": "某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入成就的练习练满。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "某一天把所有计划块都练完（至少 ${b} 个，合计 ${m} 分钟以上），而且这些练习都算进成就。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "Placeholders ${b} and ${m} are intact, there are no forbidden words, and the tone is fine. The main problem is fidelity. The source sets a condition: the practice that fills the blocks must already count toward achievements (用计入成就的练习). The candidate's “而且这些练习都算进成就” can be read as a result or promise, as if finishing the blocks makes the practice count. That is a new promise, which the rules forbid. A smaller issue: moving the parenthetical after 练完 makes it unclear what “至少 ${b} 个” refers to (blocks or practice sessions). The candidate is also longer than the source. Suggestion: “某一天把计划块全部练满（至少 ${b} 个，合计 ${m} 分钟以上），而且用的都是计入成就的练习。” This keeps the condition, puts the count next to 计划块, and stays plain and short."
+        },
+        {
+          "candidate": "某一天把计划块全部练满（至少 ${b} 个，合计 ${m} 分钟以上），而且用的都是计入成就的练习。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "Faithful: same condition (all planned blocks that day, at least ${b} blocks and ${m}+ minutes in total, filled only with practice that counts toward achievements). No new mechanics or promises. Both placeholders ${b} and ${m} are kept unchanged. Splitting the long modifier from the old version into '全部练满' plus '而且用的都是计入成就的练习' reads more naturally and is clearer for first-time users. The tone is plain mainland Chinese, and no forbidden terms are used (计划块 is fine, not 时间块). Using '，' instead of '、' inside the parentheses is acceptable. It is slightly longer than the old version, but the clarity gain justifies it. Optional tightening: '某一天' → '某天'."
+        },
+        {
+          "candidate": "某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入的练习练满。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "d43a2c2a5e19948b",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "The meaning matches the source: on some day, every plan block (at least ${b} blocks, ${m}+ minutes total) is filled with credited practice. Both placeholders ${b} and ${m} are intact. It follows the glossary, with 计入成就 correctly replaced by 计入的练习. It avoids forbidden terms (计划块 is fine; 时间块 is not used), adds no new mechanics or promises, and reads naturally in mainland Chinese. Optional polish: 全部用计入的练习练满 is slightly dense; 都用计入的练习练满 reads a bit lighter, but this isn't required.",
+          "checkedAt": "2026-10-12T21:18:21.957Z"
+        },
+        {
+          "candidate": "某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入 Steam 的练习练满。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "42e5fb0e8029cf19",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "Placeholders ${b} and ${m} are intact. Punctuation (full-width parentheses, 、, 。) is unchanged. The pinned term is applied correctly: 计入 Steam 的练习 names the object, which fixes the incomplete bare 计入的 and avoids the circular 计入成就 in the current source line. It invents no new term, adds no mechanic and makes no promise. The sentence reads naturally in mainland Chinese. 用……练满 is plain and clear for a new user, and the length is fine. The half-width spaces around Steam follow normal mixed-script convention. Note: the English source wasn't actually provided (the field reads 'zh-CN'), so fidelity was judged against the old Chinese and the pinned-term context.",
+          "checkedAt": "2026-10-12T21:33:48.875Z"
+        }
+      ],
+      "audited": true,
+      "reason": "Fresh recheck: 计入的练习 lacks an object; English 'credited practice' = 计入 Steam 的练习. Keep ${b} ${m}.",
+      "hash": "68fbfc0b11feceea",
+      "final": "某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入 Steam 的练习练满。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence",
+      "extraContext": "Pinned Steam terms: honest.glance.counts defines credited time as exactly \"计入 Steam：被计入的时间\", so English \"credited time/practice\" in a sentence about achievements is 计入 Steam 的时间/练习 (name the object; a bare 计入的时间 was rejected by an independent check as incomplete, and 计入成就 as circular). \"Steam achievement\" = Steam 成就. Do not invent new terms like 被认可 or 计入统计.",
+      "corrections": [
+        {
+          "reason": "English says 'with credited practice'; zh says 计入成就的练习 (circular and narrower). Align with 计入的练习.",
+          "context": "Steam terminology glossary: English \"credited practice/time\" (no Steam word) = 计入的练习 / 计入的时间, never 计入成就; \"counts for Steam\" = 计入 Steam. Keep the exact meaning: the plan-kept achievement needs a day whose plan blocks are all met with credited practice. Keep the ${...} placeholders.",
+          "queuedAt": "2026-10-12T21:17:57.963Z"
+        },
+        {
+          "reason": "Fresh recheck: 计入的练习 lacks an object; English 'credited practice' = 计入 Steam 的练习. Keep ${b} ${m}.",
+          "context": "Pinned Steam terms: honest.glance.counts defines credited time as exactly \"计入 Steam：被计入的时间\", so English \"credited time/practice\" in a sentence about achievements is 计入 Steam 的时间/练习 (name the object; a bare 计入的时间 was rejected by an independent check as incomplete, and 计入成就 as circular). \"Steam achievement\" = Steam 成就. Do not invent new terms like 被认可 or 计入统计.",
+          "queuedAt": "2026-10-12T21:33:35.505Z"
+        }
+      ],
+      "auditSelected": true
+    },
+    "src/shared/achievements.ts:131:70": {
+      "file": "src/shared/achievements.ts",
+      "line": 131,
+      "quote": "`",
+      "en": "zh-CN",
+      "context": "name: named ? named.name : { en: `${label}-Day Chain`, 'zh-CN': `连续 ${label} 天` },",
+      "old": "连续 ${label} 天",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/ranks.ts:17:22": {
+      "file": "src/shared/ranks.ts",
+      "line": 17,
+      "quote": "'",
+      "en": "Newcomer",
+      "context": "R(0, 0, 'Newcomer', '初出茅庐'),",
+      "old": "初出茅庐",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "新手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "8f7f764eb30cf0ac",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "“新手”准确对应 Newcomer（0 小时起点），是大陆最常用、新用户一看就懂的人物称谓，两个字，符合去掉四字成语、统一用简短称谓的方案。它天然是阶梯最低档，和下一级“探索者”不构成近义词。和第 4 级“熟手”结构相似，但相隔较远，“新/熟”的对比反而让晋升感更清楚。没有占位符或标记需要保留，也不涉及术语表和禁用词。通过。",
+          "checkedAt": "2026-10-12T21:25:15.574Z"
+        }
+      ],
+      "audited": true,
+      "auditSelected": false,
+      "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+      "extraContext": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:25:06.188Z"
+        }
+      ],
+      "hash": "8f7f764eb30cf0ac",
+      "hashProvenance": "live",
+      "final": "新手"
+    },
+    "src/shared/ranks.ts:18:23": {
+      "file": "src/shared/ranks.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "Explorer",
+      "context": "R(1, 10, 'Explorer', '初窥门径'),",
+      "old": "初窥门径",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "探索者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "d8af8659b4ab9400",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "“探索者”直接对应 Explorer，是自然、口语化的大陆用法，三个字，不是成语，新用户一看就懂，也没有暗示任何资质或承诺。放在梯子里，它明显高于“新手”（已经开始动手尝试），也和“学徒”“熟手”这类称呼统一。需要注意的是下一级：在中文语感里，“学习者”往往显得比“探索者”更基础，所以第 1→2 级可能让人觉得没有提升。这是第 2 级“学习者”要解决的问题，不影响本行。建议审第 2 级时考虑改用更有进阶感的名称，例如“求学者”或“入门者”。本行可以保留“探索者”。",
+          "checkedAt": "2026-10-12T21:25:27.911Z"
+        },
+        {
+          "candidate": "探路人",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "5e267d9bc6672975",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "探路人 works for row 1 (10h). It is a plain, colloquial person-title (3 characters) and avoids the bookish 者 ending of 探索者. It keeps the 'Explorer' sense of trying things out early on. It sits naturally between 新手 (0h) and 学员 (50h) and is not a near-synonym of either neighbour, so the order still climbs. One minor risk: 探路人 can hint at 'scouting ahead for others', which could read slightly above 学员. In a ladder that starts with 新手, the early-stage meaning is clear enough, and no alternative is clearly better. Note that the source line in src/shared/ranks.ts currently shows '初窥门径', a four-character idiom the ladder goal rules out. Replace that string with 探路人 when you apply the change.",
+          "checkedAt": "2026-10-12T21:28:19.100Z"
+        },
+        {
+          "candidate": "探路者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "3740117eee54c15e",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "探路者 works for row 1 (10h). It is faithful to “Explorer” and fixes the -人/-者 mix. It also pairs well with 入门者 at row 2, since both end in -者. The order reads naturally: 新手 (just arrived) → 探路者 (scouting the way) → 入门者 (through the door) → 学徒. It is not a near-synonym of either neighbour, it is plain mainland usage that a novice can parse, it is 3 characters, and it makes no promises of expertise. Two minor caveats, neither blocking: (1) in news writing, 探路者 can mean “pioneer/trailblazer”, which sounds senior. As a game title next to 新手 and 入门者, though, it clearly reads as an early stage. (2) It is also a well-known outdoor-gear brand name, which is harmless for a rank label. Separately, the source line in src/shared/ranks.ts currently holds '初窥门径', not 探路人, so make sure the zh field is actually replaced with 探路者 and that no stale copy remains elsewhere.",
+          "checkedAt": "2026-10-12T21:30:22.023Z"
+        }
+      ],
+      "audited": true,
+      "auditSelected": false,
+      "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+      "extraContext": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:25:15.677Z"
+        },
+        {
+          "reason": "Whole-ladder recheck (Opus) objected to this row: style/order. Re-translate this ONE row against revision 2 of the ladder.",
+          "context": "WHOLE 12-RANK LADDER REVISION 2 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Goal: one plain, colloquial person-title style (avoid a run of bookish 者 labels and four-character idioms), strictly ascending perceived prestige, no neighbouring near-synonyms. An independent whole-ladder review of the previous round found: 精通者 (Specialist, row 7) reads as full mastery, higher than 专家 (row 8); 探索者/学习者 are bookish 者 labels; 匠人 (Journeyman) overshoots. Reviewer suggested ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路人 (10h); 2 Learner 学员 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 工匠 (500h); 6 Adept 高手 (1000h); 7 Specialist 行家 (2500h; fallback 专才 if 行家/专家 feel too close); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,6,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order.",
+          "queuedAt": "2026-10-12T21:28:01.179Z"
+        },
+        {
+          "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+          "context": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+          "queuedAt": "2026-10-12T21:30:05.266Z"
+        }
+      ],
+      "hash": "d8af8659b4ab9400",
+      "hashProvenance": "live",
+      "final": "探路者"
+    },
+    "src/shared/ranks.ts:19:22": {
+      "file": "src/shared/ranks.ts",
+      "line": 19,
+      "quote": "'",
+      "en": "Learner",
+      "context": "R(2, 50, 'Learner', '渐入佳境'),",
+      "old": "渐入佳境",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "学习者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "1aa564f22c72e1fc",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "学习者 is a faithful, plain rendering of “Learner”. It fits the unified person-title style (…者 / …手 / …徒) and is clear to novices. The old 渐入佳境 is a four-character idiom that breaks the style, so replacing it is correct. Placement works: 新手 → 探索者 → 学习者 → 学徒 reads as moving from curious to studying in earnest to formally apprenticed. It makes no promises, has no glossary conflicts, and uses no forbidden words. Minor caveat: 学习者 and 学徒 share 学, but they stay distinct because 学徒 is a recognised apprenticeship stage and 学习者 is generic. If a later whole-ladder pass wants more separation, use 入门者. Don't use 修习者, because it collides with the 修习目标 concept.",
+          "checkedAt": "2026-10-12T21:25:46.472Z"
+        },
+        {
+          "candidate": "学员",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "34d7d38fb4df2ea0",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "学员 is a good fit for Learner at 50h. It is plain, colloquial mainland usage, a person-title with no 者 and no idiom, and it is two characters. It also replaces the four-character 渐入佳境, which fixes the ladder's style problem. It is faithful: someone who is learning, with no promise of skill. The order works: 探路人 (trying things out) < 学员 (enrolled and learning) < 学徒 (committed hands-on apprentice), since most readers will see 学徒 as the deeper commitment. It also reads naturally after 探路人 and leads into 学徒 → 熟手. The only risk is the shared 学 with neighbouring 学徒, but the meanings are clearly different (course learner vs. apprentice under a master), so they are not near-synonyms. There are no placeholders or markup to keep, no glossary conflicts, no forbidden words and no new mechanics. Approve.",
+          "checkedAt": "2026-10-12T21:28:38.450Z"
+        },
+        {
+          "candidate": "入门者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "478eb7dc0aaf838e",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "入门者 fits row 2 (50h). It is a fair rendering of Learner. It also orders cleanly: 探路者 (scouting the path) → 入门者 (through the door) → 学徒 (formally learning a craft). That fixes revision 2's 学员/学徒 near-synonym problem. The -者 ending matches 探路者, it is 3 characters, and novices read it easily. It suits the source subtitle 渐入佳境 and makes no new promises. Minor risk: 入门 often appears in the phrase “新手入门”, so it echoes row 0 (新手) a little. Row 0 is not an adjacent neighbour, and the 50h gap is clear, so this is acceptable. If you want to remove that echo entirely, 上道者 is an alternative, but it reads more colloquial. No glossary terms are involved and no forbidden words appear.",
+          "checkedAt": "2026-10-12T21:30:38.152Z"
+        }
+      ],
+      "audited": true,
+      "auditSelected": false,
+      "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+      "extraContext": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:25:28.014Z"
+        },
+        {
+          "reason": "Whole-ladder recheck (Opus) objected to this row: style/order. Re-translate this ONE row against revision 2 of the ladder.",
+          "context": "WHOLE 12-RANK LADDER REVISION 2 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Goal: one plain, colloquial person-title style (avoid a run of bookish 者 labels and four-character idioms), strictly ascending perceived prestige, no neighbouring near-synonyms. An independent whole-ladder review of the previous round found: 精通者 (Specialist, row 7) reads as full mastery, higher than 专家 (row 8); 探索者/学习者 are bookish 者 labels; 匠人 (Journeyman) overshoots. Reviewer suggested ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路人 (10h); 2 Learner 学员 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 工匠 (500h); 6 Adept 高手 (1000h); 7 Specialist 行家 (2500h; fallback 专才 if 行家/专家 feel too close); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,6,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order.",
+          "queuedAt": "2026-10-12T21:28:19.184Z"
+        },
+        {
+          "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+          "context": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+          "queuedAt": "2026-10-12T21:30:22.128Z"
+        }
+      ],
+      "hash": "1aa564f22c72e1fc",
+      "hashProvenance": "live",
+      "final": "入门者"
+    },
+    "src/shared/ranks.ts:20:26": {
+      "file": "src/shared/ranks.ts",
+      "line": 20,
+      "quote": "'",
+      "en": "Apprentice",
+      "context": "R(3, 100, 'Apprentice', '小有所成'),",
+      "old": "小有所成",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "学徒",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "学徒 is a direct, natural mainland rendering of 'Apprentice', and it fits a rank title. It is more faithful than the old 小有所成, which implied an accomplishment the English doesn't claim. It's short and clear to novices, doesn't clash with the glossary (it's a rank title, not 等级), uses no forbidden words, and makes no new promises. No tokens or placeholders are involved."
+        }
+      ],
+      "audited": true,
+      "reason": "“小有所成”说的是已经有成就，不是学徒阶段的意思。它也是在评价水平，而应用只记录练习时长。建议用平实的称号，如“学徒”。",
+      "hash": "077b626b9913dbdb",
+      "final": "学徒",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/ranks.ts:21:28": {
+      "file": "src/shared/ranks.ts",
+      "line": 21,
+      "quote": "'",
+      "en": "Practitioner",
+      "context": "R(4, 250, 'Practitioner', '登堂入室'),",
+      "old": "登堂入室",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "实践者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "Tokens are fine since there are none to keep. The problem is the word choice. 实践 means applying theory to real situations, but this app is about deliberate practice, which is 练习/刻意练习, so 实践者 points at the wrong idea. It also reads stiff and bookish for a rank title. Dropping 登堂入室 is the right call, because that idiom implies the user has already reached real mastery at 250h, which promises expertise. Suggest 熟手, which is plain, short and modest. If the rank ladder needs an X者 pattern to match the other ranks, use 习练者 instead. Whichever you pick, check it against the neighbouring rank names so the ladder stays consistent in length and style."
+        },
+        {
+          "candidate": "熟手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "No placeholders or markup to preserve. 熟手 is a short, plain, natural mainland word, and a first-time user will get it right away. That makes it clearer than the literary idiom 登堂入室. It fits a mid-tier rank (rank 4, 250h) and stays modest: it means 'practiced hand', not expert or master, so it promises no expertise. It avoids glossary conflicts and forbidden words, and doesn't use 等级 or 档位, so it won't be confused with Level or material grade. It drifts a little from 'Practitioner' (someone who practices) toward 'experienced worker', but that's acceptable for a rank title. Check the neighboring rank titles for overlap (e.g., 老手 or 能手) so the ladder still reads as a clear progression."
+        }
+      ],
+      "audited": true,
+      "reason": "“登堂入室”指学问或技艺已经很深，放在第 4 档、250 小时太高了。它也是在评价能力，应用并不衡量这一点。建议用“熟练者”或“实践者”这类直白词。",
+      "hash": "12cdaa03c10234b7",
+      "final": "熟手",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/ranks.ts:22:26": {
+      "file": "src/shared/ranks.ts",
+      "line": 22,
+      "quote": "'",
+      "en": "Journeyman",
+      "context": "R(5, 500, 'Journeyman', '驾轻就熟'),",
+      "old": "驾轻就熟",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "进阶者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "进阶者 is a natural, short mainland label and clear to a novice. It fits the rank-ladder sense of Journeyman (past apprentice, not yet master) and makes no promise of expertise. It drops the craft-guild nuance of 'qualified independent worker'; 熟练工 would carry that but reads more blue-collar. Either is acceptable. It is a better rank noun than the old idiom 驾轻就熟, which is an adjective phrase rather than a title. No placeholders or glossary terms are affected, and it doesn't collide with 等级 or 材质 terms. Check that the neighboring rank names use the same pattern (e.g., the …者 or …手 suffix) so the ladder stays consistent."
+        },
+        {
+          "candidate": "匠人",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "8636f9872bcdbec1",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "匠人 works for Journeyman at 500h. It matches the historical meaning (a qualified craftsman after apprenticeship), so 学徒 → 熟手 → 匠人 reads as a natural guild progression. It is a plain two-character person title with no idiom, which suits the unified style. It replaces the four-character idiom 驾轻就熟 currently in the source line. It is not a near-synonym of either neighbour: 熟手 (250h) suggests familiarity, and 高手 (1000h) suggests skill or strength. The ascending order holds: 熟手 < 匠人 < 高手. One minor risk: 匠人 leans toward hands-on craft and carries some 匠人精神 prestige. For non-craft goals such as languages it may read slightly literary. Some readers may also feel it sits close to or above 高手. That is acceptable for game titles, so it does not block approval. It makes no promise of certified expertise and does not conflict with the glossary. There are no placeholders or forbidden words.",
+          "checkedAt": "2026-10-12T21:26:03.270Z"
+        },
+        {
+          "candidate": "工匠",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "5a28fc23c287e3f6",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "Approve 工匠 for row 5 (Journeyman, 500h). Fidelity: a journeyman is a qualified worker who has finished an apprenticeship. 工匠 fits that and follows naturally from 学徒 (row 3). Prestige: it is plainer than 匠人, which carries “匠人精神” connotations of master-craftsman devotion. That fixes the overshoot the previous review found. The order 熟手 (250h) → 工匠 (500h) → 高手 (1000h) reads as ascending: an experienced hand, then a qualified craftsman, then a clear expert. 高手 sits above 工匠 in everyday speech and gaming usage. Style: a plain 2-character person title with no 者 and no idiom, natural mainland usage, clear to novices. No glossary conflict and no new promises. Alternatives considered and rejected: 能手 would make a near-synonym run with 熟手/高手 and adds to an already heavy -手 pattern (熟手, 高手, 妙手). 老手 would read as equal to or above 高手 in some contexts. Minor caveat, not blocking: 工匠 leans toward manual craft and may feel slightly literal for non-craft goals like piano or coding. Since 学徒 already sets up the craft metaphor, the ladder stays consistent.",
+          "checkedAt": "2026-10-12T21:29:05.551Z"
+        },
+        {
+          "candidate": "匠人",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "41dce7f1ea08cba4",
+          "sourceHashProvenance": "live",
+          "verdict": "rejected",
+          "feedback": "匠人 has the same problem as 工匠. It reads as an occupation (a craftsperson) rather than a rank. It also ties the title to manual crafts, which fits poorly when the goal is a language or an instrument. And in mainland usage it carries strong mastery connotations (匠人精神, 大国工匠), so new users may rank it above 能手 or even 行家, which breaks the ascending order at 500h. Suggest 进阶者. It's plain and clear to new users, says 'past the basics and moving up', and sits sensibly between 熟手 (250h) and 能手 (1000h). It isn't a near-synonym of either neighbour, and its -者 suffix matches 探路者 and 入门者. Also flag row 6: 熟手 and 能手 are fairly close in meaning, so the 熟手 → 进阶者 → 能手 sequence should be rechecked together."
+        },
+        {
+          "candidate": "进阶者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "41dce7f1ea08cba4",
+          "sourceHashProvenance": "live",
+          "verdict": "rejected",
+          "feedback": "Use 匠人 instead of 进阶者. 进阶者 is vague: it means someone who is moving up, not someone who has reached a level, so it doesn't clearly sit above 熟手 (250h) and below 能手 (1000h). It also repeats the -者 pattern of 探路者 and 入门者 (rows 1-2), so it reads like another early, beginner-tier label. 匠人 matches 'Journeyman' as a skilled-craft stage, avoids the occupational feel of 工匠, isn't a near-synonym of 熟手 or 能手, and keeps the order 熟手 → 匠人 → 能手 → 行家. Suggested: 匠人"
+        },
+        {
+          "candidate": "匠人",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "41dce7f1ea08cba4",
+          "sourceHashProvenance": "live",
+          "verdict": "rejected",
+          "feedback": "建议：出师者。理由：匠人仍然是一种职业称呼，和 Revision 2 对“工匠”的批评一样。它的手艺/匠心色彩太重，放在语言、编程、乐器这类目标上会显得别扭。它还夹在两个“-手”（熟手、能手）之间，让 -手/-者/-人 三种后缀混在一起。另外，“匠人”带有“匠心、大匠”的联想，资历感偏高，有可能被理解为高于能手，排序不够清楚。“出师者”贴合 Journeyman 的本义，就是学徒期满、可以独立干活的人，也能接上第 3 行的“学徒”。它和第 1、2 行的“-者”后缀一致，和熟手、能手不构成近义词，能稳定地排在熟手（250h）和能手（1000h）之间。用词平实，新手一看就懂，不涉及职业资格，也不承诺任何结果。备选：进阶者。但它可能被理解为低于熟手，所以不作首选。"
+        }
+      ],
+      "audited": true,
+      "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+      "hash": "4794296294ec5312",
+      "final": "工匠",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence",
+      "auditSelected": true,
+      "extraContext": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:25:46.543Z"
+        },
+        {
+          "reason": "Whole-ladder recheck (Opus) objected to this row: style/order. Re-translate this ONE row against revision 2 of the ladder.",
+          "context": "WHOLE 12-RANK LADDER REVISION 2 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Goal: one plain, colloquial person-title style (avoid a run of bookish 者 labels and four-character idioms), strictly ascending perceived prestige, no neighbouring near-synonyms. An independent whole-ladder review of the previous round found: 精通者 (Specialist, row 7) reads as full mastery, higher than 专家 (row 8); 探索者/学习者 are bookish 者 labels; 匠人 (Journeyman) overshoots. Reviewer suggested ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路人 (10h); 2 Learner 学员 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 工匠 (500h); 6 Adept 高手 (1000h); 7 Specialist 行家 (2500h; fallback 专才 if 行家/专家 feel too close); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,6,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order.",
+          "queuedAt": "2026-10-12T21:28:38.547Z"
+        },
+        {
+          "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+          "context": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+          "queuedAt": "2026-10-12T21:30:38.233Z"
+        }
+      ]
+    },
+    "src/shared/ranks.ts:23:22": {
+      "file": "src/shared/ranks.ts",
+      "line": 23,
+      "quote": "'",
+      "en": "Adept",
+      "context": "R(6, 1000, 'Adept', '得心应手'),",
+      "old": "得心应手",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "老手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "老手 is a faithful, natural mainland rendering of 'Adept' as a rank title. It is short, clear to novices, and fits an hours-based ladder: 1000 hours of practice reads as experience, not a promise of expertise. It is better than 得心应手, which is an idiom describing a state rather than a title noun and reads awkwardly as a rank label. There are no placeholders or markup and no glossary or forbidden-word conflicts. One thing to check: make sure no other rank in ranks.ts (e.g. a 'Veteran' or 'Expert' tier) already uses 老手 or a near-synonym like 老练/熟手, so the ladder stays distinct and ordered."
+        },
+        {
+          "candidate": "高手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "6bee28b0306a9de8",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "高手 fits Adept (skilled, capable) at 1000h. It is plain, two characters, natural mainland usage that new users understand at once, and it matches the person-title style without idioms. It fixes the old problem: 老手 was a near-synonym of 熟手 (row 4), since both mean 'experienced hand'. 高手 adds a clear sense of skill rather than just time served. The ladder still climbs cleanly: 匠人 (craft) → 高手 (skill) → 精通者 (mastery of the domain) → 专家. It promises nothing and adds no mechanics. One small risk: in casual and gaming speech, 高手 can sound almost as strong as 专家. Here it sits between 匠人 and 精通者, and 精通/专家 read as more formal and complete, so the order holds. 高手 and 妙手 (row 9) share the '-手 skilled person' pattern, but they are three rows apart and 妙手 reads as artistry rather than plain skill, so they are not neighbouring near-synonyms. Approve as is.",
+          "checkedAt": "2026-10-12T21:26:19.951Z"
+        },
+        {
+          "candidate": "能手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "ceb8d6359d6505fb",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "能手 fits row 6. It means a capable, skilled person (as in 技术能手) and is plain mainland usage that novices will understand. It stays in ascending order: it reads above 熟手 (row 4, merely practised) and 匠人 (row 5, craftsman), and clearly below 行家 (row 7, insider expert), 专家 and 名家. This fixes the revision-2 problem where 高手 could seem to outrank 行家. Its neighbours are 匠人 and 行家, and neither is a near-synonym. It shares the -手 ending with 熟手 (row 4) and 妙手 (row 9), but these are spaced apart and read as a natural progression (熟 → 能 → 妙), not repetition. It fits 'Adept' and the 得心应手 nuance in the source, uses two characters, makes no certification-style promise, and avoids glossary conflicts and forbidden words.",
+          "checkedAt": "2026-10-12T21:31:49.100Z"
+        }
+      ],
+      "audited": true,
+      "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+      "hash": "60c3858ed5ca45c6",
+      "final": "能手",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence",
+      "auditSelected": true,
+      "extraContext": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:26:03.373Z"
+        },
+        {
+          "reason": "Second whole-ladder review (Opus): near-synonym or order problem at this row. Re-translate this ONE row against revision 3.",
+          "context": "WHOLE 12-RANK LADDER REVISION 3 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Revision 2 was reviewed whole-ladder: 学员/学徒 are near-synonyms at rows 2-3; 工匠 reads as an occupation not a rank; 高手 may outrank 行家; 探路人 mixes -人/-者. Revised ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路者 (10h); 2 Learner 入门者 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 匠人 (500h); 6 Adept 能手 (1000h); 7 Specialist 行家 (2500h); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,7,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order and avoids near-synonyms with its neighbours.",
+          "queuedAt": "2026-10-12T21:31:33.597Z"
+        }
+      ]
+    },
+    "src/shared/ranks.ts:24:27": {
+      "file": "src/shared/ranks.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "Specialist",
+      "context": "R(7, 2500, 'Specialist', '融会贯通'),",
+      "old": "融会贯通",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "专精者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“专精者”准确对应 Specialist，简短易懂，新手也看得明白，没有夸大或承诺能力，也没有用到禁用词或误用术语表。它比旧译“融会贯通”更贴近原文，后者偏成语，意思也有偏差。“专精者”略带书面感，如果想更口语可以考虑“行家”，但当前译法可接受。请确认同表其他段位称号的风格（统一用“X者”式名词还是四字成语），保持整列一致。"
+        },
+        {
+          "candidate": "精通者",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "5857b3183299482a",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "精通者 works for row 7 (2500h). It is a plain person-title with no idiom, consistent with the other -者 titles (探索者, 学习者), and short. It reads as a clear step up from 高手 (row 6) and still sits below 专家 (row 8). In Chinese game rank ladders, 精通 commonly sits just under 专家/大师, so novices will read the order correctly. It is not a near-synonym of either neighbour: 高手 is skill-in-practice, 专家 is a recognised authority. It is slightly less literal than 专精者 for 'Specialist', but it reads more naturally and avoids the clunky 专精. It also avoids the 专精者/专家 overlap on 专, which would have made rows 7 and 8 feel like synonyms. It makes no expertise promise beyond an in-game title. There are no placeholders, glossary conflicts or forbidden words. One minor note: 精通 is close to the English 'mastery', which the glossary maps to 目标, but as a rank title this causes no confusion with the goal concept or with 大师.",
+          "checkedAt": "2026-10-12T21:26:36.140Z"
+        },
+        {
+          "candidate": "行家",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "763fd83f4954fceb",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "行家 works for row 7 (Specialist, 2500h). It is a plain, colloquial person-title that matches the ladder style (新手/学徒/熟手/高手/专家/名家) and drops the bookish 者 suffix. It also fixes the earlier problem: 精通者 read as full mastery and outranked 专家, while 行家 doesn't. The order holds: 高手 is a strong individual player, 行家 is someone who knows the trade from the inside, and 专家 is a recognised professional authority, so 高手 < 行家 < 专家 reads naturally in mainland usage. 行家 and 专家 can both translate as 'expert', but they differ in register (folk/insider vs formal/professional), so they don't feel like neighbouring near-synonyms in a game title list. Don't use the fallback 专才: it sounds like HR or résumé language ('specialised talent'), breaks the colloquial tone, and is not clearly above 高手. Fidelity to 'Specialist' is acceptable for an in-game title. It is 2 characters, has no placeholders or tags, uses no forbidden words, makes no new promises, and is clear to first-time users.",
+          "checkedAt": "2026-10-12T21:29:22.396Z"
+        }
+      ],
+      "audited": true,
+      "reason": "Whole-ladder recheck (Opus) objected to this row: style/order. Re-translate this ONE row against revision 2 of the ladder.",
+      "hash": "446ca564d7ba117e",
+      "final": "行家",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence",
+      "auditSelected": true,
+      "extraContext": "WHOLE 12-RANK LADDER REVISION 2 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Goal: one plain, colloquial person-title style (avoid a run of bookish 者 labels and four-character idioms), strictly ascending perceived prestige, no neighbouring near-synonyms. An independent whole-ladder review of the previous round found: 精通者 (Specialist, row 7) reads as full mastery, higher than 专家 (row 8); 探索者/学习者 are bookish 者 labels; 匠人 (Journeyman) overshoots. Reviewer suggested ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路人 (10h); 2 Learner 学员 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 工匠 (500h); 6 Adept 高手 (1000h); 7 Specialist 行家 (2500h; fallback 专才 if 行家/专家 feel too close); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,6,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:26:20.076Z"
+        },
+        {
+          "reason": "Whole-ladder recheck (Opus) objected to this row: style/order. Re-translate this ONE row against revision 2 of the ladder.",
+          "context": "WHOLE 12-RANK LADDER REVISION 2 (index, hours, English, zh). In-game titles for hour thresholds, not certifications. Goal: one plain, colloquial person-title style (avoid a run of bookish 者 labels and four-character idioms), strictly ascending perceived prestige, no neighbouring near-synonyms. An independent whole-ladder review of the previous round found: 精通者 (Specialist, row 7) reads as full mastery, higher than 专家 (row 8); 探索者/学习者 are bookish 者 labels; 匠人 (Journeyman) overshoots. Reviewer suggested ladder: 0 Newcomer 新手 (0h); 1 Explorer 探路人 (10h); 2 Learner 学员 (50h); 3 Apprentice 学徒 (100h); 4 Practitioner 熟手 (250h); 5 Journeyman 工匠 (500h); 6 Adept 高手 (1000h); 7 Specialist 行家 (2500h; fallback 专才 if 行家/专家 feel too close); 8 Expert 专家 (5000h); 9 Virtuoso 妙手 (7500h); 10 Luminary 名家 (9000h); 11 Master 大师 (10000h). Rows 0,3,4,6,8,9,10,11 are settled and stay. Return the Chinese rank name only (2-4 characters); if the suggestion is wrong for this row, give a better name that keeps the strict ascending order.",
+          "queuedAt": "2026-10-12T21:29:05.656Z"
+        }
+      ]
+    },
+    "src/shared/ranks.ts:25:23": {
+      "file": "src/shared/ranks.ts",
+      "line": 25,
+      "quote": "'",
+      "en": "Expert",
+      "context": "R(8, 5000, 'Expert', '炉火纯青'),",
+      "old": "炉火纯青",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "专家",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "专家 is a direct, natural mainland rendering of 'Expert'. It is short, clear to a newcomer, and fits a rank label. There are no placeholders or markup to preserve, and it uses no forbidden or glossary-conflicting terms. It adds no promise beyond the English source, since the rank is simply named 'Expert' at this threshold. Replacing the idiom 炉火纯青 improves clarity for novices. One caveat: check that sibling rank titles in ranks.ts follow the same plain-noun style (e.g., 新手/学徒/大师) so the ladder reads consistently. If the other titles are still four-character idioms, either convert them all or keep the style uniform."
+        }
+      ],
+      "audited": true,
+      "reason": "“炉火纯青”是在断言技艺已到完美，明显承诺了专业水平，应用无法核实。建议用“专家”这类平实标签，或改成描述投入的说法。",
+      "hash": "1ebd217ef9a93a28",
+      "final": "专家",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/ranks.ts:26:25": {
+      "file": "src/shared/ranks.ts",
+      "line": 26,
+      "quote": "'",
+      "en": "Virtuoso",
+      "context": "R(9, 7500, 'Virtuoso', '登峰造极'),",
+      "old": "登峰造极",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "行家",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "行家 is natural, short, plain mainland usage, and an improvement over the old 登峰造极, which is a four-character idiom that reads as a final summit and leans toward 鸡汤. There are no placeholders or tokens, no forbidden words, and no glossary conflict, since this is a rank title, not 等级. Fidelity is slightly loose: Virtuoso suggests standout, dazzling skill, while 行家 reads more like 'expert/pro.' It is acceptable for rank 9 of 7500 h, but check the rest of the ladder before shipping. If a lower rank already uses 行家, 专家 or 能手, or a nearby rank such as Expert or Adept maps to a similar meaning, 行家 will feel flat or duplicate. In that case, consider 高手 (plain, sounds higher-tier), and keep 大师 for any top 'Master' rank."
+        },
+        {
+          "candidate": "妙手",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "origin": "post-review-correction",
+          "sourceHash": "611d12ea34d07cfc",
+          "sourceHashProvenance": "live",
+          "verdict": "approved",
+          "feedback": "妙手 works for this row. It is a plain two-character person title, not an idiom. It fits Virtuoso's sense of a deft, artful hand and reads naturally in mainland Chinese. It is clearly distinct from its neighbours 专家 (5000h) and 名家 (9000h). In a game ladder it reads as a step above the credential-like 专家 and below 名家 and 大师. It makes no promises and has no glossary or term conflicts. Minor notes: (1) The ladder now has three 手 titles (熟手, 高手, 妙手). They are not adjacent, so this is acceptable, and the escalation 熟→高→妙 reads as ascending. (2) 妙手空空 has a faint 'pickpocket' echo, but standalone 妙手 overwhelmingly reads as high skill, so the risk is negligible. Avoid 圣手 or 国手 here, because both feel at or above 名家 and would break the ordering.",
+          "checkedAt": "2026-10-12T21:26:51.551Z"
+        }
+      ],
+      "audited": true,
+      "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+      "hash": "a73e0ce2bbd60fdb",
+      "final": "妙手",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence",
+      "auditSelected": true,
+      "extraContext": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+      "corrections": [
+        {
+          "reason": "Rank ladder coherence: first three rows were idioms, rows 3-11 plain nouns, and 行家 (Virtuoso) sounded lower than 专家 (Expert). Re-translate this ONE row with the whole ladder in view.",
+          "context": "WHOLE 12-RANK LADDER (index, hours, English, current zh, TARGET style-plan zh). These are in-game titles for hour thresholds, not certifications. Goal: one unified plain person-title style (no four-character idioms), perceived strictly ascending prestige, no neighbouring near-synonyms. Plan (agreed by a whole-ladder Gemini pass + Opus review): 0 0h Newcomer 初出茅庐 -> 新手; 1 10h Explorer 初窥门径 -> 探索者; 2 50h Learner 渐入佳境 -> 学习者; 3 100h Apprentice 学徒 (keep); 4 250h Practitioner 熟手 (keep); 5 500h Journeyman 进阶者 -> 匠人; 6 1000h Adept 老手 -> 高手; 7 2500h Specialist 专精者 -> 精通者; 8 5000h Expert 专家 (keep); 9 7500h Virtuoso 行家 -> 妙手; 10 9000h Luminary 名家 (keep); 11 10000h Master 大师 (keep). Row 11 and the English names are fixed. Return the Chinese rank name only (2-4 characters); if the target is wrong for this row, say so via a better name.",
+          "queuedAt": "2026-10-12T21:26:36.308Z"
+        }
+      ]
+    },
+    "src/shared/ranks.ts:27:26": {
+      "file": "src/shared/ranks.ts",
+      "line": 27,
+      "quote": "'",
+      "en": "Luminary",
+      "context": "R(10, 9000, 'Luminary', '出神入化'),",
+      "old": "出神入化",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "行家",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "行家 means a knowledgeable insider or expert. That is a mid-tier sense and loses what 'Luminary' conveys: an eminent, standout figure near the top of the ladder at 9000 hours. It may also overlap with an earlier 'Expert'-type rank, which would make adjacent tiers hard to tell apart. Suggest 名家: two characters, plain, clearly high-status, and less grand than the old 出神入化, which reads as 鸡汤 and is an adjective idiom rather than a title noun. Before approving, check 名家 against the other rank names in ranks.ts to make sure there are no duplicates and the order still rises clearly (e.g. 9000h should sit above any 高手/专家-style tier). No placeholders or markup to preserve."
+        },
+        {
+          "candidate": "名家",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "名家 is a faithful, natural mainland rendering of 'Luminary' (a distinguished, well-regarded practitioner). It is a short noun title, which suits a rank label better than the old idiom 出神入化. That idiom describes a skill state rather than naming a rank, and it reads as more hyperbolic. The candidate is plain, clear to novices, has no tokens to preserve and conflicts with no glossary terms or forbidden words. It also makes no new promise beyond what a level-10 title already implies. Check that 名家 isn't already used by another rank in ranks.ts (e.g., nearby titles like 大家 or 宗师) so each tier stays distinct."
+        }
+      ],
+      "audited": true,
+      "reason": "“出神入化”是夸张地断言技艺超凡，属于承诺专业水平，语气也偏浮夸，不符合轻松、无压力的调性。建议用平实称号，如“行家”。",
+      "hash": "4e988ad89890c121",
+      "final": "名家",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/ranks.ts:28:25": {
+      "file": "src/shared/ranks.ts",
+      "line": 28,
+      "quote": "'",
+      "en": "Master",
+      "context": "R(11, 10000, 'Master', '大师')",
+      "old": "大师",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:29:15": {
+      "file": "src/shared/regions.ts",
+      "line": 29,
+      "quote": "'",
+      "en": "Campsite",
+      "context": "['Campsite', '营地', 0],",
+      "old": "营地",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:30:17": {
+      "file": "src/shared/regions.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "Crossroads",
+      "context": "['Crossroads', '岔路口', 0],",
+      "old": "岔路口",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:31:14": {
+      "file": "src/shared/regions.ts",
+      "line": 31,
+      "quote": "'",
+      "en": "Village",
+      "context": "['Village', '村庄', 1],",
+      "old": "村庄",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:32:13": {
+      "file": "src/shared/regions.ts",
+      "line": 32,
+      "quote": "'",
+      "en": "Smithy",
+      "context": "['Smithy', '铁匠铺', 1],",
+      "old": "铁匠铺",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:33:19": {
+      "file": "src/shared/regions.ts",
+      "line": 33,
+      "quote": "'",
+      "en": "Hilltop Town",
+      "context": "['Hilltop Town', '山城', 1],",
+      "old": "山城",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "山顶小镇",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“山顶小镇”准确对应 Hilltop Town 的“山顶”和“小镇”，比旧译“山城”更贴切。“山城”在大陆常被理解为重庆的别称，也不突出“镇”的规模。新译通俗自然，新手一看就懂。四个字作为区域名够短，没有占位符或标记问题，没有用到禁用词，也没有新增承诺或机制。"
+        }
+      ],
+      "audited": true,
+      "reason": "“山城”在大陆常让人想到重庆的别称，不太像“山顶上的小镇”。建议改为“山顶小镇”，更直白。",
+      "hash": "c4b4b35bc6ab5c31",
+      "final": "山顶小镇",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:34:20": {
+      "file": "src/shared/regions.ts",
+      "line": 34,
+      "quote": "'",
+      "en": "Mountain Pass",
+      "context": "['Mountain Pass', '山口', 2],",
+      "old": "山口",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:35:16": {
+      "file": "src/shared/regions.ts",
+      "line": 35,
+      "quote": "'",
+      "en": "Lake Town",
+      "context": "['Lake Town', '湖城', 3],",
+      "old": "湖城",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:36:18": {
+      "file": "src/shared/regions.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "Forest Keep",
+      "context": "['Forest Keep', '林中堡', 0],",
+      "old": "林中堡",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:37:13": {
+      "file": "src/shared/regions.ts",
+      "line": 37,
+      "quote": "'",
+      "en": "Castle",
+      "context": "['Castle', '城堡', 2],",
+      "old": "城堡",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:38:17": {
+      "file": "src/shared/regions.ts",
+      "line": 38,
+      "quote": "'",
+      "en": "Sky Bridge",
+      "context": "['Sky Bridge', '天桥', 4],",
+      "old": "天桥",
+      "status": "unchanged",
+      "attempts": [
+        {
+          "candidate": "天空之桥",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "天空之桥 is accurate but reads as translationese. The 之 structure is wordy for a short region label (区域名), and it doubles the length without making the meaning clearer. The old 天桥 is concise, natural mainland Chinese, and easy for novices to read. No placeholders, tokens or glossary terms are involved. Keep 天桥. If the team wants to avoid the everyday 'pedestrian overpass' sense, 云桥 is a short, natural alternative, but 天空之桥 should not replace it."
+        },
+        {
+          "candidate": "天桥",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "unchanged"
+        }
+      ],
+      "audited": true,
+      "reason": "“天桥”在大陆通常指过街天桥，会误解成城市设施。建议用“云桥”或“天空之桥”，更有奇幻地名的感觉。",
+      "hash": "dd5ecad4772e1451",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:39:18": {
+      "file": "src/shared/regions.ts",
+      "line": 39,
+      "quote": "'",
+      "en": "Star Temple",
+      "context": "['Star Temple', '星殿', 4],",
+      "old": "星殿",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:40:21": {
+      "file": "src/shared/regions.ts",
+      "line": 40,
+      "quote": "'",
+      "en": "Master's Tower",
+      "context": "[\"Master's Tower\", '大师塔', 2]",
+      "old": "大师塔",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:69:34": {
+      "file": "src/shared/regions.ts",
+      "line": 69,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "name: { en: 'Cloth', 'zh-CN': '布衣' },",
+      "old": "布衣",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:71:40": {
+      "file": "src/shared/regions.ts",
+      "line": 71,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "head: { en: 'Cloth cap', 'zh-CN': '布帽' },",
+      "old": "布帽",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:72:42": {
+      "file": "src/shared/regions.ts",
+      "line": 72,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "body: { en: 'Cloth tunic', 'zh-CN': '布衫' },",
+      "old": "布衫",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:73:44": {
+      "file": "src/shared/regions.ts",
+      "line": 73,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "hand: { en: 'Walking stick', 'zh-CN': '行杖' }",
+      "old": "行杖",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "手杖",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“手杖”是大陆对 walking stick 的常用说法，准确自然，新手一看就懂，也比“行杖”更好理解。标签简短，没有占位符或标签需要保留，不涉及术语表用词，也没有增加任何承诺或机制。"
+        }
+      ],
+      "audited": true,
+      "reason": "“行杖”偏书面、少见，新手不一定看懂。建议改为常见的“手杖”。",
+      "hash": "1bcebaed6fee7da1",
+      "final": "手杖",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:78:45": {
+      "file": "src/shared/regions.ts",
+      "line": 78,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "name: { en: 'Leather and mail', 'zh-CN': '皮甲' },",
+      "old": "皮甲",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "皮甲与锁甲",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The candidate is faithful: 皮甲与锁甲 restores 'mail' (锁甲), which the old 皮甲 dropped. It has no placeholders or markup, matching the source. The wording is natural mainland Chinese, clear for new users, and short enough for a name label. It uses no forbidden terms, has no glossary conflicts, and adds no promises or mechanics. Optional: 皮甲和锁甲 is slightly more casual, but 与 is standard for labels, so no change is needed."
+        }
+      ],
+      "audited": true,
+      "reason": "原文是 Leather and mail，“皮甲”漏了 mail（锁子甲）这一半。建议改为“皮甲锁甲”之类的说法。",
+      "hash": "6e6eb354bda7952e",
+      "final": "皮甲与锁甲",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:80:39": {
+      "file": "src/shared/regions.ts",
+      "line": 80,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "head: { en: 'Iron cap', 'zh-CN': '铁帽' },",
+      "old": "铁帽",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:81:41": {
+      "file": "src/shared/regions.ts",
+      "line": 81,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "body: { en: 'Mail shirt', 'zh-CN': '锁子衫' },",
+      "old": "锁子衫",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "锁子甲",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "锁子甲 is the standard, widely recognized mainland term for chainmail, so it reads more naturally than 锁子衫 and is just as short. It loses the 'shirt' nuance, but that's fine for a body-slot item label. It has no placeholders or markup, conflicts with no glossary terms, uses no forbidden words, and adds no new mechanics or promises."
+        }
+      ],
+      "audited": true,
+      "reason": "“锁子衫”不是常用说法，标准叫法是“锁子甲”。建议改为“锁子甲”。",
+      "hash": "fbd5430e09a157c3",
+      "final": "锁子甲",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:82:43": {
+      "file": "src/shared/regions.ts",
+      "line": 82,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "hand: { en: 'Small shield', 'zh-CN': '小盾' }",
+      "old": "小盾",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:87:34": {
+      "file": "src/shared/regions.ts",
+      "line": 87,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "name: { en: 'Plate', 'zh-CN': '板甲' },",
+      "old": "板甲",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:89:42": {
+      "file": "src/shared/regions.ts",
+      "line": 89,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "head: { en: 'Plumed helm', 'zh-CN': '羽盔' },",
+      "old": "羽盔",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:90:45": {
+      "file": "src/shared/regions.ts",
+      "line": 90,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "body: { en: 'Plate and cape', 'zh-CN': '板甲披风' },",
+      "old": "板甲披风",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:91:43": {
+      "file": "src/shared/regions.ts",
+      "line": 91,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "hand: { en: 'Plate shield', 'zh-CN': '板盾' }",
+      "old": "板盾",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:96:33": {
+      "file": "src/shared/regions.ts",
+      "line": 96,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "name: { en: 'Gold', 'zh-CN': '金辉' },",
+      "old": "金辉",
+      "status": "unchanged",
+      "attempts": [
+        {
+          "candidate": "金甲",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "金甲 means \"golden armor\", which adds a meaning the source \"Gold\" doesn't have. Because this is a Region name, the armor sense can make novices think it's an Outfit (装备) item or a material grade. That's a glossary and concept clash. Keep 金辉, or use a plain rendering like 黄金 or 金色. Both are short, natural mainland usage, and closer to the source."
+        },
+        {
+          "candidate": "黄金",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "“黄金” is faithful and concise, but in mainland gaming it strongly suggests a ranked tier (青铜/白银/黄金段位) or a valuable material grade. That conflicts with the rule that progress is not a rank and there is no rarity. Since this is a Region (区域) name, it should read as a place, not a tier. Keep the old “金辉”, which is short, natural, evokes a golden landscape, and carries no rank or value implication. If a plainer option is wanted, “金色原野” or “金色之地” also works, but “金辉” is the most concise. No placeholders or markup are involved."
+        },
+        {
+          "candidate": "金辉",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "unchanged"
+        }
+      ],
+      "audited": true,
+      "reason": "“金辉”意为金色光辉，加了原文没有的修饰。其他三套装备都是直白的材质名（布衣、皮甲、板甲），这里也应统一成“金甲”或“黄金”这类直白名称。",
+      "hash": "252014e05b3e5ac2",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/regions.ts:98:41": {
+      "file": "src/shared/regions.ts",
+      "line": 98,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "head: { en: 'Gold crown', 'zh-CN': '金冠' },",
+      "old": "金冠",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:99:41": {
+      "file": "src/shared/regions.ts",
+      "line": 99,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "body: { en: 'Gold plate', 'zh-CN': '金甲' },",
+      "old": "金甲",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/regions.ts:100:42": {
+      "file": "src/shared/regions.ts",
+      "line": 100,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "hand: { en: 'Gold shield', 'zh-CN': '金盾' }",
+      "old": "金盾",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:20:51": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 20,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Artificial Intelligence', 'zh-CN': '人工智能' },",
+      "old": "人工智能",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:22:28": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 22,
+      "quote": "'",
+      "en": "Math",
+      "context": "n('math', null, 'Math', '数学', h(1000)),",
+      "old": "数学",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:23:47": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 23,
+      "quote": "'",
+      "en": "Linear algebra",
+      "context": "n('math.linalg', 'math', 'Linear algebra', '线性代数', h(250)),",
+      "old": "线性代数",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:24:63": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "Chapter 3 exercises",
+      "context": "n('math.linalg.ch3', 'math.linalg', 'Chapter 3 exercises', '第 3 章习题', 90),",
+      "old": "第 3 章习题",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:25:56": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 25,
+      "quote": "'",
+      "en": "Calculus and optimization",
+      "context": "n('math.calc', 'math', 'Calculus and optimization', '微积分与优化', h(250)),",
+      "old": "微积分与优化",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:26:57": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 26,
+      "quote": "'",
+      "en": "Probability and statistics",
+      "context": "n('math.prob', 'math', 'Probability and statistics', '概率与统计', h(300)),",
+      "old": "概率与统计",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:27:71": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 27,
+      "quote": "'",
+      "en": "Discrete math and information theory",
+      "context": "n('math.discrete', 'math', 'Discrete math and information theory', '离散数学与信息论', h(200)),",
+      "old": "离散数学与信息论",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:28:38": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 28,
+      "quote": "'",
+      "en": "Computer Science",
+      "context": "n('cs', null, 'Computer Science', '计算机科学', h(1500)),",
+      "old": "计算机科学",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:29:38": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 29,
+      "quote": "'",
+      "en": "Programming",
+      "context": "n('cs.prog', 'cs', 'Programming', '编程', h(500)),",
+      "old": "编程",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:30:37": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "Algorithms",
+      "context": "n('cs.algo', 'cs', 'Algorithms', '算法', h(400)),",
+      "old": "算法",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:31:41": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 31,
+      "quote": "'",
+      "en": "Systems and GPU",
+      "context": "n('cs.sys', 'cs', 'Systems and GPU', '系统与 GPU', h(300)),",
+      "old": "系统与 GPU",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:32:46": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 32,
+      "quote": "'",
+      "en": "Software engineering",
+      "context": "n('cs.swe', 'cs', 'Software engineering', '软件工程', h(300)),",
+      "old": "软件工程",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:33:38": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 33,
+      "quote": "'",
+      "en": "Machine learning",
+      "context": "n('ml', null, 'Machine learning', '机器学习', h(2000)),",
+      "old": "机器学习",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:34:44": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 34,
+      "quote": "'",
+      "en": "Applied projects",
+      "context": "n('projects', null, 'Applied projects', '应用项目', h(2500)),",
+      "old": "应用项目",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:35:61": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 35,
+      "quote": "'",
+      "en": "Research reading and reproduction",
+      "context": "n('research', null, 'Research reading and reproduction', '论文阅读与复现', h(1000)),",
+      "old": "论文阅读与复现",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:36:39": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "Data and MLOps",
+      "context": "n('mlops', null, 'Data and MLOps', '数据与 MLOps', h(700)),",
+      "old": "数据与 MLOps",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/ai.ts:37:42": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 37,
+      "quote": "'",
+      "en": "Domain specialty",
+      "context": "n('domain', null, 'Domain specialty', '领域专精', h(800)),",
+      "old": "领域专精",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "细分领域",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“细分领域”保留了“专攻某个领域”的原意，是自然的大陆说法，新手也容易懂。它比“领域专精”更平实，也避开了“精通”式的暗示，因为本产品不承诺专精水平。原文没有占位符或标记，无需对照。不涉及术语表词条，也没有禁用词。标签简短，没有新增承诺或机制。"
+        }
+      ],
+      "audited": true,
+      "reason": "“专精” sounds like expertise already reached, which the app shouldn't promise. It is also a game-flavored term. For a plain branch label, something like “专业方向” or “细分领域” is clearer and more neutral.",
+      "hash": "d2baa218b34ceec2",
+      "final": "细分领域",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/templates/ai.ts:38:54": {
+      "file": "src/shared/templates/ai.ts",
+      "line": 38,
+      "quote": "'",
+      "en": "Communication and teaching",
+      "context": "n('teaching', null, 'Communication and teaching', '交流与教学', h(500))",
+      "old": "交流与教学",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/blank.ts:3:77": {
+      "file": "src/shared/templates/blank.ts",
+      "line": 3,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "export const BLANK: Template = { id: 'blank', title: { en: 'Blank', 'zh-CN': '空白' }, nodes: [] }",
+      "old": "空白",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:7:35": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 7,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Drawing', 'zh-CN': '绘画' },",
+      "old": "绘画",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:12:44": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 12,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Fundamentals', 'zh-CN': '基础' },",
+      "old": "基础",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:18:46": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Figure drawing', 'zh-CN': '人体' },",
+      "old": "人体",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "人体绘画",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“人体绘画”准确传达了 figure drawing。旧译“人体”单独出现在模板标题里有歧义，可能被理解为身体或健康类目标，新手不易看懂。新译通俗自然，符合大陆用法，长度适合做标签。没有占位符或标记需要保留，不涉及术语表词汇，没有禁用词，也没有增加承诺。“人体素描”或“人体写生”也可用，但更偏专业或只指某种画法；“人体绘画”覆盖面更宽，对新手更友好。"
+        }
+      ],
+      "audited": true,
+      "reason": "“人体” on its own just means “human body” and is unclear as a skill label. It drops the drawing sense. Use “人体绘画” or “人物绘画” so novices know it's about drawing figures.",
+      "hash": "313d5a74063524d8",
+      "final": "人体绘画",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/templates/drawing.ts:24:47": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Color and light', 'zh-CN': '色彩与光影' },",
+      "old": "色彩与光影",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:30:43": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Composition', 'zh-CN': '构图' },",
+      "old": "构图",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:36:45": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Digital tools', 'zh-CN': '数字工具' },",
+      "old": "数字工具",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/drawing.ts:42:41": {
+      "file": "src/shared/templates/drawing.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Portfolio', 'zh-CN': '作品集' },",
+      "old": "作品集",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:7:44": {
+      "file": "src/shared/templates/language.ts",
+      "line": 7,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Foreign Language', 'zh-CN': '外语' },",
+      "old": "外语",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:12:41": {
+      "file": "src/shared/templates/language.ts",
+      "line": 12,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Listening', 'zh-CN': '听力' },",
+      "old": "听力",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:18:39": {
+      "file": "src/shared/templates/language.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Reading', 'zh-CN': '阅读' },",
+      "old": "阅读",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:24:40": {
+      "file": "src/shared/templates/language.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Speaking', 'zh-CN': '口语' },",
+      "old": "口语",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:30:54": {
+      "file": "src/shared/templates/language.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Vocabulary and grammar', 'zh-CN': '词汇与语法' },",
+      "old": "词汇与语法",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:36:39": {
+      "file": "src/shared/templates/language.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Writing', 'zh-CN': '写作' },",
+      "old": "写作",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/language.ts:42:39": {
+      "file": "src/shared/templates/language.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Culture', 'zh-CN': '文化' },",
+      "old": "文化",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:7:46": {
+      "file": "src/shared/templates/music.ts",
+      "line": 7,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Musical Instrument', 'zh-CN': '乐器' },",
+      "old": "乐器",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:12:41": {
+      "file": "src/shared/templates/music.ts",
+      "line": 12,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Technique', 'zh-CN': '技巧' },",
+      "old": "技巧",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:18:42": {
+      "file": "src/shared/templates/music.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Repertoire', 'zh-CN': '曲目' },",
+      "old": "曲目",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:24:55": {
+      "file": "src/shared/templates/music.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Theory and ear training', 'zh-CN': '乐理与听音' },",
+      "old": "乐理与听音",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:30:45": {
+      "file": "src/shared/templates/music.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Sight-reading', 'zh-CN': '视奏' },",
+      "old": "视奏",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:36:43": {
+      "file": "src/shared/templates/music.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Performance', 'zh-CN': '演出' },",
+      "old": "演出",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/music.ts:42:45": {
+      "file": "src/shared/templates/music.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Improvisation', 'zh-CN': '即兴' },",
+      "old": "即兴",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "即兴演奏",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "“即兴演奏”是大陆常用的标准说法，准确对应音乐语境下的 Improvisation。对新手来说比单独的“即兴”更清楚，因为“即兴”本身偏形容词或修饰语，作标题略显不完整。四个字作标签仍然简洁。没有占位符或标记需要保留，不涉及术语表和禁用词，也没有新增承诺或机制。"
+        }
+      ],
+      "audited": true,
+      "reason": "“即兴” on its own reads like a modifier and doesn't work as a label. As a practice category, “即兴演奏” is clearer for beginners and matches the full noun meaning of “Improvisation”.",
+      "hash": "874ddc3018554504",
+      "final": "即兴演奏",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/shared/templates/software.ts:7:48": {
+      "file": "src/shared/templates/software.ts",
+      "line": 7,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Software Engineering', 'zh-CN': '软件工程' },",
+      "old": "软件工程",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:12:44": {
+      "file": "src/shared/templates/software.ts",
+      "line": 12,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Fundamentals', 'zh-CN': '计算机基础' },",
+      "old": "计算机基础",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:18:62": {
+      "file": "src/shared/templates/software.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Data structures and algorithms', 'zh-CN': '数据结构与算法' },",
+      "old": "数据结构与算法",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:24:39": {
+      "file": "src/shared/templates/software.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Systems', 'zh-CN': '系统' },",
+      "old": "系统",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:30:56": {
+      "file": "src/shared/templates/software.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Languages and frameworks', 'zh-CN': '语言与框架' },",
+      "old": "语言与框架",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:36:40": {
+      "file": "src/shared/templates/software.ts",
+      "line": 36,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Projects', 'zh-CN': '项目实践' },",
+      "old": "项目实践",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:42:55": {
+      "file": "src/shared/templates/software.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Architecture and design', 'zh-CN': '架构与设计' },",
+      "old": "架构与设计",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:48:51": {
+      "file": "src/shared/templates/software.ts",
+      "line": 48,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Testing and tooling', 'zh-CN': '测试与工具' },",
+      "old": "测试与工具",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:54:45": {
+      "file": "src/shared/templates/software.ts",
+      "line": 54,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Collaboration', 'zh-CN': '协作' },",
+      "old": "协作",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/shared/templates/software.ts:60:41": {
+      "file": "src/shared/templates/software.ts",
+      "line": 60,
+      "quote": "'",
+      "en": "zh-CN",
+      "context": "title: { en: 'Specialty', 'zh-CN': '专精方向' },",
+      "old": "专精方向",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:7:30": {
+      "file": "src/core/demo/titles.ts",
+      "line": 7,
+      "quote": "'",
+      "en": "Artificial Intelligence",
+      "context": "['Artificial Intelligence', '人工智能'],",
+      "old": "人工智能",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:8:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 8,
+      "quote": "'",
+      "en": "Guitar",
+      "context": "['Guitar', '吉他'],",
+      "old": "吉他",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:9:15": {
+      "file": "src/core/demo/titles.ts",
+      "line": 9,
+      "quote": "'",
+      "en": "Japanese",
+      "context": "['Japanese', '日语']",
+      "old": "日语",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:14:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 14,
+      "quote": "'",
+      "en": "Math",
+      "context": "['Math', '数学'],",
+      "old": "数学",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:15:20": {
+      "file": "src/core/demo/titles.ts",
+      "line": 15,
+      "quote": "'",
+      "en": "Programming",
+      "context": "['Programming', '编程'],",
+      "old": "编程",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:16:25": {
+      "file": "src/core/demo/titles.ts",
+      "line": 16,
+      "quote": "'",
+      "en": "Machine learning",
+      "context": "['Machine learning', '机器学习'],",
+      "old": "机器学习",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:17:22": {
+      "file": "src/core/demo/titles.ts",
+      "line": 17,
+      "quote": "'",
+      "en": "Deep learning",
+      "context": "['Deep learning', '深度学习'],",
+      "old": "深度学习",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:18:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 18,
+      "quote": "'",
+      "en": "Data",
+      "context": "['Data', '数据'],",
+      "old": "数据",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:19:17": {
+      "file": "src/core/demo/titles.ts",
+      "line": 19,
+      "quote": "'",
+      "en": "Research",
+      "context": "['Research', '研究']",
+      "old": "研究",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:22:18": {
+      "file": "src/core/demo/titles.ts",
+      "line": 22,
+      "quote": "'",
+      "en": "Technique",
+      "context": "['Technique', '技巧'],",
+      "old": "技巧",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:23:15": {
+      "file": "src/core/demo/titles.ts",
+      "line": 23,
+      "quote": "'",
+      "en": "Theory",
+      "context": "['Theory', '乐理'],",
+      "old": "乐理",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:24:19": {
+      "file": "src/core/demo/titles.ts",
+      "line": 24,
+      "quote": "'",
+      "en": "Repertoire",
+      "context": "['Repertoire', '曲目'],",
+      "old": "曲目",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:25:21": {
+      "file": "src/core/demo/titles.ts",
+      "line": 25,
+      "quote": "'",
+      "en": "Ear training",
+      "context": "['Ear training', '听音'],",
+      "old": "听音",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:26:22": {
+      "file": "src/core/demo/titles.ts",
+      "line": 26,
+      "quote": "'",
+      "en": "Improvisation",
+      "context": "['Improvisation', '即兴'],",
+      "old": "即兴",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:27:20": {
+      "file": "src/core/demo/titles.ts",
+      "line": 27,
+      "quote": "'",
+      "en": "Performance",
+      "context": "['Performance', '演出']",
+      "old": "演出",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "演奏",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "“演奏”只指演奏乐器，把“Performance”的范围缩窄了。原文在 demo 标题里通常指表演类修习方向，涵盖舞台、戏剧、歌唱、乐器等。旧译“演出”覆盖面更广，也是自然的大陆用法。如果想更贴近“练习表演”的意思，可以考虑“表演”。建议保留“演出”或改为“表演”，不要用“演奏”。"
+        },
+        {
+          "candidate": "表演",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "表演 works better than 演出 for a practice area. It names the skill (acting, stage or music performance), while 演出 means a specific show or event. It's short, natural in mainland Chinese, clear to new users, and not in the glossary or forbidden list. There are no placeholders or markup to keep, and it adds no new promises. One caveat: if this title means performance as in results or efficiency rather than stage performance, it should be 表现 instead. That depends on how the demo uses it."
+        }
+      ],
+      "audited": true,
+      "reason": "In a guitar practice list, “演出” suggests an on-stage show or event. “演奏” is plainer and fits the practice area of playing pieces for others or yourself.",
+      "hash": "eadff346d5040a59",
+      "final": "表演",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "src/core/demo/titles.ts:30:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 30,
+      "quote": "'",
+      "en": "Kana",
+      "context": "['Kana', '假名'],",
+      "old": "假名",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:31:14": {
+      "file": "src/core/demo/titles.ts",
+      "line": 31,
+      "quote": "'",
+      "en": "Kanji",
+      "context": "['Kanji', '汉字'],",
+      "old": "汉字",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:32:16": {
+      "file": "src/core/demo/titles.ts",
+      "line": 32,
+      "quote": "'",
+      "en": "Grammar",
+      "context": "['Grammar', '语法'],",
+      "old": "语法",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:33:19": {
+      "file": "src/core/demo/titles.ts",
+      "line": 33,
+      "quote": "'",
+      "en": "Vocabulary",
+      "context": "['Vocabulary', '词汇'],",
+      "old": "词汇",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:34:18": {
+      "file": "src/core/demo/titles.ts",
+      "line": 34,
+      "quote": "'",
+      "en": "Listening",
+      "context": "['Listening', '听力'],",
+      "old": "听力",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:35:17": {
+      "file": "src/core/demo/titles.ts",
+      "line": 35,
+      "quote": "'",
+      "en": "Speaking",
+      "context": "['Speaking', '口语']",
+      "old": "口语",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:40:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 40,
+      "quote": "'",
+      "en": "Basics",
+      "context": "['Basics', '基础'],",
+      "old": "基础",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:41:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 41,
+      "quote": "'",
+      "en": "Drills",
+      "context": "['Drills', '训练'],",
+      "old": "训练",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:42:15": {
+      "file": "src/core/demo/titles.ts",
+      "line": 42,
+      "quote": "'",
+      "en": "Projects",
+      "context": "['Projects', '项目'],",
+      "old": "项目",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:43:13": {
+      "file": "src/core/demo/titles.ts",
+      "line": 43,
+      "quote": "'",
+      "en": "Review",
+      "context": "['Review', '复习']",
+      "old": "复习",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:46:43": {
+      "file": "src/core/demo/titles.ts",
+      "line": 46,
+      "quote": "'",
+      "en": "Exercise",
+      "context": "export const EXERCISE: Pair = ['Exercise', '练习']",
+      "old": "练习",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:49:22": {
+      "file": "src/core/demo/titles.ts",
+      "line": 49,
+      "quote": "'",
+      "en": "First milestone",
+      "context": "['First milestone', '第一个里程碑'],",
+      "old": "第一个里程碑",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:50:22": {
+      "file": "src/core/demo/titles.ts",
+      "line": 50,
+      "quote": "'",
+      "en": "Next checkpoint",
+      "context": "['Next checkpoint', '下一个检查点'],",
+      "old": "下一个检查点",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:51:21": {
+      "file": "src/core/demo/titles.ts",
+      "line": 51,
+      "quote": "'",
+      "en": "Earlier target",
+      "context": "['Earlier target', '更早的目标'],",
+      "old": "更早的目标",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:52:17": {
+      "file": "src/core/demo/titles.ts",
+      "line": 52,
+      "quote": "'",
+      "en": "Open ended",
+      "context": "['Open ended', '没有期限'],",
+      "old": "没有期限",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:53:19": {
+      "file": "src/core/demo/titles.ts",
+      "line": 53,
+      "quote": "'",
+      "en": "Beaten early",
+      "context": "['Beaten early', '提前完成'],",
+      "old": "提前完成",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:54:19": {
+      "file": "src/core/demo/titles.ts",
+      "line": 54,
+      "quote": "'",
+      "en": "Stretch goal",
+      "context": "['Stretch goal', '挑战目标']",
+      "old": "挑战目标",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "src/core/demo/titles.ts:57:45": {
+      "file": "src/core/demo/titles.ts",
+      "line": 57,
+      "quote": "'",
+      "en": "Demo data",
+      "context": "export const DEMO_NOTE: Pair = ['Demo data', '演示数据']",
+      "old": "演示数据",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:1": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 1,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "# 商店页草稿（简体中文）",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:5": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 5,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 中文名称候选（三个）",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:7": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 7,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "1. 《我想成为大师》 / 一万小时 · 技能养成记录",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:8": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 8,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "2. 《一万小时》 / 把想学会的事，练成大师",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "2. 《一万小时》 / 为想学会的事，一小时一小时地练",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The candidate fixes the old line's problem: \"练成大师\" promised expertise, which the product never claims. The new line only describes the practice, \"一小时一小时地练\", which matches the 一万小时 title without overpromising. The prefix \"2. 《一万小时》 / \" and the punctuation are unchanged, and 《》 is correct here as a title mark. It uses no forbidden words, adds no mechanics, and reads plainly with no pressure or 鸡汤. Optional, not required: \"想学会的事，一小时一小时地练\" without \"为\" would sound a little more natural and slightly shorter."
+        }
+      ],
+      "audited": true,
+      "reason": "“练成大师”是在承诺练习就能成为大师，违背不承诺结果的原则。“把想学会的事，练成大师”的搭配也别扭。建议改为“为想学会的事，一小时一小时地练”这类只描述记录的说法。",
+      "hash": "b73b0e72a435804e",
+      "final": "2. 《一万小时》 / 为想学会的事，一小时一小时地练",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "docs/release/store-page.zh-CN.md:9": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 9,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "3. 《大师之路》 / 一万小时练习计时与成长树",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:11": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 11,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "英文名 I Wanna Be A Master，副标题 10,000-Hour Mastery Tracker。上传前请先做商标检索。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:13": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 13,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 简短描述（约 80 字，上限 300 字）",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:15": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 15,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "选一项想精通的技能，认真练习，看着小时数一点点向 10,000 靠近。这是一款安静的离线工具，有计时器、计划、里程碑，还有一个像素小人，会随练习时间升级，在大地图上一路走远。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:17": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 17,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 详细描述",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:19": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 19,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "《我想成为大师》是一款安静的桌面工具，写给想把一件事做到很好、也愿意走长路的人。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:21": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 21,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**记录真实的练习。** 为每个目标起名，按需要拆成任意深度的子目标，练习时开始计时，忘了记就补记一笔并写上备注。每个目标都朝 10,000 小时前进，但游戏不会假装这个数字是一种承诺。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:23": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 23,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**规划你的时间。** 把 10,000 小时分配到重要的子目标，安排练习时段，一眼看清已规划与未规划的部分。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:25": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 25,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**如实看待进步。** 统计、练习记录、小时方格、自己设定的里程碑，以及一个像素小人：等级、段位、装备和营地都跟着你的小时数变化，从第一步走到大地图的第十二个区域。练习徽章会随练习积累，经过十一种材质逐级变化。休息日是设计的一部分，几张休息券可以保护你的连续天数。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:27": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 27,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**外观。** 默认是像素风冒险外观“像素远征”。另有四套外观会改变整个游戏的样子，而不只是配色：浮世绘、丹青、冒险手册和卡册。可随时在设置中切换，进度不受影响。还有可选的炫彩模式，给窗口和徽章的轮廓加上金属光泽；开启“减少动态效果”后，光泽会静止。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:29": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 29,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**易读。** “易读文字”会把装饰性字体换成朴素易读的字体，界面缩放可在 80% 到 200% 之间调节。游戏支持键盘操作，并遵循系统的“减少动态效果”设置。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:31": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 31,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**成就。** 共有 93 个 Steam 成就，涵盖连续天数、小时数、练习天数和其他里程碑。另有少量更长的连续天数成就只在游戏内显示。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:33": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 33,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**致谢。** 图标作者：Lorc、Delapouite、Carl Olsen、Skoll、Lord Berandas 及其他贡献者，来自 game-icons.net，CC BY 3.0，已按各套外观的风格重绘。字体：Jersey 与 Fusion Pixel Font，以及“关于”页列出的其他字体，SIL 开放字体许可 1.1。许可文本随游戏一起发布，致谢名单见“关于”页。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:35": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 35,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**数据属于你，离线可用。** 存档是你电脑上的一个文件。没有账号、没有广告、没有游戏内购买、没有数据上报。Steam 云存档可在你的多台电脑间同步。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:37": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 37,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**语言。** 支持英文和简体中文。[若已完成母语者校对：简体中文文本由 AI 辅助翻译，并经母语者校对] / [否则：简体中文文本由 AI 机器翻译，尚未经母语者校对]；发现错误欢迎告诉我们。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:39": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 39,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**请保持现实。** 一万小时是来自专家研究的经验之谈，并不保证成为大师。怎么练，与练了多久同样重要。本游戏只负责记录时间，不能替你学会技能。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "**实话实说。** 一万小时是来自专家研究的经验之谈，并不保证成为大师。怎么练，与练了多久同样重要。本游戏只负责记录时间，不能替你学会技能。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The candidate is better than the old line. “请保持现实” is stiff and unidiomatic; “保持现实” is not a natural collocation in mainland Chinese. “实话实说” is natural, relaxed and short, and it fits the tone. It moves from telling the reader to “be realistic” to the speaker stating the facts plainly. The disclaimer still works the same way, and it avoids sounding preachy. The **…** bold markup is kept, the rest of the line is unchanged, and the full-width punctuation (。) is consistent. There are no forbidden words, no glossary conflicts and no new promises or mechanics. The body still says the 10,000 hours are not a guarantee and that the game only records time. Optional alternative: “说句实在话。”, but the current version is fine."
+        }
+      ],
+      "audited": true,
+      "reason": "“请保持现实”是 keep it real 的生硬直译，中文不自然，语气也偏说教。建议改为“说句实话”或“实话实说”。",
+      "hash": "4bc52336eba99f73",
+      "final": "**实话实说。** 一万小时是来自专家研究的经验之谈，并不保证成为大师。怎么练，与练了多久同样重要。本游戏只负责记录时间，不能替你学会技能。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "docs/release/store-page.zh-CN.md:41": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 41,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 标签（至多 20 个，至少 5 个）",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:43": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 43,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "实用工具、时间管理、治愈、放松、放置、休闲、单人、教育、极简、独立、模拟、像素图形",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:45": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 45,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "类型：休闲、独立、模拟。不要使用“平台跳跃”标签。只勾选功能：成就、统计、云存档。外观（五套）与无障碍（易读文字、80% 到 200% 界面缩放）写进描述和标签，不单独勾选功能。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:47": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 47,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 常见问题",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:49": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 49,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**Steam 上显示的游戏时长就是我的练习时长吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:50": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 50,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "不是。Steam 统计的是游戏处于打开状态的时间。练习时长只包括你用计时器记录或手动补记的时间。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:52": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 52,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**一万小时是真的吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:53": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 53,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "这是一条流行的经验法则，不是定律。对专家的研究发现，人与人、领域与领域之间差别很大，练习的质量同样重要。请把 10,000 小时当作漫长而有动力的目标，而不是承诺。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "这是一条流行的经验法则，不是定律。对专家的研究发现，人与人、领域与领域之间差别很大，练习的质量同样重要。请把 10,000 小时当作一个能给你动力的长期目标，而不是承诺。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "The candidate fixes the awkward wording “漫长而有动力的目标”, which reads as if the goal itself is motivated. “一个能给你动力的长期目标” sounds natural in mainland Chinese, is clear to beginners and keeps the original meaning of a long, motivating goal. The disclaimer is intact: it's a rule of thumb, not a law; people and fields differ; practice quality matters; and the closing “而不是承诺” stays. No new promises or mechanics are added. The number 10,000 and the punctuation are unchanged. There are no forbidden words or glossary conflicts. Optional: dropping “一个” would make it a little shorter, but it isn't required."
+        }
+      ],
+      "audited": true,
+      "reason": "“漫长而有动力的目标”搭配不当，目标本身不会“有动力”。建议改为“一个能给你动力的长期目标”。",
+      "hash": "e57bd37ed23fea48",
+      "final": "这是一条流行的经验法则，不是定律。对专家的研究发现，人与人、领域与领域之间差别很大，练习的质量同样重要。请把 10,000 小时当作一个能给你动力的长期目标，而不是承诺。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "docs/release/store-page.zh-CN.md:55": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 55,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**需要联网吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:56": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 56,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "不需要。Steam 仅用于成就和云存档。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:58": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 58,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**数据会丢吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:59": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 59,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "存档是带自动备份的本地文件，Steam 云存档也有一份副本，你还可以自己导出。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:61": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 61,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**有试玩版或 DLC 吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:62": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 62,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "计划在发售后推出免费试玩版；之后若有 DLC，只会是外观类内容。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:64": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 64,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "**会收集数据吗？**",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:65": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 65,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "没有数据上报，也没有账号。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:67": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 67,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 系统需求",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:69": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 69,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "Windows：Windows 10 或更高版本，64 位。内存 4 GB，可用空间 600 MB，显示分辨率 1280x720 或更高。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:70": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 70,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "macOS：macOS 13 或更高版本（以实际上传的构建为准）。内存 4 GB，可用空间 600 MB。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:71": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 71,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "语言：英文、简体中文。手柄支持：无。Steam 功能：成就、统计、云存档。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:73": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 73,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 内容调查答案（草稿；请发行方按线上表单实际作答）",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:75": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 75,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 裸露或性内容：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:76": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 76,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 暴力或血腥：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:77": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 77,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 频繁或强烈的暴力：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:78": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 78,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 粗口：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:79": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 79,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 赌博或模拟赌博：无，没有开箱，也没有随机付费奖励。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:80": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 80,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 物质使用：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:81": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 81,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 成人主题：无，分级为全年龄。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:82": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 82,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 与其他玩家共享的用户生成内容：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:83": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 83,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 玩家之间的在线互动：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:84": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 84,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 游戏内真实货币交易：无。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:85": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 85,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- AI 使用披露（预生成内容）：[若已完成母语者校对：简体中文本地化由 AI 机器翻译并经母语者校对] / [否则：简体中文本地化为 AI 生成，尚未经母语者校对，须在内容调查中披露为 AI 生成]。游戏中不含 AI 生成的美术或音频；如有任何素材由 AI 生成，发售前请在此披露。没有运行时实时生成的 AI 内容。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:87": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 87,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "## 审核提醒",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:89": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 89,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 完成 `zh-CN-review.csv` 校对后，二选一保留简体中文本地化的方括号说明（语言段落与 AI 披露），未发生的人工校对不得声称已完成。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:90": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 90,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 存储：实测占用 Windows 约 360 MB、macOS 通用版约 520 MB，故写 600 MB 可用空间。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:91": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 91,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 描述中没有外部链接，也不承诺任何结果。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:92": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 92,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 最多提及 93 个已发布的 Steam 成就；18 个仅限游戏内的连续天数成就不作为 Steam 成就宣传。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:93": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 93,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 只能提及发售时已具备的功能。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:94": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 94,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 致谢段落的图标署名必须与“关于”页的 `about.artCredit`（英文与简体中文）保持一致，并写全 `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json` 中的每位作者；美术是游戏自己的作品，不要声称全部美术都是原创。测试 `tests/scripts/release-docs.test.ts` 会把两个商店页与 `about.artCredit` 对比。",
+      "status": "changed",
+      "attempts": [
+        {
+          "candidate": "- 致谢段落的图标署名必须与“关于”页的 `about.artCredit`（英文与简体中文）保持一致，并写全 `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json` 中的每位作者；美术为本游戏重绘或改编，不要声称全部美术均为原创。测试 `tests/scripts/release-docs.test.ts` 会把两个商店页与 `about.artCredit` 对比。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "rejected",
+          "feedback": "The candidate changes the meaning. The old text says “美术是游戏自己的作品”. The candidate says “美术为本游戏重绘或改编”, which adds a new factual claim that every piece of art was redrawn or adapted. That claim isn't in the old text and may be inaccurate. The icons come from the authors listed in AUTHORS.json and may be used as-is, so this could create an attribution or legal claim that doesn't hold. Keep the old meaning and only smooth the wording, for example: “美术是本游戏自己的作品，但不要声称全部美术都是原创。” The `about.artCredit` and file-path tokens are unchanged, which is correct."
+        },
+        {
+          "candidate": "- 致谢段落的图标署名必须与“关于”页的 `about.artCredit`（英文与简体中文）保持一致，并写全 `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json` 中的每位作者；美术是本游戏自己的作品，但不要声称全部美术都是原创。测试 `tests/scripts/release-docs.test.ts` 会把两个商店页与 `about.artCredit` 对比。",
+          "models": {
+            "translator": "gemini-3.8-flash-high",
+            "checker": "claude-opus-5-5"
+          },
+          "verdict": "approved",
+          "feedback": "Meaning matches the old Chinese, and the edit makes it clearer. Adding “但” spells out the contrast the original only implied: the art is the game's own, yet the third-party icons mean you can't claim all art is original. Without it, the old line read as contradictory. “本游戏” suits a doc and is unambiguous. All code tokens, paths, backticks and the “ ” quotes are unchanged. No forbidden words, no glossary conflicts, and no new promises or mechanics. It is two characters longer, which is acceptable for the clarity gained."
+        }
+      ],
+      "audited": true,
+      "reason": "“美术是游戏自己的作品，不要声称全部美术都是原创”前后矛盾，读者看不懂。原意应是图标改编自 game-icons.net 并经重绘，建议写明“美术为本游戏重绘或改编，不要声称全部美术均为原创”。",
+      "hash": "b5cfb2924799f619",
+      "final": "- 致谢段落的图标署名必须与“关于”页的 `about.artCredit`（英文与简体中文）保持一致，并写全 `src/renderer/src/skins/pixel/assets/game-icons/AUTHORS.json` 中的每位作者；美术是本游戏自己的作品，但不要声称全部美术都是原创。测试 `tests/scripts/release-docs.test.ts` 会把两个商店页与 `about.artCredit` 对比。",
+      "hashProvenance": "backfilled-after-the-fact-from-recorded-old-text; not contemporaneous evidence"
+    },
+    "docs/release/store-page.zh-CN.md:95": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 95,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 只提设置中可选的五套外观（像素远征、浮世绘、丹青、冒险手册、卡册）。“山巅”“公会锻造”“经典”尚未制作，不要提及。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:96": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 96,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- Steam 胶囊图（`steam/art/store/*.png`）提交页面前必须是像素远征风格；检查标题在 462x174 下是否清晰（docs/release/CHECKLIST.md）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    },
+    "docs/release/store-page.zh-CN.md:97": {
+      "file": "docs/release/store-page.zh-CN.md",
+      "line": 97,
+      "doc": true,
+      "en": "",
+      "context": "",
+      "old": "- 隐私：页面写的是无账号、无数据上报，PRIVACY.md 与 PRIVACY.zh-CN.md 与之一致；若 Steamworks 要求隐私政策网址，由所有者托管这两页（docs/release/HANDOFF.md）。",
+      "status": "not-selected",
+      "attempts": [],
+      "audited": true
+    }
+  },
+  "summary": {
+    "audited": 276,
+    "selected": 32,
+    "changed": 29,
+    "unchangedAfterAudit": 3,
+    "rejectedKeptOld": 0,
+    "stale": 0,
+    "pending": 0,
+    "notSelected": 244,
+    "changedFromNotSelected": 3,
+    "correctionsOutsideAudit": 0,
+    "appliedLive": 32
+  }
+}

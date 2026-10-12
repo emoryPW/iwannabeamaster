@@ -59,7 +59,7 @@ html[data-skin='tabletop'] .tt-mat-plate {
   height: 1.75rem;
   padding: 0.2rem;
   background: var(--paper-raised);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: 2px;
   color: var(--ink);
   pointer-events: none;

@@ -20,12 +20,12 @@ const partModules = import.meta.glob<import('../define').PartModule>(
 const danqing = defineSkin({
   id: 'danqing',
   paletteVars: [
-    '--lacquer',
-    '--lacquer-deep',
-    '--lacquer-panel',
-    '--lacquer-panel2',
-    '--moon',
-    '--mute',
+    '--silk-base',
+    '--silk-deep',
+    '--silk',
+    '--silk-2',
+    '--cloth',
+    '--ink-mute',
     '--cinnabar',
     '--cinnabar-fill',
     '--mineral',

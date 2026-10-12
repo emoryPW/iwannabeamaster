@@ -17,14 +17,14 @@ const ROWS = 7
 
 /**
  * Zero days are an unlit well. Otherwise a straight two-stage blend of the raw heat, never a bucket:
- * the lower half glazes the well toward cinnabar, the upper half cinnabar toward gilt.
+ * the lower half glazes the well toward cinnabar, the upper half cinnabar toward deep madder (one hue, light to dark).
  */
 export const washFill = (heat: number): string => {
-  if (!(heat > 0)) return 'var(--lacquer-panel2)'
+  if (!(heat > 0)) return 'var(--silk-2)'
   const t = Number(heatMixPercent(heat)) / 100
   return t <= 0.5
-    ? `color-mix(in srgb, var(--cinnabar) ${(30 + 140 * t).toFixed(2)}%, var(--lacquer-panel2))`
-    : `color-mix(in srgb, var(--gilt) ${(200 * (t - 0.5)).toFixed(2)}%, var(--cinnabar))`
+    ? `color-mix(in srgb, var(--cinnabar) ${(30 + 140 * t).toFixed(2)}%, var(--silk-2))`
+    : `color-mix(in srgb, var(--heat-deep) ${(200 * (t - 0.5)).toFixed(2)}%, var(--cinnabar))`
 }
 
 export function Wash({

@@ -49,7 +49,7 @@
   /* The bar keeps its gold edge but glows; cards get a faint violet glow like the mockup. */
   html[data-skin='card-album'][data-flashy] [data-ui='panel']:not([data-tone='plain']) {
     box-shadow:
-      0 3px 0 rgb(0 0 0 / 0.35),
+      0 2px 8px rgb(8 12 18 / 0.3),
       0 0 16px rgb(180 140 255 / 0.28);
   }
   /* The title strip catches a pastel rainbow. */

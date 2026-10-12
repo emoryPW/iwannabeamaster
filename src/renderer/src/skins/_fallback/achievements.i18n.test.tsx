@@ -43,7 +43,7 @@ describe('R2x3 achievement parts use seeded keys', () => {
     const c = mountWall('zh-CN')
     const text = c.textContent ?? ''
     expect(text).toMatch(/已获得 3 \/ \d+/)
-    expect(text).toContain('品阶 3')
+    expect(text).toContain('第 3 档')
     expect(text).toContain('小时')
     expect(screen.getByTestId('inv-recent').textContent).toContain('(新)')
     expect(text).not.toMatch(/achievements\./)

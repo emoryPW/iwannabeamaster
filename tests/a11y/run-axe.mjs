@@ -30,9 +30,9 @@ const jsonOut = listArg('json', [null])[0]
 const themesFor = (skin) =>
   listArg(
     'themes',
-    skin === 'pixel' || skin === 'danqing' || skin === 'tabletop' || skin === 'card-album'
+    skin === 'pixel' || skin === 'card-album'
       ? ['dark']
-      : skin === 'ukiyoe'
+      : skin === 'ukiyoe' || skin === 'danqing' || skin === 'tabletop'
         ? ['light']
         : ['light', 'dark']
   )

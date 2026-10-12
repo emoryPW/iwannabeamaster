@@ -39,7 +39,7 @@
       "readable": "Readable text",
       "readableHint": "Swap the decorative lettering for a plain, easy-to-read font.",
       "flashy": "Flashy outlines",
-      "flashyHint": "Window and badge outlines get a metallic shine, with an occasional highlight sweeping across. With reduced motion, only the static outline stays.",
+      "flashyHint": "Window and badge outlines get a metallic shine. Pixel Quest also lets an occasional highlight sweep across. With reduced motion, only the static outline stays.",
       "themeLocked": "{{skin}} has a single theme, so the theme stays fixed while it is in use.",
       "scaleHint": "Pixel skins draw at 1x, 2x or 3x pixel size, so this picks the closest size.",
       "scaleHintSmooth": "This scales the whole interface smoothly.",

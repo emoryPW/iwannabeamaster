@@ -1,14 +1,20 @@
-// Tabletop HomeScene: the night camp. The art is one static svg (moon, hills, pines, the red tent with its banner, a d20
-// and a compass rose, the campfire and a woodpile with one log per log of the chain); the adventurer, the torch, the
-// signpost board, the "+N logs" badge, the rest tokens and every word are HTML over it, placed in percent of the art box.
+// Tabletop HomeScene: the atlas plate. The main painting is the replaceable `tabletop.home` ArtSlot, a paper-coloured
+// engraved map (vector fallback: coast, terrain, rivers, roads, towns, groves, compass; no words, no numbers). The live camp
+// is a distinct inset mounted on the map at the lower left (about a third of its width): its scenery, the campfire and the
+// woodpile (one log per log of the chain) are always vector, the adventurer, the torch and the "+N logs" badge are HTML
+// placed in percent of the inset. The signpost board and the rest tokens are HTML on the map's margins; every word is HTML.
 // No animation.
 import { useTranslation } from 'react-i18next'
 import { campfireLogs } from '@core/views/questLists'
 import { MasteryPortrait, RestTokens, StreakEmblem } from '../../parts'
 import type { HomeSceneProps } from '../../types'
 import { litCount, logPile, logsToGo } from '../model'
-import { Backdrop } from '../scene/Backdrop'
-import { FIRE, SIGN, TORCH, box, heroBox, pctX, pctY } from '../scene/layout'
+import { ArtSlot } from '../../_kit/ArtSlot'
+import { ARTWORK } from '../assets/artwork'
+import { BackdropArt } from '../scene/Backdrop'
+import { MapArt } from '../scene/MapArt'
+import { CampLayer } from '../scene/CampLayer'
+import { FIRE, TORCH, box, heroBox, pctX, pctY } from '../scene/layout'
 
 function HomeScene({
   view,
@@ -42,84 +48,93 @@ function HomeScene({
 
       <div className="tt-scene-stage">
         <div className="tt-scene-box">
-          <Backdrop
-            logs={logs}
-            flameLevel={streak.flameLevel}
-            burning={!empty && streak.days > 0}
-            post={hasSign}
-          />
+          <div className="tt-scene-art" aria-hidden="true">
+            <ArtSlot
+              id="tabletop.home"
+              src={ARTWORK.home}
+              fallback={<MapArt />}
+              className="tt-art-fill"
+            />
+          </div>
 
-          {toGo > 0 ? (
-            <span
-              className="tt-scene-more"
-              aria-hidden="true"
-              title={t('camp.more', { count: toGo })}
-              style={{ left: `${pctX(FIRE.x + 34)}%`, top: `${pctY(236)}%` }}
-            >
-              {`+${toGo}`}
-            </span>
-          ) : null}
-
-          {empty ? null : (
-            <span className="tt-scene-torch" style={box(TORCH.x, TORCH.y, TORCH.w, TORCH.h)}>
-              <StreakEmblem
-                days={streak.days}
-                best={streak.best}
+          <div className="tt-scene-inset" data-testid="home-camp-inset">
+            <div className="tt-inset-art" aria-hidden="true">
+              <BackdropArt />
+              <CampLayer
+                logs={logs}
                 flameLevel={streak.flameLevel}
-                size="scene"
-                labels={{
-                  days: String(streak.days),
-                  best: null,
-                  flame: labels.flame ?? labels.fire
-                }}
+                burning={!empty && streak.days > 0}
               />
-            </span>
-          )}
+            </div>
 
-          {empty ? (
-            <span
-              data-testid="home-camp-silhouette"
-              className="tt-scene-hero"
-              style={heroBox()}
-              aria-hidden="true"
-            >
-              <MasteryPortrait hero={null} size="hero" />
-            </span>
-          ) : (
-            <button
-              type="button"
-              data-testid="home-camp-hero"
-              className="tt-scene-hero"
-              aria-label={labels.hero}
-              style={heroBox()}
-              onClick={() => onOpenMastery?.(hero.masteryId)}
-            >
-              <MasteryPortrait hero={hero} size="hero" />
-            </button>
-          )}
+            {toGo > 0 ? (
+              <span
+                className="tt-scene-more"
+                aria-hidden="true"
+                title={t('camp.more', { count: toGo })}
+                style={{ left: `${pctX(FIRE.x + 34)}%`, top: `${pctY(236)}%` }}
+              >
+                {`+${toGo}`}
+              </span>
+            ) : null}
+
+            {empty ? null : (
+              <span className="tt-scene-torch" style={box(TORCH.x, TORCH.y, TORCH.w, TORCH.h)}>
+                <StreakEmblem
+                  days={streak.days}
+                  best={streak.best}
+                  flameLevel={streak.flameLevel}
+                  size="scene"
+                  labels={{
+                    days: String(streak.days),
+                    best: null,
+                    flame: labels.flame ?? labels.fire
+                  }}
+                />
+              </span>
+            )}
+
+            {empty ? (
+              <span
+                data-testid="home-camp-silhouette"
+                className="tt-scene-hero"
+                style={heroBox()}
+                aria-hidden="true"
+              >
+                <MasteryPortrait hero={null} size="hero" />
+              </span>
+            ) : (
+              <button
+                type="button"
+                data-testid="home-camp-hero"
+                className="tt-scene-hero"
+                aria-label={labels.hero}
+                style={heroBox()}
+                onClick={() => onOpenMastery?.(hero.masteryId)}
+              >
+                <MasteryPortrait hero={hero} size="hero" />
+              </button>
+            )}
+          </div>
 
           {hasSign ? (
-            <div
-              data-testid="camp-sign"
-              className="tt-scene-sign"
-              style={{ left: `${pctX(SIGN.x)}%`, top: `${pctY(SIGN.plateBottom)}%` }}
-            >
+            <div data-testid="camp-sign" className="tt-scene-sign">
               <span>{labels.signNext}</span>
               {labels.signLeft ? <span>{labels.signLeft}</span> : null}
             </div>
           ) : null}
-        </div>
 
-        {tokens && tokens.cap > 0 ? (
-          <span className="tt-scene-tokens" aria-hidden={labels.tokens ? undefined : true}>
-            <RestTokens
-              count={tokens.count}
-              cap={tokens.cap}
-              size="scene"
-              label={labels.tokens ?? labels.title}
-            />
-          </span>
-        ) : null}
+          {tokens && tokens.cap > 0 ? (
+            <span className="tt-scene-tokens" aria-hidden={labels.tokens ? undefined : true}>
+              <RestTokens
+                count={tokens.count}
+                cap={tokens.cap}
+                size="scene"
+                label={labels.tokens ?? labels.title}
+              />
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <div className="tt-scene-caption">

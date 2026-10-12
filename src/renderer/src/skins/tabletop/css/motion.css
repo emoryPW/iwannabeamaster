@@ -1,0 +1,217 @@
+/* Tabletop motion: six answers to what the player just did, each one finite and transform/opacity only.
+   start (a stamp pressed down), pause and resume (a leaf of the clock turns), saved (a wax seal on the strap) follow the
+   html[data-practice-motion] contract (120 to 350 ms, withheld by the bridge under Quiet, Reduce Motion and a hidden
+   window). reward (the ceremony stage settles in, 700 ms), detail (the opened item or fold lifts in, 220 ms) and
+   selection (the chosen row presses in, 160 ms) answer the player directly and stop under Reduce Motion and a hidden
+   window. Resting states are the static ones; nothing here loops and nothing takes the pointer. */
+@layer skin {
+  html[data-skin='tabletop'] .tt-bar::after {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 112px;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #c9575a, var(--wax) 52%, #5e1212);
+    box-shadow:
+      inset 0 0 0 4px rgb(94 18 18 / 0.55),
+      inset 0 0 0 5px rgb(247 240 220 / 0.35),
+      0 2px 3px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* start: the plate is stamped down onto the strap */
+  html[data-skin='tabletop'][data-practice-motion='start'] .tt-bar .pq-bar-start {
+    animation: tt-stamp-down 300ms cubic-bezier(0.2, 0.9, 0.3, 1) 1;
+  }
+  html[data-skin='tabletop'][data-practice-motion='start'] .pq-elapsed-clock {
+    animation: tt-ink-in 300ms ease-out 1;
+  }
+  @keyframes tt-stamp-down {
+    0% {
+      transform: translateY(-4px) scale(1.06);
+    }
+    55% {
+      transform: translateY(1px) scale(0.97);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes tt-ink-in {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* pause and resume: a leaf of the clock turns down, or back up */
+  html[data-skin='tabletop'][data-practice-motion='pause'] .tt-bar .pq-elapsed {
+    transform-origin: 50% 100%;
+    animation: tt-leaf-down 240ms ease-out 1;
+  }
+  html[data-skin='tabletop'][data-practice-motion='resume'] .tt-bar .pq-elapsed {
+    transform-origin: 50% 0;
+    animation: tt-leaf-up 240ms ease-out 1;
+  }
+  @keyframes tt-leaf-down {
+    0% {
+      transform: perspective(240px) rotateX(0);
+    }
+    45% {
+      transform: perspective(240px) rotateX(-42deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes tt-leaf-up {
+    0% {
+      transform: perspective(240px) rotateX(0);
+    }
+    45% {
+      transform: perspective(240px) rotateX(42deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* saved: a wax seal is pressed on the strap and lifts */
+  html[data-skin='tabletop'][data-practice-motion='saved'] .tt-bar::after {
+    animation: tt-seal 350ms ease-out 1;
+  }
+  html[data-skin='tabletop'][data-flashy][data-practice-motion='saved'] .tt-bar::after {
+    box-shadow:
+      inset 0 0 0 4px rgb(94 18 18 / 0.55),
+      inset 0 0 0 5px rgb(247 240 220 / 0.55),
+      0 0 0 2px var(--brass-lt),
+      0 2px 3px rgb(0 0 0 / 0.45);
+  }
+  @keyframes tt-seal {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1.14);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* reward: the ceremony stage settles in */
+  html[data-skin='tabletop'] .pq-cel-card .pq-cel-stagebox {
+    animation: tt-reward-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1 backwards;
+  }
+  @keyframes tt-reward-in {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.86);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-2px) scale(1.04);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  /* detail: the opened item lifts in like a turned page; an opened fold unrolls its content */
+  html[data-skin='tabletop'] .tt-wall-detail > .tt-detail-item,
+  html[data-skin='tabletop'] details[open] > :not(summary) {
+    animation: tt-detail-in 220ms ease-out 1 backwards;
+  }
+  @keyframes tt-detail-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* selection: the chosen row presses into the page */
+  html[data-skin='tabletop'] .tt-wall-slot[aria-selected='true'],
+  html[data-skin='tabletop'] .pq-tree-row[aria-selected='true'],
+  html[data-skin='tabletop'] .pq-skill-row[data-selected],
+  html[data-skin='tabletop'] [data-ui='tab'][data-active='true'] {
+    animation: tt-select 160ms ease-out 1;
+  }
+  @keyframes tt-select {
+    0% {
+      transform: scale(0.96);
+      opacity: 0.8;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* Reduce Motion (the app's own setting, or the system's while the app's is not "off") and a hidden window: the static state. */
+  html[data-skin='tabletop'][data-reduce-motion='on']
+    :is(
+      .pq-cel-card .pq-cel-stagebox,
+      .tt-wall-detail > .tt-detail-item,
+      details[open] > :not(summary),
+      .tt-wall-slot[aria-selected='true'],
+      .pq-tree-row[aria-selected='true'],
+      .pq-skill-row[data-selected],
+      [data-ui='tab'][data-active='true']
+    ),
+  html[data-skin='tabletop'][data-hidden]
+    :is(
+      .pq-cel-card .pq-cel-stagebox,
+      .tt-wall-detail > .tt-detail-item,
+      details[open] > :not(summary),
+      .tt-wall-slot[aria-selected='true'],
+      .pq-tree-row[aria-selected='true'],
+      .pq-skill-row[data-selected],
+      [data-ui='tab'][data-active='true']
+    ),
+  html[data-skin='tabletop'][data-tt-quiet]
+    :is(
+      .pq-cel-card .pq-cel-stagebox,
+      .tt-wall-detail > .tt-detail-item,
+      details[open] > :not(summary),
+      .tt-wall-slot[aria-selected='true'],
+      .pq-tree-row[aria-selected='true'],
+      .pq-skill-row[data-selected],
+      [data-ui='tab'][data-active='true']
+    ) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='tabletop']:not([data-reduce-motion='off'])
+      :is(
+        .pq-cel-card .pq-cel-stagebox,
+        .tt-wall-detail > .tt-detail-item,
+        details[open] > :not(summary),
+        .tt-wall-slot[aria-selected='true'],
+        .pq-tree-row[aria-selected='true'],
+        .pq-skill-row[data-selected],
+        [data-ui='tab'][data-active='true']
+      ) {
+      animation: none;
+    }
+  }
+}

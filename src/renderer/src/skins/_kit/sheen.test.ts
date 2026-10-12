@@ -63,6 +63,7 @@ afterEach(() => {
   root.removeAttribute('data-flashy')
   root.removeAttribute('data-hidden')
   root.removeAttribute('data-reduce-motion')
+  root.removeAttribute('data-skin')
   vi.unstubAllGlobals()
   vi.useRealTimers()
   vi.restoreAllMocks()
@@ -180,5 +181,32 @@ describe('sheen scheduler', () => {
       expect(vi.getTimerCount()).toBe(1)
     }
     expect(raf.mock.calls).toHaveLength(0)
+  })
+
+  it('has no idle sheen on the four non-Pixel skins, and keeps the schedule for Pixel', async () => {
+    for (const skin of ['ukiyoe', 'danqing', 'tabletop', 'card-album']) {
+      root.setAttribute('data-skin', skin)
+      stop = startSheen()
+      show(panels())
+      await tick(SHEEN_EVERY_MS * 2)
+      expect(marked(), skin).toBe(0)
+      expect(vi.getTimerCount(), skin).toBe(0)
+      stop()
+    }
+    root.setAttribute('data-skin', 'pixel')
+    stop = startSheen()
+    show(panels())
+    await tick(SHEEN_EVERY_MS)
+    expect(marked()).toBe(1)
+    // switching to a non-Pixel skin stops it, switching back resumes
+    root.setAttribute('data-skin', 'danqing')
+    await flush()
+    expect(marked()).toBe(0)
+    expect(vi.getTimerCount()).toBe(0)
+    root.setAttribute('data-skin', 'pixel')
+    await flush()
+    show(panels())
+    await tick(SHEEN_EVERY_MS)
+    expect(marked()).toBe(1)
   })
 })

@@ -31,10 +31,10 @@
   }
   /* A minimum, not a fixed height: the sheet's last line must never clip. */
   html[data-skin='ukiyoe'] .uk-shell--full .pq-mastery-top > .pq-mastery-slot {
-    min-height: calc(184 * var(--px));
+    min-height: calc(96 * var(--px));
   }
   html[data-skin='ukiyoe'] .uk-shell--medium .pq-mastery-top > .pq-mastery-slot {
-    min-height: calc(184 * var(--px));
+    min-height: calc(96 * var(--px));
   }
 
   /* Wide (content about 678 art px; data-wide is set by the page): goal tree 400, edit goal the rest. */
@@ -86,9 +86,12 @@
   /* ---- Character sheet ------------------------------------------------------------------------------- */
   html[data-skin='ukiyoe'] .pq-sheet-grid {
     display: grid;
-    grid-template-columns: calc(92 * var(--px)) minmax(0, 1fr);
-    gap: calc(4 * var(--px));
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 12px;
     align-items: start;
+  }
+  html[data-skin='ukiyoe'] .pq-sheet-grid .uk-portrait[data-size='sheet'] {
+    max-width: 6.5rem;
   }
   html[data-skin='ukiyoe'] .pq-sheet-left,
   html[data-skin='ukiyoe'] .pq-sheet-right {
@@ -183,8 +186,8 @@
     display: flex;
     flex-direction: column;
     gap: calc(2 * var(--px));
-    max-height: calc(145 * var(--px));
-    overflow-y: auto;
+    max-height: none;
+    overflow: visible;
   }
   html[data-skin='ukiyoe'] .pq-skill-row {
     display: grid;
@@ -194,7 +197,7 @@
     align-items: center;
     gap: calc(2 * var(--px));
     width: 100%;
-    min-height: max(var(--target), calc(22 * var(--px)));
+    min-height: 1.75rem;
     padding: 0;
     border: 0;
     background: transparent;
@@ -262,4 +265,43 @@
   }
 
   /* ---- Compact: skills rows drop the percent, then the to-go line; Tight: icon, name, Lv, bar ------ */
+}
+
+@layer skin {
+  html[data-skin='ukiyoe'] .pq-sheet-grid {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  html[data-skin='ukiyoe'] .pq-sheet-left {
+    gap: 4px;
+  }
+  html[data-skin='ukiyoe'] .pq-sheet-left > p {
+    margin-block: 0;
+  }
+}
+
+/* Medium windows: sheet and skills sit side by side so the goal tree starts inside the first screen. */
+@layer skin {
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-mastery-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-mastery-top[data-folded] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-skill-row {
+    grid-template-columns: 2rem minmax(0, 1fr) 2.5rem 4.25rem 3.25rem;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-skill-bar {
+    display: none;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-skills-help {
+    display: none;
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-sheet-grid {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-sheet-grid .uk-portrait[data-size='sheet'] {
+    max-width: 5.5rem;
+  }
 }

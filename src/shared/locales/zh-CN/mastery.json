@@ -17,7 +17,7 @@
     "eta_other": "按你最近 30 天的节奏，约 {{count}} 天到一万小时",
     "etaUnknown": "再练一阵，这里就会出现预估",
     "chain_other": "连续练习：{{count}} 天",
-    "archived": "已归档。小时照常计入，但不能再开计时器。"
+    "archived": "已归档。小时照常计入，但不能再开始计时。"
   },
   "outline": {
     "label": "子目标",
@@ -69,7 +69,7 @@
     "colorShape": "{{color}}，{{shape}}"
   },
   "move": {
-    "label": "移到下面",
+    "label": "移到…下面",
     "placeholder": "选一个新的上级",
     "go": "移动"
   },
@@ -79,7 +79,7 @@
     "unplanned": "未规划",
     "summary": "已规划 {{allocated}}，未规划 {{unplanned}}",
     "over": "子目标合计比这个目标多 {{over}}",
-    "fill": "填满未规划",
+    "fill": "补满未规划的时间",
     "distribute": "平均分配",
     "distributed": "子目标的时间已平均分配。",
     "block": "1 格 = {{time}}"
@@ -149,9 +149,9 @@
     "title": "角色面板",
     "since": "{{rank}}，自 {{hours}} 起",
     "rolled": "段位和等级按全部小时计算。",
-    "credited": "其中 {{hours}} 计入成就。",
+    "credited": "其中 {{hours}} 计入 Steam。",
     "barLevel": "等级 {{from}} 到 {{to}}",
-    "barRank": "段位到{{rank}}",
+    "barRank": "升到{{rank}}",
     "barMaster": "大师",
     "barLabel": "{{scale}}：{{pct}}（{{detail}}）",
     "outfit": "{{name}}",

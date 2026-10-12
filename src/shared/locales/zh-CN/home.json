@@ -7,7 +7,7 @@
       "none": "还没有连续练习",
       "best": "最长：{{count}} 天",
       "flame_other": "连续练习，{{count}} 天",
-      "secured": "今天已经算数，连续记录安全。"
+      "secured": "今天已算上，连续记录保住了。"
     },
     "tokens": {
       "label": "休息券",
@@ -39,7 +39,7 @@
       "cardLabel": "打开{{title}}：{{rank}}，{{hours}}"
     },
     "achievements": {
-      "heading": "接下来",
+      "heading": "接下来的成就",
       "none": "第一个成就比你想的要近。",
       "progress": "已完成 {{pct}}",
       "barLabel": "{{name}}：已完成 {{pct}}"
@@ -56,7 +56,7 @@
       "allDone": "今天的计划完成了。不错。",
       "add": "添加计划块",
       "planned": "计划 {{count}} 分钟",
-      "plannedShort": "计划 {{count}} 分钟",
+      "plannedShort": "{{count}} 分钟",
       "start": "开始计时",
       "startShort": "开始",
       "archived": "这个目标已归档。恢复后才能开始计时。",
@@ -86,7 +86,7 @@
     "road": {
       "title": "大地图",
       "here": "你在：{{region}}（{{rank}}）",
-      "none": "开始一个目标，就能在这张地图上前进。",
+      "none": "新建一个目标，就能踏上这条路。",
       "list": "路上的各个段位",
       "tile": "{{rank}}，{{region}}，{{hours}} 起",
       "current": "你在这里",

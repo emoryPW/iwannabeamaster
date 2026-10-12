@@ -15,7 +15,7 @@ const hero = (sec: number): HeroView =>
     title: 'AI',
     color: null,
     archived: false,
-    rankName: { en: 'Practitioner', 'zh-CN': '实践者' },
+    rankName: { en: 'Practitioner', 'zh-CN': '熟手' },
     level: levelProgress(sec),
     outfit: { tier: 1, nextTier: 2, nextAtHours: 1000 }
   }) as unknown as HeroView
@@ -25,8 +25,8 @@ const other = (id: string, title: string, level: number, h: number, archived: bo
   color: null,
   level,
   rolledSec: h * H,
-  rankName: { en: archived ? 'Explorer' : 'Apprentice', 'zh-CN': archived ? '探索者' : '学徒' },
-  nextRankName: archived ? null : { en: 'Practitioner', 'zh-CN': '实践者' },
+  rankName: { en: archived ? 'Explorer' : 'Apprentice', 'zh-CN': archived ? '探路者' : '学徒' },
+  nextRankName: archived ? null : { en: 'Practitioner', 'zh-CN': '熟手' },
   archived,
   toNextRankSec: archived ? null : 43.25 * H
 })

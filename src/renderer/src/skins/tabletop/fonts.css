@@ -68,6 +68,11 @@ html[data-skin='tabletop'] body,
 html[data-skin='tabletop'] {
   font-variant-numeric: lining-nums tabular-nums;
 }
+/* Tailwind's tabular-nums utility (the timer clock, plan times, tree previews) sets only the spacing and drops the
+   inherited figure style, back to the font's old-style default: name both here (unlayered, so it wins). */
+html[data-skin='tabletop'] .tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
 html[data-skin='tabletop'][data-readable] {
   --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
   --font-sans: var(--font-read);

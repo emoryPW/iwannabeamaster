@@ -33,14 +33,14 @@ export function gateOpacity(fogPercent: number, reached: boolean): number {
   return Math.round((1 - fogPercent / 250) * 100) / 100
 }
 
-/** The road picture is 1200 x 90 units; the road climbs the ridge and wobbles a little. */
+/** The road picture is 1200 x 176 units; the road climbs the ridge and wobbles a little. */
 export const ROAD_W = 1200
-export const ROAD_H = 90
+export const ROAD_H = 176
 
 /** Road point of gate i of n: x at the column centre, y rises with the rank. */
 export function roadPoint(i: number, n: number): { x: number; y: number } {
   const step = ROAD_W / Math.max(1, n)
-  return { x: (i + 0.5) * step, y: 68 - i * 2.4 + 5 * Math.sin(i * 1.3) }
+  return { x: (i + 0.5) * step, y: 124 - i * 2.4 + 5 * Math.sin(i * 1.3) }
 }
 
 /** The smooth road path through every gate (cubic segments with level tangents, like a path along a ridge). */
@@ -152,12 +152,12 @@ export interface Outfit {
   crownKind: 0 | 1 | 2 | 3
 }
 
-/** Four outfits for the four tiers: homespun, the azurite robe, the trimmed robe, the full cinnabar-and-gilt. */
+/** Four outfits for the four tiers: homespun hemp, the azurite robe, the trimmed robe, the full cinnabar-and-gilt. */
 export const OUTFITS: readonly Outfit[] = [
-  { robe: '#6B6155', collar: '#8F8470', sash: '#8F8470', trim: false, crownKind: 0 },
-  { robe: '#2F6F8F', collar: '#C2412D', sash: '#D9B45A', trim: false, crownKind: 1 },
-  { robe: '#2F6F8F', collar: '#D9B45A', sash: '#D9B45A', trim: true, crownKind: 2 },
-  { robe: '#A3301E', collar: '#D9B45A', sash: '#F6E3A0', trim: true, crownKind: 3 }
+  { robe: '#8a7f6a', collar: '#c9bfa6', sash: '#6b6155', trim: false, crownKind: 0 },
+  { robe: '#28657a', collar: '#e8dcc0', sash: '#a43d34', trim: false, crownKind: 1 },
+  { robe: '#2f6f8a', collar: '#e8dcc0', sash: '#af8848', trim: true, crownKind: 2 },
+  { robe: '#a43d34', collar: '#f1e4c2', sash: '#c9a24f', trim: true, crownKind: 3 }
 ]
 
 export const outfitOf = (tier: number): Outfit =>

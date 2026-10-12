@@ -6,7 +6,7 @@
     "title": "解锁成就：{{name}}"
   },
   "rankUp": {
-    "title": "你到达了“{{rank}}”。这是 {{hours}} 的真实练习换来的。",
+    "title": "你升到了“{{rank}}”。这是 {{hours}} 实打实的练习换来的。",
     "heading": "新段位",
     "mastery": "{{title}}",
     "why": "你的初衷：{{why}}",
@@ -18,7 +18,7 @@
   "streak": {
     "heading": "你的连续练习",
     "days_other": "已经连续 {{count}} 天。休息日也算数。",
-    "flame": "连续练习火焰，{{count}} 天"
+    "flame": "连续练习之火，{{count}} 天"
   },
   "days": {
     "heading": "练习天数"
@@ -27,7 +27,7 @@
     "heading": "一个里程碑"
   },
   "hours": {
-    "heading": "小时数的里程碑"
+    "heading": "练习时长里程碑"
   },
   "dailyTarget": {
     "title": "达成今日目标。今天算数。",
@@ -49,7 +49,7 @@
   "grand": {
     "heading": "一万小时",
     "bonsai": "金色的盆景",
-    "body": "这是无数个小而诚实的练习累积起来的。它属于你。",
+    "body": "这是无数次小而踏实的练习攒下来的。它属于你。",
     "hero": "金色的英雄"
   },
   "compact": {
@@ -63,14 +63,14 @@
     "sigil": "{{level}} 级"
   },
   "material": {
-    "heading": "徽章升级",
-    "title": "{{badge}}升级为{{material}}。",
+    "heading": "徽章进阶了",
+    "title": "{{badge}}进阶为{{material}}。",
     "sigil": "徽章奖牌"
   },
   "outfit": {
     "0": "布衣",
-    "1": "皮甲",
+    "1": "皮甲与锁甲",
     "2": "板甲",
-    "3": "金辉"
+    "3": "金色"
   }
 }

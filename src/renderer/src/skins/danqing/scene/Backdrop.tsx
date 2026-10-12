@@ -1,83 +1,52 @@
-// The mountain pavilion at night: lacquer-dark sky and stars, the moon, gilt-line auspicious clouds, far azurite and near
-// jade mountains with gilt ridge lines, mist, a stone terrace, the pavilion on its cliff, the lantern ropes (one lantern
-// per log of the chain), a pine and the signpost post. Static: no animation at all. The scholar, the pavilion lantern
-// and the signpost tablet are HTML over it.
+// The mountain pavilion by day, a blue-green handscroll: pale stone-blue peaks with hanging texture strokes and a
+// waterfall, stone-green hills with pines and moss dots, a river with a boat, a pavilion standing on a three-arch bridge,
+// a paved bank with a flagstone path, and a pine in the near right corner. Every layer is plain static svg; the lantern
+// ropes (one lantern per log of the chain) and the signpost are a second svg over it (`Lights`). The scholar, the pavilion
+// lantern and the signpost tablet are HTML over both.
 import { useId } from 'react'
-import { RopeLantern } from './Lantern'
-import { ROPES, VIEWBOX, SIGN, lanternSlots, ropePath } from './layout'
-import type { LanternState } from '../model'
-import { CIN, CIN_FILL, DEEP, GILT, GILT_LIGHT, JADE, JADE_DEEP, MOON, WOOD } from './palette'
+import { VIEWBOX } from './layout'
+import { BridgePavilion } from './BridgePavilion'
+import { Bamboo, Cloud, Pine } from './flora'
+import { Lights, type BackdropProps } from './Lights'
+import { cun, moss, needles, ridgeFill, ridgeY } from './paint'
+import {
+  FAR,
+  FAR_BASE,
+  FAR_CUN,
+  FAR_EDGE,
+  FAR_MOSS,
+  LEFT_STONES,
+  MID,
+  MID_BASE,
+  MID_CUN,
+  MID_EDGE,
+  MID_MOSS,
+  RIPPLES,
+  RIPPLES_NEAR,
+  STONES,
+  WASH_FAR
+} from './terrain'
+import {
+  AZU_DEEP,
+  BLUE,
+  CIN,
+  CIN_GLOW,
+  EARTH,
+  EARTH_DEEP,
+  GREEN,
+  INK,
+  JADE_DEEP,
+  OCHRE_DEEP,
+  OCHRE_PALE,
+  WOOD
+} from './palette'
 
-export interface BackdropProps {
-  lanterns: readonly LanternState[]
-  /** The signpost post (absent for the empty scene). */
-  post: boolean
-  /** The pavilion lantern is lit (a warm glow around it). */
-  lampLit?: boolean
-}
+export { Lights, type BackdropProps }
 
-const STARS: readonly (readonly [number, number])[] = [
-  [40, 30],
-  [150, 18],
-  [260, 44],
-  [380, 22],
-  [470, 60],
-  [690, 20],
-  [640, 120],
-  [20, 110]
-]
-
-function Cloud({ x, y, s, o }: { x: number; y: number; s: number; o: number }): React.JSX.Element {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-      <path
-        d="M0 26Q-2 14 10 14Q14 2 28 8Q40 0 50 12Q64 10 62 24Q70 28 64 36H6Q-4 34 0 26Z"
-        fill="#2a1a1c"
-        stroke={GILT}
-        strokeWidth="1.6"
-      />
-      <path
-        d="M20 22A6 6 0 1 1 26 28M44 24A5 5 0 1 1 49 29"
-        fill="none"
-        stroke={GILT}
-        strokeWidth="1.4"
-      />
-    </g>
-  )
-}
-
-function Pine({ x, y, s }: { x: number; y: number; s: number }): React.JSX.Element {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-3 0L-2 -44L2 -44L3 0Z" fill="#4a2a18" />
-      {(
-        [
-          [-34, 18, 20],
-          [-52, 14, 17],
-          [-68, 10, 14]
-        ] as const
-      ).map(([cy, rx, h]) => (
-        <ellipse
-          key={cy}
-          cx="0"
-          cy={cy}
-          rx={rx}
-          ry={h / 2.4}
-          fill={JADE_DEEP}
-          stroke={GILT}
-          strokeWidth="1"
-          opacity="0.95"
-        />
-      ))}
-    </g>
-  )
-}
-
-export function Backdrop({ lanterns, post, lampLit = false }: BackdropProps): React.JSX.Element {
+/** The painting itself. No lanterns, no signpost (see Lights): safe to replace by a reviewed raster. */
+export function Scenery(): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (n: string): string => `dq-${n}-${uid}`
-  const slots = lanternSlots(lanterns.length)
-  const ropes = new Set(slots.map((p) => p.rope))
   return (
     <svg
       className="dq-scene-art"
@@ -88,143 +57,352 @@ export function Backdrop({ lanterns, post, lampLit = false }: BackdropProps): Re
     >
       <defs>
         <linearGradient id={id('sky')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#150e12" />
-          <stop offset=".55" stopColor="#3b2120" />
-          <stop offset="1" stopColor="#6a3a26" />
+          <stop offset="0" stopColor="#dfe6d2" />
+          <stop offset=".5" stopColor="#f2e9cf" />
+          <stop offset="1" stopColor="#f6e6c4" />
         </linearGradient>
         <linearGradient id={id('far')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a82a3" />
-          <stop offset="1" stopColor="#1e4a5e" />
+          <stop offset="0" stopColor={BLUE[2]} />
+          <stop offset=".55" stopColor={BLUE[1]} />
+          <stop offset="1" stopColor={BLUE[0]} />
         </linearGradient>
         <linearGradient id={id('mid')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={JADE} />
-          <stop offset="1" stopColor={JADE_DEEP} />
+          <stop offset="0" stopColor={GREEN[3]} />
+          <stop offset=".6" stopColor={GREEN[2]} />
+          <stop offset="1" stopColor={GREEN[0]} />
         </linearGradient>
-        <linearGradient id={id('ter')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7a4a26" />
-          <stop offset="1" stopColor="#2a1a12" />
+        <linearGradient id={id('mist')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f6ecd6" stopOpacity="0" />
+          <stop offset=".55" stopColor="#f6ecd6" stopOpacity=".85" />
+          <stop offset="1" stopColor="#f6ecd6" stopOpacity="0" />
         </linearGradient>
-        <radialGradient id={id('glow')}>
-          <stop offset="0" stopColor="#ffb070" stopOpacity=".85" />
-          <stop offset="1" stopColor="#ffb070" stopOpacity="0" />
+        <linearGradient id={id('water')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#bcd5cd" />
+          <stop offset="1" stopColor="#8fb7b1" />
+        </linearGradient>
+        <linearGradient id={id('bank')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#dcc590" />
+          <stop offset="1" stopColor="#b8995a" />
+        </linearGradient>
+        <linearGradient id={id('roof')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5b8b8c" />
+          <stop offset="1" stopColor="#2f5559" />
+        </linearGradient>
+        <linearGradient id={id('rock')} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#a7966f" />
+          <stop offset=".6" stopColor="#c9b88c" />
+          <stop offset="1" stopColor="#8f7e58" />
+        </linearGradient>
+        <radialGradient id={id('sun')}>
+          <stop offset="0" stopColor={CIN_GLOW} stopOpacity=".55" />
+          <stop offset="1" stopColor={CIN_GLOW} stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id('halo')}>
-          <stop offset="0" stopColor={MOON} stopOpacity=".35" />
-          <stop offset="1" stopColor={MOON} stopOpacity="0" />
-        </radialGradient>
+        <clipPath id={id('farclip')}>
+          <path d={ridgeFill(FAR, FAR_BASE)} />
+        </clipPath>
+        <clipPath id={id('midclip')}>
+          <path d={ridgeFill(MID, MID_BASE)} />
+        </clipPath>
+        <clipPath id={id('rockclip')}>
+          <path d="M-6 304L-6 196Q10 186 28 196Q46 204 52 224L58 252Q44 278 50 304Z" />
+        </clipPath>
       </defs>
+
       <rect width="704" height="346" fill={`url(#${id('sky')})`} />
-      {STARS.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.5" fill={GILT_LIGHT} />
-      ))}
-      <circle cx="590" cy="64" r="64" fill={`url(#${id('halo')})`} />
-      <circle cx="590" cy="64" r="24" fill={MOON} />
-      <circle cx="582" cy="58" r="22" fill="#f3eddd" />
-      <Cloud x={60} y={54} s={1} o={0.9} />
-      <Cloud x={300} y={26} s={0.8} o={0.85} />
-      <Cloud x={440} y={96} s={0.7} o={0.8} />
-      <Cloud x={640} y={150} s={0.6} o={0.7} />
-      {/* far mountains: azurite, snow caps, gilt ridge, a waterfall */}
+      <ellipse cx="352" cy="38" rx="420" ry="26" fill="#fff7e0" opacity=".35" />
+      <circle cx="604" cy="66" r="46" fill={`url(#${id('sun')})`} />
+      <circle cx="604" cy="66" r="19" fill={CIN_GLOW} opacity=".55" />
+      <circle cx="604" cy="66" r="19" fill="none" stroke={CIN} strokeWidth="0.7" opacity=".6" />
+      <Cloud x={34} y={46} s={1} o={0.95} />
+      <Cloud x={270} y={30} s={0.8} o={0.85} />
+      <Cloud x={470} y={86} s={0.62} o={0.8} />
+      <Cloud x={632} y={128} s={0.5} o={0.7} />
+
+      {/* far peaks: stone blue washes, hanging strokes, a lit ochre shoulder, a waterfall */}
+      <path d={ridgeFill(FAR, FAR_BASE)} fill={`url(#${id('far')})`} />
+      <g clipPath={`url(#${id('farclip')})`}>
+        <path
+          d={FAR_CUN}
+          fill="none"
+          stroke={BLUE[3]}
+          strokeWidth="0.55"
+          opacity=".55"
+          strokeLinecap="round"
+        />
+        <path
+          d={FAR_MOSS}
+          fill="none"
+          stroke={AZU_DEEP}
+          strokeWidth="1.1"
+          opacity=".5"
+          strokeLinecap="round"
+        />
+        <rect x="0" y="152" width="714" height="52" fill={`url(#${id('mist')})`} opacity=".7" />
+      </g>
       <path
-        d="M0 214L40 166L84 196L132 124L194 190L246 146L304 204L360 112L424 196L486 152L546 208L604 132L664 188L704 156V272H0Z"
-        fill={`url(#${id('far')})`}
-      />
-      <path
-        d="M132 124L148 150L120 150ZM360 112L378 140L346 140ZM604 132L620 156L590 158Z"
-        fill={MOON}
-        opacity=".35"
-      />
-      <path
-        d="M0 214L40 166L84 196L132 124L194 190L246 146L304 204L360 112L424 196L486 152L546 208L604 132L664 188L704 156"
+        d={FAR_EDGE}
         fill="none"
-        stroke={GILT}
-        strokeWidth="1.5"
+        stroke={AZU_DEEP}
+        strokeWidth="1"
         opacity=".75"
+        strokeLinejoin="round"
       />
+      <path d={WASH_FAR} stroke="none" fill="none" />
+      <g fill="none" strokeLinecap="round">
+        <path
+          d="M312 150Q310 168 314 184Q312 196 316 212"
+          stroke="#eff4ec"
+          strokeWidth="3.2"
+          opacity=".85"
+        />
+        <path
+          d="M312 150Q310 168 314 184Q312 196 316 212"
+          stroke={BLUE[3]}
+          strokeWidth="0.5"
+          opacity=".6"
+        />
+        <path
+          d="M309 160Q308 174 310 188M316 158Q316 172 318 190"
+          stroke={BLUE[3]}
+          strokeWidth="0.4"
+          opacity=".5"
+        />
+        <path d="M304 212Q316 216 328 212" stroke="#eff4ec" strokeWidth="1.4" opacity=".8" />
+      </g>
+      <rect x="0" y="168" width="704" height="52" fill={`url(#${id('mist')})`} />
+
+      {/* the far-bank grove, small and pale */}
+      <g opacity=".7">
+        <Pine x={384} y={194} s={0.42} seed={5} />
+        <Pine x={402} y={198} s={0.34} seed={6} />
+        <Pine x={530} y={206} s={0.38} seed={7} />
+        <Pine x={548} y={210} s={0.3} seed={8} />
+      </g>
+
+      {/* near hills: stone green, ochre rim light on the right faces, moss dots */}
+      <path d={ridgeFill(MID, MID_BASE)} fill={`url(#${id('mid')})`} />
+      <g clipPath={`url(#${id('midclip')})`}>
+        <path
+          d="M100 176L140 186L150 270L110 270ZM372 176L410 190L420 270L384 270Z"
+          fill={OCHRE_PALE}
+          opacity=".28"
+        />
+        <path
+          d={MID_CUN}
+          fill="none"
+          stroke={JADE_DEEP}
+          strokeWidth="0.55"
+          opacity=".55"
+          strokeLinecap="round"
+        />
+        <path
+          d={MID_MOSS}
+          fill="none"
+          stroke={JADE_DEEP}
+          strokeWidth="1.3"
+          opacity=".6"
+          strokeLinecap="round"
+        />
+        <rect x="0" y="212" width="714" height="44" fill={`url(#${id('mist')})`} opacity=".6" />
+      </g>
       <path
-        d="M366 124C364 150 372 170 368 196"
+        d={MID_EDGE}
         fill="none"
-        stroke={MOON}
-        strokeWidth="3"
-        opacity=".55"
+        stroke={JADE_DEEP}
+        strokeWidth="1"
+        opacity=".8"
+        strokeLinejoin="round"
       />
-      {/* near mountains: mineral green */}
+      {[ridgeY(MID, 100), ridgeY(MID, 372)].map((yy, i) => (
+        <path
+          key={i}
+          d={`M${i ? 372 : 100} ${yy}q10 -2 20 4`}
+          stroke={OCHRE_DEEP}
+          strokeWidth="0.7"
+          fill="none"
+          opacity=".6"
+        />
+      ))}
+      <rect x="0" y="236" width="704" height="40" fill={`url(#${id('mist')})`} opacity=".8" />
+
+      {/* the river, a boat with a boatman, reeds */}
+      <rect x="0" y="262" width="704" height="40" fill={`url(#${id('water')})`} />
       <path
-        d="M0 252L72 198L124 236L194 176L266 240L338 210L428 254L508 200L588 244L654 206L704 232V300H0Z"
-        fill={`url(#${id('mid')})`}
-      />
-      <path
-        d="M0 252L72 198L124 236L194 176L266 240L338 210L428 254L508 200L588 244L654 206L704 232"
+        d={RIPPLES}
         fill="none"
-        stroke={GILT}
-        strokeWidth="1.5"
+        stroke="#5f8f93"
+        strokeWidth="0.6"
+        opacity=".7"
+        strokeLinecap="round"
+      />
+      <path
+        d={RIPPLES_NEAR}
+        fill="none"
+        stroke="#f6ecd6"
+        strokeWidth="0.8"
+        opacity=".75"
+        strokeLinecap="round"
+      />
+      <g transform="translate(514 276)">
+        <path
+          d="M-26 0Q-14 7 0 7Q16 7 28 -1L24 -2Q12 3 0 3Q-14 3 -22 -2Z"
+          fill={EARTH}
+          stroke={INK}
+          strokeWidth="0.7"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M-12 -1Q0 -6 14 -2L12 -10Q0 -16 -8 -10Z"
+          fill="#b5976a"
+          stroke={INK}
+          strokeWidth="0.6"
+        />
+        <path
+          d="M-8 -10Q0 -15 12 -10M-4 -9V-2M4 -10V-3"
+          fill="none"
+          stroke={EARTH_DEEP}
+          strokeWidth="0.5"
+        />
+        <path d="M18 -2V-16" stroke={INK} strokeWidth="0.8" />
+        <circle cx="18" cy="-19" r="2.5" fill="#d9b78e" stroke={INK} strokeWidth="0.5" />
+        <path d="M14 -20Q18 -26 22 -20Z" fill={INK} />
+        <path d="M18 -14L30 4" stroke={WOOD} strokeWidth="0.9" />
+        <path d="M-32 6H-12M30 6H46" stroke="#f6ecd6" strokeWidth="0.9" opacity=".8" />
+      </g>
+      <g fill="none" stroke={JADE_DEEP} strokeWidth="0.7" strokeLinecap="round" opacity=".8">
+        <path d="M392 300Q394 288 390 280M396 300Q400 290 404 284M400 300Q399 292 396 286M408 300Q410 292 414 287" />
+        <path d="M560 300Q562 290 558 283M566 300Q569 291 573 286" />
+      </g>
+
+      {/* the left bank: a rock mass with hanging strokes and a gnarled tree */}
+      <path
+        d="M-6 304L-6 196Q10 186 28 196Q46 204 52 224L58 252Q44 278 50 304Z"
+        fill={`url(#${id('rock')})`}
+        stroke={INK}
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      <g clipPath={`url(#${id('rockclip')})`}>
+        <path
+          d={cun(
+            [
+              [-6, 196],
+              [28, 196],
+              [52, 224]
+            ],
+            { count: 38, len: [20, 70], floor: 300, seed: 51, lean: 0.06 }
+          )}
+          fill="none"
+          stroke={EARTH_DEEP}
+          strokeWidth="0.55"
+          opacity=".6"
+        />
+        <path
+          d={moss(
+            [
+              [-6, 200],
+              [28, 198],
+              [52, 226]
+            ],
+            20,
+            52,
+            18
+          )}
+          fill="none"
+          stroke={JADE_DEEP}
+          strokeWidth="1.3"
+          opacity=".6"
+          strokeLinecap="round"
+        />
+      </g>
+      <path
+        d="M14 196Q10 178 18 166Q22 156 14 146M16 172Q30 166 36 158"
+        fill="none"
+        stroke={WOOD}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d={needles(14, 146, 17, 22, 61, 240)}
+        fill="none"
+        stroke={JADE_DEEP}
+        strokeWidth="0.6"
+        strokeLinecap="round"
+      />
+      <path
+        d={needles(36, 158, 13, 16, 62, 220)}
+        fill="none"
+        stroke={JADE_DEEP}
+        strokeWidth="0.6"
+        strokeLinecap="round"
+      />
+
+      <BridgePavilion id={id} />
+
+      {/* the paved bank: flagstones, a path to the left, edge stones, grass */}
+      <path
+        d="M0 300Q70 292 150 298T300 296Q330 290 420 292T704 290V346H0Z"
+        fill={`url(#${id('bank')})`}
+        stroke={EARTH_DEEP}
+        strokeWidth="0.8"
+      />
+      <path d={LEFT_STONES} fill="none" stroke={EARTH_DEEP} strokeWidth="0.55" opacity=".55" />
+      <path d={STONES} fill="none" stroke={EARTH_DEEP} strokeWidth="0.55" opacity=".6" />
+      <path
+        d="M0 304Q70 296 150 302T300 300Q330 294 420 296T704 294"
+        fill="none"
+        stroke="#f6ecd6"
+        strokeWidth="1"
+        opacity=".6"
+      />
+      <g fill="none" stroke={JADE_DEEP} strokeWidth="0.8" strokeLinecap="round" opacity=".85">
+        <path d="M118 302l-3 -9M121 302l1 -11M124 302l5 -8M300 300l-3 -8M304 300l1 -10M308 300l4 -7M640 296l-3 -9M644 296l1 -11M648 296l4 -8" />
+      </g>
+      {/* rocks and bamboo in the near right corner, a pine behind them */}
+      <Pine x={672} y={302} s={1.05} seed={71} />
+      <path
+        d="M626 334Q630 316 650 314Q672 310 690 320Q704 328 704 346H620Z"
+        fill={`url(#${id('rock')})`}
+        stroke={INK}
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M636 330Q650 324 664 330M652 340Q668 334 684 340"
+        fill="none"
+        stroke={EARTH_DEEP}
+        strokeWidth="0.55"
         opacity=".7"
       />
-      <ellipse cx="300" cy="238" rx="190" ry="10" fill={MOON} opacity=".12" />
-      <ellipse cx="560" cy="226" rx="150" ry="8" fill={MOON} opacity=".1" />
-      {/* the stone terrace */}
-      <path d="M0 276Q80 262 150 272L704 276V346H0Z" fill={`url(#${id('ter')})`} />
-      {Array.from({ length: 4 }, (_, r) => (
-        <g key={r} stroke={DEEP} strokeWidth="1.2" opacity=".7">
-          <path d={`M0 ${292 + r * 16}H704`} />
-          {Array.from({ length: 14 }, (_, c) => (
-            <path key={c} d={`M${c * 54 + (r % 2) * 27} ${292 + r * 16}v16`} />
-          ))}
-        </g>
-      ))}
-      {/* the cliff and the pavilion */}
       <path
-        d="M0 262L0 232Q40 222 78 236Q130 222 200 244L248 280H0Z"
-        fill={WOOD}
-        stroke={GILT}
-        strokeWidth="1.5"
+        d={moss(
+          [
+            [630, 326],
+            [680, 318]
+          ],
+          14,
+          81,
+          6
+        )}
+        fill="none"
+        stroke={JADE_DEEP}
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity=".7"
       />
-      <path d="M16 250Q60 244 100 256" stroke="#3a2414" strokeWidth="2" fill="none" />
-      <rect x="58" y="232" width="116" height="8" fill="#2c2a30" stroke={GILT} />
-      {[70, 96, 138, 162].map((x) => (
-        <rect key={x} x={x} y="196" width="6" height="36" fill={CIN} />
-      ))}
-      <rect x="68" y="214" width="106" height="4" fill={CIN_FILL} />
-      <path
-        d="M40 198Q62 204 70 188L162 188Q172 204 192 198L174 208H58Z"
-        fill="#2c2a30"
-        stroke={GILT}
-        strokeWidth="1.6"
-      />
-      <path
-        d="M66 188Q92 184 100 170H132Q140 184 166 188Z"
-        fill="#34323a"
-        stroke={GILT}
-        strokeWidth="1.6"
-      />
-      <path d="M116 170V154" stroke={GILT} strokeWidth="2" />
-      <circle cx="116" cy="152" r="4" fill={CIN} stroke={GILT} />
-      {lampLit ? <circle cx="116" cy="212" r="24" fill={`url(#${id('glow')})`} /> : null}
-      {/* the lantern ropes: one lantern per log of the chain */}
-      <path d="M192 198V218" stroke={GILT} strokeWidth="1.4" />
-      <path d="M332 198V276" stroke={WOOD} strokeWidth="5" />
-      <circle cx="332" cy="198" r="4" fill={GILT} />
-      {slots.length > 0 ? (
-        <g data-testid="camp-lanterns" data-count={slots.length}>
-          {ROPES.map((r, i) =>
-            ropes.has(i) ? (
-              <path key={i} d={ropePath(r)} fill="none" stroke={GILT} strokeWidth="1.6" />
-            ) : null
-          )}
-          {slots.map((p, i) => (
-            <g
-              key={i}
-              transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${p.s.toFixed(3)})`}
-            >
-              <RopeLantern state={lanterns[i]} glow={id('glow')} />
-            </g>
-          ))}
-        </g>
-      ) : null}
-      <Pine x={668} y={288} s={1.3} />
-      {post ? (
-        <path d={`M${SIGN.x} ${SIGN.bottom}V${SIGN.foot}`} stroke={WOOD} strokeWidth="5" />
-      ) : null}
+      <Bamboo x={690} y={336} h={110} lean={-8} seed={1} />
+      <Bamboo x={698} y={340} h={86} lean={-4} seed={2} />
+      <Bamboo x={682} y={338} h={64} lean={-12} seed={3} />
     </svg>
+  )
+}
+
+/** The scenery and the lights in one fragment, for callers that draw both without a raster slot. */
+export function Backdrop(props: BackdropProps): React.JSX.Element {
+  return (
+    <>
+      <Scenery />
+      <Lights {...props} />
+    </>
   )
 }

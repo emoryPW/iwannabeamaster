@@ -1,0 +1,70 @@
+/* Card Album frame refinement: a quiet hierarchy over the slate table. The menu is a flat list with one raised active
+   card (a bookmark), panels share one hairline rim and a light title strip, the sections no longer stack a thick ink
+   frame inside another, and text sizes start at 14 px for helper lines. Later than the page files on purpose. */
+@layer skin {
+  html[data-skin='card-album'] .ca-shell {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] {
+    border-radius: 8px;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title {
+    min-height: 36px;
+    background: var(--paper-raised);
+    border-bottom: 1px solid var(--rim-soft);
+    border-radius: 7px 7px 0 0;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title > .ca-title-text {
+    font-size: 15px;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title > .ca-title-actions {
+    font-size: 14px;
+  }
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='sunken'] > .ca-title {
+    background: var(--cream-low);
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-window-body {
+    padding: 12px;
+  }
+
+  /* Menu: a flat list; the active page is the one raised card. */
+  html[data-skin='card-album'] .ca-side > .ca-menu {
+    border-color: rgb(200 166 95 / 0.55);
+    background: var(--felt-page);
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a {
+    margin: 0 6px;
+    min-height: 38px;
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 700;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a:hover {
+    background: rgb(247 243 232 / 0.1);
+  }
+  html[data-skin='card-album'] .ca-menu-nav nav a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--paper);
+    transform: none;
+    box-shadow:
+      inset 3px 0 0 var(--gold-edge),
+      0 2px 8px rgb(8 12 18 / 0.4);
+  }
+  html[data-skin='card-album'] .ca-hud-small {
+    font-size: 13px;
+  }
+  html[data-skin='card-album'] .ca-bar {
+    border-width: 1px;
+  }
+  html[data-skin='card-album'] .ca-bar .pq-bar-start {
+    box-shadow: 0 2px 0 #8a6d2e;
+  }
+  html[data-skin='card-album'][data-flashy] [data-ui='panel']:not([data-tone='plain']) {
+    border-width: 2px;
+  }
+}

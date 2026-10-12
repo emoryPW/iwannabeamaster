@@ -65,7 +65,7 @@ function streakText(n: number, rules: Rules): Bi {
       (token ? ' A Rest Token can cover one day off, but covered days do not count.' : ''),
     'zh-CN':
       `连续练习 ${fmt(n)} 天，每天至少 ${m} 分钟。` +
-      (token ? '休息券能补上休息的那一天，但被补上的那天不计入天数。' : '')
+      (token ? '休息券能让休息的那天不打断连续记录，但这一天不算进天数。' : '')
   }
 }
 
@@ -82,7 +82,7 @@ function planKeptText(): Bi {
   const m = PLAN_KEPT_MIN_PLANNED_MIN
   return {
     en: `Meet every block of a day's plan (${b}+ blocks, ${m}+ planned minutes) with credited practice.`,
-    'zh-CN': `某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入成就的练习练满。`
+    'zh-CN': `某天的计划块（至少 ${b} 个、合计 ${m} 分钟以上）全部用计入 Steam 的练习练满。`
   }
 }
 

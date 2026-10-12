@@ -1,6 +1,8 @@
 // AchievementItem (card-album): the three sizes of one item as a collectible card (scr/achievements 1.1, 3).
-// slot = card with a foil frame by grade (a frame colour only), name, a date or progress line; detail = a large medal beside the text column; mini = the medal alone.
-// Same props, test ids and text as the pixel item; the medal is decorative (aria-hidden), the text names the item.
+// slot = a collector card: foil frame by grade (a frame colour only), name bar, illustration window, description strip,
+// then the catalog number and a date or progress line; detail = the same card art with the full text column;
+// mini = the seal alone. Same props, test ids and text as the pixel item; the art and the number are decorative
+// (aria-hidden), the text names the item.
 import { Chip } from '@renderer/ui/Chip'
 import { ProgressBar } from '@renderer/ui/ProgressBar'
 import { formatNumber } from '@shared/i18n/format'
@@ -14,7 +16,8 @@ import {
   useInvLang,
   useInvT
 } from '../../_fallback/AchievementItem'
-import { Seal, type SealTier } from './art'
+import { CardWindow, Seal, type SealTier } from './art'
+import { entryLabel, entryNo } from './entryNo'
 
 type T = ReturnType<typeof useInvT>
 
@@ -32,6 +35,7 @@ export function ItemSeal({
       tier={sealTier(item)}
       state={item.state}
       glyph={`glyph.${item.glyph}` as IconName}
+      subject={item.key}
       size={size}
     />
   )
@@ -51,6 +55,17 @@ function dataOf(
     'data-in-game-only': item.inGameOnly ? '' : undefined,
     'aria-current': selected ? 'true' : undefined
   }
+}
+
+/** The stable collector number of an item (its place in the catalog, never its place on the page). */
+function EntryNo({ item }: { item: AchievementItemView }): React.JSX.Element | null {
+  const n = entryNo(item.key)
+  if (n === null) return null
+  return (
+    <span className="ca-card-no ca-figs" aria-hidden="true">
+      {entryLabel(n)}
+    </span>
+  )
 }
 
 function ItemMeter({ item }: { item: AchievementItemView }): React.JSX.Element | null {
@@ -86,18 +101,22 @@ export function Slot({ item, selected, testId }: AchievementItemProps): React.JS
   return (
     <article className="ca-ach" data-size="slot" data-testid={testId} {...dataOf(item, selected)}>
       <div className="ca-ach-face">
-        <span className="ca-ach-art">
-          <ItemSeal item={item} size={64} />
-        </span>
-        <h4 className="ca-ach-name">{hidden ? '???' : item.name}</h4>
-        <p className="ca-ach-line ca-figs">
-          {item.state === 'earned' && item.earnedOn ? (
-            <span data-testid="earned-date">{item.earnedOn}</span>
-          ) : (
-            line
-          )}
-        </p>
-        {meter ? <ItemMeter item={item} /> : null}
+        <h4 className="ca-ach-name ca-card-name">{hidden ? '???' : item.name}</h4>
+        <CardWindow state={item.state} subject={item.key} />
+        {hidden ? null : <p className="ca-card-desc">{item.description}</p>}
+        <div className="ca-card-foot">
+          <EntryNo item={item} />
+          <div className="ca-card-info">
+            <p className="ca-ach-line ca-figs">
+              {item.state === 'earned' && item.earnedOn ? (
+                <span data-testid="earned-date">{item.earnedOn}</span>
+              ) : (
+                line
+              )}
+            </p>
+            {meter ? <ItemMeter item={item} /> : null}
+          </div>
+        </div>
       </div>
     </article>
   )
@@ -167,10 +186,11 @@ export function Detail({ item, selected, testId }: AchievementItemProps): React.
   const p = progressParts(item)
   return (
     <article className="ca-ach" data-size="detail" data-testid={testId} {...dataOf(item, selected)}>
-      <span className="ca-ach-art">
-        <ItemSeal item={item} size={88} />
+      <span key={item.key} className="ca-ach-art">
+        <CardWindow state={item.state} subject={item.key} />
+        <EntryNo item={item} />
       </span>
-      <div className="ca-ach-text">
+      <div key={`${item.key}-text`} className="ca-ach-text">
         <h4 className="ca-ach-title">{hidden ? '???' : item.name}</h4>
         {hidden ? (
           <p className="ca-ach-body">{t('achievements.inv.hidden.body', {})}</p>

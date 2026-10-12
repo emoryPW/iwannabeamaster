@@ -39,7 +39,7 @@ export const MUSIC: Template = {
     {
       key: 'improv',
       parentKey: null,
-      title: { en: 'Improvisation', 'zh-CN': '即兴' },
+      title: { en: 'Improvisation', 'zh-CN': '即兴演奏' },
       targetMin: h(1000)
     }
   ]

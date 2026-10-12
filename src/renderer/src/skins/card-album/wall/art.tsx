@@ -1,11 +1,12 @@
-// Card Album item art (task S4): the medals on the collectible cards of the achievement wall and the line glyphs
-// inside them, ported from the approved mockup (docs/design/skins-v3/card-album/index.html). Grade shapes: a round
-// medal, a shield, a cut gem and a faceted gem, coloured bronze, silver, gold and red-gold (a frame colour, nothing
-// more). A locked, next or hidden item is a card back: a felt-green lattice with the glyph or a padlock on it.
+// Card Album item art: the illustrated seals on the collectible cards of the achievement wall and the line glyphs used
+// by the badge plates. Grade shapes: a round medal, a shield, a cut gem and a faceted gem, coloured bronze, silver, gold
+// and red-gold (a frame colour, nothing more). An earned or next item shows its own subject (wall/subjects.tsx, one per
+// stable id) in the window; a locked item is a card back with the same drawing ghosted, a hidden one a padlock.
 // Pure SVG, decorative: the item names itself in text.
 import { useId } from 'react'
 import type { IconName } from '@shared/iconNames'
 import { Icon } from '../../parts'
+import { Subject, subjectOf } from './subjects'
 
 /** Line glyphs on a 24 grid, stroke only. */
 const GLYPHS: Record<string, string> = {
@@ -75,9 +76,67 @@ export interface SealProps {
   state: 'earned' | 'next' | 'locked' | 'hidden'
   glyph: IconName
   size: number
+  /** The stable achievement id: picks the illustration. */
+  subject?: string
 }
 
-export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element {
+export interface CardWindowProps {
+  state: 'earned' | 'next' | 'locked' | 'hidden'
+  /** The stable achievement id: picks the illustration. */
+  subject: string
+}
+
+/**
+ * The illustration window of a collector card (slot and detail): the item's own subject drawn straight into a 4:3
+ * window with no seal around it. Locked and next show the same drawing ghosted on a card back (CSS, data-face), a
+ * hidden card only a padlock, so neither the subject nor the item leaks.
+ */
+export function CardWindow({ state, subject }: CardWindowProps): React.JSX.Element {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const front = state === 'earned'
+  const hidden = state === 'hidden'
+  return (
+    <svg
+      className="ca-card-win"
+      data-face={front ? 'front' : 'back'}
+      data-state={state}
+      viewBox="-7 0 54 40"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {front ? null : (
+        <>
+          <defs>
+            <pattern
+              id={`ca-win-lattice-${uid}`}
+              width="8"
+              height="8"
+              patternUnits="userSpaceOnUse"
+            >
+              <path className="ca-back-line" d="M0 4L4 0L8 4L4 8Z" />
+            </pattern>
+          </defs>
+          <rect x="-7" y="0" width="54" height="40" fill={`url(#ca-win-lattice-${uid})`} />
+        </>
+      )}
+      {hidden ? (
+        <g
+          className="ca-medal-glyph"
+          transform="translate(5.6 5.6) scale(1.2)"
+          fill="none"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          dangerouslySetInnerHTML={{ __html: GLYPHS['item.padlock'] ?? '' }}
+        />
+      ) : (
+        <Subject id={subjectOf(subject)} />
+      )}
+    </svg>
+  )
+}
+
+export function Seal({ tier, state, glyph, size, subject }: SealProps): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const grade = GRADE[tier]
   const earned = state === 'earned'
@@ -129,15 +188,22 @@ export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element
           />
         </>
       )}
-      <g
-        className="ca-medal-glyph"
-        transform={`translate(20 ${glyphY})`}
-        fill="none"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        dangerouslySetInnerHTML={{ __html: glyphPaths }}
-      />
+      {earned && subject ? <circle className="ca-seal-window" cx="32" cy="31" r="21" /> : null}
+      {subject && state !== 'hidden' ? (
+        <g className="ca-seal-subject" transform="translate(13 12) scale(.95)">
+          <Subject id={subjectOf(subject)} />
+        </g>
+      ) : (
+        <g
+          className="ca-medal-glyph"
+          transform={`translate(20 ${glyphY})`}
+          fill="none"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          dangerouslySetInnerHTML={{ __html: glyphPaths }}
+        />
+      )}
     </svg>
   )
 }

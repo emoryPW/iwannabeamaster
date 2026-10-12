@@ -122,7 +122,7 @@
     align-items: center;
     padding: calc(2 * var(--px));
     background: var(--deep);
-    border: var(--px) dotted var(--ink-soft);
+    border: 1px dotted var(--line-strong);
   }
   html[data-skin='danqing'] .pq-st-card > :first-child {
     grid-row: 1 / span 2;

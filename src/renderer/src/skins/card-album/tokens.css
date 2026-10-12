@@ -1,55 +1,61 @@
 /* Card Album skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
    Dark only (SKIN_META['card-album'].themes = ['dark']): all three blocks are identical and data-theme stays set.
-   The page is green felt while the windows are cream cards: --paper* and --ink* are the cream surface and its text;
-   --felt* and --cream/--mist are the table and the text on it. Palette: docs/design/skins-v3/card-album/BRIEF.md.
+   The page is dark slate while the windows are cream cards: --paper* and --ink* are the cream surface and its text;
+   --felt* (the slate) and --cream/--mist are the table and the text on it. Palette: docs/design/art-v4/BRIEF.zh-CN.md.
    The per-material tokens live in materials.css. */
 html:root[data-skin='card-album'] {
   /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
-     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
-  --paper: #f4ecda;
-  --paper-raised: #fbf6e9;
-  --paper-sunken: #e4d9bc;
-  --ink: #25201a;
-  --ink-soft: #5b5240;
-  --line: #cbbf9f;
-  --line-strong: #7a6e52;
-  --vermilion: #d2402f;
-  --accent: #a63023;
+     The slate table is the page background (css/base.css); text on the slate uses --cream and --mist. */
+  --paper: #f7f3e8;
+  --paper-raised: #fcf9f0;
+  --paper-sunken: #eae3d0;
+  --ink: #191d24;
+  --ink-soft: #4f5560;
+  --line: #d3cab4;
+  --line-strong: #7d8088;
+  --vermilion: #c65a47;
+  --accent: #a5402f;
   --accent-ink: #fff8ea;
-  --jade: #1f8a67;
-  --jade-ink: #0f5c42;
-  --gold: #c79a3a;
-  --focus: #25201a;
-  --danger: #a8281f;
-  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
-  --scrim: rgba(6, 24, 20, 0.7);
+  --jade: #3d8d8a;
+  --jade-ink: #1f5e5c;
+  --gold: #c8a65f;
+  --focus: #191d24;
+  --danger: #a3281f;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 6px 16px rgb(8 12 18 / 0.35);
+  --scrim: rgba(10, 14, 22, 0.72);
 
   /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
-  --goal-1: #f06a5a;
-  --goal-2: #f3c53a;
-  --goal-3: #46b890;
-  --goal-4: #b09dee;
-  --goal-5: #f08a2c;
-  --goal-6: #3f9fc4;
-  --goal-7: #d9739c;
-  --goal-8: #8a7a4a;
+  --goal-1: #cf6a58;
+  --goal-2: #c8a65f;
+  --goal-3: #3d8d8a;
+  --goal-4: #8477ad;
+  --goal-5: #e3905a;
+  --goal-6: #4f8fb8;
+  --goal-7: #c8678f;
+  --goal-8: #8a7e5a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --felt: #0f3d35;
-  --felt-deep: #0a2b26;
-  --felt-page: #124a3f;
-  --cream: #f4ecda;
-  --cream-dim: #e4d9bc;
-  --cream-low: #d8cdb0;
-  --ink-2: #5b5240;
-  --mist: #bfd8cb;
-  --coral: #f06a5a;
-  --lemon: #f3c53a;
-  --mint: #46b890;
-  --lav: #b09dee;
-  --orange: #f08a2c;
-  --gold-edge: #c79a3a;
-  --gold-ink: #6f5210;
+  --felt: #1f2733;
+  --felt-deep: #161d27;
+  --felt-page: #28323f;
+  --cream: #f7f3e8;
+  --cream-dim: #e9e2cf;
+  --cream-low: #dad1b9;
+  --ink-2: #4f5560;
+  --mist: #b9c9d0;
+  --coral: #cf6a58;
+  --lemon: #ddbf72;
+  --mint: #62b3ae;
+  --lav: #a798cc;
+  --orange: #e3905a;
+  --gold-edge: #c8a65f;
+  --gold-ink: #6b5115;
+  --teal: #3d8d8a;
+  --purple: #8477ad;
+  --teal-deep: #2b6b69;
+  --purple-deep: #5f5486;
+  --rim: #b8ae96;
+  --rim-soft: #d3cab4;
   --holo: linear-gradient(
     115deg,
     #ff5f9e 0%,
@@ -69,51 +75,57 @@ html:root[data-skin='card-album'] {
 
 html:root[data-skin='card-album'][data-theme='dark'] {
   /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
-     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
-  --paper: #f4ecda;
-  --paper-raised: #fbf6e9;
-  --paper-sunken: #e4d9bc;
-  --ink: #25201a;
-  --ink-soft: #5b5240;
-  --line: #cbbf9f;
-  --line-strong: #7a6e52;
-  --vermilion: #d2402f;
-  --accent: #a63023;
+     The slate table is the page background (css/base.css); text on the slate uses --cream and --mist. */
+  --paper: #f7f3e8;
+  --paper-raised: #fcf9f0;
+  --paper-sunken: #eae3d0;
+  --ink: #191d24;
+  --ink-soft: #4f5560;
+  --line: #d3cab4;
+  --line-strong: #7d8088;
+  --vermilion: #c65a47;
+  --accent: #a5402f;
   --accent-ink: #fff8ea;
-  --jade: #1f8a67;
-  --jade-ink: #0f5c42;
-  --gold: #c79a3a;
-  --focus: #25201a;
-  --danger: #a8281f;
-  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
-  --scrim: rgba(6, 24, 20, 0.7);
+  --jade: #3d8d8a;
+  --jade-ink: #1f5e5c;
+  --gold: #c8a65f;
+  --focus: #191d24;
+  --danger: #a3281f;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 6px 16px rgb(8 12 18 / 0.35);
+  --scrim: rgba(10, 14, 22, 0.72);
 
   /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
-  --goal-1: #f06a5a;
-  --goal-2: #f3c53a;
-  --goal-3: #46b890;
-  --goal-4: #b09dee;
-  --goal-5: #f08a2c;
-  --goal-6: #3f9fc4;
-  --goal-7: #d9739c;
-  --goal-8: #8a7a4a;
+  --goal-1: #cf6a58;
+  --goal-2: #c8a65f;
+  --goal-3: #3d8d8a;
+  --goal-4: #8477ad;
+  --goal-5: #e3905a;
+  --goal-6: #4f8fb8;
+  --goal-7: #c8678f;
+  --goal-8: #8a7e5a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --felt: #0f3d35;
-  --felt-deep: #0a2b26;
-  --felt-page: #124a3f;
-  --cream: #f4ecda;
-  --cream-dim: #e4d9bc;
-  --cream-low: #d8cdb0;
-  --ink-2: #5b5240;
-  --mist: #bfd8cb;
-  --coral: #f06a5a;
-  --lemon: #f3c53a;
-  --mint: #46b890;
-  --lav: #b09dee;
-  --orange: #f08a2c;
-  --gold-edge: #c79a3a;
-  --gold-ink: #6f5210;
+  --felt: #1f2733;
+  --felt-deep: #161d27;
+  --felt-page: #28323f;
+  --cream: #f7f3e8;
+  --cream-dim: #e9e2cf;
+  --cream-low: #dad1b9;
+  --ink-2: #4f5560;
+  --mist: #b9c9d0;
+  --coral: #cf6a58;
+  --lemon: #ddbf72;
+  --mint: #62b3ae;
+  --lav: #a798cc;
+  --orange: #e3905a;
+  --gold-edge: #c8a65f;
+  --gold-ink: #6b5115;
+  --teal: #3d8d8a;
+  --purple: #8477ad;
+  --teal-deep: #2b6b69;
+  --purple-deep: #5f5486;
+  --rim: #b8ae96;
+  --rim-soft: #d3cab4;
   --holo: linear-gradient(
     115deg,
     #ff5f9e 0%,
@@ -133,51 +145,57 @@ html:root[data-skin='card-album'][data-theme='dark'] {
 
 html:root[data-skin='card-album']:not([data-theme='light']) {
   /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
-     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
-  --paper: #f4ecda;
-  --paper-raised: #fbf6e9;
-  --paper-sunken: #e4d9bc;
-  --ink: #25201a;
-  --ink-soft: #5b5240;
-  --line: #cbbf9f;
-  --line-strong: #7a6e52;
-  --vermilion: #d2402f;
-  --accent: #a63023;
+     The slate table is the page background (css/base.css); text on the slate uses --cream and --mist. */
+  --paper: #f7f3e8;
+  --paper-raised: #fcf9f0;
+  --paper-sunken: #eae3d0;
+  --ink: #191d24;
+  --ink-soft: #4f5560;
+  --line: #d3cab4;
+  --line-strong: #7d8088;
+  --vermilion: #c65a47;
+  --accent: #a5402f;
   --accent-ink: #fff8ea;
-  --jade: #1f8a67;
-  --jade-ink: #0f5c42;
-  --gold: #c79a3a;
-  --focus: #25201a;
-  --danger: #a8281f;
-  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
-  --scrim: rgba(6, 24, 20, 0.7);
+  --jade: #3d8d8a;
+  --jade-ink: #1f5e5c;
+  --gold: #c8a65f;
+  --focus: #191d24;
+  --danger: #a3281f;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 6px 16px rgb(8 12 18 / 0.35);
+  --scrim: rgba(10, 14, 22, 0.72);
 
   /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
-  --goal-1: #f06a5a;
-  --goal-2: #f3c53a;
-  --goal-3: #46b890;
-  --goal-4: #b09dee;
-  --goal-5: #f08a2c;
-  --goal-6: #3f9fc4;
-  --goal-7: #d9739c;
-  --goal-8: #8a7a4a;
+  --goal-1: #cf6a58;
+  --goal-2: #c8a65f;
+  --goal-3: #3d8d8a;
+  --goal-4: #8477ad;
+  --goal-5: #e3905a;
+  --goal-6: #4f8fb8;
+  --goal-7: #c8678f;
+  --goal-8: #8a7e5a;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --felt: #0f3d35;
-  --felt-deep: #0a2b26;
-  --felt-page: #124a3f;
-  --cream: #f4ecda;
-  --cream-dim: #e4d9bc;
-  --cream-low: #d8cdb0;
-  --ink-2: #5b5240;
-  --mist: #bfd8cb;
-  --coral: #f06a5a;
-  --lemon: #f3c53a;
-  --mint: #46b890;
-  --lav: #b09dee;
-  --orange: #f08a2c;
-  --gold-edge: #c79a3a;
-  --gold-ink: #6f5210;
+  --felt: #1f2733;
+  --felt-deep: #161d27;
+  --felt-page: #28323f;
+  --cream: #f7f3e8;
+  --cream-dim: #e9e2cf;
+  --cream-low: #dad1b9;
+  --ink-2: #4f5560;
+  --mist: #b9c9d0;
+  --coral: #cf6a58;
+  --lemon: #ddbf72;
+  --mint: #62b3ae;
+  --lav: #a798cc;
+  --orange: #e3905a;
+  --gold-edge: #c8a65f;
+  --gold-ink: #6b5115;
+  --teal: #3d8d8a;
+  --purple: #8477ad;
+  --teal-deep: #2b6b69;
+  --purple-deep: #5f5486;
+  --rim: #b8ae96;
+  --rim-soft: #d3cab4;
   --holo: linear-gradient(
     115deg,
     #ff5f9e 0%,

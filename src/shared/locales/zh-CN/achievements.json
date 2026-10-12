@@ -2,13 +2,13 @@
   "achievements": {
     "title": "成就",
     "summary": "已获得 {{earned}} / {{total}}。",
-    "honestLink": "哪些练习时间计入成就？见“实话实说”页面",
+    "honestLink": "练习时间怎么计入，见“实话实说”页面",
     "count": "{{earned}} / {{total}}",
     "noneYet": "第一个成就比你想的要近。",
     "showAll": "显示全部 {{count}} 档",
     "showFewer": "收起",
     "earnedOn": "获得于 {{date}}",
-    "edited": "历史已编辑",
+    "edited": "记录有改动",
     "inGameOnly": "仅限游戏内",
     "inGameOnlyNote": "新游戏在 Steam 上最多只能有 100 个成就。这个先留在游戏里，等上限放开后再同步到 Steam。",
     "family": {
@@ -22,7 +22,7 @@
     "sync": {
       "waiting": "等待同步到 Steam",
       "sent": "已发送到 Steam",
-      "found": "已在 Steam 上找到"
+      "found": "已在 Steam 找到"
     },
     "progress": {
       "label": "{{name}}的进度",
@@ -34,7 +34,7 @@
       "meter": "已获得的成就",
       "view": {
         "label": "视图",
-        "grid": "格子",
+        "grid": "网格",
         "list": "列表"
       },
       "tabs": {
@@ -44,7 +44,7 @@
         "hours": "小时",
         "water": "流水",
         "flame": "火焰",
-        "days": "日常与特别",
+        "days": "练习日与特别成就",
         "count": "{{earned}}/{{total}}"
       },
       "setCount": "已获得 {{earned}} / {{total}}",
@@ -68,7 +68,7 @@
         "locked": "尚未获得",
         "hidden": "隐藏"
       },
-      "tier": "品阶 {{tier}}",
+      "tier": "第 {{tier}} 档",
       "metal": {
         "1": "铜",
         "2": "银",
@@ -110,7 +110,7 @@
         "caption": "{{set}}里的成就",
         "item": "物品",
         "set": "分组",
-        "tier": "品阶",
+        "tier": "档位",
         "status": "状态",
         "progress": "进度",
         "earned": "获得时间",

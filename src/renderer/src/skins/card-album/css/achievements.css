@@ -40,8 +40,8 @@ html[data-skin='card-album'] .ca-medal[data-grade='redgold'] {
 }
 html[data-skin='card-album'] .ca-medal-body {
   fill: var(--gc);
-  stroke: var(--ink);
-  stroke-width: 3;
+  stroke: var(--gc-2);
+  stroke-width: 1.6;
 }
 html[data-skin='card-album'] .ca-medal-line {
   fill: none;
@@ -52,11 +52,90 @@ html[data-skin='card-album'] .ca-medal-line {
 html[data-skin='card-album'] .ca-medal-glyph {
   stroke: var(--ink);
 }
+html[data-skin='card-album'] .ca-seal-window {
+  fill: var(--paper-raised);
+  stroke: var(--gc-2);
+  stroke-width: 1;
+}
+/* The illustration inside the seal: thin ink linework over flat mineral colours (the 40 grid of wall/subjects.tsx). */
+html[data-skin='card-album'] .ca-subj {
+  --s-line: var(--ink);
+  --s-a: #5fb0ac;
+  --s-b: #d9715e;
+  --s-c: #e9cf86;
+  --s-d: #8f83b8;
+  --s-w: #fbf8ee;
+  --s-k: #8a6642;
+  --s-s: #b4bdc9;
+  --s-g: #6aa476;
+  --s-o: #e8994f;
+  --s-i: #5a6574;
+}
+html[data-skin='card-album'] .ca-subj-line {
+  fill: none;
+  stroke: var(--s-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-skin='card-album'] .ca-subj-fill {
+  stroke: var(--s-line);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+html[data-skin='card-album'] .ca-s-a {
+  fill: var(--s-a);
+}
+html[data-skin='card-album'] .ca-s-b {
+  fill: var(--s-b);
+}
+html[data-skin='card-album'] .ca-s-c {
+  fill: var(--s-c);
+}
+html[data-skin='card-album'] .ca-s-d {
+  fill: var(--s-d);
+}
+html[data-skin='card-album'] .ca-s-w {
+  fill: var(--s-w);
+}
+html[data-skin='card-album'] .ca-s-k {
+  fill: var(--s-k);
+}
+html[data-skin='card-album'] .ca-s-s {
+  fill: var(--s-s);
+}
+html[data-skin='card-album'] .ca-s-g {
+  fill: var(--s-g);
+}
+html[data-skin='card-album'] .ca-s-o {
+  fill: var(--s-o);
+}
+html[data-skin='card-album'] .ca-s-i {
+  fill: var(--s-i);
+}
+/* On a card back the same subject is ghosted: line only, in the mist (lemon for the next card). */
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-face='back'] .ca-subj {
+  --s-line: var(--mist);
+}
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-face='back'] .ca-subj-fill {
+  fill: none;
+  stroke-opacity: 0.7;
+}
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-face='back'] .ca-subj-line {
+  stroke-opacity: 0.7;
+}
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-state='next'] .ca-subj {
+  --s-line: var(--lemon);
+}
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-state='next'] .ca-subj-fill,
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-state='next'] .ca-subj-line {
+  stroke-opacity: 1;
+}
 /* the card back of a locked, next or hidden item: a felt lattice inside a gold edge */
 html[data-skin='card-album'] .ca-back-body {
   fill: var(--felt-deep);
-  stroke: var(--ink);
-  stroke-width: 3;
+  stroke: var(--rim);
+  stroke-width: 1.4;
 }
 html[data-skin='card-album'] .ca-back-line {
   fill: none;
@@ -70,13 +149,13 @@ html[data-skin='card-album'] .ca-back-edge {
   stroke-opacity: 0.8;
   stroke-width: 1.6;
 }
-html[data-skin='card-album'] .ca-medal[data-face='back'] .ca-medal-glyph {
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-face='back'] .ca-medal-glyph {
   stroke: var(--mist);
   stroke-opacity: 0.85;
 }
 /* next: the same back with a lemon edge and glyph, so it reads as the one to reach */
-html[data-skin='card-album'] .ca-medal[data-state='next'] .ca-back-edge,
-html[data-skin='card-album'] .ca-medal[data-state='next'] .ca-medal-glyph {
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-state='next'] .ca-back-edge,
+html[data-skin='card-album'] :is(.ca-medal, .ca-card-win)[data-state='next'] .ca-medal-glyph {
   stroke: var(--lemon);
   stroke-opacity: 1;
 }
@@ -93,12 +172,12 @@ html[data-skin='card-album'] .ca-ach[data-size='slot'] {
   width: 100%;
   display: flex;
   flex-direction: column;
-  min-height: 9.25rem;
+  min-height: 13.5rem;
   padding: 4px;
   background: var(--frame);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rim);
   border-radius: 0.8rem;
-  box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+  box-shadow: 0 2px 8px rgb(8 12 18 / 0.3);
   text-align: center;
 }
 html[data-skin='card-album'] .ca-ach[data-tier='1'] {
@@ -122,10 +201,10 @@ html[data-skin='card-album'] .ca-ach-face {
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 0.2rem;
+  gap: 0.25rem;
   flex: 1 1 auto;
-  min-height: 8.1rem;
-  padding: 0.45rem 0.3rem 0.4rem;
+  min-height: 12.5rem;
+  padding: 0.25rem 0.25rem 0.3rem;
   background: var(--cream);
   border: 1.5px solid var(--ink);
   border-radius: 0.55rem;
@@ -157,9 +236,6 @@ html[data-skin='card-album'] .ca-ach-art {
   align-items: center;
   justify-content: center;
 }
-html[data-skin='card-album'] .ca-ach[data-size='slot'] .ca-ach-art {
-  height: 4rem;
-}
 html[data-skin='card-album'] .ca-ach-name {
   margin: 0;
   font-family: var(--font-head);
@@ -167,6 +243,85 @@ html[data-skin='card-album'] .ca-ach-name {
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+/* ---- the collector card (slot and detail): name bar, illustration window, description strip, number and line ---- */
+html[data-skin='card-album'] .ca-ach-face {
+  justify-items: stretch;
+  text-align: center;
+}
+html[data-skin='card-album'] .ca-ach-name.ca-card-name {
+  min-width: 0;
+  padding: 0.2rem 0.3rem;
+  background: var(--felt);
+  color: var(--cream);
+  border-radius: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-skin='card-album'] .ca-ach[data-state='locked'] .ca-ach-name.ca-card-name,
+html[data-skin='card-album'] .ca-ach[data-state='hidden'] .ca-ach-name.ca-card-name {
+  color: var(--mist);
+}
+html[data-skin='card-album'] .ca-card-win {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  background: var(--paper-sunken);
+  border: 1px solid var(--gold-edge);
+  border-radius: 0.3rem;
+}
+html[data-skin='card-album'] .ca-card-win[data-face='back'] {
+  background: var(--felt-deep);
+}
+html[data-skin='card-album'] .ca-card-win .ca-back-line {
+  stroke-width: 0.5;
+}
+html[data-skin='card-album'] .ca-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin: 0;
+  min-height: 2.4em;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+html[data-skin='card-album'] .ca-ach[data-state='hidden'] .ca-card-desc {
+  display: none;
+}
+html[data-skin='card-album'] .ca-card-foot {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin-top: auto;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-card-info {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.15rem;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-card-no {
+  flex: none;
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gold-ink);
+}
+html[data-skin='card-album'] .ca-card-foot .ca-ach-line {
+  min-height: 0;
+  text-align: right;
   overflow-wrap: anywhere;
 }
 html[data-skin='card-album'] .ca-ach-line {
@@ -244,10 +399,24 @@ html[data-skin='card-album'] .ca-ach-badges {
   padding: 0;
   list-style: none;
 }
-/* the tier stays a column of the narrow detail window: medal above the text under Full */
+/* the detail card art: the window with its number below; wide beside the text, full width above it in the side window */
+html[data-skin='card-album'] .ca-ach[data-size='detail'] .ca-ach-art {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  width: 10rem;
+}
+html[data-skin='card-album'] .ca-ach[data-size='detail'] .ca-card-no {
+  text-align: left;
+}
+/* the tier stays a column of the narrow detail window: the window above the text under Full */
 html[data-skin='card-album'] .ca-wall-side .ca-ach[data-size='detail'] {
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
+}
+html[data-skin='card-album'] .ca-wall-side .ca-ach[data-size='detail'] .ca-ach-art {
+  width: 100%;
+  max-width: 13rem;
 }
 
 /* ---- chips and meters inside the wall ---- */
@@ -419,9 +588,14 @@ html[data-skin='card-album'] .ca-wall [role='tabpanel'] {
 
 /* ---- slot grid: 7 rem cards, gaps 0.5 rem ---- */
 html[data-skin='card-album'] .ca-wall-grid {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--felt);
+  border-radius: 0.5rem;
+  box-shadow: inset 0 2px 8px rgb(8 12 18 / 0.55);
 }
 html[data-skin='card-album'] .ca-wall-row {
   display: flex;
@@ -444,6 +618,12 @@ html[data-skin='card-album'] .ca-wall-slot:focus-visible,
 html[data-skin='card-album'] .ca-wall-tile:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+/* --focus is ink, invisible on the slate tray: a cream ring with an ink ring outside it */
+html[data-skin='card-album'] .ca-wall-grid .ca-wall-slot:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus);
 }
 
 /* ---- set line and pager ---- */
@@ -543,7 +723,7 @@ html[data-skin='card-album'] .ca-wall-tile {
   cursor: pointer;
 }
 html[data-skin='card-album'] .ca-wall-tile[aria-selected='true'] {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--rim);
   outline-offset: -2px;
   background: var(--cream-dim);
 }
@@ -723,7 +903,7 @@ html[data-skin='card-album'] .ca-wall-recent li {
 html[data-skin='card-album'][data-flashy] .ca-ach[data-size='slot'][data-state='earned'] {
   background: var(--holo);
   box-shadow:
-    0 3px 0 rgb(0 0 0 / 0.35),
+    0 2px 8px rgb(8 12 18 / 0.3),
     0 0 12px rgb(255 220 140 / 0.35);
 }
 html[data-skin='card-album'][data-flashy]

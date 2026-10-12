@@ -32,7 +32,7 @@ export const campHero: HeroView = {
   archived: false,
   rankIndex: 4,
   rankName: { en: 'Practitioner', 'zh-CN': '熟手' },
-  nextRankName: { en: 'Journeyman', 'zh-CN': '驾轻就熟' },
+  nextRankName: { en: 'Journeyman', 'zh-CN': '工匠' },
   rankFraction: 0.09,
   rankIntoSec: 82800,
   rankSpanSec: 900000,

@@ -21,14 +21,14 @@
     min-height: calc(10 * var(--px));
     display: flex;
     align-items: center;
-    /* Sits on the walnut table, between windows: parchment lettering over a brass rule. */
+    /* Sits on the page between windows: ink lettering over a brass rule. */
     background: transparent;
     border-bottom: calc(var(--px)) solid var(--brass);
     font-family: var(--font-head);
     font-size: 1.05em;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: var(--parchment);
+    color: var(--ink);
   }
   html[data-skin='tabletop'] .pq-plan-day-h {
     margin: 0;
@@ -110,7 +110,7 @@
     width: calc(3 * var(--px));
     height: calc(3 * var(--px));
     box-sizing: border-box;
-    border: var(--px) solid var(--ink);
+    border: 1px solid var(--ink-soft);
   }
   html[data-skin='tabletop'] .pq-plan-shape[data-status='done'] {
     background: var(--lime);

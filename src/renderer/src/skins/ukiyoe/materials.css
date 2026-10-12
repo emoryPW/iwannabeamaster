@@ -8,7 +8,7 @@ html[data-skin='ukiyoe'] {
   --mat-silver-4: #f6f7f9;
   /* gold leaf */
   --mat-gold-1: #7a4e10;
-  --mat-gold-2: #c99a3b;
+  --mat-gold-2: #b48a4e;
   --mat-gold-3: #ecc766;
   --mat-gold-4: #fff3b8;
   /* mother-of-pearl (diamond) */
@@ -22,7 +22,7 @@ html[data-skin='ukiyoe'] {
   --mat-obsidian-2: #1c1816;
   --mat-obsidian-3: #3a3330;
   --mat-obsidian-crack-1: #8e1f2f;
-  --mat-obsidian-crack-2: #c8432b;
+  --mat-obsidian-crack-2: #ab3f32;
   /* purple crystal */
   --mat-crystal-1: #3a2358;
   --mat-crystal-2: #6a4a9e;
@@ -36,15 +36,15 @@ html[data-skin='ukiyoe'] {
   --mat-starlight-5: #ffffff;
   /* vermilion lacquer with a gold rim (master) */
   --mat-master-1: #6e1a10;
-  --mat-master-2: #a83420;
-  --mat-master-3: #c8432b;
+  --mat-master-2: #8f3025;
+  --mat-master-3: #ab3f32;
   --mat-master-4: #e5a24a;
   --mat-master-5: #f2d37a;
   /* ivory and gold (grand master) */
   --mat-grandmaster-1: #8a6a2a;
   --mat-grandmaster-2: #d8c9a0;
   --mat-grandmaster-3: #f3ead0;
-  --mat-grandmaster-4: #c99a3b;
+  --mat-grandmaster-4: #b48a4e;
   --mat-grandmaster-5: #fff6d0;
   /* phoenix red (legend) */
   --mat-legend-1: #5a1208;
@@ -57,7 +57,7 @@ html[data-skin='ukiyoe'] {
   --mat-myth-2: #2f7a5c;
   --mat-myth-3: #6fb897;
   --mat-myth-4: #cdeedd;
-  --mat-myth-5: #c99a3b;
+  --mat-myth-5: #b48a4e;
   /* iridescent pearl (eternal) */
   --mat-eternal-1: #7d6a96;
   --mat-eternal-2: #e7a9a2;

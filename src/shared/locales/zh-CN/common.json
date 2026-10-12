@@ -26,7 +26,7 @@
     "unit": "单位",
     "echo": "= {{minutes}} = {{full}}",
     "echoShort": "= {{minutes}}",
-    "invalid": "试试 90、1小时30 或 1.5小时。",
+    "invalid": "试试 90、1h30 或 1.5h。",
     "range": "请填 {{min}} 到 {{max}} 分钟之间。",
     "hintBigMinutes": "这是 {{full}}。你是想填小时吗？"
   },
@@ -44,7 +44,7 @@
   },
   "error": {
     "boundaryTitle": "这个页面出了点问题。",
-    "boundaryBody": "你的练习时间是安全的。再试一次，或者回到首页。",
+    "boundaryBody": "你记录的练习时间不会丢。再试一次，或者回到首页。",
     "boundaryHome": "回到首页",
     "details": "技术细节"
   },

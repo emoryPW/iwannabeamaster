@@ -11,15 +11,15 @@
     },
     "focus": {
       "name": "专注时段",
-      "rule": "一次计时连续练满至少 25 分钟，暂停和恢复算同一次。"
+      "rule": "单次计时满 25 分钟，中途暂停也算同一次。"
     },
     "plan-day": {
-      "name": "守约日",
+      "name": "计划达成",
       "rule": "某个计划日里，按计划完成了练习。"
     },
     "benchmark": {
       "name": "突破",
-      "rule": "超过了一个里程碑。"
+      "rule": "你超越过的一个标杆。"
     },
     "cleared": {
       "name": "攻克",
@@ -31,8 +31,8 @@
     "gold": "金",
     "diamond": "钻石",
     "obsidian": "黑曜",
-    "crystal": "晶钻",
-    "starlight": "星耀",
+    "crystal": "水晶",
+    "starlight": "星光",
     "master": "大师",
     "grandmaster": "宗师",
     "legend": "传奇",

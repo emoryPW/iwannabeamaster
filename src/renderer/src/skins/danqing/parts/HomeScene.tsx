@@ -1,12 +1,14 @@
-// Danqing HomeScene: the mountain pavilion at night. The art is one static svg (mountains, moon, clouds, pavilion, the
-// lantern ropes with one lantern per log of the chain); the scholar, the pavilion lantern, the signpost tablet, the rest
-// tokens and every word are HTML over it, placed in percent of the art box. No animation.
+// Danqing HomeScene: the mountain pavilion handscroll. The painting is a replaceable art slot (a reviewed raster, else the
+// vector scenery); the lantern ropes with one lantern per log of the chain are always vector over it. The scholar, the
+// pavilion lantern, the signpost tablet, the rest tokens and every word are HTML, placed in percent of the art box.
 import { useTranslation } from 'react-i18next'
 import { campfireLogs } from '@core/views/questLists'
+import { ArtSlot } from '../../_kit/ArtSlot'
 import { MasteryPortrait, RestTokens, StreakEmblem } from '../../parts'
 import type { HomeSceneProps } from '../../types'
 import { lanternRow, litCount } from '../model'
-import { Backdrop } from '../scene/Backdrop'
+import { ARTWORK } from '../assets/artwork'
+import { Lights, Scenery } from '../scene/Backdrop'
 import { SIGN, heroBox, lampBox, pctX, pctY } from '../scene/layout'
 
 function HomeScene({
@@ -50,7 +52,13 @@ function HomeScene({
 
       <div className="dq-scene-stage">
         <div className="dq-scene-box">
-          <Backdrop lanterns={lanterns} post={hasSign} lampLit={!empty && streak.days > 0} />
+          <ArtSlot
+            id="danqing.home"
+            src={ARTWORK.home}
+            fallback={<Scenery />}
+            className="dq-scene-slot"
+          />
+          <Lights lanterns={lanterns} post={hasSign} lampLit={!empty && streak.days > 0} />
 
           {empty ? null : (
             <span className="dq-scene-lamp" style={lampBox()}>
@@ -101,22 +109,21 @@ function HomeScene({
             </div>
           ) : null}
         </div>
-
-        <div className="dq-scene-caption">
-          <p data-testid="camp-fire" className="dq-scene-fire" title={labels.flame}>
-            {fire}
-            {perLogText ? (
-              <span data-testid="camp-per-log" className="dq-scene-perlog">
-                {` ${perLogText}`}
-              </span>
-            ) : null}
-          </p>
-          {labels.invitation ? (
-            <p data-testid={invitationTestId ?? 'camp-invitation'} className="dq-scene-invite">
-              {labels.invitation}
-            </p>
+      </div>
+      <div className="dq-scene-caption">
+        <p data-testid="camp-fire" className="dq-scene-fire" title={labels.flame}>
+          {fire}
+          {perLogText ? (
+            <span data-testid="camp-per-log" className="dq-scene-perlog">
+              {` ${perLogText}`}
+            </span>
           ) : null}
-        </div>
+        </p>
+        {labels.invitation ? (
+          <p data-testid={invitationTestId ?? 'camp-invitation'} className="dq-scene-invite">
+            {labels.invitation}
+          </p>
+        ) : null}
       </div>
     </section>
   )

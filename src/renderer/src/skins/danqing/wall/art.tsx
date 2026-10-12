@@ -4,6 +4,7 @@
 // hidden item is an unlit lacquer silhouette with a dotted rim. Pure SVG, decorative: the item names itself in text.
 import { useId } from 'react'
 import type { IconName } from '@shared/iconNames'
+import { stipple } from '../../_kit/ink'
 import { Icon } from '../../parts'
 
 /** Line glyphs on a 24 grid, stroke only (the mockup's line set). */
@@ -80,35 +81,54 @@ const PIECES: Record<PieceShape, Piece> = {
   }
 }
 
-const STUDS = Array.from({ length: 12 }, (_, i) => {
-  const a = (i / 12) * Math.PI * 2
-  return [50 + 27 * Math.cos(a), 50 + 27 * Math.sin(a)] as const
-})
+/** Grain pattern (谷纹) of the jade disc: two rings of dots between the rim and the hole. */
+const GRAIN = [
+  ...Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * Math.PI * 2
+    return [50 + 31 * Math.cos(a), 50 + 31 * Math.sin(a), 2.1] as const
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const a = ((i + 0.5) / 10) * Math.PI * 2
+    return [50 + 21.5 * Math.cos(a), 50 + 21.5 * Math.sin(a), 1.7] as const
+  })
+]
+const PATINA = stipple({ x: 22, y: 22, w: 56, h: 56 }, { count: 46, r: [0.35, 0.8], seed: 7 })
+const TOKEN_GRAIN = stipple({ x: 34, y: 40, w: 32, h: 48 }, { count: 24, r: [0.3, 0.7], seed: 9 })
 
-/** The inner decoration of an earned piece (over the core). */
+/** The inner decoration of an earned piece (over the core): carved marks, grain and edge lines. */
 function Deco({ shape }: { shape: PieceShape }): React.JSX.Element | null {
   switch (shape) {
     case 'coin':
       return (
         <g className="dq-seal-mark">
-          <rect x="47" y="14" width="6" height="14" rx="1.5" />
-          <rect x="47" y="72" width="6" height="14" rx="1.5" />
-          <rect x="14" y="47" width="14" height="6" rx="1.5" />
-          <rect x="72" y="47" width="14" height="6" rx="1.5" />
+          <circle className="dq-seal-inset" cx="50" cy="50" r="33" />
+          <path className="dq-seal-inset" d="M38.5 38.5h23v23h-23z" />
+          <path
+            className="dq-seal-inset"
+            d="M43 21h14M50 21v10M44.5 26h11M43 79h14M44 70l12 0M50 70v9M21 44h10M26 44v12M21 50h10M79 44h-10M74 44v12M79 56h-10"
+          />
+          <path d={PATINA} className="dq-seal-patina" />
         </g>
       )
     case 'token':
       return (
         <g className="dq-seal-mark">
           <path className="dq-seal-inset" d="M33 90V36a17 17 0 0 1 34 0V90" />
-          <path className="dq-seal-inset" d="M42 48c0-6 10-6 10 0s-8 4-8 10M42 66c0-5 9-5 9 0" />
+          <circle className="dq-seal-inset" cx="50" cy="22.5" r="8.5" />
+          <path
+            className="dq-seal-inset"
+            d="M41 52c0-6 6-8 9-4c3-5 10-3 9 3c6 0 6 8 0 8H44c-6 0-6-6-3-7zM38 70h24M38 77h24M42 84h16"
+          />
+          <path d={TOKEN_GRAIN} className="dq-seal-patina" />
         </g>
       )
     case 'bi':
       return (
         <g className="dq-seal-mark">
-          {STUDS.map(([x, y]) => (
-            <circle key={`${x}${y}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.6" />
+          <circle className="dq-seal-inset" cx="50" cy="50" r="36.5" />
+          <circle className="dq-seal-inset" cx="50" cy="50" r="16.5" />
+          {GRAIN.map(([x, y, r]) => (
+            <circle key={`${x}${y}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r} />
           ))}
         </g>
       )
@@ -117,6 +137,11 @@ function Deco({ shape }: { shape: PieceShape }): React.JSX.Element | null {
         <g className="dq-seal-mark" transform="translate(50 48) scale(.84) translate(-60 -54)">
           <path className="dq-seal-inset" d="M60 62C54 66 52 74 60 82C68 74 66 66 60 62Z" />
           <path className="dq-seal-inset" d="M44 44C38 48 36 56 44 60M76 44C82 48 84 56 76 60" />
+          <path
+            className="dq-seal-inset"
+            d="M52 18C58 12 66 14 68 22M46 34c-6 2-10 8-8 16M74 34c6 2 10 8 8 16"
+          />
+          <path className="dq-seal-inset" d="M50 88c4 4 6 6 10 10c4-4 6-6 10-10" />
           <path d="M60 102V112" className="dq-seal-tassel" />
         </g>
       )

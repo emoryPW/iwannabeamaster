@@ -70,8 +70,8 @@ const hero = (over: Partial<HeroView> = {}): HeroView => ({
   color: null,
   archived: false,
   rankIndex: 4,
-  rankName: { en: 'Practitioner', 'zh-CN': '登堂入室' },
-  nextRankName: { en: 'Journeyman', 'zh-CN': '驾轻就熟' },
+  rankName: { en: 'Practitioner', 'zh-CN': '熟手' },
+  nextRankName: { en: 'Journeyman', 'zh-CN': '工匠' },
   rankFraction: 0.09,
   rankIntoSec: 82800,
   rankSpanSec: 900000,
@@ -137,6 +137,44 @@ describe('HomeScene', () => {
     expect(within(camp).getAllByTestId('rest-pip')).toHaveLength(3)
     expect(container.querySelector('.ca-scene-art')?.getAttribute('aria-hidden')).toBe('true')
     await expectNoAxeViolations(container)
+  })
+
+  it('is a collectible: the name bar carries the real hero title, the code is the real mastery id', () => {
+    render(wrap(<HomeScene view={view(7, 24)} labels={labels} />))
+    expect(screen.getByTestId('camp-card-name').textContent).toBe('Spanish')
+    expect(screen.getByTestId('camp-card-code').textContent).toBe('M1')
+    expect(screen.getByTestId('camp-card-code')).toHaveAttribute('title', 'm1')
+    const camp = screen.getByTestId('home-camp')
+    for (const cls of ['.ca-scene-head', '.ca-scene-stage', '.ca-scene-caption']) {
+      expect(camp.querySelector(cls), cls).not.toBeNull()
+    }
+    // The live vector hero and the numeric overlays are HTML siblings of the art slot, never part of it.
+    const slot = camp.querySelector('[data-art-slot="card-album.home"]')
+    expect(slot?.contains(screen.getByTestId('home-camp-hero'))).toBe(false)
+    expect(slot?.contains(screen.getByTestId('camp-sign'))).toBe(false)
+  })
+
+  it('an empty profile shows the camp title and no code', () => {
+    render(wrap(<HomeScene view={view(0, 0, { hero: hero({ masteryId: '' }) })} labels={labels} />))
+    expect(screen.getByTestId('camp-card-name').textContent).toBe('Camp')
+    expect(screen.queryByTestId('camp-card-code')).toBeNull()
+  })
+
+  it('keeps a long real title reachable in full, Chinese or English, and gives the empty profile no tooltip', () => {
+    for (const title of [
+      'An extremely long English goal name that will certainly be ellipsized',
+      '一个非常非常长的中文目标名称用来测试卡片名称栏的省略显示是否可以完整查看'
+    ]) {
+      const { unmount } = render(
+        wrap(<HomeScene view={view(7, 24, { hero: hero({ title }) })} labels={labels} />)
+      )
+      const name = screen.getByTestId('camp-card-name')
+      expect(name.textContent).toBe(title)
+      expect(name).toHaveAttribute('title', title)
+      unmount()
+    }
+    render(wrap(<HomeScene view={view(0, 0, { hero: hero({ masteryId: '' }) })} labels={labels} />))
+    expect(screen.getByTestId('camp-card-name')).not.toHaveAttribute('title')
   })
 
   it('shows the per-log note when one log is several days', () => {

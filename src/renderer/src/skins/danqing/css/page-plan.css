@@ -80,7 +80,7 @@
     min-height: max(calc(34 * var(--px)), var(--target));
     padding: calc(2 * var(--px));
     background: var(--deep);
-    border: var(--px) solid var(--track);
+    border: 1px solid var(--line);
     color: var(--ink);
     font-family: var(--font-text);
     cursor: pointer;

@@ -21,7 +21,7 @@ export function Detail({
       testId="inv-detail"
       title={t('achievements.inv.detail.title', {})}
     >
-      <div className="dq-wall-detail">
+      <div className="dq-wall-detail" key={item?.key ?? 'none'}>
         {item && <AchievementItem item={item} size="detail" />}
         {footer ? <div className="dq-wall-footer">{footer}</div> : null}
       </div>

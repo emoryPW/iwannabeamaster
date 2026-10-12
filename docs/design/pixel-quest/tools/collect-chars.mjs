@@ -50,20 +50,16 @@ for (const lng of ['zh-CN', 'en']) {
     add(`locales-${lng}`, out.join('\n'), `${lng}/${f}`)
   }
 }
-const dataFiles = [
-  'src/shared/ranks.ts',
-  'src/shared/achievementData.ts',
-  'src/shared/achievements.ts',
-  'src/core/demo/titles.ts'
-]
-for (const f of dataFiles) add('data-modules', readFileSync(join(root, f), 'utf8'), f)
-walk(join(root, 'src/shared/templates'), (p) =>
-  add('data-modules', readFileSync(p, 'utf8'), relative(root, p))
-)
-walk(join(root, 'src/core/demo'), (p) => {
-  if (p.endsWith('.ts') && !p.endsWith('.test.ts'))
-    add('data-modules', readFileSync(p, 'utf8'), relative(root, p))
-})
+// Data modules = every non-test TypeScript source under src/shared (regions, ranks, achievements, templates, i18n
+// helpers ...) and src/core (demo data), found by walking, so a new bilingual module cannot be forgotten the way
+// src/shared/regions.ts once was (RankTrack renders regionName[lang]). Locale JSON is read separately above.
+const isSource = (p) => /\.tsx?$/.test(p) && !/\.(test|spec)\.tsx?$/.test(p) && !/\.d\.ts$/.test(p)
+const code = (p) => readFileSync(p, 'utf8')
+for (const dir of ['src/shared', 'src/core'])
+  walk(join(root, dir), (p) => {
+    if (relative(root, p).startsWith('src/shared/locales/')) return
+    if (isSource(p)) add('data-modules', code(p), relative(root, p))
+  })
 const skinIds = readdirSync(join(root, 'src/shared/locales/en'))
   .filter((f) => /^skin-.+\.json$/.test(f))
   .map((f) => f.slice(5, -5))
@@ -72,8 +68,7 @@ walk(join(root, 'src/renderer/src'), (p) => {
     (id) => id !== ownSkin && relative(root, p).startsWith(`src/renderer/src/skins/${id}/`)
   )
   if (other) return
-  if (/\.(ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p))
-    add('renderer-code', readFileSync(p, 'utf8'), relative(root, p))
+  if (isSource(p)) add('renderer-code', code(p), relative(root, p))
 })
 const result = {}
 for (const [g, m] of Object.entries(groups)) {

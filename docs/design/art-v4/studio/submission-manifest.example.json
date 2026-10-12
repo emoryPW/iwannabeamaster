@@ -1,0 +1,36 @@
+{
+  "format": "iwbam-art-submission",
+  "version": 1,
+  "datasetId": "baseline-2026-10-12",
+  "designer": {
+    "name": "Lin"
+  },
+  "items": [
+    {
+      "skin": "ukiyoe",
+      "slot": "ukiyoe.home",
+      "targetSize": {
+        "width": 1400,
+        "height": 748
+      },
+      "referenceOnly": true,
+      "license": "project-only",
+      "file": "ukiyoe-home-idea-v1.png",
+      "notes": "Waves are too regular. Try longer claw-shaped crests, and keep the sky empty behind the title."
+    },
+    {
+      "skin": "danqing",
+      "slot": "danqing.badge",
+      "targetSize": {
+        "width": 256,
+        "height": 256
+      },
+      "referenceOnly": false,
+      "transparent": true,
+      "license": "CC-BY-4.0",
+      "file": "danqing-badge-seal-v2.png",
+      "author": "Lin",
+      "notes": "Round seal badge, transparent corners, sRGB."
+    }
+  ]
+}

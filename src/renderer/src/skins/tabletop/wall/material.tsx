@@ -3,6 +3,7 @@
 import { useId } from 'react'
 import type { MaterialArtId } from '../../types'
 import { FINISH, type Stop } from './finish'
+import { BadgeSubject } from './badgeSubjects'
 import { INK } from './ticks'
 
 function Gradient({
@@ -27,7 +28,13 @@ function Gradient({
 }
 
 /** One material as a round medallion with its treasure. */
-export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element {
+export function MaterialArt({
+  art,
+  emblem
+}: {
+  art: MaterialArtId
+  emblem?: string | undefined
+}): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const rim = `tt-rim-${uid}`
   const face = `tt-face-${uid}`
@@ -50,6 +57,7 @@ export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element 
       <circle cx="50" cy="50" r="45" fill={`url(#${rim})`} stroke={INK} strokeWidth="2.5" />
       <circle cx="50" cy="50" r="37" fill={`url(#${face})`} stroke={INK} strokeWidth="1.6" />
       <g clipPath={`url(#tt-clip-${uid})`}>{f.deco()}</g>
+      <BadgeSubject emblem={emblem} />
     </svg>
   )
 }

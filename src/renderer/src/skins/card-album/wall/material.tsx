@@ -5,6 +5,7 @@
 // tokens. Decorative: the badge names itself (aria-label).
 import { useId } from 'react'
 import type { MaterialArtId } from '../../types'
+import { Subject, badgeSubject } from './subjects'
 
 type Stop = [offset: number, token: string]
 
@@ -351,11 +352,18 @@ RIM.eternal = [
 ]
 
 /** One material as a mini card: a foil rim, a foil window with the material's decoration and a soft sheen. */
-export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element {
+export function MaterialArt({
+  art,
+  emblem
+}: {
+  art: MaterialArtId
+  emblem?: string | undefined
+}): React.JSX.Element {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const rim = `ca-rim-${uid}`
   const face = `ca-face-${uid}`
   const f = FINISH[art]
+  const subject = badgeSubject(emblem)
   return (
     <svg
       className="ca-mat-art"
@@ -379,7 +387,18 @@ export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element 
         rx="9"
         fill={`url(#${rim})`}
         stroke={INK}
-        strokeWidth="2.5"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="5"
+        y="5"
+        width="70"
+        height="90"
+        rx="6.5"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity=".5"
+        strokeWidth=".7"
       />
       <rect
         x="9"
@@ -389,13 +408,32 @@ export function MaterialArt({ art }: { art: MaterialArtId }): React.JSX.Element 
         rx="5"
         fill={`url(#${face})`}
         stroke={INK}
-        strokeWidth="1.6"
+        strokeOpacity=".7"
+        strokeWidth=".9"
       />
       <g clipPath={`url(#ca-clip-${uid})`}>
         <g transform="translate(40 50) scale(.78) translate(-50 -50)">
           {f.deco((n) => `var(--mat-${art}-${n})`)}
         </g>
         <path d="M9 9h38L9 62z" fill="#fff" opacity=".16" />
+        {subject ? (
+          <g data-badge-subject={subject}>
+            <circle cx="40" cy="48" r="21" fill="var(--paper-raised)" opacity=".92" />
+            <circle
+              cx="40"
+              cy="48"
+              r="21"
+              fill="none"
+              stroke={`var(--mat-${art}-2)`}
+              strokeWidth="1.2"
+            />
+            <g transform="translate(22.500 30.500) scale(.88)">
+              <Subject id={subject} />
+            </g>
+          </g>
+        ) : null}
+        <path d="M9 79h62v12H9z" fill="#000" opacity=".18" />
+        <path d="M9 79h62" stroke="#fff" strokeOpacity=".45" strokeWidth=".7" />
       </g>
     </svg>
   )

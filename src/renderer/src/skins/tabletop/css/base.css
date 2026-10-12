@@ -1,29 +1,18 @@
-/* Tabletop base: walnut table page, parchment-coloured text on it, a two-tone focus ring, buttons and disabled
-   controls. The standard tokens (--ink, --paper*) describe the parchment windows; text that sits directly on the
-   walnut (HUD, frame) uses --parchment. Part CSS (shell, panel, ...) comes with the parts. */
+/* Tabletop base: the paper page, a two-tone focus ring, buttons and disabled controls. The standard tokens
+   (--ink, --paper*) describe the paper; text that sits on leather or walnut (menu spine, timer strap) uses --parchment.
+   Part CSS (shell, panel, ...) comes with the parts. */
 html[data-skin='tabletop'] {
-  background: var(--walnut);
+  background: var(--paper);
 }
 html[data-skin='tabletop'] body {
-  background-color: var(--walnut);
-  /* Table planks (vertical seams every 320 px), a faint wood grain and a warm lamp glow, all static. */
+  background-color: var(--paper);
+  /* Paper tooth: two crossed hairline weaves and a faint foxing glow, all static. */
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 318px,
-      rgb(0 0 0 / 0.45) 318px 321px,
-      rgb(255 190 120 / 0.05) 321px 322px
-    ),
-    repeating-linear-gradient(
-      92deg,
-      rgb(0 0 0 / 0.16) 0 2px,
-      transparent 2px 9px,
-      rgb(255 200 140 / 0.035) 9px 12px,
-      transparent 12px 21px
-    ),
-    radial-gradient(ellipse at 50% 30%, rgb(120 70 30 / 0.28), transparent 70%);
+    repeating-linear-gradient(0deg, rgb(120 90 50 / 0.035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(120 90 50 / 0.03) 0 1px, transparent 1px 7px),
+    radial-gradient(ellipse at 50% 20%, rgb(255 250 235 / 0.55), transparent 70%);
   background-attachment: fixed;
-  color: var(--parchment);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -31,16 +20,18 @@ html[data-skin='tabletop'] ::selection {
   background: var(--brass);
   color: var(--walnut-2);
 }
-/* The ring is two bands: an ink one (visible on parchment) and a brass one outside it (visible on the walnut). */
+/* The ring is two bands: an ink one and a paper one outside it, so it shows on paper, leather and brass alike. */
 html[data-skin='tabletop'] :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 0;
-  box-shadow: 0 0 0 4px var(--brass-lt);
+  box-shadow: 0 0 0 4px var(--paper-raised);
 }
-html[data-skin='tabletop'] h1,
-html[data-skin='tabletop'] h2,
-html[data-skin='tabletop'] h3 {
-  font-family: var(--font-head);
+@layer skin {
+  html[data-skin='tabletop'] h1,
+  html[data-skin='tabletop'] h2,
+  html[data-skin='tabletop'] h3 {
+    font-family: var(--font-head);
+  }
 }
 
 /* Buttons: a leather-rimmed parchment tab with a hard ink shadow (a raised tile); primary is polished brass, ghost
@@ -50,15 +41,15 @@ html[data-skin='tabletop'] h3 {
     min-width: var(--target);
     min-height: var(--target);
     box-sizing: border-box;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 3px;
     background: linear-gradient(var(--parchment-lt), var(--paper-mute));
     color: var(--ink);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
-      0 2px 0 var(--ink);
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 1px 0 var(--ink-soft);
     transition: none;
     cursor: pointer;
   }
@@ -68,16 +59,16 @@ html[data-skin='tabletop'] h3 {
     opacity: 1;
   }
   html[data-skin='tabletop'] [data-ui='button']:active:not(:disabled) {
-    transform: translateY(2px);
+    transform: translateY(1px);
     box-shadow: none;
   }
   html[data-skin='tabletop'] [data-ui='button'][data-variant='primary'] {
-    background: linear-gradient(var(--brass-lt), var(--brass));
+    background: linear-gradient(#dcc48c, var(--brass-lt));
     border-color: var(--ink);
     color: var(--ink);
   }
   html[data-skin='tabletop'] [data-ui='button'][data-variant='primary']:hover:not(:disabled) {
-    background: linear-gradient(#f2d386, var(--brass-lt));
+    background: linear-gradient(#e6d09c, #d6b877);
     border-color: var(--ink);
   }
   html[data-skin='tabletop'] [data-ui='button'][data-variant='ghost'] {
@@ -121,5 +112,40 @@ html[data-skin='tabletop'] h3 {
     box-shadow: none;
     opacity: 1;
     cursor: not-allowed;
+  }
+}
+
+/* Cinzel is capitals only: it keeps the short headings (menu, Start, the camp and route titles). Sentences and names
+   (panel titles, item names, card names, group headings) use the body face in English, so nothing reads as a shouted line. */
+@layer skin {
+  html[data-skin='tabletop']:lang(en)
+    :is(
+      [data-ui='panel'] > .tt-title > .tt-title-text,
+      .tt-item-name,
+      .tt-item-title,
+      .pq-mcard-name,
+      .pq-sheet-name,
+      .pq-plan-group-h,
+      .pq-ab-page h2,
+      .pq-onb-form h2
+    ),
+  html[data-skin='tabletop'][data-readable]
+    :is([data-ui='panel'] > .tt-title > .tt-title-text, .tt-item-name, .tt-item-title) {
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  html[data-skin='tabletop']:lang(en) [data-ui='panel'] > .tt-title > .tt-title-text {
+    font-size: 18px;
+  }
+  /* Titles that wrap their words in the page's own heading span take the same face. */
+  html[data-skin='tabletop']:lang(en) [data-ui='panel'] > .tt-title {
+    --pq-font-head: var(--font-body);
+    --font-display: var(--font-body);
+  }
+  html[data-skin='tabletop']:lang(en) .tt-menu > .tt-title > .tt-title-text {
+    font-family: var(--font-head);
+    font-size: 15px;
+    letter-spacing: 0.06em;
   }
 }

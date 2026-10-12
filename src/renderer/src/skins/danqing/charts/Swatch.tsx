@@ -9,7 +9,7 @@ export function Swatch({
   className?: string
 }): React.JSX.Element {
   const def = patternOf(slot)
-  const line = lightLines(slot) ? 'var(--moon)' : 'var(--lacquer-deep)'
+  const line = lightLines(slot) ? 'var(--cloth)' : 'var(--night)'
   return (
     <svg className={className} viewBox="0 0 12 12" aria-hidden="true" focusable="false">
       <rect width="12" height="12" fill={`var(${slotVar(slot)})`} />

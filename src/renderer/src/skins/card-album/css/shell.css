@@ -38,7 +38,7 @@
     font-weight: 800;
     color: var(--ink);
     background: var(--lemon);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
     cursor: pointer;
   }
@@ -107,9 +107,9 @@
     font-weight: 800;
     text-decoration: none;
     background: var(--paper);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
-    box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+    box-shadow: 0 1px 3px rgb(8 12 18 / 0.35);
   }
   html[data-skin='card-album'] .ca-menu-nav nav a .ca-icon {
     width: 26px;
@@ -144,11 +144,11 @@
     place-items: center;
     overflow: hidden;
     background: var(--coral);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
     box-shadow:
-      0 3px 0 rgb(0 0 0 / 0.35),
-      0 8px 14px rgb(0 0 0 / 0.25);
+      0 2px 8px rgb(8 12 18 / 0.3),
+      0 10px 22px rgb(8 12 18 / 0.28);
   }
   html[data-skin='card-album'] .ca-hudwin {
     display: flex;
@@ -216,7 +216,7 @@
     line-height: 1.25;
     color: var(--ink);
     background: var(--lemon);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 6px;
   }
   /* The rank is a mint pill (ink on mint 7:1). */
@@ -231,7 +231,7 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     background: var(--mint);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 999px;
   }
   html[data-skin='card-album'] .ca-hud-slot .ca-hud-rank {
@@ -305,7 +305,7 @@
     font-weight: 800;
     color: var(--ink);
     background: var(--lemon);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 6px;
   }
   html[data-skin='card-album'] .ca-hud-slot [data-archived] .ca-hud-lvn {
@@ -378,7 +378,7 @@
     font-weight: 800;
     color: var(--ink);
     background: var(--lav);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
     box-shadow: 0 2px 0 var(--ink);
     cursor: pointer;
@@ -397,10 +397,10 @@
     padding: 6px;
     color: var(--ink);
     background: var(--paper);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
     box-shadow:
-      0 3px 0 rgb(0 0 0 / 0.35),
+      0 2px 8px rgb(8 12 18 / 0.3),
       0 10px 18px rgb(0 0 0 / 0.35);
   }
   html[data-skin='card-album'] .ca-hud-morerow {
@@ -462,7 +462,7 @@
     height: 12px;
     margin: 2px 0;
     overflow: hidden;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 4px;
     background: var(--felt-deep);
   }
@@ -508,8 +508,8 @@
     border: 2px solid var(--gold-edge);
     border-radius: 10px;
     box-shadow:
-      0 3px 0 rgb(0 0 0 / 0.35),
-      0 8px 14px rgb(0 0 0 / 0.25);
+      0 2px 8px rgb(8 12 18 / 0.3),
+      0 10px 22px rgb(8 12 18 / 0.28);
   }
   html[data-skin='card-album'] .ca-bar [data-testid='timer-bar'] {
     position: relative;
@@ -537,7 +537,7 @@
     font-weight: 800;
     color: var(--ink);
     background: var(--lemon);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
     box-shadow: 0 3px 0 #7a5a10;
   }
@@ -592,7 +592,7 @@
     font-weight: 700;
     color: var(--ink);
     background: var(--paper);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
   }
 
@@ -636,7 +636,7 @@
     min-height: var(--target);
     color: var(--ink);
     background: var(--mint);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
   }
   html[data-skin='card-album'] .pq-mode > div:not(.pq-custom) {
@@ -694,10 +694,10 @@
     padding: 8px;
     color: var(--ink);
     background: var(--paper);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 10px;
     box-shadow:
-      0 3px 0 rgb(0 0 0 / 0.35),
+      0 2px 8px rgb(8 12 18 / 0.3),
       0 10px 18px rgb(0 0 0 / 0.35);
   }
 
@@ -761,7 +761,7 @@
     font-weight: 800;
     color: var(--ink);
     background: var(--coral);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--rim);
     border-radius: 8px;
   }
   html[data-skin='card-album'] .ca-goal[data-goal='b'] {

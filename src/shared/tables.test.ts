@@ -183,17 +183,17 @@ describe('ACH-01 default definitions', () => {
 
   it('has 12 ranks with the PLAN 2.7 names and thresholds', () => {
     expect(RANKS.map((r) => [r.minHours, r.name.en, r.name['zh-CN']])).toEqual([
-      [0, 'Newcomer', '初出茅庐'],
-      [10, 'Explorer', '初窥门径'],
-      [50, 'Learner', '渐入佳境'],
-      [100, 'Apprentice', '小有所成'],
-      [250, 'Practitioner', '登堂入室'],
-      [500, 'Journeyman', '驾轻就熟'],
-      [1000, 'Adept', '得心应手'],
-      [2500, 'Specialist', '融会贯通'],
-      [5000, 'Expert', '炉火纯青'],
-      [7500, 'Virtuoso', '登峰造极'],
-      [9000, 'Luminary', '出神入化'],
+      [0, 'Newcomer', '新手'],
+      [10, 'Explorer', '探路者'],
+      [50, 'Learner', '入门者'],
+      [100, 'Apprentice', '学徒'],
+      [250, 'Practitioner', '熟手'],
+      [500, 'Journeyman', '工匠'],
+      [1000, 'Adept', '能手'],
+      [2500, 'Specialist', '行家'],
+      [5000, 'Expert', '专家'],
+      [7500, 'Virtuoso', '妙手'],
+      [9000, 'Luminary', '名家'],
       [10000, 'Master', '大师']
     ])
     RANKS.forEach((r, i) => {

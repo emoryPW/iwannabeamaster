@@ -22,7 +22,11 @@ export function Detail({
       title={t('achievements.inv.detail.title', {})}
     >
       <div className="tt-wall-detail">
-        {item && <AchievementItem item={item} size="detail" />}
+        {item && (
+          <div key={item.key} className="tt-detail-item">
+            <AchievementItem item={item} size="detail" />
+          </div>
+        )}
         {footer ? <div className="tt-wall-footer">{footer}</div> : null}
       </div>
     </Panel>

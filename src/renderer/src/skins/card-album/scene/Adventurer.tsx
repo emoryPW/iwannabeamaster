@@ -1,216 +1,30 @@
-// The adventurer card art: a round-headed knight in candy colours (ported from the approved mockup). One figure group
-// (feet at the origin, head centre at y -102, face radius 17), a figure svg, a bust and a hero card print. The cosmetic
-// look recolours skin and hair and picks the face, hair cut, crown and charm; the outfit tier recolours the armour.
+// The adventurer card art: a knight drawn with fine 1 px linework over soft light and shade (no flat 2 px outline). One
+// figure group (feet at the origin, head centre at y -102, face radius 17), a figure svg, a bust and a hero card print. The
+// cosmetic look (scene/Head.tsx) recolours skin and hair and picks the face, hair cut, crown and charm; the outfit tier
+// recolours the armour.
 import { outfitOf, type AdventurerLook } from '../model'
-import { CANDY, CORAL, CREAM, FELT, FELT_DEEP, GOLD, INK, LEMON, MINT, WOOD } from './palette'
+import { Head } from './Head'
+import { CANDY, CREAM, FELT_DEEP, GOLD, INK, LEMON, WOOD } from './palette'
 
-const line = { stroke: INK, strokeWidth: 2, strokeLinecap: 'round', fill: 'none' } as const
-
-function Eyes({ face }: { face: AdventurerLook['face'] }): React.JSX.Element {
-  switch (face) {
-    case 'bright':
-      return (
-        <g>
-          <circle cx="-6.5" cy="2" r="2.6" fill={INK} />
-          <circle cx="7" cy="2" r="2.6" fill={INK} />
-          <path
-            d="M-5 9q5 6 10 0z"
-            fill={INK}
-            stroke={INK}
-            strokeWidth="1"
-            strokeLinejoin="round"
-          />
-        </g>
-      )
-    case 'calm':
-      return (
-        <g>
-          <path d="M-9 2q2.6 2.6 5 0M4 2q2.6 2.6 5 0" {...line} />
-          <path d="M-3 9.5q3 2 6 0" {...line} />
-        </g>
-      )
-    case 'focused':
-      return (
-        <g>
-          <path d="M-10 -3l7 2M10 -3l-7 2" {...line} strokeWidth={1.8} />
-          <circle cx="-6.5" cy="2.4" r="1.8" fill={INK} />
-          <circle cx="7" cy="2.4" r="1.8" fill={INK} />
-          <path d="M-4 10h8" {...line} />
-        </g>
-      )
-    case 'playful':
-      return (
-        <g>
-          <circle cx="-6.5" cy="2" r="2" fill={INK} />
-          <path d="M3 3q4-5 8 0" {...line} />
-          <path d="M-5 9q6 5 12 -1" {...line} />
-        </g>
-      )
-    case 'masked':
-      return (
-        <g>
-          <rect x="-13" y="-3" width="26" height="9" rx="4" fill={INK} />
-          <path d="M-8 1.5h5M3 1.5h5" stroke={CREAM} strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M-3 11q3 2 6 0" {...line} />
-        </g>
-      )
-    default:
-      return (
-        <g>
-          <circle cx="-6.5" cy="2" r="2" fill={INK} />
-          <circle cx="6.5" cy="2" r="2" fill={INK} />
-          <path d="M-5 9q5 4 10 0" {...line} />
-        </g>
-      )
-  }
-}
-
-/** Hair behind and over the head: a cap on every cut, plus curls, a tail or side locks. */
-function HairBack({ look }: { look: AdventurerLook }): React.JSX.Element | null {
-  if (look.hairId === 'curly')
-    return (
-      <g fill={look.hair} stroke={INK} strokeWidth="1.4">
-        <circle cx="-11" cy="-13" r="7" />
-        <circle cx="0" cy="-17" r="7.6" />
-        <circle cx="11" cy="-13" r="7" />
-      </g>
-    )
-  if (look.hairId === 'tied')
-    return (
-      <g fill="none" strokeLinecap="round">
-        <path d="M14 -13q18 -4 17 14q-1 8 -7 12" stroke={INK} strokeWidth="9" />
-        <path d="M14 -13q18 -4 17 14q-1 8 -7 12" stroke={look.hair} strokeWidth="5.4" />
-      </g>
-    )
-  return null
-}
-
-function HairFront({ look }: { look: AdventurerLook }): React.JSX.Element {
+/** Soft light and shade overlays and the blade metal, shared by every adventurer svg (colour-free, so the ids are stable). */
+export function AdventurerDefs(): React.JSX.Element {
   return (
-    <g fill={look.hair}>
-      <path d="M-18 -2a18 18 0 0 1 36 0c-5-5-11-7-18-7s-13 2-18 7z" />
-      {look.hairId === 'side' ? (
-        <g>
-          <path d="M-18 -1c0 10 2 14 2 14-4-4-5-9-2-14z" />
-          <path d="M18 -1c0 10-2 14-2 14 4-4 5-9 2-14z" />
-        </g>
-      ) : null}
-      {look.hairId === 'tied' ? (
-        <rect
-          x="12"
-          y="-17"
-          width="6"
-          height="8"
-          rx="2"
-          fill={LEMON}
-          stroke={INK}
-          strokeWidth="1.6"
-        />
-      ) : null}
-    </g>
-  )
-}
-
-function Crown({ gem }: { gem: string }): React.JSX.Element {
-  return (
-    <g>
-      <path
-        d="M-12 -12L-14 -26l7 5 7-10 7 10 7-5-2 14z"
-        fill={LEMON}
-        stroke={INK}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle cx="0" cy="-18" r="2.6" fill={gem} stroke={INK} strokeWidth="1.2" />
-    </g>
-  )
-}
-
-function Accessory({ id }: { id: AdventurerLook['accessory'] }): React.JSX.Element | null {
-  switch (id) {
-    case 'cloth-knot':
-      return (
-        <path
-          d="M-8 21l8 5 8-5v10l-8-5-8 5z"
-          fill={CORAL}
-          stroke={INK}
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-      )
-    case 'leaf-pin':
-      return <path d="M-19 -9q5-10 13-3q-5 10-13 3z" fill={MINT} stroke={INK} strokeWidth="1.6" />
-    case 'bell-tassel':
-      return (
-        <g>
-          <path d="M17 4v6" stroke={INK} strokeWidth="1.6" />
-          <circle cx="17" cy="12" r="4" fill={GOLD} stroke={INK} strokeWidth="1.6" />
-        </g>
-      )
-    case 'sky-tassel':
-      return (
-        <g>
-          <path d="M-17 4v9" stroke="#3F9FC4" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="-17" cy="3" r="2.4" fill="#3F9FC4" stroke={INK} strokeWidth="1.2" />
-        </g>
-      )
-    default:
-      return null
-  }
-}
-
-/** Moon, star and orbit float above the head (above the crown when it is worn). */
-function Charm({
-  id,
-  high
-}: {
-  id: AdventurerLook['accessory']
-  high: boolean
-}): React.JSX.Element | null {
-  const y = high ? -34 : -28
-  if (id === 'silver-moon')
-    return (
-      <path
-        d={`M-3 ${y - 4}a6 6 0 1 0 7.5 7.7a4.6 4.6 0 1 1-7.5-7.7z`}
-        fill="#D9DDE2"
-        stroke={INK}
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-    )
-  if (id === 'crystal-star')
-    return (
-      <path
-        d={`M0 ${y - 6}l2.6 6 6 2.6-6 2.6L0 ${y + 11}l-2.6-6-6-2.6 6-2.6z`}
-        fill="#BFD8E6"
-        stroke={INK}
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-    )
-  if (id === 'amethyst-orbit')
-    return (
-      <g>
-        <ellipse cx="0" cy="-16" rx="21" ry="5.4" fill="none" stroke="#7A4FC0" strokeWidth="1.8" />
-        <circle cx="20" cy="-19" r="4" fill="#8A5BD0" stroke={INK} strokeWidth="1.4" />
-      </g>
-    )
-  return null
-}
-
-/** The head: face radius 17 around the origin, with hair, crown, face and accessory. */
-export function Head({ look, tier }: { look: AdventurerLook; tier: number }): React.JSX.Element {
-  const o = outfitOf(tier)
-  return (
-    <g data-head="">
-      <HairBack look={look} />
-      <circle cx="0" cy="0" r="17" fill={look.skin} />
-      <HairFront look={look} />
-      <Eyes face={look.face} />
-      {look.crown ? <Crown gem={o.gem} /> : null}
-      <Charm id={look.accessory} high={look.crown} />
-      <Accessory id={look.accessory} />
-    </g>
+    <defs>
+      <linearGradient id="ca-adv-lit" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+        <stop offset=".5" stopColor="#fff" stopOpacity="0" />
+        <stop offset="1" stopColor="#0A0F18" stopOpacity=".32" />
+      </linearGradient>
+      <linearGradient id="ca-adv-blade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#F4F6F8" />
+        <stop offset=".5" stopColor="#BAC3CE" />
+        <stop offset="1" stopColor="#7E8997" />
+      </linearGradient>
+      <radialGradient id="ca-adv-cheek" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stopColor="#E0674F" stopOpacity=".45" />
+        <stop offset="1" stopColor="#E0674F" stopOpacity="0" />
+      </radialGradient>
+    </defs>
   )
 }
 
@@ -224,42 +38,164 @@ export interface AdventurerProps {
 /** The figure in figure coordinates: feet on y 0, head centre at y -102, x from -51 (shield) to 20 (sword). */
 export function Adventurer({ look, tier, gear = true }: AdventurerProps): React.JSX.Element {
   const o = outfitOf(tier)
+  const metal = tier >= 3
   return (
     <g data-adventurer="" data-tier={tier}>
-      <ellipse cx="0" cy="4" rx="30" ry="6" fill={FELT} opacity=".45" />
+      <ellipse cx="0" cy="3" rx="31" ry="5" fill="#0A0F18" opacity=".4" />
       {o.cape ? (
-        <path
-          d="M-14 -80L-26 -8L26 -8L14 -80z"
-          fill={o.cape}
-          stroke={INK}
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      ) : null}
-      <rect x="-12" y="-30" width="9" height="30" fill={WOOD} />
-      <rect x="3" y="-30" width="9" height="30" fill={WOOD} />
-      <rect x="-15" y="-84" width="30" height="58" rx="8" fill={o.armor} />
-      <path d="M-15 -60h30v8h-30z" fill={o.armorShade} />
-      <rect x="-15" y="-46" width="30" height="5" fill={o.belt} />
-      {gear ? (
         <g>
-          <rect
-            x="14"
-            y="-80"
-            width="6"
-            height="40"
-            rx="3"
-            fill={o.armor}
+          <path
+            d="M-15 -82C-30 -60-30-30-28-8L-4-4 6-4 28-8C30-30 30-60 15-82z"
+            fill={o.cape}
             stroke={INK}
-            strokeWidth="1.4"
-            transform="rotate(14 17 -60)"
+            strokeWidth="1"
+            strokeLinejoin="round"
           />
-          <g transform="translate(-32 -52)">
-            <circle r="19" fill={o.shield} stroke={INK} strokeWidth="3" />
-            <path d="M0 -14v28M-14 0h28" stroke={LEMON} strokeWidth="4" />
-          </g>
+          <path
+            d="M-8 -78L-12 -8M2 -78V-6M12 -78L16 -8"
+            stroke="#0A0F18"
+            strokeWidth=".8"
+            opacity=".3"
+            fill="none"
+          />
         </g>
       ) : null}
+      <g data-legs="">
+        <path d="M-12 -32h9v28h-10z" fill="#4A3524" stroke={INK} strokeWidth="1" />
+        <path d="M3 -32h9v28h-9z" fill="#4A3524" stroke={INK} strokeWidth="1" />
+        <path d="M-12 -32h9v7h-9zM3 -32h9v7h-9z" fill={o.armorShade} />
+        <path
+          d="M-14 -6h12l1 6h-15zM2 -6h12l2 6H1z"
+          fill={WOOD}
+          stroke={INK}
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <path d="M-14 -1h15M1 -1h16" stroke="#0A0F18" strokeWidth="1.4" opacity=".5" />
+      </g>
+      <path
+        d="M-16 -82q15-5 32 0l2 10q1 14-3 30h-30q-4-16-3-30z"
+        fill={o.armor}
+        stroke={INK}
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+      <path d="M-16 -82q15-5 32 0l2 10q1 14-3 30h-30q-4-16-3-30z" fill="url(#ca-adv-lit)" />
+      <path
+        d="M0 -80v36M-8 -76q8 6 16 0M-9 -64q9 5 18 0"
+        stroke={INK}
+        strokeWidth=".8"
+        opacity=".5"
+        fill="none"
+      />
+      <path d="M-15 -60h30v8h-30z" fill={o.armorShade} opacity=".55" />
+      <rect x="-16" y="-47" width="32" height="6" fill={o.belt} stroke={INK} strokeWidth=".9" />
+      <rect
+        x="-3.5"
+        y="-48"
+        width="7"
+        height="8"
+        rx="1"
+        fill={GOLD}
+        stroke={INK}
+        strokeWidth=".9"
+      />
+      <circle cx="-10" cy="-69" r="1" fill={INK} opacity=".5" />
+      <circle cx="10" cy="-69" r="1" fill={INK} opacity=".5" />
+      <ellipse cx="-17" cy="-80" rx="8" ry="5.4" fill={o.armorShade} stroke={INK} strokeWidth="1" />
+      <ellipse cx="17" cy="-80" rx="8" ry="5.4" fill={o.armorShade} stroke={INK} strokeWidth="1" />
+      {metal ? (
+        <path d="M-22 -80h10M12 -80h10" stroke="#fff" strokeWidth=".9" opacity=".5" />
+      ) : null}
+      <path d="M-8 -84q8 5 16 0l-2-4h-12z" fill={o.armorShade} stroke={INK} strokeWidth=".9" />
+      {gear ? (
+        <g>
+          <path
+            d="M16 -76q8 12 6 28"
+            stroke={o.armorShade}
+            strokeWidth="6"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M16 -76q8 12 6 28"
+            stroke={INK}
+            strokeWidth=".8"
+            strokeLinecap="round"
+            fill="none"
+            opacity=".6"
+          />
+          <g transform="rotate(14 20 -48)">
+            <path
+              d="M18.3 -50h3.4l1 -34 -2.7 -8 -2.7 8z"
+              fill="url(#ca-adv-blade)"
+              stroke={INK}
+              strokeWidth=".8"
+              strokeLinejoin="round"
+            />
+            <path d="M20 -90v38" stroke="#fff" strokeWidth=".6" opacity=".7" />
+            <rect
+              x="14.5"
+              y="-51"
+              width="11"
+              height="3"
+              rx="1.2"
+              fill={GOLD}
+              stroke={INK}
+              strokeWidth=".8"
+            />
+            <rect
+              x="18.7"
+              y="-48"
+              width="2.6"
+              height="8"
+              rx="1"
+              fill={WOOD}
+              stroke={INK}
+              strokeWidth=".7"
+            />
+            <circle cx="20" cy="-39" r="2" fill={GOLD} stroke={INK} strokeWidth=".7" />
+          </g>
+          <circle cx="22" cy="-47" r="3.2" fill={look.skin} stroke={INK} strokeWidth=".8" />
+          <g transform="translate(-32 -52)">
+            <path
+              d="M-17 -16h34v18c0 11-8 18-17 21c-9-3-17-10-17-21z"
+              fill={o.shield}
+              stroke={INK}
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+            <path d="M-17 -16h34v18c0 11-8 18-17 21c-9-3-17-10-17-21z" fill="url(#ca-adv-lit)" />
+            <path
+              d="M-13 -12h26v14c0 8-6 14-13 17c-7-3-13-9-13-17z"
+              fill="none"
+              stroke={LEMON}
+              strokeWidth="1.2"
+            />
+            <path d="M0 -12v29M-13 1h26" stroke={LEMON} strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="0" cy="1" r="4" fill={GOLD} stroke={INK} strokeWidth=".9" />
+            <circle cx="-14" cy="-13" r="1" fill={LEMON} />
+            <circle cx="14" cy="-13" r="1" fill={LEMON} />
+          </g>
+          <path
+            d="M-18 -66q-8 4-10 12"
+            stroke={o.armorShade}
+            strokeWidth="6"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      ) : (
+        <g>
+          <path
+            d="M-18 -76q-4 14 -2 30M18 -76q4 14 2 30"
+            stroke={o.armorShade}
+            strokeWidth="6"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      )}
       <g transform="translate(0 -102)">
         <Head look={look} tier={tier} />
       </g>
@@ -277,12 +213,13 @@ export function AdventurerFigure({
 }): React.JSX.Element {
   return (
     <svg className="ca-figure" viewBox="-52 -144 76 152" aria-hidden="true" focusable="false">
+      <AdventurerDefs />
       <Adventurer look={look} tier={tier} />
     </svg>
   )
 }
 
-/** The bust card (HUD, token): a candy field, a pale sun, shoulders and the head. */
+/** The bust card (HUD, token): a candy field, a pale moon, shoulders and the head. */
 export function AdventurerBust({
   look,
   tier,
@@ -295,10 +232,20 @@ export function AdventurerBust({
   const o = outfitOf(tier)
   return (
     <svg className="ca-bust" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <AdventurerDefs />
       <rect width="64" height="64" fill={CANDY[candy % 5]} />
-      <circle cx="52" cy="10" r="14" fill={CREAM} opacity=".55" />
-      <path d="M6 64c0-14 10-20 26-20s26 6 26 20z" fill={o.armor} />
-      <path d="M24 44h16l-3 8H27z" fill={look.skin} />
+      <path d="M0 64V30q20-14 64-6v40z" fill="#fff" opacity=".12" />
+      <circle cx="52" cy="10" r="12" fill={CREAM} opacity=".5" />
+      <circle cx="52" cy="10" r="12" fill="none" stroke={CREAM} strokeWidth=".8" opacity=".6" />
+      <path d="M6 64c0-14 10-20 26-20s26 6 26 20z" fill={o.armor} stroke={INK} strokeWidth=".8" />
+      <path d="M6 64c0-14 10-20 26-20s26 6 26 20z" fill="url(#ca-adv-lit)" />
+      <path
+        d="M20 47q12 8 24 0"
+        stroke={o.armorShade}
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
       <g transform="translate(32 30) scale(.8)">
         <Head look={look} tier={tier} />
       </g>
@@ -306,7 +253,46 @@ export function AdventurerBust({
   )
 }
 
-/** The hero card print (character sheet): candy sky, a pale sun, hills and the full figure. */
+/** The hero card print (character sheet): a dusk sky, a pale moon, two hill rows and the full figure. */
+/** The print's scenery alone (no figure): what a reviewed raster in the `card-album.portrait` slot may replace. */
+export function AdventurerPrintBackdrop({ candy }: { candy: number }): React.JSX.Element {
+  return (
+    <svg className="ca-print" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+      <rect width="120" height="150" fill={CANDY[candy % 5]} />
+      <path d="M0 0h120v70Q60 30 0 76z" fill="#fff" opacity=".1" />
+      <circle cx="94" cy="30" r="16" fill={CREAM} opacity=".6" />
+      <path d="M0 100l22-26 16 18 20-30 24 34 18-14 20 22v46H0z" fill="#1F2733" opacity=".35" />
+      <path d="M0 112Q30 90 62 106T120 100V150H0z" fill="#3D8D8A" />
+      <path d="M0 126Q40 110 80 124T120 120V150H0z" fill="#2B6B69" />
+      <rect y="138" width="120" height="12" fill={FELT_DEEP} />
+    </svg>
+  )
+}
+
+/** The print's figure alone, always vector: the cosmetic look (face, hair, crown) and the outfit tier are never art. */
+export function AdventurerPrintFigure({
+  look,
+  tier
+}: {
+  look: AdventurerLook
+  tier: number
+}): React.JSX.Element {
+  return (
+    <svg
+      className="ca-print ca-print-figure"
+      viewBox="0 0 120 150"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <AdventurerDefs />
+      <g transform="translate(68 138) scale(.8)">
+        <Adventurer look={look} tier={tier} />
+      </g>
+    </svg>
+  )
+}
+
+/** The whole print (backdrop, then the figure) for a slot-less use. */
 export function AdventurerPrint({
   look,
   tier,
@@ -317,15 +303,9 @@ export function AdventurerPrint({
   candy: number
 }): React.JSX.Element {
   return (
-    <svg className="ca-print" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
-      <rect width="120" height="150" fill={CANDY[candy % 5]} />
-      <circle cx="94" cy="30" r="17" fill={CREAM} opacity=".6" />
-      <path d="M0 108Q30 84 62 102T120 96V150H0z" fill="#3FA58A" />
-      <path d="M0 124Q40 106 80 122T120 118V150H0z" fill="#2E8A5E" />
-      <rect y="136" width="120" height="14" fill={FELT_DEEP} />
-      <g transform="translate(68 136) scale(.78)">
-        <Adventurer look={look} tier={tier} />
-      </g>
-    </svg>
+    <div className="ca-print-stack">
+      <AdventurerPrintBackdrop candy={candy} />
+      <AdventurerPrintFigure look={look} tier={tier} />
+    </div>
   )
 }

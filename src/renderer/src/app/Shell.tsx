@@ -24,6 +24,7 @@ import { CelebrationHost } from '@renderer/features/celebrations/CelebrationHost
 import { TimerBar } from '@renderer/features/timer/TimerBar'
 import { ErrorBoundary } from '@renderer/ui/ErrorBoundary'
 import { DialogHosts, HeaderSlots, type SlotModules } from './hosts'
+import { PracticeMotionBridge } from './PracticeMotionBridge'
 import { Icon, ShellFrame, useFrameLayout } from '@renderer/skins'
 import { useMenuKeys } from './menuKeys'
 import { useHud } from './useHud'
@@ -228,18 +229,21 @@ function Frame({
   const { t } = useTranslation(['common', 'hud'])
   const hud = useHud()
   return (
-    <ShellFrame
-      title={t('common:app.title')}
-      hud={hud}
-      nav={<NavMenu />}
-      timer={<TimerBar />}
-      celebrations={<CelebrationHost />}
-      status={<HeaderSlots modules={headerModules} />}
-      overlays={<DialogHosts modules={hostModules} />}
-      skipLabel={t('hud:skip')}
-    >
-      <ErrorBoundaryByRoute>{children}</ErrorBoundaryByRoute>
-    </ShellFrame>
+    <>
+      <PracticeMotionBridge />
+      <ShellFrame
+        title={t('common:app.title')}
+        hud={hud}
+        nav={<NavMenu />}
+        timer={<TimerBar />}
+        celebrations={<CelebrationHost />}
+        status={<HeaderSlots modules={headerModules} />}
+        overlays={<DialogHosts modules={hostModules} />}
+        skipLabel={t('hud:skip')}
+      >
+        <ErrorBoundaryByRoute>{children}</ErrorBoundaryByRoute>
+      </ShellFrame>
+    </>
   )
 }
 

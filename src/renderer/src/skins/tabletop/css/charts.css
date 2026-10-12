@@ -16,9 +16,9 @@
     height: auto;
     aspect-ratio: 1;
     background: var(--paper-sunken);
-    border: 2px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow: 0 4px 10px -4px rgb(50 40 32 / 0.5);
   }
   html[data-skin='tabletop'] .ttc-legend {
     list-style: none;
@@ -35,7 +35,7 @@
     min-height: var(--target);
     padding: 2px 8px 2px 4px;
     background: var(--parchment-lt);
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
     color: var(--ink);
     font-size: 0.8125rem;
@@ -44,7 +44,7 @@
     width: 20px;
     height: 20px;
     flex: none;
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
     box-sizing: content-box;
   }
@@ -60,7 +60,7 @@
     flex: none;
     width: 14px;
     height: 14px;
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
     box-sizing: content-box;
     display: inline-block;
@@ -211,7 +211,7 @@
     display: inline-block;
     width: 110px;
     height: 12px;
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
     background: linear-gradient(
       90deg,
@@ -233,7 +233,7 @@
     display: inline-flex;
     align-items: center;
     background: var(--parchment-lt);
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--ink-soft);
     border-radius: 2px;
     color: var(--ink);
     font-family: var(--font-num, serif);

@@ -1,8 +1,7 @@
 /**
- * Tabletop tokens (task S1): the palette of the BRIEF maps onto every standard token, the SKN-12 gates hold on the
- * three parchment surfaces (the standard tokens describe the windows; the page itself is walnut), the three prescribed
- * selectors carry identical dark-only values, walnut text passes on the table, and the skin declares per-material
- * tokens for the 11 materials.
+ * Tabletop tokens (art v4): the palette of docs/design/art-v4/BRIEF.zh-CN.md maps onto every standard token, the SKN-12
+ * gates hold on the three paper surfaces, the three prescribed selectors carry identical light-only values, text on the
+ * leather spine and walnut margin passes, and the skin declares per-material tokens for the 11 materials.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,7 +25,7 @@ const ratio = (a: string, b: string): number => {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
 }
 
-const t = readSkinTokens('tabletop', 'dark')
+const t = readSkinTokens('tabletop', 'light')
 const css = readFileSync(TOKENS, 'utf8')
 const get = (n: string): string => new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`).exec(css)![1]
 const STANDARD = [
@@ -49,16 +48,20 @@ const STANDARD = [
 ]
 
 describe('tabletop tokens', () => {
-  it('is a dark-only smooth skin whose window background is the walnut table', () => {
-    expect(SKIN_META.tabletop).toEqual({ grain: 'smooth', themes: ['dark'], background: '#2A1D14' })
-    expect(get('walnut').toLowerCase()).toBe(SKIN_META.tabletop.background.toLowerCase())
+  it('is a light-only smooth skin whose window background is the paper of the open book', () => {
+    expect(SKIN_META.tabletop).toEqual({
+      grain: 'smooth',
+      themes: ['light'],
+      background: '#E9DDC3'
+    })
+    expect(get('paper').toLowerCase()).toBe(SKIN_META.tabletop.background.toLowerCase())
   })
 
   it('maps every standard token in 6-digit hex', () => {
     for (const k of STANDARD) expect(t[k], k).toMatch(/^#[0-9a-fA-F]{6}$/)
   })
 
-  it('uses exactly the three prescribed selectors with identical values (dark only)', () => {
+  it('uses exactly the three prescribed selectors with identical values (light only)', () => {
     const blocks = readAllSkinBlocks(TOKENS)
     expect(blocks.map((b) => b.selector).sort()).toEqual([...skinTokenSelectors('tabletop')].sort())
     const [first, ...rest] = blocks
@@ -68,23 +71,18 @@ describe('tabletop tokens', () => {
   it('palette: the BRIEF colours are present, at least five clearly used, blue is not dominant', () => {
     const lower = css.toLowerCase()
     for (const c of [
-      '#2a1d14',
-      '#1e140d',
-      '#ead9b5',
-      '#d6c49c',
-      '#c9b089',
-      '#2b1e16',
-      '#4a3626',
-      '#7e1f1f',
-      '#a3242a',
-      '#2f5d3a',
-      '#1d4528',
-      '#6b4428',
-      '#3b2616',
-      '#c79a3a',
-      '#e3bf68',
-      '#d98a4a',
-      '#3b2440'
+      '#e9ddc3',
+      '#322820',
+      '#4b352a',
+      '#783b41',
+      '#45684f',
+      '#a78445',
+      '#f3ead3',
+      '#dccda9',
+      '#54463a',
+      '#2f4c38',
+      '#33241b',
+      '#cdaa67'
     ])
       expect(lower, c).toContain(c)
     const goals = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t[`goal-${n}`])
@@ -122,16 +120,16 @@ describe('tabletop tokens', () => {
     expect(ratio(t['accent-ink'], t.accent)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('text on walnut: parchment and brass-light pass 4.5, the focus ring bands pass 3 on both surfaces', () => {
-    for (const s of ['walnut', 'walnut-2'])
-      for (const c of ['parchment', 'brass-lt', 'brass'])
+  it('text on the leather spine and walnut margin: parchment and brass-light pass 4.5, the focus ring passes 3', () => {
+    for (const s of ['walnut', 'walnut-2', 'leather-dk'])
+      for (const c of ['parchment', 'parchment-lt', 'brass-lt'])
         expect(ratio(get(c), get(s)), `${c} on ${s}`).toBeGreaterThanOrEqual(4.5)
     expect(ratio(get('brass-lt'), get('walnut'))).toBeGreaterThanOrEqual(3)
     expect(ratio(t.focus, t['paper-sunken'])).toBeGreaterThanOrEqual(3)
   })
 
-  it('button fills: ink on brass and parchment-light on oxblood and leather pass 4.5', () => {
-    expect(ratio(t.ink, get('brass'))).toBeGreaterThanOrEqual(4.5)
+  it('button fills: ink on light brass and parchment-light on oxblood and leather pass 4.5', () => {
+    expect(ratio(t.ink, get('brass-lt'))).toBeGreaterThanOrEqual(4.5)
     expect(ratio(get('parchment-lt'), get('oxblood'))).toBeGreaterThanOrEqual(4.5)
     expect(ratio(get('parchment-lt'), get('leather'))).toBeGreaterThanOrEqual(4.5)
     expect(ratio(get('brass-lt'), get('leather-dk'))).toBeGreaterThanOrEqual(4.5)

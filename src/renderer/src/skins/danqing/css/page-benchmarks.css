@@ -132,7 +132,7 @@
     gap: calc(4 * var(--px));
     padding: calc(2 * var(--px));
     background: var(--deep);
-    border: var(--px) dotted var(--ink-soft);
+    border: 1px dotted var(--line-strong);
   }
   html[data-skin='danqing'] .pq-bm-chips [aria-pressed='true'] {
     position: relative;

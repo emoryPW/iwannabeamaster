@@ -7,7 +7,7 @@
     margin-inline: auto;
     padding: calc(10 * var(--px)) calc(12 * var(--px));
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     color: var(--ink-soft);
     border-start-start-radius: 0;
     border-start-end-radius: 0;

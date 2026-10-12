@@ -1,12 +1,12 @@
 {
   "about": {
     "title": "关于",
-    "tagline": "一万小时，从诚实的一分钟开始。",
+    "tagline": "一万小时，一分钟一分钟老老实实地攒。",
     "version": "版本 {{version}}",
     "logs": "打开日志文件夹",
-    "honest": "读读实话实说",
+    "honest": "看看“实话实说”页面",
     "creditsHeading": "致谢",
-    "creditsIntro": "图片都是用代码画的，只有来自 game-icons.net 的图标例外，它们按各套外观的风格重绘过。游戏里没有任何第三方的音乐或采样。下面这些字体、图标和库是用到了的。",
+    "creditsIntro": "图片都是用代码画的，只有来自 game-icons.net 的图标例外，它们按各套外观的风格重绘过。游戏里没有任何第三方的音乐或采样。游戏用到了下面这些字体、图标和库。",
     "license": "许可证：{{license}}",
     "role": {
       "font": "字体",

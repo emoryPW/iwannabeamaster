@@ -1,4 +1,4 @@
-// Danqing RankTrack: the mountain road. Twelve gates (paifang) climb a blue-green ridge along a dotted road, the real
+// Danqing RankTrack: the mountain road, a painted band (a replaceable art slot). Twelve gates (paifang) climb a blue-green ridge along a pale road, the real
 // rank name under each and its hours below, the current gate marked "you are here". The picture is aria-hidden; an
 // ordered list of real text and, on request, a table (with the themed gate names as an extra column) carry the same
 // content.
@@ -8,7 +8,9 @@ import { formatNumber } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { RankTrackProps } from '../../types'
 import { GATE_COUNT, ROAD_H, currentGate, gateOpacity, gateState, roadPoint } from '../model'
-import { GateArt, RoadScenery } from '../scene/Gate'
+import { ArtSlot } from '../../_kit/ArtSlot'
+import { ARTWORK } from '../assets/artwork'
+import { GateArt, RoadRibbon, RoadScenery } from '../scene/Gate'
 
 function RankTrack({
   regions,
@@ -61,35 +63,43 @@ function RankTrack({
       data-lang={lang}
       style={{ ['--dq-n' as string]: count }}
     >
-      <RoadScenery n={count} uid={uid} />
-      <div className="dq-road-gates">
-        {regions.map((r) => {
-          const state = gateState(r.index, cur)
-          const p = roadPoint(r.index, count)
-          return (
-            <span
-              key={r.index}
-              className="dq-gate-spot"
-              data-state={state}
-              style={{
-                left: `${((p.x / 1200) * 100).toFixed(3)}%`,
-                top: `${((p.y / ROAD_H) * 100).toFixed(3)}%`,
-                ['--dq-tint' as string]: gateOpacity(
-                  r.fogPercent,
-                  state === 'done' || state === 'current'
-                )
-              }}
-            >
-              {state === 'current' ? <span className="dq-gate-halo" /> : null}
-              <GateArt state={state} />
-              {state === 'current' ? (
-                <span className="dq-road-marker" data-testid="road-marker">
-                  {tk('road.here')}
-                </span>
-              ) : null}
-            </span>
-          )
-        })}
+      <div className="dq-road-art">
+        <ArtSlot
+          id="danqing.route"
+          src={ARTWORK.route}
+          fallback={<RoadScenery uid={uid} />}
+          className="dq-road-slot"
+        />
+        <RoadRibbon n={count} />
+        <div className="dq-road-gates">
+          {regions.map((r) => {
+            const state = gateState(r.index, cur)
+            const p = roadPoint(r.index, count)
+            return (
+              <span
+                key={r.index}
+                className="dq-gate-spot"
+                data-state={state}
+                style={{
+                  left: `${((p.x / 1200) * 100).toFixed(3)}%`,
+                  top: `${((p.y / ROAD_H) * 100).toFixed(3)}%`,
+                  ['--dq-tint' as string]: gateOpacity(
+                    r.fogPercent,
+                    state === 'done' || state === 'current'
+                  )
+                }}
+              >
+                {state === 'current' ? <span className="dq-gate-halo" /> : null}
+                <GateArt state={state} />
+                {state === 'current' ? (
+                  <span className="dq-road-marker" data-testid="road-marker">
+                    {tk('road.here')}
+                  </span>
+                ) : null}
+              </span>
+            )
+          })}
+        </div>
       </div>
       <div className="dq-road-names">
         {regions.map((r) => {

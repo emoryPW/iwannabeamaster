@@ -1,172 +1,172 @@
 /* Tabletop skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
-   Dark only (SKIN_META.tabletop.themes = ['dark']): all three blocks are identical and data-theme stays set.
-   The page is dark walnut while the windows are light parchment: --paper* and --ink* are the parchment surface and its
-   text; --walnut* and --parchment are the table and the text on it. Palette: docs/design/skins-v3/tabletop/BRIEF.md.
-   The per-material tokens live in materials.css. */
+   Light only (SKIN_META.tabletop.themes = ['light']): all three blocks are identical and data-theme stays set.
+   The page is paper (an open map album) and the walnut shows only as the shell margin: --paper* and --ink* are the
+   paper surface and its text; --walnut*, --leather* and --parchment are the binding and the text on it.
+   The per-material tokens live in materials.css. Palette: docs/design/art-v4/BRIEF.zh-CN.md. */
 html:root[data-skin='tabletop'] {
-  /* Standard tokens (SKN-12 gated). They describe the parchment windows (the surfaces text sits on): ink on parchment.
-     The walnut table is the page background (base.css); text on walnut uses --parchment. */
-  --paper: #e3d2ab;
-  --paper-raised: #ead9b5;
-  --paper-sunken: #d6c49c;
-  --ink: #2b1e16;
-  --ink-soft: #4a3626;
-  --line: #c0a878;
-  --line-strong: #7a5c3a;
-  --vermilion: #a3242a;
-  --accent: #7e1f1f;
-  --accent-ink: #f6ecd2;
-  --jade: #2f5d3a;
-  --jade-ink: #1d4528;
-  --gold: #c79a3a;
-  --focus: #2b1e16;
-  --danger: #8b1a1a;
-  --shadow: 0 2px 0 #2b1e16;
-  --scrim: rgba(20, 12, 6, 0.65);
+  /* Standard tokens (SKN-12 gated). They describe the paper pages (the surfaces text sits on): ink on paper.
+     Leather and walnut only appear as the binding and the shell margin; text on them uses --parchment. */
+  --paper: #e9ddc3;
+  --paper-raised: #f3ead3;
+  --paper-sunken: #dccda9;
+  --ink: #322820;
+  --ink-soft: #54463a;
+  --line: #c9b78f;
+  --line-strong: #7a6446;
+  --vermilion: #a33a38;
+  --accent: #783b41;
+  --accent-ink: #f7f0dc;
+  --jade: #45684f;
+  --jade-ink: #2f4c38;
+  --gold: #a78445;
+  --focus: #322820;
+  --danger: #8b1f1f;
+  --shadow: 0 1px 0 rgb(50 40 32 / 0.35);
+  --scrim: rgba(36, 24, 14, 0.6);
 
   /* Goal colours: brass, forest, wax red, amber, plum, slate blue, rose, leather (blue is one of eight, never dominant). */
-  --goal-1: #c79a3a;
-  --goal-2: #2f5d3a;
+  --goal-1: #a78445;
+  --goal-2: #45684f;
   --goal-3: #a3242a;
-  --goal-4: #d98a4a;
+  --goal-4: #c87a3e;
   --goal-5: #6a4a7e;
   --goal-6: #3f6c8a;
   --goal-7: #b8626e;
   --goal-8: #6b4428;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --walnut: #2a1d14;
-  --walnut-2: #1e140d;
-  --parchment: #ead9b5;
-  --parchment-lt: #f6ecd2;
-  --paper-mute: #d6c49c;
-  --paper-dk: #c9b089;
-  --ink-2: #4a3626;
-  --oxblood: #7e1f1f;
-  --wax: #a3242a;
-  --forest: #2f5d3a;
-  --forest-ink: #1d4528;
-  --leather: #6b4428;
-  --leather-dk: #3b2616;
-  --brass: #c79a3a;
-  --brass-lt: #e3bf68;
-  --amber: #d98a4a;
-  --plum: #3b2440;
+  --walnut: #2e2018;
+  --walnut-2: #20150f;
+  --parchment: #eadbbb;
+  --parchment-lt: #f7f0dc;
+  --paper-mute: #d8c9a5;
+  --paper-dk: #c6b48c;
+  --ink-2: #54463a;
+  --oxblood: #783b41;
+  --wax: #9a3532;
+  --forest: #45684f;
+  --forest-ink: #2f4c38;
+  --leather: #4b352a;
+  --leather-dk: #33241b;
+  --brass: #a78445;
+  --brass-lt: #cdaa67;
+  --amber: #c87a3e;
+  --plum: #4a3550;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
-  --radius: 4px;
-  color-scheme: dark;
+  --radius: 3px;
+  color-scheme: light;
 }
 
 html:root[data-skin='tabletop'][data-theme='dark'] {
-  /* Standard tokens (SKN-12 gated). They describe the parchment windows (the surfaces text sits on): ink on parchment.
-     The walnut table is the page background (base.css); text on walnut uses --parchment. */
-  --paper: #e3d2ab;
-  --paper-raised: #ead9b5;
-  --paper-sunken: #d6c49c;
-  --ink: #2b1e16;
-  --ink-soft: #4a3626;
-  --line: #c0a878;
-  --line-strong: #7a5c3a;
-  --vermilion: #a3242a;
-  --accent: #7e1f1f;
-  --accent-ink: #f6ecd2;
-  --jade: #2f5d3a;
-  --jade-ink: #1d4528;
-  --gold: #c79a3a;
-  --focus: #2b1e16;
-  --danger: #8b1a1a;
-  --shadow: 0 2px 0 #2b1e16;
-  --scrim: rgba(20, 12, 6, 0.65);
+  /* Standard tokens (SKN-12 gated). They describe the paper pages (the surfaces text sits on): ink on paper.
+     Leather and walnut only appear as the binding and the shell margin; text on them uses --parchment. */
+  --paper: #e9ddc3;
+  --paper-raised: #f3ead3;
+  --paper-sunken: #dccda9;
+  --ink: #322820;
+  --ink-soft: #54463a;
+  --line: #c9b78f;
+  --line-strong: #7a6446;
+  --vermilion: #a33a38;
+  --accent: #783b41;
+  --accent-ink: #f7f0dc;
+  --jade: #45684f;
+  --jade-ink: #2f4c38;
+  --gold: #a78445;
+  --focus: #322820;
+  --danger: #8b1f1f;
+  --shadow: 0 1px 0 rgb(50 40 32 / 0.35);
+  --scrim: rgba(36, 24, 14, 0.6);
 
   /* Goal colours: brass, forest, wax red, amber, plum, slate blue, rose, leather (blue is one of eight, never dominant). */
-  --goal-1: #c79a3a;
-  --goal-2: #2f5d3a;
+  --goal-1: #a78445;
+  --goal-2: #45684f;
   --goal-3: #a3242a;
-  --goal-4: #d98a4a;
+  --goal-4: #c87a3e;
   --goal-5: #6a4a7e;
   --goal-6: #3f6c8a;
   --goal-7: #b8626e;
   --goal-8: #6b4428;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --walnut: #2a1d14;
-  --walnut-2: #1e140d;
-  --parchment: #ead9b5;
-  --parchment-lt: #f6ecd2;
-  --paper-mute: #d6c49c;
-  --paper-dk: #c9b089;
-  --ink-2: #4a3626;
-  --oxblood: #7e1f1f;
-  --wax: #a3242a;
-  --forest: #2f5d3a;
-  --forest-ink: #1d4528;
-  --leather: #6b4428;
-  --leather-dk: #3b2616;
-  --brass: #c79a3a;
-  --brass-lt: #e3bf68;
-  --amber: #d98a4a;
-  --plum: #3b2440;
+  --walnut: #2e2018;
+  --walnut-2: #20150f;
+  --parchment: #eadbbb;
+  --parchment-lt: #f7f0dc;
+  --paper-mute: #d8c9a5;
+  --paper-dk: #c6b48c;
+  --ink-2: #54463a;
+  --oxblood: #783b41;
+  --wax: #9a3532;
+  --forest: #45684f;
+  --forest-ink: #2f4c38;
+  --leather: #4b352a;
+  --leather-dk: #33241b;
+  --brass: #a78445;
+  --brass-lt: #cdaa67;
+  --amber: #c87a3e;
+  --plum: #4a3550;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
-  --radius: 4px;
-  color-scheme: dark;
+  --radius: 3px;
+  color-scheme: light;
 }
 
 html:root[data-skin='tabletop']:not([data-theme='light']) {
-  /* Standard tokens (SKN-12 gated). They describe the parchment windows (the surfaces text sits on): ink on parchment.
-     The walnut table is the page background (base.css); text on walnut uses --parchment. */
-  --paper: #e3d2ab;
-  --paper-raised: #ead9b5;
-  --paper-sunken: #d6c49c;
-  --ink: #2b1e16;
-  --ink-soft: #4a3626;
-  --line: #c0a878;
-  --line-strong: #7a5c3a;
-  --vermilion: #a3242a;
-  --accent: #7e1f1f;
-  --accent-ink: #f6ecd2;
-  --jade: #2f5d3a;
-  --jade-ink: #1d4528;
-  --gold: #c79a3a;
-  --focus: #2b1e16;
-  --danger: #8b1a1a;
-  --shadow: 0 2px 0 #2b1e16;
-  --scrim: rgba(20, 12, 6, 0.65);
+  /* Standard tokens (SKN-12 gated). They describe the paper pages (the surfaces text sits on): ink on paper.
+     Leather and walnut only appear as the binding and the shell margin; text on them uses --parchment. */
+  --paper: #e9ddc3;
+  --paper-raised: #f3ead3;
+  --paper-sunken: #dccda9;
+  --ink: #322820;
+  --ink-soft: #54463a;
+  --line: #c9b78f;
+  --line-strong: #7a6446;
+  --vermilion: #a33a38;
+  --accent: #783b41;
+  --accent-ink: #f7f0dc;
+  --jade: #45684f;
+  --jade-ink: #2f4c38;
+  --gold: #a78445;
+  --focus: #322820;
+  --danger: #8b1f1f;
+  --shadow: 0 1px 0 rgb(50 40 32 / 0.35);
+  --scrim: rgba(36, 24, 14, 0.6);
 
   /* Goal colours: brass, forest, wax red, amber, plum, slate blue, rose, leather (blue is one of eight, never dominant). */
-  --goal-1: #c79a3a;
-  --goal-2: #2f5d3a;
+  --goal-1: #a78445;
+  --goal-2: #45684f;
   --goal-3: #a3242a;
-  --goal-4: #d98a4a;
+  --goal-4: #c87a3e;
   --goal-5: #6a4a7e;
   --goal-6: #3f6c8a;
   --goal-7: #b8626e;
   --goal-8: #6b4428;
 
   /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
-  --walnut: #2a1d14;
-  --walnut-2: #1e140d;
-  --parchment: #ead9b5;
-  --parchment-lt: #f6ecd2;
-  --paper-mute: #d6c49c;
-  --paper-dk: #c9b089;
-  --ink-2: #4a3626;
-  --oxblood: #7e1f1f;
-  --wax: #a3242a;
-  --forest: #2f5d3a;
-  --forest-ink: #1d4528;
-  --leather: #6b4428;
-  --leather-dk: #3b2616;
-  --brass: #c79a3a;
-  --brass-lt: #e3bf68;
-  --amber: #d98a4a;
-  --plum: #3b2440;
+  --walnut: #2e2018;
+  --walnut-2: #20150f;
+  --parchment: #eadbbb;
+  --parchment-lt: #f7f0dc;
+  --paper-mute: #d8c9a5;
+  --paper-dk: #c6b48c;
+  --ink-2: #54463a;
+  --oxblood: #783b41;
+  --wax: #9a3532;
+  --forest: #45684f;
+  --forest-ink: #2f4c38;
+  --leather: #4b352a;
+  --leather-dk: #33241b;
+  --brass: #a78445;
+  --brass-lt: #cdaa67;
+  --amber: #c87a3e;
+  --plum: #4a3550;
 
   /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
   --target: 24px;
-  --radius: 4px;
-  color-scheme: dark;
+  --radius: 3px;
+  color-scheme: light;
 }

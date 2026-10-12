@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "note": "Approved art slots. Sizes are the 2x delivery specs of BRIEF.zh-CN.md; the layout may change them, update this file with the layout. Images are never stretched: a submission must keep the slot aspect ratio and be at least this large. Each slot has status wired (the skin replaces its scenery layer with an approved picture) or reserved (not wired: proposal-only, --apply is refused); layer is always scenery, and reason says why.",
+  "slots": [
+    {
+      "id": "ukiyoe.home",
+      "skin": "ukiyoe",
+      "key": "home",
+      "width": 1400,
+      "height": 748,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "danqing.home",
+      "skin": "danqing",
+      "key": "home",
+      "width": 1408,
+      "height": 692,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "tabletop.home",
+      "skin": "tabletop",
+      "key": "home",
+      "width": 1400,
+      "height": 720,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "card-album.home",
+      "skin": "card-album",
+      "key": "home",
+      "width": 1400,
+      "height": 600,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "ukiyoe.route",
+      "skin": "ukiyoe",
+      "key": "route",
+      "width": 2048,
+      "height": 320,
+      "transparent": false,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "the road is per-station vector geometry; there is no static strip to replace"
+    },
+    {
+      "id": "danqing.route",
+      "skin": "danqing",
+      "key": "route",
+      "width": 2048,
+      "height": 320,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "tabletop.route",
+      "skin": "tabletop",
+      "key": "route",
+      "width": 2048,
+      "height": 320,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "card-album.route",
+      "skin": "card-album",
+      "key": "route",
+      "width": 2048,
+      "height": 320,
+      "transparent": false,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the scenery plate only; text, data and cosmetics stay live"
+    },
+    {
+      "id": "ukiyoe.portrait",
+      "skin": "ukiyoe",
+      "key": "portrait",
+      "width": 512,
+      "height": 640,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "the traveller is drawn from the cosmetics (face, hair, headwear, outfit tier)"
+    },
+    {
+      "id": "danqing.portrait",
+      "skin": "danqing",
+      "key": "portrait",
+      "width": 512,
+      "height": 640,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "the figure is drawn from the cosmetics (face, hair, headwear, outfit tier)"
+    },
+    {
+      "id": "tabletop.portrait",
+      "skin": "tabletop",
+      "key": "portrait",
+      "width": 512,
+      "height": 640,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "the figure is drawn from the cosmetics (face, hair, headwear, outfit tier)"
+    },
+    {
+      "id": "card-album.portrait",
+      "skin": "card-album",
+      "key": "portrait",
+      "width": 512,
+      "height": 640,
+      "transparent": true,
+      "status": "wired",
+      "layer": "scenery",
+      "reason": "replaces the backdrop only; the vector face, hair and outfit are always drawn on top"
+    },
+    {
+      "id": "ukiyoe.badge",
+      "skin": "ukiyoe",
+      "key": "badge",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "each badge id has its own vector drawing and tier; one picture would repeat or hide it"
+    },
+    {
+      "id": "danqing.badge",
+      "skin": "danqing",
+      "key": "badge",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "each badge id has its own vector drawing and tier; one picture would repeat or hide it"
+    },
+    {
+      "id": "tabletop.badge",
+      "skin": "tabletop",
+      "key": "badge",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "each badge id has its own vector drawing and tier; one picture would repeat or hide it"
+    },
+    {
+      "id": "card-album.badge",
+      "skin": "card-album",
+      "key": "badge",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "each badge id has its own vector drawing and tier; one picture would repeat or hide it"
+    },
+    {
+      "id": "card-album.card",
+      "skin": "card-album",
+      "key": "card",
+      "width": 480,
+      "height": 360,
+      "transparent": false,
+      "status": "reserved",
+      "layer": "scenery",
+      "reason": "the card anatomy (name bar, entry number, text) is HTML; no static plate exists"
+    }
+  ]
+}

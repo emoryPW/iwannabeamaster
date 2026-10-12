@@ -22,7 +22,7 @@
     "title": "营地",
     "lit": "点燃了 {{count}} 根木柴",
     "fire_other": "营火：点燃了 {{count}} 根木柴，再点 {{more}} 根就追平最佳（{{best}}）",
-    "fireBest_other": "营火：点燃了 {{count}} 根木柴，这是你的最佳",
+    "fireBest_other": "营火：点燃了 {{count}} 根木柴，是你目前的最好纪录",
     "fireNone": "营火：还没有点燃木柴",
     "perLog_other": "1 根木柴 = {{count}} 天",
     "more_other": "再点 {{count}} 根木柴就追平最佳"

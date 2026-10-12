@@ -62,7 +62,7 @@
     min-width: max(var(--target), calc(12 * var(--px)));
     min-height: var(--target);
     padding: 0;
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     border-radius: 0;
     background: var(--deep);
     color: inherit;
@@ -83,7 +83,7 @@
     content: '';
     width: calc(6 * var(--px));
     height: calc(6 * var(--px));
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
   }
   html[data-skin='tabletop'] .pq-edit .pq-edit-swatch[data-shape='none']::after {
     content: '';

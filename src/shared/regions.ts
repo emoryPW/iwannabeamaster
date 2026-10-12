@@ -30,7 +30,7 @@ const SEEDS: readonly RegionSeed[] = [
   ['Crossroads', '岔路口', 0],
   ['Village', '村庄', 1],
   ['Smithy', '铁匠铺', 1],
-  ['Hilltop Town', '山城', 1],
+  ['Hilltop Town', '山顶小镇', 1],
   ['Mountain Pass', '山口', 2],
   ['Lake Town', '湖城', 3],
   ['Forest Keep', '林中堡', 0],
@@ -70,15 +70,15 @@ export const OUTFITS: readonly Outfit[] = [
     gear: {
       head: { en: 'Cloth cap', 'zh-CN': '布帽' },
       body: { en: 'Cloth tunic', 'zh-CN': '布衫' },
-      hand: { en: 'Walking stick', 'zh-CN': '行杖' }
+      hand: { en: 'Walking stick', 'zh-CN': '手杖' }
     }
   },
   {
     tier: 1,
-    name: { en: 'Leather and mail', 'zh-CN': '皮甲' },
+    name: { en: 'Leather and mail', 'zh-CN': '皮甲与锁甲' },
     gear: {
       head: { en: 'Iron cap', 'zh-CN': '铁帽' },
-      body: { en: 'Mail shirt', 'zh-CN': '锁子衫' },
+      body: { en: 'Mail shirt', 'zh-CN': '锁子甲' },
       hand: { en: 'Small shield', 'zh-CN': '小盾' }
     }
   },

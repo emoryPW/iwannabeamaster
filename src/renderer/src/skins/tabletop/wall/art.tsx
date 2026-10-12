@@ -66,6 +66,18 @@ const COIN = {
   gold: { rim: ['#fbe9a8', '#d9a93f', '#9c6d1c'], face: '#e3bf68' }
 } as const
 
+/** Laurel leaves of a coin's wreath: two arcs of small leaves along r 30 from the bottom up to the sides. */
+const LAUREL = [-1, 1].flatMap((side) =>
+  Array.from({ length: 8 }, (_, i) => {
+    const a = (Math.PI / 2) * (0.35 + i * 0.2) + Math.PI / 2
+    const r = 30.6
+    const x = 50 + side * Math.cos(a - Math.PI / 2) * r * (side === 1 ? 1 : 1)
+    const y = 50 + Math.sin(a - Math.PI / 2) * r
+    const rot = (a * 180) / Math.PI + (side === 1 ? 0 : 180)
+    return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})`
+  })
+)
+
 export interface SealProps {
   tier: SealTier
   state: 'earned' | 'next' | 'locked' | 'hidden'
@@ -117,8 +129,40 @@ export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element
             fill={`url(#${rimId})`}
             strokeLinejoin="round"
           />
+          <circle
+            cx="50"
+            cy="50"
+            r="43.2"
+            fill="none"
+            stroke="#000"
+            strokeOpacity=".3"
+            strokeWidth="1.5"
+            strokeDasharray="0.1 2.9"
+            strokeLinecap="round"
+          />
           <circle className="tt-seal-face" cx="50" cy="50" r="35" fill={coin.face} />
           <circle className="tt-seal-line" cx="50" cy="50" r="40" />
+          <g fill="#000" fillOpacity=".16" stroke="#000" strokeOpacity=".3" strokeWidth=".5">
+            {LAUREL.map((t, i) => (
+              <ellipse key={i} rx="3.6" ry="1.5" transform={t} />
+            ))}
+          </g>
+          <path
+            d="M20 38A31 31 0 0 1 40 19"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".55"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M84 62A36 36 0 0 1 62 83"
+            fill="none"
+            stroke="#000"
+            strokeOpacity=".18"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </>
       )}
       {earned && shape === 'wax' && (
@@ -130,6 +174,25 @@ export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element
             d="M50 17c7 0 9 4 15 5s11 6 12 13c1 6 4 9 3 15-1 7-4 9-6 14-3 6-9 9-15 10-6 1-9 4-15 2-7-2-12-6-14-13-2-6-5-9-4-16 1-6 5-10 8-15 4-6 9-7 16-12 1-1 3-3 0-3z"
           />
           <circle className="tt-seal-dent" cx="50" cy="50" r="26" />
+          <circle
+            cx="50"
+            cy="50"
+            r="30"
+            fill="none"
+            stroke="#000"
+            strokeOpacity=".25"
+            strokeWidth="1.2"
+            strokeDasharray="1.2 2.2"
+          />
+          <path
+            d="M44 20q-3 4-1 6M62 24q4 2 3 6M24 54q-4 1-5 5M78 40q4 2 4 6"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".4"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <path d="M62 80q4 6 1 12q-3-5-5-9z" fill="#7e1f1f" stroke="#2b1e16" strokeWidth=".8" />
         </>
       )}
       {!earned && (

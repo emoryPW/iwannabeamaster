@@ -8,7 +8,7 @@ describe('ranks', () => {
     expect(rankFor(0).name.en).toBe('Newcomer')
     expect(rankFor(10 * H - 1).index).toBe(0)
     expect(rankFor(10 * H).name.en).toBe('Explorer')
-    expect(rankFor(9000 * H).name['zh-CN']).toBe('出神入化')
+    expect(rankFor(9000 * H).name['zh-CN']).toBe('名家')
     expect(rankFor(10_000 * H).name.en).toBe('Master')
     expect(rankFor(-5).index).toBe(0)
   })

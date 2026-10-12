@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "People the project owner trusts to record commercial approvals in art-approvals.json. Empty on purpose: nobody is trusted until the owner adds a name here in a reviewed change. This file belongs to the operator; it is never read from the incoming folder and a submission cannot add to it. A LICENSE file, a project-only grant or a friendly message never counts as authorisation.",
+  "reviewers": []
+}

@@ -172,7 +172,7 @@
     text-align: left;
     color: var(--ink);
     background: var(--deep);
-    border: var(--px) solid var(--ink-soft);
+    border: 1px solid var(--line-strong);
     cursor: pointer;
   }
   html[data-skin='danqing'] .pq-home-card[data-archived] {

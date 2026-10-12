@@ -22,7 +22,7 @@
 
   /* ---- Full: row 1 sheet 210 and skills; row 2 tree 284 and edit window ------------------------------ */
   html[data-skin='danqing'] .dq-shell--full .pq-mastery-top {
-    grid-template-columns: calc(210 * var(--px)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: stretch;
   }
   html[data-skin='danqing'] .dq-shell--full .pq-mastery-work {
@@ -30,11 +30,9 @@
     align-items: stretch;
   }
   /* A minimum, not a fixed height: the sheet's last line ("= 11.4 days of nonstop practice") must never clip. */
-  html[data-skin='danqing'] .dq-shell--full .pq-mastery-top > .pq-mastery-slot {
-    min-height: calc(184 * var(--px));
-  }
+  html[data-skin='danqing'] .dq-shell--full .pq-mastery-top > .pq-mastery-slot,
   html[data-skin='danqing'] .dq-shell--medium .pq-mastery-top > .pq-mastery-slot {
-    min-height: calc(184 * var(--px));
+    min-height: 0;
   }
 
   /* Wide (content about 678 art px; data-wide is set by the page): goal tree 400, edit goal the rest. */
@@ -83,17 +81,78 @@
   }
 
   /* ---- Character sheet ------------------------------------------------------------------------------- */
+  /* The sheet is compact: the print on the left, one text stack beside it, the three bars in a row. The left column
+     dissolves (display: contents) so its lines join the stack. */
   html[data-skin='danqing'] .pq-sheet-grid {
     display: grid;
-    grid-template-columns: calc(92 * var(--px)) minmax(0, 1fr);
-    gap: calc(4 * var(--px));
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 2px;
     align-items: start;
   }
-  html[data-skin='danqing'] .pq-sheet-left,
+  html[data-skin='danqing'] .pq-sheet-left {
+    display: contents;
+  }
+  html[data-skin='danqing'] .pq-sheet-left > .dq-portrait {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  html[data-skin='danqing'] .pq-sheet-left > :not(.dq-portrait) {
+    grid-column: 2;
+  }
   html[data-skin='danqing'] .pq-sheet-right {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
     min-width: 0;
+  }
+  /* A bar is one row: label, the meter, the percent. */
+  html[data-skin='danqing'] .pq-sheet-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 3.6em;
+    align-items: center;
+    column-gap: 10px;
+    margin-top: 4px;
+  }
+  html[data-skin='danqing'] .pq-sheet-bar-line {
+    display: contents;
+  }
+  html[data-skin='danqing'] .pq-sheet-bar-line > :first-child {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing'] .pq-sheet-bar-line > :last-child {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: end;
+  }
+  html[data-skin='danqing'] .pq-sheet-bar > [role='progressbar'],
+  html[data-skin='danqing'] .pq-sheet-bar > :not(.pq-sheet-bar-line) {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-sheet-grid .dq-portrait[data-size='sheet'] {
+    width: 112px;
+    max-width: 112px;
+  }
+  html[data-skin='danqing'] .pq-sheet-outfit {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  html[data-skin='danqing'] .pq-mastery-sheet > .dq-window-body {
+    padding-block: 10px 12px;
+  }
+  html[data-skin='danqing'] .pq-sheet-name {
+    font-size: 21px;
+    line-height: 1.2;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
   }
   html[data-skin='danqing'] .pq-sheet-soft {
     color: var(--ink-soft);
@@ -111,8 +170,8 @@
     margin: calc(2 * var(--px)) 0 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
     overflow: hidden;
   }
   html[data-skin='danqing'] .pq-sheet-name {
@@ -129,7 +188,7 @@
     margin: 0;
   }
   html[data-skin='danqing'] .pq-sheet-rankname {
-    color: var(--accent);
+    color: var(--cinnabar-text);
   }
   html[data-skin='danqing'] .pq-sheet-lv {
     display: flex;
@@ -138,7 +197,7 @@
     gap: calc(2 * var(--px));
   }
   html[data-skin='danqing'] .pq-sheet-level {
-    color: var(--gold, var(--accent));
+    color: var(--gilt-text);
     white-space: nowrap;
   }
   html[data-skin='danqing'] .pq-sheet-hours {
@@ -179,18 +238,20 @@
     display: flex;
     flex-direction: column;
     gap: calc(2 * var(--px));
-    max-height: calc(145 * var(--px));
+    max-height: 15.75rem;
     overflow-y: auto;
+    /* The list fades out at its bottom edge while more rows wait below; the padding keeps the last row clear of the fade. */
+    padding-bottom: 1.25rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent);
   }
   html[data-skin='danqing'] .pq-skill-row {
     display: grid;
-    grid-template-columns:
-      calc(20 * var(--px)) minmax(0, 1fr) calc(28 * var(--px)) calc(36 * var(--px))
-      calc(88 * var(--px)) calc(39 * var(--px));
+    grid-template-columns: 26px minmax(3rem, 4.5rem) 2.2rem 5.5rem minmax(8rem, 1fr);
     align-items: center;
     gap: calc(2 * var(--px));
     width: 100%;
-    min-height: max(var(--target), calc(22 * var(--px)));
+    min-height: 28px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -200,6 +261,7 @@
   }
   html[data-skin='danqing'] .pq-skill-row[data-selected] {
     background: var(--band);
+    box-shadow: inset 3px 0 0 var(--cinnabar);
   }
   html[data-skin='danqing'] .pq-skill-row[data-archived] {
     color: var(--ink-soft);
@@ -209,16 +271,24 @@
   }
   html[data-skin='danqing'] .pq-skill-name {
     font-weight: 400;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   html[data-skin='danqing'] .pq-skill-lv {
-    color: var(--gold, var(--accent));
+    color: var(--gilt-text);
+    white-space: nowrap;
   }
-  html[data-skin='danqing'] .pq-skill-pct {
-    color: var(--accent);
+  html[data-skin='danqing'] .pq-skill-hours {
+    white-space: nowrap;
     text-align: end;
+  }
+  /* The percent repeats the bar and the to-go line: it stays for assistive text only. */
+  html[data-skin='danqing'] .pq-skill-pct {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
   html[data-skin='danqing'] .pq-skill-bar {
@@ -226,10 +296,12 @@
     flex-direction: column;
     min-width: 0;
   }
+  /* The remaining time (number and unit) wraps onto a second line instead of being cut: nothing here is clipped. */
   html[data-skin='danqing'] .pq-skill-togo {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 0.9em;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
   html[data-skin='danqing'] .pq-skill-unsorted {
     display: flex;
@@ -245,7 +317,7 @@
     min-height: calc(12 * var(--px));
   }
   html[data-skin='danqing'] .pq-skills-total > .pq-head {
-    color: var(--gold, var(--accent));
+    color: var(--gilt-text);
   }
   html[data-skin='danqing'] .pq-skills-help {
     min-width: 0;
@@ -258,4 +330,12 @@
   }
 
   /* ---- Compact: skills rows drop the percent, then the to-go line; Tight: icon, name, Lv, bar ------ */
+}
+
+/* The sheet and the skills list read tighter than the page default (unlayered: base.css sets 1.65 on every zh-CN element). */
+html[data-skin='danqing'] :where(.pq-mastery-sheet, .pq-mastery-skills) :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='danqing'] :where(.pq-mastery-sheet, .pq-mastery-skills) {
+  line-height: 1.38;
 }

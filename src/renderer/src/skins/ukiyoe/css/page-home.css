@@ -74,7 +74,7 @@
   }
   html[data-skin='ukiyoe'] .pq-home-quests .pq-quest-row {
     padding: calc(2 * var(--px));
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   html[data-skin='ukiyoe'] .pq-home-quests .pq-quest-row :is(.text-sm, .text-xs) {
     font-size: inherit;
@@ -85,7 +85,7 @@
     height: 2.75rem;
   }
   html[data-skin='ukiyoe'] .pq-home-ring-text {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.35;
   }
   html[data-skin='ukiyoe'] .pq-home-ring {

@@ -67,6 +67,31 @@ const SHAPES = {
   gold: 'M50 8l10 8 13-2 4 13 11 7-5 12 5 12-11 7-4 13-13-2-10 8-10-8-13 2-4-13-11-7 5-12-5-12 11-7 4-13 13 2z'
 } as const
 
+const ticks = (n: number, r0: number, r1: number): string =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2
+    const c = Math.cos(a)
+    const s = Math.sin(a)
+    return `M${(50 + c * r0).toFixed(1)} ${(50 + s * r0).toFixed(1)}L${(50 + c * r1).toFixed(1)} ${(50 + s * r1).toFixed(1)}`
+  }).join('')
+
+/** Carved detail per shape: kiln glaze ticks and a highlight, plank grain, a cord and tassel, a scalloped inner rim. */
+const DETAIL: Record<'round' | 'square' | 'gourd' | 'gold', { fine: string; gloss: string }> = {
+  round: { fine: ticks(36, 36.5, 39), gloss: 'M24 38A28 28 0 0 1 44 22' },
+  square: {
+    fine: 'M22 24h8M22 28h5M70 76h8M73 72h5M22 74l6-6M78 26l-6 6M18 50h4M78 50h4M50 18v4M50 78v4',
+    gloss: 'M20 30V22a2 2 0 0 1 2-2h10'
+  },
+  gourd: {
+    fine: 'M44 14q6-5 12 0M30 56q20 10 40 0M26 70q24 12 48 0M50 34v5',
+    gloss: 'M30 52Q26 62 32 72'
+  },
+  gold: {
+    fine: `${ticks(16, 26, 30)}M50 20l3 5-3 2-3-2z`,
+    gloss: 'M30 24L40 18'
+  }
+}
+
 export interface SealProps {
   tier: SealTier
   state: 'earned' | 'next' | 'locked' | 'hidden'
@@ -96,7 +121,7 @@ export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element
           <stop offset="0" stopColor="#8a5a14" />
           <stop offset=".25" stopColor="#f0cd6c" />
           <stop offset=".4" stopColor="#fff3b8" />
-          <stop offset=".6" stopColor="#c99a3b" />
+          <stop offset=".6" stopColor="#b48a4e" />
           <stop offset=".8" stopColor="#f0cd6c" />
           <stop offset="1" stopColor="#7a4e10" />
         </linearGradient>
@@ -114,6 +139,24 @@ export function Seal({ tier, state, glyph, size }: SealProps): React.JSX.Element
             <rect className="uk-seal-line" x="20" y="20" width="60" height="60" rx="3" />
           )}
           {shape === 'gourd' && <path className="uk-seal-line" d="M36 40q14 8 28 0" />}
+          <path
+            className="uk-seal-carve"
+            d={DETAIL[shape].fine}
+            fill="none"
+            stroke={gold ? '#7a4e10' : '#fcf6ea'}
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            opacity={gold ? 0.55 : 0.5}
+          />
+          <path
+            className="uk-seal-gloss"
+            d={DETAIL[shape].gloss}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            opacity=".55"
+          />
           {/* flashy only (CSS): a gold-leaf rim over the key line */}
           <path className="uk-seal-leaf" d={d} stroke={`url(#${gid})`} strokeLinejoin="round" />
         </>

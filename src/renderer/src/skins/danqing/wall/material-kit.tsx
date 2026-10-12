@@ -15,7 +15,7 @@ export interface Finish {
   draw: (g: (name: string) => string) => React.ReactNode
 }
 
-export const INK = 'var(--lacquer-deep, #150e0c)'
+export const INK = 'var(--night, #283932)'
 
 export function Gradient({ id, grad }: { id: string; grad: Grad }): React.JSX.Element {
   const body = grad.stops.map(([o, c]) => (

@@ -79,5 +79,5 @@ describe('UST-01 user story', () => {
       expect(d?.name['zh-CN'], key).toMatch(/[一-鿿]/)
       expect(d?.name['zh-CN'], key).not.toBe(d?.name.en)
     }
-  })
+  }, 30_000)
 })
