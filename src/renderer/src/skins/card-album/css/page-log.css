@@ -1,0 +1,155 @@
+/* Card Album (ported from pixel layout): Log page (scr/log; R7a): header window, one window per day, journal trail, link chips, paging line. */
+@layer skin {
+  html[data-skin='card-album'] .pq-lg {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-head-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-head-body > p,
+  html[data-skin='card-album'] .pq-log-readonly {
+    margin: 0;
+    font-family: var(--font-read);
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-log-readonly {
+    margin-top: calc(4 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-head-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--px));
+  }
+  /* Day windows are off-screen most of the time on a long log: skip their paint and layout. */
+  html[data-skin='card-album'] .pq-log-day {
+    content-visibility: auto;
+    contain-intrinsic-size: auto calc(50 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-total {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  html[data-skin='card-album'] .pq-log-body {
+    position: relative;
+  }
+  /* The journal trail: a one-pixel dotted line through the source icons of a day. */
+  html[data-skin='card-album'] .pq-log-trail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(5 * var(--px));
+    width: var(--px);
+    background-image: linear-gradient(to bottom, var(--ink-soft) 50%, transparent 50%);
+    background-size: var(--px) calc(2 * var(--px));
+    pointer-events: none;
+  }
+  html[data-skin='card-album'] .pq-log-rows {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='card-album'] .pq-log-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(4 * var(--px));
+    min-height: calc(22 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-src {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    background: var(--panel, var(--track));
+  }
+  html[data-skin='card-album'] .pq-log-time {
+    flex: none;
+    width: calc(28 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-what {
+    flex: 1 1 calc(70 * var(--px));
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-skin='card-album'] .pq-log-path {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  html[data-skin='card-album'] .pq-log-note,
+  html[data-skin='card-album'] .pq-log-reason {
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  html[data-skin='card-album'] .pq-log-dur {
+    flex: none;
+    min-width: calc(40 * var(--px));
+    text-align: end;
+  }
+  html[data-skin='card-album'] .pq-log-reason {
+    flex: 0 1 calc(110 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-badge {
+    flex: none;
+    min-height: var(--target);
+    text-decoration: none;
+  }
+  /* The link cue is drawn here so it never lands in textContent. */
+  html[data-skin='card-album'] .pq-log-badge::after {
+    content: '';
+    flex: none;
+    width: var(--px);
+    height: var(--px);
+    margin-inline-end: calc(2 * var(--px));
+    background: currentColor;
+    box-shadow:
+      0 calc(-2 * var(--px)) 0 0 currentColor,
+      0 calc(2 * var(--px)) 0 0 currentColor,
+      var(--px) calc(-1 * var(--px)) 0 0 currentColor,
+      var(--px) var(--px) 0 0 currentColor;
+  }
+  html[data-skin='card-album'] .pq-log-badge:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--cyan);
+    outline-offset: var(--px);
+  }
+  html[data-skin='card-album'] .pq-log-acts {
+    display: inline-flex;
+    flex: none;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='card-album'] .pq-log-paging {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+    min-height: calc(14 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='card-album'] .pq-log-paging:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--cyan);
+    outline-offset: var(--px);
+  }
+  /* Medium and smaller: two-line rows; the trail hides at compact and tight. */
+  html[data-skin='card-album'] .ca-shell--medium .pq-log-reason {
+    flex: 1 1 calc(100 * var(--px));
+  }
+}

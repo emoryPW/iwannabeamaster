@@ -5,9 +5,17 @@ import type { TimerView } from '@shared/contract'
 import type { Id } from '@shared/types'
 import { AudioEngine, browserContext } from '@renderer/audio'
 import { useCore, useDerived, useDispatch, usePrefs, useTimerView } from '@renderer/data'
-import { Button, ProgressBar, Select, useAnnounce, useToast } from '@renderer/ui'
-import { DurationField } from '@renderer/ui'
-import { clock, COUNTDOWN_PRESETS } from './format'
+import { composing, modalOpen, takesSpace } from '@renderer/app/keyGuards'
+import { useFrameLayout } from '@renderer/skins'
+import { useAnnounce, useToast } from '@renderer/ui'
+import {
+  CountdownStrip,
+  ElapsedBlock,
+  ModeControl,
+  PracticeOptions,
+  StartButton,
+  Transport
+} from './BarControls'
 import { NodePicker, usePickerItems } from './NodePicker'
 import { GoalReached, NoticeDialog, StillPracticing, useNodeTitle } from './Prompts'
 
@@ -22,18 +30,6 @@ export interface TimerBarProps {
 
 type Active = Extract<TimerView, { kind: 'running' | 'paused' }>
 const isActive = (v: TimerView): v is Active => v.kind !== 'idle'
-
-/** True when the focused element uses Space itself (typing, activating a control). */
-function takesSpace(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false
-  if (target.isContentEditable) return true
-  return (
-    /^(input|textarea|select|button|a|summary)$/i.test(target.tagName) ||
-    /^(button|link|tab|checkbox|switch|menuitem|option|combobox|textbox|treeitem|row)$/.test(
-      target.getAttribute('role') ?? ''
-    )
-  )
-}
 
 /**
  * Main pushes a view only on a side effect (about every 15 s while running), so count forward locally:
@@ -178,10 +174,9 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
   })
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key !== ' ' || e.defaultPrevented || e.repeat || e.isComposing) return
+      if (e.key !== ' ' || e.defaultPrevented || e.repeat || composing(e)) return
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
-      if (takesSpace(e.target)) return
-      if (document.querySelector('[aria-modal="true"]')) return
+      if (takesSpace(e.target) || modalOpen()) return
       e.preventDefault()
       toggleRef.current()
     }
@@ -246,91 +241,51 @@ export function TimerBar({ audio }: TimerBarProps): React.JSX.Element {
         ? t('bar.running')
         : ''
 
-  const modeOptions = [
-    { value: 'sw', label: t('bar.modeStopwatch') },
-    ...COUNTDOWN_PRESETS.map((m) => ({
-      value: String(m),
-      label: t('bar.modeMinutes', { count: m })
-    })),
-    { value: 'custom', label: t('bar.modeCustom') }
-  ]
+  const { tier, goals } = useFrameLayout()
+  const compactBar = tier === 'compact' || tier === 'tight'
 
   return (
     <div
       role="group"
       aria-label={t('bar.label')}
       data-testid="timer-bar"
-      className="flex min-w-0 flex-1 flex-wrap items-end gap-3"
+      className="pq-bar-row flex min-w-0 flex-1 flex-wrap items-end gap-3"
     >
-      <NodePicker items={items} value={nodeId} onChange={(id) => setPicked({ id, runId })} />
-      <Select
-        label={t('bar.mode')}
-        value={mode}
-        options={modeOptions}
-        onChange={setMode}
-        testId="timer-mode"
+      <StartButton
+        idle={timer.kind === 'idle'}
+        disabled={!canStart || sameNode}
+        onStart={() => void start()}
       />
-      {mode === 'custom' ? (
-        <div style={{ width: 150 }}>
-          <DurationField
-            label={t('bar.custom')}
-            value={custom}
-            onChange={setCustom}
-            maxMin={720}
-            testId="timer-custom"
-          />
-        </div>
+      {!compactBar ? (
+        <NodePicker items={items} value={nodeId} onChange={(id) => setPicked({ id, runId })} />
       ) : null}
-      <div className="flex flex-col gap-1">
-        <span className="text-sm text-ink-soft">
-          {countdown
-            ? over
-              ? t('bar.over', { time: clock(shown) })
-              : t('bar.remaining')
-            : t('bar.elapsed')}
-          {status ? ` · ${status}` : ''}
-        </span>
-        <span
-          data-testid="timer-elapsed"
-          data-seconds={timer.kind === 'running' ? live : 0}
-          className="text-xl font-semibold tabular-nums"
-        >
-          {clock(shown)}
-        </span>
-      </div>
-      <div className="flex items-center gap-2">
-        {timer.kind === 'paused' ? (
-          <Button variant="primary" data-testid="timer-resume" onClick={() => void resume()}>
-            {t('bar.resume')}
-          </Button>
+      <ElapsedBlock
+        timer={timer}
+        countdown={countdown}
+        over={over}
+        shown={shown}
+        live={live}
+        status={status}
+      >
+        {countdown && timer.kind === 'running' && total !== null ? (
+          <CountdownStrip value={progress} max={whole} />
         ) : null}
-        <Button
-          variant={timer.kind === 'idle' ? 'primary' : 'secondary'}
-          data-testid="timer-start"
-          disabled={!canStart || sameNode}
-          onClick={() => void start()}
-        >
-          {timer.kind === 'idle' ? t('bar.start') : t('bar.switch')}
-        </Button>
-        <Button
-          data-testid="timer-pause"
-          disabled={timer.kind !== 'running'}
-          onClick={() => void pause()}
-        >
-          {t('bar.pause')}
-        </Button>
-        <Button
-          data-testid="timer-stop"
-          disabled={timer.kind === 'idle'}
-          onClick={() => void stop()}
-        >
-          {t('bar.stop')}
-        </Button>
-      </div>
-      {countdown && timer.kind === 'running' && total !== null ? (
-        <div className="w-full">
-          <ProgressBar value={progress} max={whole} label={t('bar.countdownProgress')} />
-        </div>
+      </ElapsedBlock>
+      {!compactBar ? (
+        <ModeControl mode={mode} onMode={setMode} custom={custom} onCustom={setCustom} />
+      ) : null}
+      <Transport
+        timer={timer}
+        onPause={() => void pause()}
+        onResume={() => void resume()}
+        onStop={() => void stop()}
+      />
+      {compactBar ? (
+        <PracticeOptions>
+          <NodePicker items={items} value={nodeId} onChange={(id) => setPicked({ id, runId })} />
+          <ModeControl mode={mode} onMode={setMode} custom={custom} onCustom={setCustom} />
+          {goals}
+        </PracticeOptions>
       ) : null}
       {promptOpen ? (
         <StillPracticing

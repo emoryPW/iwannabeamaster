@@ -8,7 +8,9 @@ export function TableToggle({
   onToggle,
   testId,
   label,
-  children
+  children,
+  hideButton = false,
+  regionId
 }: {
   open: boolean
   onToggle: (open: boolean) => void
@@ -16,21 +18,28 @@ export function TableToggle({
   /** Accessible name of the scrollable table region. */
   label: string
   children: React.ReactNode
+  /** The toggle button lives elsewhere (a window title bar); render only the region. */
+  hideButton?: boolean
+  /** Id of the region, for an external button's `aria-controls`. */
+  regionId?: string
 }): React.JSX.Element {
   const { t } = useTranslation('stats')
-  const id = useId()
+  const ownId = useId()
+  const id = regionId ?? ownId
   return (
     <div>
-      <Button
-        size="sm"
-        variant="ghost"
-        data-testid={testId}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => onToggle(!open)}
-      >
-        {t(open ? 'table.hide' : 'table.show')}
-      </Button>
+      {hideButton ? null : (
+        <Button
+          size="sm"
+          variant="ghost"
+          data-testid={testId}
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => onToggle(!open)}
+        >
+          {t(open ? 'table.hide' : 'table.show')}
+        </Button>
+      )}
       <div
         id={id}
         className="max-h-72 overflow-y-auto"

@@ -22,7 +22,16 @@
     "paused": "已暂停",
     "pausedSleep": "已暂停（睡眠）",
     "pausedGap": "已暂停（时钟跳变）",
-    "running": "练习中"
+    "running": "练习中",
+    "startSub": "练习",
+    "elapsedShort": "已用",
+    "remainingShort": "剩余",
+    "overShort": "超出目标",
+    "pausedShort": "已暂停",
+    "modeMinutesShort": "{{count}} 分钟",
+    "modeCustomShort": "自定义",
+    "customOpen": "设置倒计时长度",
+    "optionsShort": "选项"
   },
   "announce": {
     "elapsed_other": "已练习 {{count}} 分钟",

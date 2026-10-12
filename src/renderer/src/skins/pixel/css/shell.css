@@ -1,0 +1,382 @@
+/* Pixel Quest HD: the shell grid (scr/shell 1, 2.1, 2.5, 2.6, 4; DS 2.3, 7; R5a). Places the stage, the
+   HUD row, the menu column, `main` and the goal chips. Windows, HUD cells and the bar keep their own
+   files (panel, hud, bar). Frame insets come from useFrameVars (inline on <html>, art px per tier). */
+
+/* Local goal-chip digit faces: the existing Jersey 20 (Text size) and Inter (Readable) files, digits only,
+   scaled so the figures read as Head 20 (Readable 20) beside 12 (Readable 14) units. No new font asset. */
+@font-face {
+  font-family: 'PQ Goal Num';
+  src: url('../assets/fonts/jersey-20-latin.woff2') format('woff2');
+  font-display: block;
+  size-adjust: 283.3333%;
+  unicode-range: U+0025, U+002B-002C, U+002E-003A;
+}
+@font-face {
+  font-family: 'PQ Goal Num R';
+  src: url('../../../../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-display: block;
+  font-weight: 100 900;
+  size-adjust: 142.8571%;
+  unicode-range: U+0025, U+002B-002C, U+002E-003A;
+}
+
+@layer skin {
+  /* ---- Void and stage ---------------------------------------------------------------------------- */
+  html[data-skin='pixel'] .pq-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+  html[data-skin='pixel'] .pq-shell {
+    position: relative;
+    z-index: 1;
+    height: 100%; /* without it the shell collapses to 0 and overflow: hidden clips the whole frame */
+    overflow: hidden;
+  }
+  /* `contain: layout` makes the stage the containing block of the fixed bar and celebration host, so
+     on a wide window they follow the 800 art px stage, not the viewport. */
+  html[data-skin='pixel'] .pq-stage {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, calc(800 * var(--px)));
+    height: 100%;
+    margin-inline: auto;
+    contain: layout;
+    background: var(--paper);
+  }
+  html[data-skin='pixel'] .pq-header {
+    display: contents;
+  }
+  html[data-skin='pixel'] .pq-hud [data-testid='header-slots'] {
+    display: contents;
+  }
+
+  /* ---- Skip button: visible only while focused, drawn over the portrait ----------------------------- */
+  html[data-skin='pixel'] .pq-skip {
+    position: absolute;
+    top: calc(4 * var(--px));
+    left: calc(4 * var(--px));
+    z-index: 70;
+    box-sizing: border-box;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0 calc(4 * var(--px));
+    font-family: var(--font-text);
+    font-size: calc(12 * var(--tpx));
+    color: var(--pq-white);
+    background: var(--band);
+    border: calc(2 * var(--px)) solid var(--pq-cyan);
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-skip:not(:focus) {
+    width: 1px; /* px-ok */
+    height: 1px; /* px-ok */
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  /* ---- HUD row (36 high at y 4) ------------------------------------------------------------------- */
+  html[data-skin='pixel'] .pq-hud {
+    position: absolute;
+    top: calc(4 * var(--px));
+    left: calc(4 * var(--px));
+    right: calc(4 * var(--px));
+    z-index: 3;
+    display: flex;
+    align-items: stretch;
+    gap: calc(4 * var(--px));
+    height: calc(36 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud [data-testid='chain-badge'] {
+    display: contents;
+  }
+  html[data-skin='pixel'] .pq-hud .pq-emblem,
+  html[data-skin='pixel'] .pq-hud .pq-rest {
+    flex: none;
+    box-sizing: border-box;
+    height: calc(36 * var(--px));
+    padding: 0 calc(4 * var(--px));
+    overflow: hidden;
+    color: var(--ink);
+    background-color: var(--paper-raised);
+    background-clip: padding-box;
+    border-style: solid;
+    border-width: calc(3 * var(--px));
+    border-image: var(--pq-frame-window) 5 / calc(5 * var(--px)) stretch;
+  }
+  html[data-skin='pixel'] .pq-hud .pq-emblem {
+    width: calc(70 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud .pq-rest {
+    width: calc(44 * var(--px));
+    /* Three 10 art px pips and two 1 art px gaps need 32 art px: 44 - 2 * 3 border - 2 * 3 padding. */
+    padding-inline: calc(3 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud [data-testid='steam-dot'] {
+    flex: none;
+    align-self: center;
+    margin-inline-start: auto;
+  }
+  /* Days and Best stay one line each in every mode (no wrap onto a third line, R8a 2); the emblem keeps its
+     nominal width as a minimum and grows to the text, the flexible hero window gives the room back. */
+  html[data-skin='pixel'] .pq-hud .pq-emblem {
+    width: auto;
+    min-width: calc(70 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-hud .pq-emblem {
+    min-width: calc(64 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud .pq-hud-hero {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-hud .pq-emblem-days,
+  html[data-skin='pixel'] .pq-hud .pq-emblem-best {
+    white-space: nowrap;
+  }
+
+  /* ---- Menu column: menu window (104 x 241) and the Today window ---------------------------------- */
+  html[data-skin='pixel'] .pq-side {
+    position: absolute;
+    top: var(--frame-top);
+    left: calc(4 * var(--px));
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    width: calc(104 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-menu {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-win='menu'] > .pq-window-body {
+    padding: 0;
+  }
+  html[data-skin='pixel'] .pq-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  html[data-skin='pixel'] .pq-menu nav > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(28 * var(--px));
+    min-height: var(--target);
+    padding: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    font-family: var(--font-text);
+    font-size: calc(12 * var(--tpx));
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper-raised);
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-menu nav > a {
+    height: calc(24 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-menu nav > a > .pq-icon {
+    flex: none;
+    margin-inline-start: calc(16 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-menu nav > a > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-inline-start: calc(4 * var(--px));
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='pixel'] .pq-menu nav > a:hover {
+    background: var(--paper-raised);
+    box-shadow: inset 0 var(--px) 0 var(--band-hi);
+  }
+  html[data-skin='pixel'] .pq-menu nav > a[aria-current='page'] {
+    color: var(--pq-white);
+    background: var(--band);
+  }
+  html[data-skin='pixel'] .pq-menu nav > a:active > * {
+    transform: translateY(var(--px));
+  }
+  html[data-skin='pixel'] .pq-menu nav > a:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--pq-cyan);
+    outline-offset: calc(-5 * var(--px));
+  }
+  /* The hand sprite of the current row: 11 x 8 art px, white, rows as stacked gradients. */
+  html[data-skin='pixel'] .pq-menu nav > a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: calc(3 * var(--px));
+    top: 50%;
+    width: calc(11 * var(--px));
+    height: calc(8 * var(--px));
+    margin-top: calc(-4 * var(--px));
+    pointer-events: none;
+    --pq-hand: linear-gradient(var(--pq-white), var(--pq-white));
+    background:
+      var(--pq-hand) calc(2 * var(--px)) 0 / calc(2 * var(--px)) calc(2 * var(--px)) no-repeat,
+      var(--pq-hand) calc(2 * var(--px)) calc(2 * var(--px)) / calc(6 * var(--px)) var(--px)
+        no-repeat,
+      var(--pq-hand) 0 calc(3 * var(--px)) / calc(10 * var(--px)) calc(2 * var(--px)) no-repeat,
+      var(--pq-hand) 0 calc(5 * var(--px)) / calc(9 * var(--px)) var(--px) no-repeat,
+      var(--pq-hand) var(--px) calc(6 * var(--px)) / calc(7 * var(--px)) var(--px) no-repeat,
+      var(--pq-hand) calc(2 * var(--px)) calc(7 * var(--px)) / calc(5 * var(--px)) var(--px)
+        no-repeat;
+  }
+
+  /* ---- main: the only page scroller ---------------------------------------------------------------- */
+  html[data-skin='pixel'] .pq-main {
+    position: absolute;
+    top: var(--frame-top);
+    right: var(--frame-right);
+    bottom: var(--frame-bottom);
+    left: var(--frame-left);
+    z-index: 1;
+    box-sizing: border-box;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-main:focus {
+    outline: none;
+  }
+
+  /* ---- Goal chips, right end of the bar (Full 3 x 48 x 32, Medium 3 x 32 x 32) ---------------------
+     Size vars are shared with the bar's right reserve (bar.css). Readable grows the chips upward from the
+     fixed bottom edge: Text line (en 20T, zh 24T) + Head line 28T + 4 art of border at Full, marker 8 art
+     + 28T + border at Medium. T is the text scale, not the grain. */
+  html[data-skin='pixel'] {
+    --pq-goal-w: calc(48 * var(--px));
+    --pq-goal-h: calc(32 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='medium'] {
+    --pq-goal-w: calc(32 * var(--px));
+  }
+  html[data-skin='pixel'][data-readable] {
+    /* One text pixel: 1px * ui-scale, re-scaled to the text scale, so metrics follow T and not the grain. */
+    --pq-T: calc(var(--tpx) * var(--text-scale, var(--ui-scale)) / var(--ui-scale));
+    --pq-goal-lh: calc(20 * var(--pq-T));
+    --pq-goal-h: max(
+      calc(32 * var(--px)),
+      calc(var(--pq-goal-lh) + 28 * var(--pq-T) + 4 * var(--px))
+    );
+    --pq-goal-w: max(calc(48 * var(--px)), calc(96 * var(--pq-T) + 8 * var(--px)));
+  }
+  html[data-skin='pixel'][data-readable]:lang(zh-CN) {
+    --pq-goal-lh: calc(24 * var(--pq-T));
+  }
+  html[data-skin='pixel'][data-readable][data-tier='medium'] {
+    --pq-goal-w: calc(32 * var(--px));
+    --pq-goal-h: max(calc(32 * var(--px)), calc(8 * var(--px) + 28 * var(--pq-T) + 4 * var(--px)));
+  }
+  html[data-skin='pixel'] .pq-goals {
+    position: fixed;
+    right: calc(8 * var(--px));
+    bottom: calc(10 * var(--px));
+    z-index: 21;
+    display: flex;
+    gap: calc(4 * var(--px));
+    height: var(--pq-goal-h);
+  }
+  html[data-skin='pixel'] .pq-goal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--pq-goal-w);
+    height: var(--pq-goal-h);
+    padding: 0 calc(2 * var(--px));
+    overflow: hidden;
+    text-align: center;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: calc(2 * var(--px)) solid var(--line-strong);
+  }
+  html[data-skin='pixel'] .pq-goal > .pq-goal-marker {
+    display: none;
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-goal-label {
+    max-width: 100%;
+    font-family: var(--font-text);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Digits-only Jersey 20 at the Text size: 34 px/em / 12 px = 283.3333%. Units stay PQ Text. */
+  html[data-skin='pixel'] .pq-goal .pq-goal-value {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    height: calc(16 * var(--px));
+    font-family: 'PQ Goal Num', var(--font-text);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(16 * var(--px));
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--pq-yellow);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  /* Master and empty: Text role, whole meaning kept, wraps in the 16 art row. */
+  html[data-skin='pixel'] .pq-goal .pq-goal-value:is([data-kind='text'], [data-kind='empty']) {
+    font-family: var(--font-text);
+    line-height: calc(8 * var(--px));
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Readable: Inter, digits 20T through the alias, units 14T, Text lines 20T / zh 24T, Head line 28T. */
+  html[data-skin='pixel'][data-readable] .pq-goal-label {
+    font-size: calc(14 * var(--pq-T));
+    line-height: var(--pq-goal-lh);
+  }
+  html[data-skin='pixel'][data-readable] .pq-goal .pq-goal-value {
+    height: calc(28 * var(--pq-T));
+    font-family: 'PQ Goal Num R', var(--font-text);
+    font-size: calc(14 * var(--pq-T));
+    line-height: calc(28 * var(--pq-T));
+    font-weight: 600;
+  }
+  html[data-skin='pixel'][data-readable]
+    .pq-goal
+    .pq-goal-value:is([data-kind='text'], [data-kind='empty']) {
+    font-family: var(--font-text);
+    line-height: var(--pq-goal-lh);
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-goal > .pq-goal-marker {
+    display: block;
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-goal-label {
+    display: none;
+  }
+  html[data-skin='pixel'][data-short] .pq-header > .pq-goals {
+    bottom: calc(6 * var(--px));
+    height: calc(28 * var(--px));
+  }
+  html[data-skin='pixel'][data-short] .pq-header > .pq-goals .pq-goal {
+    height: calc(28 * var(--px));
+  }
+  html[data-skin='pixel'][data-short] .pq-header > .pq-goals .pq-goal-label {
+    display: none;
+  }
+}

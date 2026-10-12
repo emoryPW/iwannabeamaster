@@ -162,8 +162,13 @@ function branchOf(state: DocState, id: Id, rootId: Id): Id | null {
 /**
  * One cell per whole hour (`credit === 'full'` sessions plus baseline hours), baseline first, then the
  * top-level branches in tree order; the last cell is a fraction. A cell takes the branch at its start hour.
+ * With `{ rolled: true }` progress-only sessions count too, so every rolled hour is a cell.
  */
-export function mosaicView(state: DocState, masteryId: Id): MosaicView | null {
+export function mosaicView(
+  state: DocState,
+  masteryId: Id,
+  opts: { rolled?: boolean } = {}
+): MosaicView | null {
   const root = liveNode(state, masteryId)
   if (!root || root.parentId !== null) return null
   const ids = subtreeIds(state, masteryId)
@@ -172,7 +177,7 @@ export function mosaicView(state: DocState, masteryId: Id): MosaicView | null {
   for (const s of state.sessions.values()) {
     if (s.deletedAt !== null || !ids.has(s.nodeId)) continue
     if (s.source === 'baseline') baselineSec += s.durationSec
-    else if (s.credit === 'full') {
+    else if (s.credit === 'full' || opts.rolled === true) {
       const b = branchOf(state, s.nodeId, masteryId)
       perBranch.set(b, (perBranch.get(b) ?? 0) + s.durationSec)
     }

@@ -1,0 +1,421 @@
+/* Pixel Quest HD: HUD windows (scr/shell 2.2, A11 to A13). 3 art px frame, 4 art px side padding,
+   no vertical padding: inner height 30. Lines: Head 14, pips 6, figures 10, plain text 8. */
+@layer skin {
+  html[data-skin='pixel'] [data-ui='panel'][data-win='hud'] > .pq-window-body {
+    padding: 0 calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hudwin {
+    flex: none;
+    height: calc(36 * var(--px));
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-hud-hero {
+    width: calc(196 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-practice {
+    width: calc(72 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-hud-hero {
+    width: calc(188 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-hud-practice {
+    width: calc(68 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-slot {
+    width: calc(100 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-slot-b {
+    width: calc(70 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-today {
+    width: calc(104 * var(--px));
+    height: calc(51 * var(--px));
+  }
+
+  html[data-skin='pixel'] .pq-hud-lines {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  html[data-skin='pixel'] .pq-hud-lines p {
+    margin: 0;
+  }
+
+  /* ---- line heights ---- */
+  html[data-skin='pixel'] .pq-hud-l14 {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    height: calc(14 * var(--px));
+    min-width: 0;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-hud-l6 {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    height: calc(6 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-l10 {
+    height: calc(10 * var(--px));
+    line-height: calc(10 * var(--px));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='pixel'] .pq-hud-l8 {
+    height: calc(8 * var(--px));
+    line-height: calc(8 * var(--px));
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-hud-hero .pq-hud-lines > p.pq-hud-l10 {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: calc(2 * var(--px));
+    white-space: normal;
+    text-overflow: clip;
+  }
+  html[data-skin='pixel'] .pq-hud-hero .pq-hud-lines > p.pq-hud-l10 > span {
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-hud-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+
+  /* ---- hero line 1: name shrinks first, then the rank name ---- */
+  html[data-skin='pixel'] .pq-hud-l14 > .pq-hud-name {
+    flex: 0 0.001 auto; /* G-07: the rank (below) gives way first, then the name */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: calc(14 * var(--px));
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-hud-lv {
+    flex: none;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-hud-l14 > .pq-hud-lv {
+    line-height: calc(10 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-rank {
+    flex: 0 1000 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  /* G-07: the mastery slots grow to their text (whole art px) between the nominal width and a cap; the
+     Steam dot and the free HUD space give the room, the hero window gives it back when the row is full. */
+  html[data-skin='pixel'] .pq-hud-slot {
+    width: auto;
+    min-width: calc(100 * var(--px));
+    max-width: calc(128 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-slot-b {
+    width: auto;
+    min-width: calc(70 * var(--px));
+    max-width: calc(110 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-lines[data-compact] .pq-hud-rank {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-hud-sname {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-hud-dim {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-pips {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-hud-pips [role='progressbar'] {
+    height: calc(6 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-cap {
+    flex: none;
+    font-size: calc(12px * var(--ui-scale));
+    line-height: calc(6 * var(--px));
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* ---- portrait link ---- */
+  html[data-skin='pixel'] .pq-hud-portrait {
+    display: block;
+    flex: none;
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    line-height: 0;
+  }
+
+  /* ---- practice ---- */
+  html[data-skin='pixel'] .pq-hud-time {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    color: var(--accent);
+  }
+  html[data-skin='pixel'] .pq-hud-exact {
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-hud-compact {
+    display: none;
+    flex: none;
+  }
+  /* The exact duration is wider than the line (PracticeWindow measures it): the compact hours take over;
+     the exact span stays laid out but invisible and out of flow so it can be measured again. */
+  html[data-skin='pixel'] .pq-hud-time[data-fit='compact'] .pq-hud-exact {
+    position: absolute;
+    visibility: hidden;
+  }
+  html[data-skin='pixel'] .pq-hud-time[data-fit='compact'] .pq-hud-compact {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-hud-time {
+    position: relative;
+  }
+  /* Rings sit on the third line (all-time label, rings after it) so the figure line keeps its width. */
+  html[data-skin='pixel'] .pq-hud-alltime {
+    display: flex;
+    align-items: center;
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-alltime > span:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='pixel'] .pq-hud-rings {
+    display: inline-flex;
+    gap: var(--px);
+    flex: none;
+    pointer-events: none;
+  }
+
+  /* ---- mastery slots ---- */
+  html[data-skin='pixel'] .pq-hud-slot .pq-hud-lines > .pq-hud-l10 {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-hud-slot .pq-hud-lines > .pq-hud-row {
+    display: flex;
+  }
+  html[data-skin='pixel'] .pq-hud-slot .pq-hud-lines[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-slot .pq-hud-lines[data-archived] .pq-hud-lv {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-lines:focus-visible,
+  html[data-skin='pixel'] .pq-hud-portrait:focus-visible,
+  html[data-skin='pixel'] .pq-hud-morebtn:focus-visible,
+  html[data-skin='pixel'] .pq-hud-morerow:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--focus);
+    outline-offset: calc(-2 * var(--px));
+  }
+
+  /* ---- More masteries ---- */
+  html[data-skin='pixel'] .pq-hud-more {
+    position: relative;
+    flex: none;
+    width: calc(70 * var(--px));
+    height: calc(36 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-more[data-narrow] {
+    width: calc(36 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-morebtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(2 * var(--px));
+    width: 100%;
+    height: 100%;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border-style: solid;
+    border-width: calc(3 * var(--px));
+    border-image: var(--pq-frame-window) 5 / calc(5 * var(--px)) stretch;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-hud-morebtn[aria-expanded='true'] {
+    background: var(--band);
+  }
+  html[data-skin='pixel'] .pq-hud-morepanel {
+    position: absolute;
+    top: calc(100% + 2 * var(--px));
+    left: 0;
+    z-index: 30;
+    width: calc(150 * var(--px));
+    max-height: calc(84 * var(--px));
+    overflow-y: auto;
+    background: var(--paper-raised);
+    border-style: solid;
+    border-width: calc(3 * var(--px));
+    border-image: var(--pq-frame-window) 5 / calc(5 * var(--px)) stretch;
+    box-shadow: var(--shadow);
+  }
+  html[data-skin='pixel'] .pq-hud-morerow {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    height: calc(14 * var(--px));
+    min-height: var(--target);
+    padding-inline: calc(2 * var(--px));
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-hud-morerow:hover {
+    background: var(--band-hover);
+  }
+  html[data-skin='pixel'] .pq-hud-morerow[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-swatch {
+    flex: none;
+    width: calc(8 * var(--px));
+    height: calc(8 * var(--px));
+    background: var(--swatch, var(--ink-soft));
+    box-shadow: inset 0 0 0 var(--px) var(--deep);
+  }
+
+  /* ---- Today: inner 45 art = header 10 + amount 10 + meter 6 + met Text 8 + gap 1 + bonus Num 10,
+     plus the 6 art frame = 104 x 51. Rows are stable and independent; figures use the 20 CSS px Num line
+     (10 art at grain 1). Readable rows take the larger of art and role line; the outer height grows. ---- */
+  html[data-skin='pixel'] .pq-hud-today {
+    height: auto;
+    min-height: calc(51 * var(--px));
+    overflow: visible;
+    --pq-tl: calc(20px * var(--text-scale, var(--ui-scale)));
+  }
+  html[data-skin='pixel']:lang(zh-CN) .pq-hud-today {
+    --pq-tl: calc(24px * var(--text-scale, var(--ui-scale)));
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-row,
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-amount,
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-bonus {
+    --pq-rh: calc(10 * var(--px));
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: var(--pq-rh);
+    line-height: var(--pq-rh);
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-today .pq-hud-row,
+  html[data-skin='pixel'][data-readable] .pq-hud-today .pq-hud-amount,
+  html[data-skin='pixel'][data-readable] .pq-hud-today .pq-hud-bonus {
+    --pq-rh: max(calc(10 * var(--px)), var(--pq-tl));
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-lines .pq-figs {
+    line-height: var(--pq-rh, calc(10 * var(--px)));
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-date {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-amount > .pq-figs {
+    flex: none;
+    color: var(--accent);
+  }
+  html[data-skin='pixel'] .pq-hud-today [role='progressbar'][data-variant='blocks'][data-size='S'] {
+    display: block;
+    flex: none;
+    height: calc(6 * var(--px));
+    margin-top: 0;
+    --bw: calc(8 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-hud-lines > .pq-hud-status {
+    --pq-rh: calc(10 * var(--px));
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: calc(8 * var(--px));
+    line-height: calc(8 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-hud-lines > .pq-hud-status:not([data-met]) {
+    height: var(--pq-rh);
+    line-height: var(--pq-rh);
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-lines > .pq-hud-status {
+    height: max(calc(8 * var(--px)), var(--pq-tl));
+  }
+  html[data-skin='pixel'][data-readable] .pq-hud-lines > .pq-hud-status:not([data-met]) {
+    --pq-rh: max(calc(10 * var(--px)), var(--pq-tl));
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-bonus {
+    margin-top: var(--px);
+    color: var(--cyan);
+  }
+  html[data-skin='pixel'] .pq-hud-today .pq-hud-status [data-ui='chip'] {
+    height: 100%;
+    overflow: hidden; /* the font's 20 px content area is taller than the 16 px line; the glyphs are not */
+    line-height: inherit;
+    font-size: calc(12 * var(--tpx));
+  }
+
+  /* ---- Readable Full side column: bounded above the bar. The Readable Today window grows with the text
+     (20T / 24T lines), so the column stops at the frame bottom (the bar's top less a gap) and the menu is
+     what gives: it shrinks and its nav scrolls inside (the Compact pattern). Today never shrinks. ---- */
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short]) .pq-side {
+    bottom: var(--frame-bottom);
+  }
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short]) .pq-menu {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short])
+    .pq-menu
+    > .pq-window-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short]) .pq-menu-nav {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short])
+    .pq-menu-nav::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-skin='pixel'][data-readable][data-tier='full']:not([data-short]) .pq-hud-today {
+    flex: none;
+  }
+}

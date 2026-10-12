@@ -1,0 +1,152 @@
+/* Ukiyo-e skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
+   Light only (SKIN_META.ukiyoe.themes = ['light']): all three blocks are identical and data-theme stays set.
+   Palette: docs/design/skins-v3/ukiyoe/BRIEF.md. The per-material tokens live in materials.css. */
+html:root[data-skin='ukiyoe'] {
+  /* Standard tokens (SKN-12 gated). Washi paper, sumi ink, vermilion seal red, pine green. */
+  --paper: #f3e9d2;
+  --paper-raised: #fbf5e6;
+  --paper-sunken: #e8dbb9;
+  --ink: #1e1a17;
+  --ink-soft: #5a4e43;
+  --line: #cdbd97;
+  --line-strong: #7a6b5c;
+  --vermilion: #c8432b;
+  --accent: #a83420;
+  --accent-ink: #ffffff;
+  --jade: #3f6b4a;
+  --jade-ink: #35603f;
+  --gold: #c99a3b;
+  --focus: #1e1a17;
+  --danger: #8e1f2f;
+  --shadow: 0 2px 0 #1e1a17;
+  --scrim: rgba(30, 26, 23, 0.55);
+
+  /* Goal colours: the woodblock inks, kept apart in hue (Prussian blue is one of eight, never dominant). */
+  --goal-1: #c99a3b;
+  --goal-2: #2b4c7e;
+  --goal-3: #3f6b4a;
+  --goal-4: #e3c98a;
+  --goal-5: #6a4a7e;
+  --goal-6: #c8432b;
+  --goal-7: #d4838b;
+  --goal-8: #8a7e6e;
+
+  /* Skin palette (non-gated: graphics and fills; text colours above pass the gates). */
+  --washi: #f3e9d2;
+  --washi-window: #fbf5e6;
+  --washi-inset: #e8dbb9;
+  --sumi: #1e1a17;
+  --sumi-soft: #5a4e43;
+  --shu: #c8432b;
+  --shu-deep: #a83420;
+  --ochre: #c99a3b;
+  --matsu: #3f6b4a;
+  --sakura: #e7a9a2;
+  --prussian: #2b4c7e;
+  --sand: #e3c98a;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 4px;
+  color-scheme: light;
+}
+
+html:root[data-skin='ukiyoe'][data-theme='dark'] {
+  /* Standard tokens (SKN-12 gated). Washi paper, sumi ink, vermilion seal red, pine green. */
+  --paper: #f3e9d2;
+  --paper-raised: #fbf5e6;
+  --paper-sunken: #e8dbb9;
+  --ink: #1e1a17;
+  --ink-soft: #5a4e43;
+  --line: #cdbd97;
+  --line-strong: #7a6b5c;
+  --vermilion: #c8432b;
+  --accent: #a83420;
+  --accent-ink: #ffffff;
+  --jade: #3f6b4a;
+  --jade-ink: #35603f;
+  --gold: #c99a3b;
+  --focus: #1e1a17;
+  --danger: #8e1f2f;
+  --shadow: 0 2px 0 #1e1a17;
+  --scrim: rgba(30, 26, 23, 0.55);
+
+  /* Goal colours: the woodblock inks, kept apart in hue (Prussian blue is one of eight, never dominant). */
+  --goal-1: #c99a3b;
+  --goal-2: #2b4c7e;
+  --goal-3: #3f6b4a;
+  --goal-4: #e3c98a;
+  --goal-5: #6a4a7e;
+  --goal-6: #c8432b;
+  --goal-7: #d4838b;
+  --goal-8: #8a7e6e;
+
+  /* Skin palette (non-gated: graphics and fills; text colours above pass the gates). */
+  --washi: #f3e9d2;
+  --washi-window: #fbf5e6;
+  --washi-inset: #e8dbb9;
+  --sumi: #1e1a17;
+  --sumi-soft: #5a4e43;
+  --shu: #c8432b;
+  --shu-deep: #a83420;
+  --ochre: #c99a3b;
+  --matsu: #3f6b4a;
+  --sakura: #e7a9a2;
+  --prussian: #2b4c7e;
+  --sand: #e3c98a;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 4px;
+  color-scheme: light;
+}
+
+html:root[data-skin='ukiyoe']:not([data-theme='light']) {
+  /* Standard tokens (SKN-12 gated). Washi paper, sumi ink, vermilion seal red, pine green. */
+  --paper: #f3e9d2;
+  --paper-raised: #fbf5e6;
+  --paper-sunken: #e8dbb9;
+  --ink: #1e1a17;
+  --ink-soft: #5a4e43;
+  --line: #cdbd97;
+  --line-strong: #7a6b5c;
+  --vermilion: #c8432b;
+  --accent: #a83420;
+  --accent-ink: #ffffff;
+  --jade: #3f6b4a;
+  --jade-ink: #35603f;
+  --gold: #c99a3b;
+  --focus: #1e1a17;
+  --danger: #8e1f2f;
+  --shadow: 0 2px 0 #1e1a17;
+  --scrim: rgba(30, 26, 23, 0.55);
+
+  /* Goal colours: the woodblock inks, kept apart in hue (Prussian blue is one of eight, never dominant). */
+  --goal-1: #c99a3b;
+  --goal-2: #2b4c7e;
+  --goal-3: #3f6b4a;
+  --goal-4: #e3c98a;
+  --goal-5: #6a4a7e;
+  --goal-6: #c8432b;
+  --goal-7: #d4838b;
+  --goal-8: #8a7e6e;
+
+  /* Skin palette (non-gated: graphics and fills; text colours above pass the gates). */
+  --washi: #f3e9d2;
+  --washi-window: #fbf5e6;
+  --washi-inset: #e8dbb9;
+  --sumi: #1e1a17;
+  --sumi-soft: #5a4e43;
+  --shu: #c8432b;
+  --shu-deep: #a83420;
+  --ochre: #c99a3b;
+  --matsu: #3f6b4a;
+  --sakura: #e7a9a2;
+  --prussian: #2b4c7e;
+  --sand: #e3c98a;
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 4px;
+  color-scheme: light;
+}

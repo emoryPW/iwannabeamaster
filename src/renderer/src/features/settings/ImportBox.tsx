@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, ConfirmDialog, Select, useToast } from '@renderer/ui'
-import { useCore } from '@renderer/data'
+import { useCore, useReadonly } from '@renderer/data'
 import type { Run } from './channel'
 
 type Mode = 'merge' | 'replace'
@@ -25,6 +25,7 @@ export function ImportBox({ run }: { run: Run }): React.JSX.Element {
   const { t } = useTranslation('settings')
   const core = useCore()
   const toast = useToast()
+  const readonly = useReadonly()
   const input = useRef<HTMLInputElement>(null)
   const [mode, setMode] = useState<Mode>('merge')
   const [asking, setAsking] = useState<Picked | null>(null)
@@ -53,11 +54,12 @@ export function ImportBox({ run }: { run: Run }): React.JSX.Element {
   }
 
   return (
-    <div className="space-y-2">
-      <h4 className="font-medium">{t('settings.data.importHeading')}</h4>
+    <div className="pq-set-block">
+      <h4 className="pq-set-h4">{t('settings.data.importHeading')}</h4>
       <Select
         label={t('settings.data.importMode')}
         testId="import-mode"
+        disabled={readonly}
         value={mode}
         onChange={(v) => setMode(v === 'replace' ? 'replace' : 'merge')}
         options={[
@@ -74,7 +76,11 @@ export function ImportBox({ run }: { run: Run }): React.JSX.Element {
         aria-label={t('settings.data.importFile')}
         onChange={(e) => void onFile(e.target.files?.[0])}
       />
-      <Button data-testid="import-choose" onClick={() => input.current?.click()}>
+      <Button
+        data-testid="import-choose"
+        disabled={readonly}
+        onClick={() => input.current?.click()}
+      >
         {t('settings.data.importFile')}
       </Button>
       <ConfirmDialog

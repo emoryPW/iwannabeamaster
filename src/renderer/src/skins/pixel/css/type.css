@@ -1,0 +1,137 @@
+/* Pixel Quest HD: Tailwind bridge for the pixel type system (DS 3.4).
+   Maps Tailwind text and weight utilities to the pixel font roles so the 117 text-sm and 83 font-medium
+   sites need no source edit. Scoped to html[data-skin='pixel'] inside @layer skin (SK 5.2 item 4).
+
+   Role sizes at tier 1 (m = 1, --ui-scale = 1):
+     Text    12 / 16  (PQ Text: Fusion 12 + Jersey 10)
+     Num     12 / 20  (PQ Num: Jersey 15 digits only, through .pq-figs)
+     Head    20 / 32  weight 600  (PQ Head: Jersey 20 + Noto Sans SC 600)
+     Display 28 / 40  weight 600  (PQ Display: Jersey 25 + Noto Sans SC 600)
+
+   Line heights are multiples of 4 px so lines land on art-pixel rows. */
+
+@layer skin {
+  /* ---- Text role: text-xs, text-sm, text-base -------------------------------------------------------- */
+  html[data-skin='pixel'] .text-xs,
+  html[data-skin='pixel'] .text-sm,
+  html[data-skin='pixel'] .text-base {
+    font-family: var(--font-text);
+    font-size: calc(12px * var(--ui-scale));
+    line-height: calc(16px * var(--ui-scale));
+    --font-figs: var(--font-num);
+    --lh-figs: calc(20px * var(--ui-scale));
+  }
+
+  /* ---- Text role accent: text-lg (window-title style) ------------------------------------------------ */
+  html[data-skin='pixel'] .text-lg {
+    font-family: var(--font-text);
+    font-size: calc(12px * var(--ui-scale));
+    line-height: calc(16px * var(--ui-scale));
+    color: var(--accent);
+    --font-figs: var(--font-num);
+    --lh-figs: calc(20px * var(--ui-scale));
+  }
+
+  /* ---- Head role: text-xl ---------------------------------------------------------------------------- */
+  html[data-skin='pixel'] .text-xl {
+    font-family: var(--font-head);
+    font-size: calc(20px * var(--ui-scale));
+    line-height: calc(32px * var(--ui-scale));
+    font-weight: 600;
+    --font-figs: var(--font-head);
+    --lh-figs: calc(32px * var(--ui-scale));
+  }
+
+  /* ---- Display role: text-2xl ------------------------------------------------------------------------ */
+  html[data-skin='pixel'] .text-2xl {
+    font-family: var(--font-display);
+    font-size: calc(28px * var(--ui-scale));
+    line-height: calc(40px * var(--ui-scale));
+    font-weight: 600;
+    --font-figs: var(--font-display);
+    --lh-figs: calc(40px * var(--ui-scale));
+  }
+
+  /* ---- Weight: pixel faces have a single weight, so medium and semibold map to 400.
+        Head and Display set weight 600, which only their sans CJK glyphs can use
+        (font-synthesis: none stops a faux bold on Jersey). ------------------------------------------- */
+  html[data-skin='pixel']
+    :where(.font-medium, .font-semibold):where(:not(.text-xl, .text-2xl, .pq-head, .pq-display)) {
+    font-weight: 400;
+  }
+
+  /* ---- Body: unlayered base.css no longer sets font-family or line-height for the pixel skin,
+        so plain text without a text-* class gets the Text role here. ---------------------------------- */
+  html[data-skin='pixel'] body {
+    font-family: var(--font-text);
+    font-size: calc(12px * var(--ui-scale));
+    line-height: calc(16px * var(--ui-scale));
+  }
+
+  /* ---- Common pixel text properties ------------------------------------------------------------------ */
+  html[data-skin='pixel'] {
+    font-synthesis: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Tailwind theme sizes (DS 3.4): bare text-* utilities resolve to the grid sizes. ---------------- */
+  html[data-skin='pixel'] {
+    --text-xs: calc(12px * var(--ui-scale));
+    --text-xs--line-height: calc(16px * var(--ui-scale));
+    --text-sm: calc(12px * var(--ui-scale));
+    --text-sm--line-height: calc(16px * var(--ui-scale));
+    --text-base: calc(12px * var(--ui-scale));
+    --text-base--line-height: calc(16px * var(--ui-scale));
+    --text-lg: calc(12px * var(--ui-scale));
+    --text-lg--line-height: calc(16px * var(--ui-scale));
+    --text-xl: calc(20px * var(--ui-scale));
+    --text-xl--line-height: calc(32px * var(--ui-scale));
+    --text-2xl: calc(28px * var(--ui-scale));
+    --text-2xl--line-height: calc(40px * var(--ui-scale));
+  }
+
+  /* ---- .pq-read: the reading sans for paragraphs (3+ lines or 80+ characters) ----------------------- */
+  html[data-skin='pixel'] .pq-read {
+    font-family: var(--font-read);
+    font-weight: 500;
+    font-size: calc(14px * var(--ui-scale));
+    line-height: calc(20px * var(--ui-scale));
+  }
+  html[data-skin='pixel']:lang(zh-CN) .pq-read {
+    line-height: calc(24px * var(--ui-scale));
+  }
+
+  /* ---- .pq-figs inside each role: redeclare --font-figs and --lh-figs --------------------------------
+        (these are also set above on the text utilities, so this section covers bare role classes) ----- */
+  html[data-skin='pixel'] .pq-text {
+    font-family: var(--font-text);
+    font-size: calc(12px * var(--ui-scale));
+    line-height: calc(16px * var(--ui-scale));
+    --font-figs: var(--font-num);
+    --lh-figs: calc(20px * var(--ui-scale));
+  }
+  html[data-skin='pixel'] .pq-head {
+    font-family: var(--font-head);
+    font-size: calc(20px * var(--ui-scale));
+    line-height: calc(32px * var(--ui-scale));
+    font-weight: 600;
+    --font-figs: var(--font-head);
+    --lh-figs: calc(32px * var(--ui-scale));
+  }
+  html[data-skin='pixel'] .pq-display {
+    font-family: var(--font-display);
+    font-size: calc(28px * var(--ui-scale));
+    line-height: calc(40px * var(--ui-scale));
+    font-weight: 600;
+    --font-figs: var(--font-display);
+    --lh-figs: calc(40px * var(--ui-scale));
+  }
+
+  /* ---- .pq-figs: owned here (type.css). Each role redeclares --font-figs and --lh-figs so the class is
+        a no-op in Head and Display. Set on figure-heavy elements only, never on prose. ------------------ */
+  html[data-skin='pixel'] .pq-figs {
+    font-family: var(--font-figs, var(--font-num));
+    line-height: var(--lh-figs, calc(20px * var(--ui-scale)));
+    font-feature-settings: 'tnum' 1;
+  }
+} /* @layer skin */

@@ -1,0 +1,114 @@
+/* Tabletop (ported from pixel layout): Honest page (scr/honest 1): header, sticky At a glance window, reading column of section windows.
+   Sizes are art px (var(--px)); the reading measure is 256 art px. */
+@layer skin {
+  html[data-skin='tabletop'] .pq-honest {
+    display: grid;
+    grid-template-columns: minmax(0, calc(270 * var(--px))) minmax(0, calc(244 * var(--px)));
+    grid-template-areas:
+      'head glance'
+      'sections glance';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: calc(4 * var(--px));
+    row-gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='tabletop'] .pq-honest-head {
+    grid-area: head;
+  }
+  html[data-skin='tabletop'] .pq-honest-glance {
+    grid-area: glance;
+  }
+  /* Specificity above panel.css (position: relative) so load order does not matter. */
+  html[data-skin='tabletop'] .pq-honest [data-ui='panel'].pq-honest-glance {
+    position: sticky;
+    top: 0;
+  }
+  html[data-skin='tabletop'] .pq-honest-sections {
+    grid-area: sections;
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='tabletop'] .tt-shell--medium .pq-honest {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'glance'
+      'sections';
+    grid-template-rows: none;
+  }
+  html[data-skin='tabletop'] .tt-shell--medium .pq-honest [data-ui='panel'].pq-honest-glance {
+    position: static;
+  }
+  html[data-skin='tabletop'] .pq-honest-h {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    display: inline;
+  }
+  html[data-skin='tabletop'] .pq-honest-h:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--cyan);
+    outline-offset: var(--px);
+  }
+  html[data-skin='tabletop'] .pq-honest-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    max-width: calc(256 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-honest p,
+  html[data-skin='tabletop'] .pq-honest li {
+    margin: 0;
+    font-family: var(--font-read);
+  }
+  html[data-skin='tabletop'] .pq-honest-credits,
+  html[data-skin='tabletop'] .pq-honest-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-honest-credits > li {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-honest-credits > li > [aria-hidden] {
+    flex: none;
+  }
+  html[data-skin='tabletop'] .pq-honest-legend > li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-honest-nav {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin-top: calc(4 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-honest-nav-h {
+    color: var(--ink-soft);
+  }
+  html[data-skin='tabletop'] .pq-honest-nav > [data-ui='button'] {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: var(--target);
+  }
+  html[data-skin='tabletop'] .pq-honest-nav > [data-ui='button'][data-active='true'] {
+    background: var(--band);
+    color: var(--ink);
+  }
+  html[data-skin='tabletop'] .tt-shell--medium .pq-honest-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-skin='tabletop'] .tt-shell--medium .pq-honest-nav-h {
+    grid-column: 1 / -1;
+  }
+}

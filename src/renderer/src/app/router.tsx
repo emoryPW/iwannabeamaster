@@ -11,12 +11,16 @@ import {
   type ReactNode
 } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '@renderer/skins/parts'
 
 function PageLoading(): React.JSX.Element {
   const { t } = useTranslation('common')
   return (
-    <p role="status" data-testid="page-loading" className="text-ink-soft">
-      {t('app.loading')}
+    <p role="status" data-testid="page-loading" data-ui="loading" className="text-ink-soft">
+      <span className="pq-loading-icon" aria-hidden="true">
+        <Icon name="glyph.hourglass" size={16} />
+      </span>
+      <span>{t('app.loading')}</span>
     </p>
   )
 }

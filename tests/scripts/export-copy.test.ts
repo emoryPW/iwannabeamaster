@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { csvField, toCsv } from '../../scripts/export-copy.mjs'
@@ -82,4 +82,18 @@ describe('export:copy', () => {
     const rows = [['k', 'a,"b"\nc', '中文', 'w']]
     expect(parse(toCsv(rows)).slice(1)).toEqual(rows)
   })
+})
+
+describe('export:copy freshness', () => {
+  // docs/release/zh-CN-review.csv must match the locales, so the native reviewer never reads a stale sheet.
+  it('export-copy.mjs --check exits 0', () => {
+    const root = resolve(import.meta.dirname, '../..')
+    expect(() =>
+      execFileSync('node', [resolve(root, 'scripts/export-copy.mjs'), '--check'], {
+        cwd: root,
+        stdio: 'pipe',
+        timeout: 90_000
+      })
+    ).not.toThrow()
+  }, 100_000)
 })

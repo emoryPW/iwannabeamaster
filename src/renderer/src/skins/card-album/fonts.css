@@ -1,0 +1,78 @@
+/* Card Album fonts (OFL, all vendored; licences ship through extraResources, see docs/dev/DEPENDENCIES.md).
+     Cinzel            Latin heading letters         @fontsource/cinzel (latin, 400 700 900)
+     Alegreya Sans     Latin body text and figures   @fontsource/alegreya-sans (latin, 400 500 700 800)
+     Noto Sans SC      Chinese                       assets/fonts/noto-sans-sc-{400,700}.woff2, subset to the characters
+                       the app uses. The script is assets/fonts/subset-noto-sans-sc.py; tests/skins/card-album.fonts.test.ts
+                       fails when a zh-CN string uses a character outside sans-charset.txt (re-run the script then).
+   Only the Latin files of Cinzel and Alegreya Sans are imported. Numbers use Alegreya Sans lining tabular figures
+   (its 1 has a flag and differs from I; Cinzel draws a 1 as a capital I). */
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/cinzel/latin-900.css';
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/alegreya-sans/latin-800.css';
+
+@font-face {
+  font-family: 'Noto Sans SC Album';
+  src: url('./assets/fonts/noto-sans-sc-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans SC Album';
+  src: url('./assets/fonts/noto-sans-sc-700.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Digits and their separators for headings: taken from Alegreya Sans (lining, tabular; the Latin subset keeps lnum
+   and tnum) wherever a heading stack names this face before Cinzel. */
+@font-face {
+  font-family: 'Album Figures';
+  src: url('../../../../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2')
+    format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002C, U+002E, U+003A, U+0025, U+002B, U+002D, U+002F;
+}
+@font-face {
+  font-family: 'Album Figures';
+  src: url('../../../../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-800-normal.woff2')
+    format('woff2');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002C, U+002E, U+003A, U+0025, U+002B, U+002D, U+002F;
+}
+
+/* Role variables. --font-sans is what the body and Tailwind's font-sans read, so the whole app follows.
+   Readable text swaps every role to the bundled sans stack. */
+html[data-skin='card-album'] {
+  --font-body:
+    'Alegreya Sans', 'Noto Sans SC Album', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  --font-head:
+    'Album Figures', 'Cinzel', 'Alegreya Sans', 'Noto Sans SC Album', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', serif;
+  --font-num:
+    'Alegreya Sans', 'Noto Sans SC Album', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-read: var(--font-body);
+}
+html[data-skin='card-album'] body,
+html[data-skin='card-album'] {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html[data-skin='card-album'][data-readable] {
+  --font-read: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-sans: var(--font-read);
+  --font-head: var(--font-read);
+  --font-num: var(--font-read);
+}

@@ -1,0 +1,296 @@
+/* Tabletop celebration art (task S6): the stage, rising sparks and parchment scraps, the d20 roll, the brass stamp,
+   the small coins. Every animation runs once or twice (finite, CEL-04), sits under .tt-anim, and pauses while the
+   window is hidden. */
+@layer skin {
+  html[data-skin='tabletop'] .tt-cel-stage {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 360 / 200;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    background: var(--paper-sunken);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  html[data-skin='tabletop'] .tt-cel-art,
+  html[data-skin='tabletop'] .tt-cel-art > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* Only the pieces that spin or scale about their own centre use the fill box; the placing transforms stay in user space. */
+  html[data-skin='tabletop'] .tt-roll,
+  html[data-skin='tabletop'] .tt-stamp,
+  html[data-skin='tabletop'] .tt-impress,
+  html[data-skin='tabletop'] .tt-flame {
+    transform-box: fill-box;
+  }
+  html[data-skin='tabletop'] .tt-cel-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -58%);
+  }
+
+  /* Flecks: brass sparks and parchment scraps. */
+  html[data-skin='tabletop'] .tt-cel-flecks {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .tt-spark,
+  html[data-skin='tabletop'] .tt-scrap {
+    position: absolute;
+    display: block;
+  }
+  html[data-skin='tabletop'] .tt-spark {
+    background: radial-gradient(circle, #fff3c8 0 25%, var(--brass-lt) 26% 60%, var(--amber) 100%);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+  html[data-skin='tabletop'] .tt-scrap {
+    background: linear-gradient(135deg, var(--parchment-lt), var(--paper-dk));
+    clip-path: polygon(8% 0, 100% 14%, 88% 100%, 0 82%, 14% 46%);
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-rise {
+    animation: tt-rise var(--t, 2600ms) ease-out var(--d, 0ms) 1 both;
+  }
+  @keyframes tt-rise {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) rotate(0deg) scale(0.6);
+    }
+    15% {
+      opacity: 1;
+      transform: translate(calc(var(--dx, 0px) * 0.2), -30px) rotate(40deg) scale(1);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0px), -170px) rotate(var(--rot, 180deg)) scale(0.4);
+    }
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-fall {
+    animation: tt-fall var(--t, 3200ms) ease-in var(--d, 0ms) 1 both;
+  }
+  @keyframes tt-fall {
+    0% {
+      opacity: 0;
+      transform: translate(0, -12px) rotate(0deg);
+    }
+    12% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0px), 230px) rotate(var(--rot, 360deg));
+    }
+  }
+
+  /* Rank up: the hero token hops room to room, then the wax seal is pressed. */
+  html[data-skin='tabletop'] .tt-anim .tt-hop {
+    animation: tt-hop 1.4s ease-in-out 1 both;
+  }
+  @keyframes tt-hop {
+    0% {
+      transform: translate(-172px, 0);
+    }
+    25% {
+      transform: translate(-129px, -16px);
+    }
+    50% {
+      transform: translate(-86px, 0);
+    }
+    75% {
+      transform: translate(-43px, -16px);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-stamp {
+    transform-origin: center;
+    animation: tt-stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.3s 1 both;
+  }
+  @keyframes tt-stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.9) rotate(-8deg);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(0.92) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-tile {
+    animation: tt-fade 0.6s ease-out 1 both;
+  }
+  @keyframes tt-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* The d20 tumbles in and settles on the natural 20. */
+  html[data-skin='tabletop'] .tt-anim .tt-roll {
+    transform-origin: center;
+    animation: tt-roll 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
+  }
+  @keyframes tt-roll {
+    from {
+      opacity: 0;
+      transform: translate(-90px, -26px) rotate(-540deg);
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+
+  /* Level up: the brass stamp comes down on the sheet, leaves its print and lifts away. */
+  html[data-skin='tabletop'] .tt-anim .tt-press {
+    animation: tt-press 1.5s ease-in-out 1 both;
+  }
+  @keyframes tt-press {
+    0% {
+      opacity: 0;
+      transform: translate(-124px, -30px);
+    }
+    25% {
+      opacity: 1;
+      transform: translate(-124px, 42px);
+    }
+    45% {
+      opacity: 1;
+      transform: translate(-124px, 42px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-impress {
+    transform-origin: center;
+    animation: tt-impress 0.4s ease-out 0.4s 1 both;
+  }
+  @keyframes tt-impress {
+    from {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Master: the crown drops onto the last room. Streak: the torch glows and flickers twice. */
+  html[data-skin='tabletop'] .tt-anim .tt-drop {
+    animation: tt-drop 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) 1 both;
+  }
+  @keyframes tt-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-70px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-rays {
+    animation: tt-fade 1.6s ease-out 0.5s 1 both;
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-glow {
+    animation: tt-fade 1.2s ease-in-out 2 alternate both;
+  }
+  html[data-skin='tabletop'] .tt-anim .tt-flame {
+    transform-origin: 50% 100%;
+    animation: tt-flicker 0.6s ease-in-out 2 alternate both;
+  }
+  @keyframes tt-flicker {
+    from {
+      transform: scale(1, 1);
+    }
+    to {
+      transform: scale(0.92, 1.1);
+    }
+  }
+
+  /* Light beats: a small coin. Targets are decorative; the text of the beat carries the meaning. */
+  html[data-skin='tabletop'] .tt-light {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 2px;
+    color: var(--ink);
+    background: radial-gradient(circle at 35% 30%, var(--brass-lt), var(--brass) 70%);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--brass-lt);
+  }
+  html[data-skin='tabletop'] .tt-light[data-size='24'] {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  html[data-skin='tabletop'] .tt-light[data-shape='gilt'] {
+    background: radial-gradient(circle at 35% 30%, #fff3c8, var(--brass-lt) 55%, var(--brass));
+    box-shadow:
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 3px var(--ink),
+      0 0 0 1px var(--brass-lt);
+  }
+  html[data-skin='tabletop'] .tt-light-num {
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1;
+  }
+  html[data-skin='tabletop'] .tt-light > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  html[data-hidden] .tt-anim,
+  html[data-hidden] .tt-anim * {
+    animation-play-state: paused !important;
+  }
+  /* The OS setting also gives the final frame (the part draws it without .tt-anim under the app's own setting). */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='tabletop'] .tt-anim,
+    html[data-skin='tabletop'] .tt-anim * {
+      animation: none !important;
+    }
+  }
+  html[data-skin='tabletop'] .pq-cel-stagebox {
+    width: min(100%, 360px);
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  html[data-skin='tabletop'] .pq-cel-confetti canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Adventurer's Handbook",
+  "tagline": "A dungeon map on a walnut table, one floor at a time.",
+  "floor": {
+    "label": "Floor {{n}} of {{total}}",
+    "name": {
+      "0": "Camp",
+      "1": "Torch Hall",
+      "2": "First Door",
+      "3": "Anvil Room",
+      "4": "Lantern Hall",
+      "5": "Stairs",
+      "6": "Treasure Room",
+      "7": "Mask Gallery",
+      "8": "Mine",
+      "9": "Crown Vault",
+      "10": "Star Chamber",
+      "11": "Trophy Hall"
+    }
+  },
+  "camp": {
+    "title": "Camp",
+    "lit": "{{count}} logs lit",
+    "fire_one": "Campfire: {{count}} log lit, {{more}} more to match your best ({{best}})",
+    "fire_other": "Campfire: {{count}} logs lit, {{more}} more to match your best ({{best}})",
+    "fireBest_one": "Campfire: {{count}} log lit, your best so far",
+    "fireBest_other": "Campfire: {{count}} logs lit, your best so far",
+    "fireNone": "Campfire: no logs lit yet",
+    "perLog_one": "1 log = {{count}} day",
+    "perLog_other": "1 log = {{count}} days",
+    "more_one": "{{count}} more log to match your best",
+    "more_other": "{{count}} more logs to match your best"
+  },
+  "map": {
+    "title": "Dungeon map",
+    "hoursShort": "h",
+    "floor": "Floor",
+    "here": "You are here"
+  }
+}

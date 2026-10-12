@@ -6,6 +6,7 @@ import type { TreeRowView } from '@shared/views'
 import { useDispatch } from '@renderer/data'
 import { Button } from '@renderer/ui/Button'
 import { Dialog } from '@renderer/ui/Dialog'
+import { FIELD_CLASS } from '@renderer/ui/Field'
 import { isComposing } from '@renderer/ui/ime'
 import { useFmt } from './format'
 
@@ -69,7 +70,7 @@ export function DeleteNodeDialog({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="pq-delete flex flex-col gap-3">
         <p className="text-ink-soft">
           {t(row.hasChildren ? 'delete.summaryTree' : 'delete.summaryLeaf', {
             hours: fmt.hours(row.rolledSec)
@@ -83,6 +84,7 @@ export function DeleteNodeDialog({
             <label className="flex items-start gap-2">
               <input
                 type="radio"
+                className="pq-radio"
                 name={group}
                 data-testid="delete-mode-reassign"
                 checked={mode === 'reassign'}
@@ -96,6 +98,7 @@ export function DeleteNodeDialog({
             <label className="flex items-start gap-2">
               <input
                 type="radio"
+                className="pq-radio"
                 name={group}
                 data-testid="delete-mode-cascade"
                 checked={mode === 'cascade'}
@@ -126,7 +129,8 @@ export function DeleteNodeDialog({
                   void confirm()
                 }
               }}
-              className="w-full rounded-lg border border-line-strong bg-paper px-3 py-2"
+              data-ui="field"
+              className={FIELD_CLASS}
             />
           </div>
         ) : null}

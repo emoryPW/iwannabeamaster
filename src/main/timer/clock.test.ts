@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createClock, parseScale } from './clock'
+import { createClock, parseScale, parseStart } from './clock'
 import { createElectronPowerPort } from './power'
 
 function sources() {
@@ -31,6 +31,26 @@ describe('createClock', () => {
     s.adv(1000)
     expect(c.wallNow()).toBe(1_001_000)
     expect(c.monoNow()).toBe(1500)
+  })
+
+  it('starts at IWBAM_TIME_START when unpackaged and ignores it when packaged', () => {
+    const t0 = Date.parse('2026-10-05T12:00:00Z')
+    const s = sources()
+    const c = createClock({
+      scale: '60',
+      start: String(t0),
+      packaged: false,
+      wall: s.wall,
+      mono: s.mono
+    })
+    expect(c.wallNow()).toBe(t0)
+    s.adv(1000)
+    expect(c.wallNow()).toBe(t0 + 60_000)
+    expect(parseStart('2026-10-05T12:00:00Z')).toBe(t0)
+    for (const bad of [undefined, '', 'x', -1]) expect(parseStart(bad)).toBeNull()
+    const p = sources()
+    const cp = createClock({ start: String(t0), packaged: true, wall: p.wall, mono: p.mono })
+    expect(cp.wallNow()).toBe(1_000_000)
   })
 
   it('falls back to 1 for bad scales and uses real time by default', () => {

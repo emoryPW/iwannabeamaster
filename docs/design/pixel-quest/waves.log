@@ -1,0 +1,23 @@
+2026-10-08T04:10:39Z	pre-R0 baseline (main 2d95177 + docs/design)	80f732dd33273284f383981f5a7ea424dfa54855
+2026-10-08T05:34:03Z	post-R0 (verify green)	598b5d9bc1bfd16649be2c2b4208265dd411e2c1
+2026-10-08T10:50:58Z	post-R1 (gates green; stray devTransport.test.ts removed)	63bfdb1945837f603aa43338fd1c8d018f10c50c
+2026-10-08T11:08:33Z	post-R1x (1 red icon test pending R1y2)	8b709a5181b3c4d08cfedff227ed556b5ab893fa
+2026-10-08T11:16:10Z	post-R1y (verify green, 2161 tests)	079a349475a43401a539ca7459c3e3db4acdd94f
+2026-10-08T16:12:09Z	post-R2 (typecheck red: beatText; 3 tests red: boundary x2, SKN-15)	8cfcd5f9ccc53a08b263a1a367fd7e1eb5a70e99
+2026-10-08T16:21:35Z	post-R2x (verify green, 2296 tests)	04cd805dc61850224b1cfb81a146dc2825537069
+2026-10-08T21:50:04Z	post-R3 (verify green, 2424 tests)	440242c2360488562fe2f070104ac37561f4ea3a
+2026-10-09T02:14:52Z	post-R3 + orchestrator fixes (verify green)	c79d5c7a458c98ae80fca010c179ffaa3614648d
+2026-10-09T02:32:25Z	post-R3x (verify green, 2443 tests)	3891ee2d1645fdd6c4293dc78b8bac5ca9ff80dd
+2026-10-09T07:29:10Z	post-R4 (verify green, 2635 tests)	11d1110b255b0c49c2e8fb0f1407d53ce7feb791
+2026-10-09T15:05:52Z	post-R4x (verify green, 2666 tests)	57aa9ee9ac3f2d58b2301deee70e7b2364022dcc
+2026-10-10T03:30:28Z	post-R5x (verify green, 2704 pass/4 skipped, 45 E2E, 72 PNG/JSON; CP2 awaits owner)	2d7578608c005e42b047603a35f1dddde95daff5
+2026-10-10T06:29:37Z	post-R5x resume closure (fresh verify, 45 E2E, perf/TZ, 72 PNG/JSON; CP2 awaits owner)	87da5e28571bad6bb5d003c61dd13579a079def4
+2026-10-10T08:18:15Z	pre-progression-visuals (2026-10-10 feedback; Sonnet medium coding)	677b831e56e5add333bef8673aae4aa75de88d8c
+2026-10-10T15:13:56Z	post-progression-visuals (2740 pass/4 skipped;47 E2E; coverage green; true counts pending, local preview only)	d019fbd2614c7a48b56257fc44d83f95552e7c1d
+2026-10-10T15:23:01Z	post-progression-final (verified production visuals;2740 unit/47 E2E; final docs; simulated materials only)	2f23b76878804585ce0638b34664d5d759ebea39
+2026-10-10T15:46:51Z	pre-character-credit (UTF8 fixed; face/accessory request; preserve existing visual work)	8fc33e13f87bb550e636d89f1ee80e0cc5c97de6
+2026-10-10T17:33:44Z	post-character-credit (UTF8;6faces4hair3skin;earned accessory unlocks;2850 unit/49 E2E; actual narrow clicks)	86d1a4d248dbc51a96cd9b3ddd997f4b3a2efe7b
+2026-10-10T17:36:31Z	post-character-final (UTF8 fixed; original selectable faces; actual credit accessory system;2850 unit/49 E2E; corrected evidence docs)	76fb5e90f0d113062810b373763f57d025252cf0
+2026-10-10T17:45:16Z	pre-material-heat-head-refinement (distinct effects, robust continuous heat, removable crowns)	76d76cca6f7cc601362ab6b12a905340596d1ec3
+2026-10-10T19:19:30Z	pre-designer-fixes (RH1-4 verified 2919 unit/50 E2E; Opus xhigh design review: heat compressed, prod rays hidden, readable HUD clip)	f40bfee65f41dfd910fd78f21b38e3ffc001fa28
+2026-10-10T19:39:20Z	post-designer-fixes (fence heat 0 false caps; visible tiered promotion lights; readable HUD compact hours; 2942 unit/54 E2E; REFINEMENT-2026-10-10.zh-CN.md)	7be7ca5494f26c913e44877d8f5673b65059ca04

@@ -19,6 +19,7 @@ export function HatchedBar({ segments, label, height = 12 }: HatchedBarProps): R
   return (
     <div
       role="img"
+      data-ui="hatched"
       aria-label={`${label}: ${segments.map((s) => `${s.label} ${s.value}`).join(', ')}`}
       className="flex w-full overflow-hidden rounded-full bg-paper-sunken"
       style={{ height }}

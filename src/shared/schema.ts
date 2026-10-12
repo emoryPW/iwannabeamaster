@@ -26,6 +26,15 @@ import type { Command, StoreCommand } from './contract'
 import { ID_MAX_LEN, isId } from './ids'
 import type { Result } from './result'
 import { err, ok } from './result'
+import {
+  ACCESSORY_IDS,
+  DEFAULT_COSMETICS,
+  FACE_IDS,
+  HAIR_IDS,
+  HEADWEAR_IDS,
+  SKIN_IDS
+} from './cosmetics'
+import { DEFAULT_SKIN, SKINS } from './skins'
 import type {
   Benchmark,
   DevicePrefs,
@@ -203,11 +212,27 @@ const prefsShape = {
   volume: z.number().min(0).max(1),
   quiet: z.boolean(),
   resultsMode: z.enum(['events', 'always', 'never']),
-  lastNodeId: id.nullable()
+  lastNodeId: id.nullable(),
+  skin: z.enum(SKINS),
+  readableText: z.boolean(),
+  flashyOutline: z.boolean(),
+  avatarFace: z.enum(FACE_IDS),
+  avatarHair: z.enum(HAIR_IDS),
+  avatarSkin: z.enum(SKIN_IDS),
+  avatarAccessory: z.enum(ACCESSORY_IDS),
+  avatarHeadwear: z.enum(HEADWEAR_IDS)
 }
 export const DevicePrefsSchema: z.ZodType<DevicePrefs> = z.strictObject({
   deviceId: id,
-  ...prefsShape
+  ...prefsShape,
+  skin: z.enum(SKINS).default(DEFAULT_SKIN),
+  readableText: z.boolean().default(false),
+  flashyOutline: z.boolean().default(false),
+  avatarFace: z.enum(FACE_IDS).default(DEFAULT_COSMETICS.face),
+  avatarHair: z.enum(HAIR_IDS).default(DEFAULT_COSMETICS.hair),
+  avatarSkin: z.enum(SKIN_IDS).default(DEFAULT_COSMETICS.skin),
+  avatarAccessory: z.enum(ACCESSORY_IDS).default(DEFAULT_COSMETICS.accessory),
+  avatarHeadwear: z.enum(HEADWEAR_IDS).default('rank')
 })
 const PrefsPatchSchema = z.strictObject(prefsShape).partial()
 

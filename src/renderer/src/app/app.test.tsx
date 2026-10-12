@@ -1,5 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '@renderer/App'
 import { applyAppearance, appearanceFromHash } from './appearance'
 import { DialogHosts, HeaderSlots } from './hosts'
@@ -9,7 +9,7 @@ import { createRouter, ROUTE_PATTERNS } from './router'
 import { defaultRoutes } from './routes'
 import { NAV_ITEMS, Shell } from './Shell'
 import { CoreProvider } from './providers'
-import { createTestCore, renderWithCore } from '@renderer/data/testing'
+import { createTestCore, renderWithCore, settle } from '@renderer/data/testing'
 
 const stubRoutes = {
   home: () => <p>stub home</p>,
@@ -166,5 +166,32 @@ describe('APP-02 appearance and i18n', () => {
     expect(en.t('common:duration.minutes', { count: 1 })).toBe('1 minute')
     expect(en.t('common:duration.minutes', { count: 2 })).toBe('2 minutes')
     expect(zh.t('common:duration.minutes', { count: 1 })).toBe('1 分钟')
+  })
+})
+
+describe('SHL-09 HUD data', () => {
+  it('is not recomputed on timer ticks and the page has one h1', async () => {
+    const hud = await import('@core/views/questHud')
+    const spy = vi.spyOn(hud, 'hudView')
+    window.location.hash = '#/home'
+    const core = createTestCore({ demo: true })
+    renderWithCore(<Shell router={createRouter({ routes: stubRoutes })} />, { core })
+    await settle()
+    expect(document.querySelectorAll('h1')).toHaveLength(1)
+    await core.dispatch({
+      t: 'timer.start',
+      nodeId: core.store.toSaveData().nodes[0].id,
+      mode: 'stopwatch'
+    })
+    await settle()
+    const before = spy.mock.calls.length
+    expect(before).toBeGreaterThan(0)
+    for (let i = 0; i < 3; i++) {
+      core.clock.advance(60_000)
+      await settle(() => core.transport.tick())
+    }
+    expect(spy.mock.calls.length).toBe(before)
+    spy.mockRestore()
+    window.location.hash = ''
   })
 })

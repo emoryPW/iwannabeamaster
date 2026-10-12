@@ -1,0 +1,186 @@
+/* Pixel Quest HD: AchievementItem (scr/achievements 3, DS 4.5, 5.9). Sizes are art px.
+   Frame sprites are SVG; this file places the glyph, the name chip, the line and the meter. */
+@layer skin {
+  html[data-skin='pixel'] .pq-item {
+    box-sizing: border-box;
+    display: block;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-text, inherit);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    --font-figs: var(--font-num);
+    --lh-figs: calc(10 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-item h4 {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* ---- art: frame sprite with the glyph centred on it ---- */
+  html[data-skin='pixel'] .pq-item-art {
+    position: relative;
+    display: block;
+    flex: none;
+    width: calc(var(--art) * var(--px));
+    height: calc(var(--art) * var(--px));
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] .pq-item-art > svg {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-item-glyph {
+    position: absolute;
+    left: calc(var(--off) * var(--px));
+    top: calc(var(--off) * var(--px));
+    display: block;
+    line-height: 0;
+  }
+  html[data-skin='pixel'] .pq-item-glyph > svg {
+    display: block;
+  }
+  /* locked: a dim silhouette with a silver highlight edge; next and hidden: the track colour */
+  html[data-skin='pixel'] .pq-item-glyph[data-tone='locked'] .pq-icon {
+    --ic-hi: var(--ink-soft) !important;
+    --ic-lt: var(--track) !important;
+    --ic-base: var(--track) !important;
+  }
+  html[data-skin='pixel'] .pq-item-glyph[data-tone='track'] .pq-icon {
+    --ic-hi: var(--track) !important;
+    --ic-lt: var(--track) !important;
+    --ic-base: var(--track) !important;
+  }
+  /* in-game only: a dithered lower frame edge (a pattern, not a colour) */
+  html[data-skin='pixel'] .pq-item-art[data-in-game-only]::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--art) * var(--px) / 4);
+    right: calc(var(--art) * var(--px) / 4);
+    bottom: 0;
+    height: calc(2 * var(--px));
+    background: repeating-conic-gradient(var(--ink-soft) 0 25%, var(--deep) 0 50%) 0 0 /
+      calc(2 * var(--px)) calc(2 * var(--px));
+  }
+
+  /* ---- slot: 60 x 64 ---- */
+  html[data-skin='pixel'] .pq-item[data-size='slot'] {
+    width: calc(60 * var(--px));
+    height: calc(64 * var(--px));
+    overflow: hidden;
+    text-align: center;
+  }
+  html[data-skin='pixel'] .pq-item-plate {
+    position: relative;
+    display: block;
+    width: calc(40 * var(--px));
+    height: calc(39 * var(--px));
+    margin: 0 auto;
+  }
+  html[data-skin='pixel'] .pq-item-meter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    background: var(--pq-void);
+    padding: var(--px);
+  }
+  html[data-skin='pixel'] .pq-item[data-size='slot'] .pq-item-name {
+    position: relative;
+    box-sizing: border-box;
+    width: calc(54 * var(--px));
+    height: calc(16 * var(--px));
+    margin: 0 auto;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    background: var(--deep);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  html[data-skin='pixel'] .pq-item[data-state='locked'] .pq-item-name,
+  html[data-skin='pixel'] .pq-item[data-state='hidden'] .pq-item-name {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-item[data-size='slot'] .pq-item-line {
+    margin: 0;
+    height: calc(9 * var(--px));
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-item[data-state='earned'] .pq-item-line {
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-item[data-state='next'] .pq-item-line {
+    color: var(--accent);
+  }
+  /* the 6 art px meter: continuous (not the 10 blocks of the shell strip) */
+  html[data-skin='pixel'] .pq-item [role='progressbar'][data-variant='strip'] {
+    width: 100%;
+    height: calc(6 * var(--px));
+    -webkit-mask: none;
+    mask: none;
+    background: var(--track);
+  }
+
+  /* ---- detail: sprite above the text (Full), beside it below the Full tier ---- */
+  html[data-skin='pixel'] .pq-item[data-size='detail'] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-wall:not([data-tier='full']) .pq-item[data-size='detail'] {
+    flex-direction: row;
+  }
+  html[data-skin='pixel'] .pq-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  html[data-skin='pixel'] .pq-item-text > * {
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-item-title {
+    overflow-wrap: anywhere;
+  }
+  html[data-skin='pixel'] .pq-item-body {
+    font-family: var(--font-text, inherit);
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-item-line {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-item-tier {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-item-pips {
+    display: inline-flex;
+    flex: none;
+    gap: var(--px);
+  }
+  html[data-skin='pixel'] .pq-item-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- mini: 28 x 28 ---- */
+  html[data-skin='pixel'] .pq-item[data-size='mini'] {
+    display: inline-block;
+    width: calc(28 * var(--px));
+    height: calc(28 * var(--px));
+    vertical-align: middle;
+  }
+}

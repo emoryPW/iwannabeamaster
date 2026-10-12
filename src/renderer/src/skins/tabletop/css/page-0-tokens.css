@@ -1,0 +1,32 @@
+/* Tabletop page layer: the page stylesheets (page-*.css) were ported from the pixel layout rules (same host class
+   hooks: pq-home, pq-lg, pq-set ...) by scripts/port-page-css.mjs --config assets/port-page-css.config.json. They size in
+   `var(--px)` and read a few pixel palette names; this file maps them onto the parchment palette. Non-gated custom
+   properties (tokens.css holds only the SKN-12 blocks). */
+@layer skin {
+  html[data-skin='tabletop'] {
+    --px: 2px;
+    --tpx: 1px;
+    --font-text: var(--font-sans);
+    --font-display: var(--font-head);
+    --pq-font-head: var(--font-head);
+    --deep: var(--paper-sunken);
+    --track: var(--paper-sunken);
+    --panel: var(--paper-raised);
+    --band: var(--paper-mute);
+    --band-hi: var(--brass-lt);
+    --band-pressed: var(--paper-dk);
+    --cyan: var(--oxblood);
+    --lime: var(--forest-ink);
+    --rose: var(--wax);
+    --pq-cyan: var(--oxblood);
+    --pq-white: var(--ink);
+    --pq-yellow: var(--brass);
+    --pq-gold: var(--brass);
+    --pq-silver: var(--line);
+    --pq-void: var(--ink);
+    --pq-ink-soft: var(--ink-soft);
+    --pq-slate: var(--ink-soft);
+    --pq-panel-sunken: var(--paper-sunken);
+    --pq-ui-hi: var(--parchment-lt);
+  }
+}

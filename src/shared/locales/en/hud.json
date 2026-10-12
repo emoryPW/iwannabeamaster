@@ -1,0 +1,53 @@
+{
+  "skip": "Skip to the page",
+  "menu": {
+    "title": "Menu"
+  },
+  "group": "Status",
+  "hero": {
+    "open": "Open {{title}}: {{level}}, {{rank}}",
+    "none": "No mastery yet",
+    "noneHint": "Start one and your level shows up here.",
+    "line": "{{into}}/{{span}} {{unit}} to Lv {{next}}: {{left}} {{unit}}",
+    "xp": "({{done}} / {{total}} {{xp}})",
+    "xpBar": "Level {{level}}: {{done}} of {{total}} XP",
+    "pip_one": "1 pip = {{count}} {{unit}}",
+    "pip_other": "1 pip = {{count}} {{unit}}",
+    "label": "{{title}}, {{level}}, {{rank}}. {{line}}"
+  },
+  "practice": {
+    "title": "Practice Lv {{level}}",
+    "allTime": "all time",
+    "help": "All your practice added up, prior experience included. Level is the square root of the hours, rounded down."
+  },
+  "others": {
+    "more": "More masteries",
+    "moreCount_one": "{{count}} more mastery",
+    "moreCount_other": "{{count}} more masteries",
+    "toRank": "{{time}} to {{rank}}"
+  },
+  "streak": {
+    "best": "Best: {{count}}"
+  },
+  "today": {
+    "title": "Today",
+    "of": "{{done}} of {{target}}",
+    "met": "Daily target met",
+    "left": "{{left}} to go",
+    "bonus": "+{{bonus}} extra"
+  },
+  "goals": {
+    "label": "Next goals",
+    "level": "Next level",
+    "rank": "Next rank",
+    "item": "Next item",
+    "levelTip": "{{time}} of practice to Lv {{next}}",
+    "rankTip": "{{time}} of practice to {{rank}}",
+    "itemTip": "{{name}}: {{time}} to go",
+    "top": "Top rank",
+    "none": "Nothing next"
+  },
+  "options": {
+    "open": "Practice options"
+  }
+}

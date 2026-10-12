@@ -1,0 +1,69 @@
+/* Card Album material tokens (MaterialBadge, task S4): card foils, --mat-<material>-<n>. Stops 1..3 are the foil
+   gradient of the mockup (light, body, light); higher numbers are accents (veins, glints, plate rims).
+   Kept out of tokens.css so that file holds exactly the three SKN-12 blocks. Non-gated: decoration only. */
+html[data-skin='card-album'] {
+  /* silver foil */
+  --mat-silver-1: #f3f5f8;
+  --mat-silver-2: #a9b1bc;
+  --mat-silver-3: #e4e8ee;
+  --mat-silver-4: #6c7480;
+  /* gold foil */
+  --mat-gold-1: #ffe9a0;
+  --mat-gold-2: #d9a528;
+  --mat-gold-3: #f6d571;
+  --mat-gold-4: #8a6410;
+  /* diamond prism foil */
+  --mat-diamond-1: #e8fcff;
+  --mat-diamond-2: #8fd7e8;
+  --mat-diamond-3: #ffffff;
+  --mat-diamond-4: #c9b8f6;
+  --mat-diamond-5: #ffd9ec;
+  /* obsidian black foil with red veins */
+  --mat-obsidian-1: #4c3f63;
+  --mat-obsidian-2: #14101c;
+  --mat-obsidian-3: #5b4c78;
+  --mat-obsidian-vein-1: #c8323a;
+  --mat-obsidian-vein-2: #ff7a6a;
+  /* crystal violet foil */
+  --mat-crystal-1: #ffe0f0;
+  --mat-crystal-2: #e7a7d8;
+  --mat-crystal-3: #d8f0ff;
+  --mat-crystal-4: #9a6bd0;
+  /* starfield foil */
+  --mat-starlight-1: #3b2c7e;
+  --mat-starlight-2: #8a74e0;
+  --mat-starlight-3: #f6e27a;
+  --mat-starlight-4: #170f3a;
+  --mat-starlight-5: #ffffff;
+  /* red-gold master foil */
+  --mat-master-1: #e8606e;
+  --mat-master-2: #8f1f2e;
+  --mat-master-3: #f08a6a;
+  --mat-master-4: #f2c14e;
+  --mat-master-5: #ffe9a0;
+  /* ivory-gold grand master foil */
+  --mat-grandmaster-1: #c4a4f8;
+  --mat-grandmaster-2: #5b2fa0;
+  --mat-grandmaster-3: #e2ccff;
+  --mat-grandmaster-4: #f3ead0;
+  --mat-grandmaster-5: #d9a528;
+  /* phoenix flame foil */
+  --mat-legend-1: #ffc45a;
+  --mat-legend-2: #e8561c;
+  --mat-legend-3: #ffe08a;
+  --mat-legend-4: #8f2a0c;
+  --mat-legend-5: #fff2c0;
+  /* jade foil */
+  --mat-myth-1: #7befcb;
+  --mat-myth-2: #127a66;
+  --mat-myth-3: #c0f8e8;
+  --mat-myth-4: #0b4d40;
+  --mat-myth-5: #f2f6c8;
+  /* holographic rainbow (eternal) */
+  --mat-eternal-1: #ff8aa8;
+  --mat-eternal-2: #ffd36b;
+  --mat-eternal-3: #8dffb8;
+  --mat-eternal-4: #7fdcff;
+  --mat-eternal-5: #c39bff;
+  --mat-eternal-6: #ff8aa8;
+}

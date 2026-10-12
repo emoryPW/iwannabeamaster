@@ -2,6 +2,7 @@
 import type { TFunction } from 'i18next'
 import type { Beat } from '@core/celebration'
 import { getDefinitions, type AchievementDef } from '@shared/achievements'
+import { MATERIAL_IDS } from '@shared/materials'
 import { RANKS } from '@shared/ranks'
 import { formatDate, formatHours, formatNumber } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
@@ -18,7 +19,13 @@ export interface BeatText {
 }
 
 /** `today` (the app's practice day) lets the daily-target beat tell an entry for another day apart. */
-export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): BeatText {
+export function beatText(
+  beat: Beat,
+  t: TFunction,
+  lang: Lang,
+  today?: string,
+  levelLeftSec?: number | null
+): BeatText {
   switch (beat.kind) {
     case 'achievement': {
       const def = definitionOf(beat.keys[0])
@@ -35,7 +42,27 @@ export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): 
           rank: rank?.name[lang] ?? '',
           hours: formatHours(lang, (rank?.minHours ?? 0) * 60, units, 0)
         }),
-        detail: null
+        detail:
+          beat.levelAlso !== null
+            ? t('celebrations:rankUp.alsoLevel', { level: beat.levelAlso })
+            : null
+      }
+    }
+    case 'levelUp': {
+      const level = beat.level ?? 0
+      const units = { h: t('common:unit.hours'), min: t('common:unit.minutes') }
+      return {
+        title: t('celebrations:level.title', { level }),
+        // What is left in the new level: the real remainder when known, else the full 2 * level + 1 hours.
+        detail: t('celebrations:level.detail', {
+          left: formatHours(
+            lang,
+            levelLeftSec != null ? Math.ceil(levelLeftSec / 60) : (2 * level + 1) * 60,
+            units,
+            0
+          ),
+          next: level + 1
+        })
       }
     }
     case 'dailyTarget': {
@@ -51,6 +78,17 @@ export function beatText(beat: Beat, t: TFunction, lang: Lang, today?: string): 
       return { title: t('celebrations:benchmark.title'), detail: null }
     case 'node':
       return { title: t('celebrations:node.title'), detail: null }
+    case 'material': {
+      const badge = beat.keys[0] ?? ''
+      const material = MATERIAL_IDS[beat.rank ?? 0] ?? MATERIAL_IDS[0]
+      return {
+        title: t('celebrations:material.title', {
+          badge: t(`materials:badge.${badge}.name`),
+          material: t(`materials:material.${material}`)
+        }),
+        detail: t(`materials:badge.${badge}.rule`)
+      }
+    }
     case 'restToken':
       return {
         title: t(

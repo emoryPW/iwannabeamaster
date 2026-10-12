@@ -1,0 +1,56 @@
+/* Pixel Quest HD: fog map and branch marks (scr/mastery 1.1). Sizes are art px. */
+@layer skin {
+  html[data-skin='pixel'] .pq-fog {
+    display: flex;
+    gap: calc(6 * var(--px));
+    align-items: flex-start;
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-fog-canvas {
+    flex: none;
+    image-rendering: pixelated;
+  }
+  html[data-skin='pixel'] .pq-fog-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: calc(64 * var(--px));
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    font-family: var(--font-text, inherit);
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(8 * var(--px));
+    color: var(--ink);
+  }
+  html[data-skin='pixel'] .pq-fog-legend > li {
+    display: flex;
+    gap: calc(2 * var(--px));
+    align-items: flex-start;
+  }
+  html[data-skin='pixel'] .pq-fog-legend > li:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 calc(var(--px)) var(--pq-cyan, var(--accent));
+  }
+  html[data-skin='pixel'] .pq-fog-legend > li > svg {
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-branch-row {
+    position: relative;
+    width: calc(20 * var(--px));
+    height: calc(20 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-branch-row > svg:last-of-type {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  html[data-skin='pixel'] .pq-branch-chip > svg {
+    flex: none;
+  }
+}

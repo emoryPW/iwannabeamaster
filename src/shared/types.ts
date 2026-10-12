@@ -1,4 +1,7 @@
 // Domain entities (PLAN 5.1, 5.5, 5.9). The zod schemas in schema.ts are the source of truth for bounds.
+import type { AccessoryId, FaceId, HairId, HeadwearId, SkinId } from './cosmetics'
+import type { Skin } from './skins'
+
 export type Id = string
 export type EpochMs = number
 /** 'YYYY-MM-DD': derived for sessions; Benchmark.targetDate and PlanBlock.day store a user-chosen one. */
@@ -95,6 +98,14 @@ export interface DevicePrefs {
   quiet: boolean
   resultsMode: 'events' | 'always' | 'never'
   lastNodeId: Id | null
+  skin: Skin
+  readableText: boolean
+  flashyOutline: boolean
+  avatarFace: FaceId
+  avatarHair: HairId
+  avatarSkin: SkinId
+  avatarAccessory: AccessoryId
+  avatarHeadwear: HeadwearId
 } // device.json, never synced
 
 export const STAT_NAMES = [

@@ -102,3 +102,32 @@ export async function resultsAlways(
   })
   if (!r.ok) throw new Error(`prefs.update: ${r.code}`)
 }
+
+type DayStartHour = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+/**
+ * Pins the day-start hour to the 0..6 value farthest (in local time) from "now", so a run at the harness's
+ * 60x clock (16 s is about 16 app minutes) never crosses a practice-day boundary. Without it a spec started
+ * shortly before 04:00 local sees its block day and its session day differ.
+ */
+export async function pinDayStart(page: Page): Promise<DayStartHour> {
+  const hour = await page.evaluate((): DayStartHour => {
+    const hours = [0, 1, 2, 3, 4, 5, 6] as const
+    const d = new Date()
+    const at = d.getHours() + d.getMinutes() / 60
+    let best: DayStartHour = 4
+    let far = -1
+    for (const h of hours) {
+      const diff = Math.abs(at - h)
+      const gap = Math.min(diff, 24 - diff)
+      if (gap > far) {
+        far = gap
+        best = h
+      }
+    }
+    return best
+  })
+  const r = await invoke(page, 'core:dispatch', { t: 'settings.update', dayStartHour: hour })
+  if (!r.ok) throw new Error(`settings.update: ${r.code}`)
+  return hour
+}

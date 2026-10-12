@@ -1,0 +1,21 @@
+Chinese character coverage report for Pixel Quest HD
+Recorded from the tool output (not hand-written).
+Commands:
+  node docs/design/pixel-quest/tools/collect-chars.mjs . > chars.json
+  python3 docs/design/pixel-quest/tools/check-zh-coverage.py chars.json src/renderer/src/skins/pixel/assets/fonts/fusion-pixel-12-zh_hans-gb2312.woff2
+
+Output:
+  GB2312 level1=3755 level2=3008
+  == fusion-pixel-12-zh_hans-gb2312.woff2 cmap size 6832
+    locales-zh-CN  CJK 533/533 covered; other 13/13; missing CJK='' missing other=''
+    data-modules   CJK 358/358 covered; other 8/8; missing CJK='' missing other=''
+    locales-en     CJK 4/4 covered; other 1/1; missing CJK='' missing other=''
+    GB2312 L1 3755/3755 (100.0%) L2 2865/3008 (95.2%)
+    missing L1 sample: ''
+
+Summary (task card figures, consistent with the run above): 668 of 668 ideographs and 14 of 14 punctuation
+marks found; no character missing.
+
+Characters outside the subset (accepted fallback to Noto Sans SC per glyph):
+  U+221E INFINITY SIGN (used by DurationField)
+  Any character a player types into a title that is outside GB2312

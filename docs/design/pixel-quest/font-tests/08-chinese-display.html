@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Pixel Quest HD font test 08: Simplified Chinese digits, punctuation, headings and banners</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pixel-fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/noto-sans-sc/wght.css">
+<style>
+  /* Local experiments only (rejected candidates, kept as evidence): digits from Fusion's own Latin. */
+  @font-face { font-family: 'Z2 Text'; src: url('file:///tmp/iwbam-assets/fonts/subset/fusion-pixel-12-zh_hans-gb2312.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'Z2 Text'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-10-latin.woff2') format('woff2'); font-display: block; size-adjust: 155.5556%;
+    unicode-range: U+0020-0024, U+0026-002A, U+002D, U+003B-007E, U+00A0-00B6, U+00B8-00FF, U+2022, U+203A; }
+  :root { --void:#1A1C2C; --navy:#29366F; --blue:#3B5DC9; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  * { box-sizing: border-box; }
+  body { margin:0; width:1280px; background:var(--void); color:var(--white); font:12px monospace; -webkit-font-smoothing:antialiased; font-synthesis:none; }
+  h1 { font:13px/16px monospace; margin:8px 12px 6px; color:var(--silver); font-weight:400; }
+  h2 { font:12px monospace; color:var(--yellow); margin:8px 0 3px; font-weight:400; }
+  .tiers { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:0 12px 12px; align-items:start; }
+  .tier { background:var(--navy); padding:8px; }
+  .tier > h3 { font:11px monospace; color:var(--silver); margin:0 0 4px; font-weight:400; }
+  .row { display:grid; grid-template-columns: 96px 1fr; gap:6px; align-items:start; margin-bottom:5px; }
+  .lab { color:var(--silver); font:10px/12px monospace; padding-top:2px; }
+  .box { outline:1px solid rgba(255,80,80,.55); }
+  .y { color:var(--yellow); } .c { color:var(--cyan); } .s { color:var(--silver); }
+  .z2 { font-family:'Z2 Text','Noto Sans SC Variable'; font-size:calc(12px*var(--ui-scale)); line-height:calc(20px*var(--ui-scale)); }
+  /* the alternative the owner may pick: pixel Chinese in Head and Display (Fusion x2 and x3) */
+  .head-pixel { font-family:'PQ Head Pixel','Noto Sans SC Variable'; font-size:calc(24px*var(--ui-scale)); line-height:calc(32px*var(--ui-scale)); }
+  .disp-pixel { font-family:'PQ Display Pixel','Noto Sans SC Variable'; font-size:calc(36px*var(--ui-scale)); line-height:calc(40px*var(--ui-scale)); }
+  /* rejected: Fusion x1 for headings, with an underline or a 1 px offset to fake emphasis */
+  .h-under { text-decoration:underline; text-underline-offset:calc(3px*var(--ui-scale)); text-decoration-thickness:calc(1px*var(--ui-scale)); }
+  .h-bold { text-shadow:calc(1px*var(--ui-scale)) 0 0 currentColor; }
+  .win { background:var(--void); padding:calc(4px*var(--ui-scale)) calc(8px*var(--ui-scale)); margin:2px 0; }
+  .band { background:var(--blue); padding:0 calc(6px*var(--ui-scale)); display:inline-block; }
+  .banner { background:var(--void); border:calc(2px*var(--ui-scale)) solid var(--yellow); padding:calc(6px*var(--ui-scale)) calc(8px*var(--ui-scale)); width:min(calc(384px*var(--ui-scale)), 100%); }
+  .balance { text-wrap:balance; }
+</style></head>
+<body>
+<h1>zh-CN test 08, rendered with pixel-fonts.css. Left tier 1, right tier 2 (--ui-scale 2). 1: digits in Chinese chrome (plain / .pq-figs / Fusion's own digits, rejected). 2: punctuation (plain PQ Text vs the zh stack with PQ Punct). 3: Head role (production: Noto Sans SC 600 with Jersey 20 digits | alternative: Fusion x2 | rejected: Fusion x1 with underline or offset). 4: banners at their real width, 192 art px = 384 CSS px (production | alternative Fusion x3).</h1>
+<div class="tiers" id="tiers"></div>
+<script>
+const tiers = [[1, 'tier 1 (R = 1, S = 100%)'], [2, 'tier 2 (R = 1, S = 150%; at R = 2 the same pixels are sharper, not bigger)']]
+const root = document.getElementById('tiers')
+const S1 = '连续练习 7 天 · 最长：24 天 · 休息券 1 / 3 张'
+const S2 = '今日目标达成。45 / 30 分钟，等级 16，1,022 / 1,980 点经验，273.0 小时'
+const S3 = '输入“钢琴”以确认。已完成 1 / 3 个计划块……'
+for (const [m, title] of tiers) {
+  const t = document.createElement('div'); t.className = 'tier'; t.style.setProperty('--ui-scale', m)
+  let h = `<h3>${title}</h3>`
+  h += `<h2>1. digits in Chinese chrome</h2>`
+  for (const [n, c] of [['plain (digits cap 10)', 'pq-text'], ['.pq-figs (cap 15)', 'pq-text pq-figs'], ['Fusion digits, rejected', 'z2']])
+    h += `<div class="row"><div class="lab">${n}</div><div class="${c}"><div class="box">${S1}</div><div class="box s">${S2}</div></div></div>`
+  h += `<h2>2. punctuation: curly quotes, ellipsis (plain draws Jersey's narrow Latin forms; the zh stack draws Fusion's full-width forms)</h2>`
+  h += `<div class="row"><div class="lab">plain PQ Text</div><div class="pq-text box" style="font-family:'PQ Text','Noto Sans SC Variable'">${S3}</div></div>`
+  h += `<div class="row"><div class="lab">zh stack (PQ Punct)</div><div class="pq-text box">${S3}</div></div>`
+  h += `<h2>3. Head role: HUD hero name, window title, page headline</h2>`
+  const heads = [['production: sans 600 + Jersey 20', 'pq-head'], ['alternative: Fusion x2', 'head-pixel'], ['rejected: Fusion x1 underline', 'pq-text h-under'], ['rejected: Fusion x1 offset', 'pq-text h-bold']]
+  for (const [n, c] of heads) {
+    h += `<div class="row"><div class="lab">${n}</div><div><div class="win"><span class="${c}" style="color:var(--white)">人工智能</span> <span class="${c} y">Lv 16</span> <span class="pq-text c">登堂入室</span></div>`
+    h += `<div class="win"><span class="band"><span class="${c}" style="color:var(--white)">今日计划</span></span> <span class="${c}" style="color:var(--white)">营地 · 大地图</span></div></div></div>`
+  }
+  h += `<h2>4. banners at the real width (192 art px)</h2>`
+  const ban = (c, s) => `<div class="banner"><div class="${c} balance" style="color:var(--yellow)">${s}</div><div class="pq-text s" style="margin-top:calc(2px*var(--ui-scale))">这一等级共 <span class="pq-figs">33</span> 小时。</div></div>`
+  for (const [n, c] of [['production: Display', 'pq-display'], ['alternative: Fusion x3', 'disp-pixel'], ['production: Head, 2 lines', 'pq-head'], ['alternative: Head Fusion x2', 'head-pixel']]) {
+    h += `<div class="row"><div class="lab">${n}</div><div>${ban(c, '你达到了 17 级。')}<div style="height:3px"></div>${ban(c, '你抵达了登堂入室。这花了 100 小时的真实练习。')}</div></div>`
+  }
+  t.innerHTML = h
+  root.appendChild(t)
+}
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

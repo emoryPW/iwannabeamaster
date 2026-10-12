@@ -1,10 +1,12 @@
 // The progress pipeline (PLAN 4.2, 5.5, 5.6): benchmarks, rank marks, metrics, evaluation, high-water, events, summary.
 import { RULES, type Rules } from '@shared/constants'
+import { BADGE_IDS, tierOf } from '@shared/materials'
 import type { Applied, ChangeSummary, DocPatch, DomainEvent } from '@shared/contract'
 import type { Benchmark, Ctx, DocState, Id, Metrics } from '@shared/types'
 import { detectBenchmarks } from '../progress/benchmarks'
 import { evaluate, nextHighWater } from '../progress/evaluate'
 import { computeMetrics } from '../progress/metrics'
+import { badgeCounts, materialMarkKey } from '../progress/materials'
 import { detectRankUp, rankMarkKey, raiseRankMark } from '../progress/ranks'
 import { applyPatch } from '../tree/patch'
 import {
@@ -184,18 +186,38 @@ export function runPipeline(
     if (v > (state2.highWater[k as keyof typeof hw] ?? 0)) highWater[k as keyof typeof hw] = v
   }
   if (unlocks.length > 0) extra = mergePatch(extra, { unlocks })
+
+  // 3b. Practice badges: the mark only grows; materialUp fires on local edits when the tier of
+  // max(derived, mark) rises across this very edit.
+  const materialEvents: DomainEvent[] = []
+  const raised: Record<string, number> = {}
+  if (m.local && !m.derivedOnly) {
+    const after = badgeCounts(state2, now, rules, metrics)
+    const before = badgeCounts(state0, now, rules)
+    for (const id of BADGE_IDS) {
+      const key = materialMarkKey(id)
+      const mark0 = state0.marks[key] ?? 0
+      const mark = state2.marks[key] ?? 0
+      const count = Math.max(after[id], mark)
+      if (count > mark) raised[key] = count
+      const from = tierOf(Math.max(before[id], mark0)).index
+      const to = tierOf(count).index
+      if (to > from) materialEvents.push({ t: 'materialUp', badge: id, from, to, count })
+    }
+    if (Object.keys(raised).length > 0) extra = mergePatch(extra, { marks: raised })
+  }
   if (Object.keys(highWater).length > 0) extra = mergePatch(extra, { highWater })
 
   // 4. Events and summary (local edits only), in the order the celebrations want them.
   let summary: ChangeSummary | undefined
   const events: DomainEvent[] = []
   const patch = mergePatch(cmdPatch, extra)
-  const state3 = applyPatch(state2, { unlocks, highWater })
+  const state3 = applyPatch(state2, { unlocks, highWater, marks: raised })
   if (m.local && !m.derivedOnly) {
     const added = m.added ?? []
     if (added.length > 0) events.push(...sessionEvents(state0, state3, added, now, rules))
     if (added.length > 0 || m.celebrate === true) events.push(...nodeCompleted(state0, state3))
-    events.push(...benchEvents, ...rankEvents)
+    events.push(...benchEvents, ...rankEvents, ...materialEvents)
     const first = added[0]
     if (m.summary && first !== undefined) {
       summary = buildSummary(state0, state3, first, now, rules) ?? undefined

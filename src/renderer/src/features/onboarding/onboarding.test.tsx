@@ -50,6 +50,13 @@ describe('ONB-01 templates and preview', () => {
     expect(preview).toHaveTextContent('Computer Science')
   })
 
+  it('template buttons carry the templates.pick accessible name', async () => {
+    renderWithCore(<App />)
+    const blank = await screen.findByTestId('onboarding-template-blank')
+    expect(blank).toHaveAccessibleName('Pick Blank')
+    expect(screen.getByTestId('onboarding-template-ai')).toHaveAccessibleName(/^Pick /)
+  })
+
   it('the too-short hint interpolates the minimum', async () => {
     const user = userEvent.setup()
     renderWithCore(<App />)
@@ -215,7 +222,7 @@ describe('ONB-05 prior experience is progress-only', () => {
     await user.type(await screen.findByTestId('onboarding-name'), 'AI')
     await user.click(screen.getByTestId('onboarding-more'))
     expect(
-      screen.getByText('Hours you already have. They raise your rank, nothing else.')
+      screen.getByText('Hours you already have. They raise your rank and level, nothing else.')
     ).toBeInTheDocument()
     await user.type(screen.getByTestId('onboarding-prior'), '200')
     await user.click(screen.getByTestId('onboarding-plant'))

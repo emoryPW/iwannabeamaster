@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import type { Skin } from '@shared/skins'
+import { resolveSkin, SKIN_META, zoomFor } from '@shared/skins'
 import type { NavEvent } from './security'
 import {
   APP_TITLE,
@@ -149,5 +151,31 @@ describe('createMainWindow', () => {
     f.once.get('ready-to-show')?.()
     expect(f.sent).toEqual([])
     expect(f.calls.slice(before)).toEqual(['show'])
+  })
+
+  it('zoom 1 for pixel skin and background colour passed', () => {
+    const f = fakeWindow()
+    createMainWindow({ ...f.opts, zoom: 1, background: '#1A1C2C' })
+    const c = f.created() as { backgroundColor: string }
+    expect(c.backgroundColor).toBe('#1A1C2C')
+    f.once.get('ready-to-show')?.()
+    expect(f.calls).toContain('zoom:1')
+  })
+
+  it('SKN-02b a stored summit gives zoom 1 and the pixel background', () => {
+    // zoomFor('summit', 1.5) === 1 because summit is not built (resolves to pixel).
+    // SKIN_META[resolveSkin('summit')].background === '#1A1C2C' (the pixel background).
+    // The wiring in main/index.ts (prefs -> createMainWindow options) is verified by selftest.
+    const summit: Skin = 'summit'
+    const zoom = zoomFor(summit, 1.5)
+    const bg = SKIN_META[resolveSkin('summit')].background
+    expect(zoom).toBe(1)
+    expect(bg).toBe('#1A1C2C')
+    const f = fakeWindow()
+    createMainWindow({ ...f.opts, zoom, background: bg })
+    f.once.get('ready-to-show')?.()
+    expect(f.calls).toContain('zoom:1')
+    const c = f.created() as { backgroundColor: string }
+    expect(c.backgroundColor).toBe('#1A1C2C')
   })
 })

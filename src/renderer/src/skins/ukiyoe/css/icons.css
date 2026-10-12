@@ -1,0 +1,58 @@
+/* Ukiyo-e icons: woodblock-cut line icons (parts/Icon.tsx). Ink by default; the tier tints, never the only cue. */
+@layer skin {
+  html[data-skin='ukiyoe'] .uk-icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+    pointer-events: none;
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-tier='done'] {
+    color: var(--jade-ink);
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-tier='1'] {
+    color: #8a5a14;
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-tier='2'] {
+    color: #4f5963;
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-tier='3'] {
+    color: #7a5a0c;
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-tier='4'] {
+    color: var(--accent);
+  }
+  /* Status lights: colour plus a different shape (filled disc, half disc, crossed ring). */
+  html[data-skin='ukiyoe'] .uk-icon[data-icon='ui.led.ok'] {
+    color: var(--jade-ink);
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-icon='ui.led.mock'] {
+    color: #8a5a14;
+  }
+  html[data-skin='ukiyoe'] .uk-icon[data-icon='ui.led.down'] {
+    color: var(--danger);
+  }
+
+  /* Skill row mark (BranchMark size row): the goal's woodblock tile with the skill glyph on a washi plate. */
+  html[data-skin='ukiyoe'] .ukc-branch.ukc-branch-row {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+  html[data-skin='ukiyoe'] .ukc-branch.ukc-branch-row :is(.ukc-branch-swatch, .ukc-branch-none) {
+    position: absolute;
+    inset: 0;
+    width: 28px;
+    height: 28px;
+  }
+  html[data-skin='ukiyoe'] .ukc-branch-glyph {
+    position: absolute;
+    inset: 5px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--sumi);
+    border-radius: 2px;
+    background: var(--washi-window);
+    color: var(--sumi);
+  }
+}

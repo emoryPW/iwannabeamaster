@@ -10,7 +10,10 @@
     "heading": "New rank",
     "mastery": "{{title}}",
     "why": "Why you started: {{why}}",
-    "sigil": "Rank sigil: {{rank}}"
+    "sigil": "Rank sigil: {{rank}}",
+    "alsoLevel": "That also made you level {{level}}.",
+    "region": "Region: {{region}}",
+    "outfit": "New outfit: {{outfit}}"
   },
   "streak": {
     "heading": "Your chain",
@@ -48,10 +51,28 @@
   "grand": {
     "heading": "Ten thousand hours",
     "bonsai": "The bonsai, in gold",
-    "body": "That is a lifetime of small, honest sessions. It is yours."
+    "body": "That is a lifetime of small, honest sessions. It is yours.",
+    "hero": "The hero, in gold"
   },
   "compact": {
     "added": "+{{duration}}",
     "addedPlan": "+{{duration}}. Plan: {{done}} of {{total}} blocks"
+  },
+  "level": {
+    "heading": "New level",
+    "title": "You reached level {{level}}.",
+    "detail": "{{left}} to level {{next}}.",
+    "sigil": "Level {{level}}"
+  },
+  "material": {
+    "heading": "A badge grew",
+    "title": "{{badge}} is now {{material}}.",
+    "sigil": "Badge medal"
+  },
+  "outfit": {
+    "0": "Cloth",
+    "1": "Leather and mail",
+    "2": "Plate",
+    "3": "Gold"
   }
 }

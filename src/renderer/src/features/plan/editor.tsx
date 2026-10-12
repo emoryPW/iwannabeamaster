@@ -247,7 +247,11 @@ export function PlanEditor({ onClose, blockId, nodeId, day }: PlanEditorProps): 
         {existing ? null : (
           <fieldset className="flex flex-col gap-2" data-testid="plan-repeat">
             <legend className="text-sm font-medium">{t('repeat.heading')}</legend>
-            <div className="flex flex-wrap gap-2" role="group" aria-label={t('repeat.weekdays')}>
+            <div
+              className="pq-plan-weekdays flex flex-wrap gap-2"
+              role="group"
+              aria-label={t('repeat.weekdays')}
+            >
               {WEEKDAYS.map((d) => (
                 <Button
                   key={d}

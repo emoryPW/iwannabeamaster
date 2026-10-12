@@ -3,7 +3,15 @@ import type { Id } from '@shared/types'
 
 export type BeatTier = 1 | 2 | 3 | 4
 export type BeatKind =
-  'achievement' | 'rankUp' | 'dailyTarget' | 'benchmark' | 'node' | 'restToken' | 'digest'
+  | 'achievement'
+  | 'rankUp'
+  | 'levelUp'
+  | 'dailyTarget'
+  | 'benchmark'
+  | 'node'
+  | 'restToken'
+  | 'material'
+  | 'digest'
 export type BeatPresentation = 'toast' | 'banner' | 'ceremony' | 'grand' | 'card' | 'text'
 export type BeatCue = 'achievement' | 'rankUp' | 'dailyTarget' | 'benchmark'
 
@@ -15,8 +23,12 @@ export interface Beat {
   /** Achievement keys the beat stands for (merged rungs included). */
   keys: string[]
   masteryId: Id | null
-  /** RankUp: the new rank index. */
+  /** RankUp: the new rank index. Material: the material index reached (keys[0] is the badge id). */
   rank: number | null
+  /** LevelUp: the level reached. */
+  level: number | null
+  /** RankUp: the highest level the same change reached in that mastery (absorbed level beat). */
+  levelAlso: number | null
   /** Digest: how many beats it replaced. */
   count: number
   /** Start offset in ms: heavy beats (T3/T4) run one at a time, the others start at 0. */
@@ -30,6 +42,16 @@ export interface Beat {
   dim: boolean
   gold: boolean
   cue: BeatCue | null
+}
+
+/** One level reached by a change (from `levelUpsOf`). */
+export interface LevelUp {
+  masteryId: Id
+  level: number
+}
+
+export interface PlanOpts {
+  levelUps?: readonly LevelUp[]
 }
 
 export interface CelebrationCtx {

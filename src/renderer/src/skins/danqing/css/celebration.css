@@ -1,0 +1,265 @@
+/* Danqing celebration art (task S6): the stage, falling gilt petals and ribbon flecks, rising lanterns, the lit gate,
+   the stamped seals, the small coins of light beats. Every animation runs once or twice (finite, CEL-04), sits under
+   .dq-anim, and pauses while the window is hidden. */
+@layer skin {
+  html[data-skin='danqing'] .dq-cel-stage {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 360 / 200;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 2px solid var(--gilt);
+    background: var(--lacquer-deep);
+    box-shadow:
+      inset 0 0 0 3px var(--lacquer-deep),
+      inset 0 0 0 4px var(--gilt-deep),
+      0 3px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-cel-art,
+  html[data-skin='danqing'] .dq-cel-art > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* Only the animated groups pivot on their own box; the attribute transforms of the art keep the SVG origin. */
+  html[data-skin='danqing'] .dq-cel-art svg .dq-stamp,
+  html[data-skin='danqing'] .dq-cel-art svg .dq-sway,
+  html[data-skin='danqing'] .dq-cel-art svg .dq-sun {
+    transform-box: fill-box;
+  }
+  html[data-skin='danqing'] .dq-cel-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Flecks: gilt petals, ribbon flecks, lanterns. */
+  html[data-skin='danqing'] .dq-cel-flecks {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  html[data-skin='danqing'] .dq-petal,
+  html[data-skin='danqing'] .dq-streamer,
+  html[data-skin='danqing'] .dq-lantern {
+    position: absolute;
+    display: block;
+  }
+  html[data-skin='danqing'] .dq-petal {
+    background: linear-gradient(135deg, var(--gilt-light), var(--gilt));
+    border: 1px solid var(--gilt-deep);
+    border-radius: 80% 0 80% 0;
+    transform: rotate(35deg);
+  }
+  html[data-skin='danqing'] .dq-petal.dq-alt {
+    background: var(--cinnabar);
+    border-color: var(--cinnabar-fill);
+  }
+  html[data-skin='danqing'] .dq-streamer {
+    background: linear-gradient(180deg, var(--cinnabar), var(--gilt));
+    border-radius: 2px;
+    transform: rotate(20deg);
+  }
+  html[data-skin='danqing'] .dq-streamer.dq-alt {
+    background: linear-gradient(180deg, var(--gilt-light), var(--mineral));
+  }
+  html[data-skin='danqing'] .dq-lantern {
+    background: #e0553a;
+    border: 1px solid var(--gilt);
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 176, 112, 0.55);
+  }
+  html[data-skin='danqing'] .dq-lantern.dq-alt {
+    background: var(--gilt-light);
+  }
+  html[data-skin='danqing'] .dq-anim .dq-fall {
+    animation: dq-fall var(--t, 3200ms) ease-in var(--d, 0ms) 1 both;
+  }
+  @keyframes dq-fall {
+    0% {
+      opacity: 0;
+      transform: translate(0, -12px) rotate(0deg);
+    }
+    12% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0px), 230px) rotate(var(--rot, 360deg));
+    }
+  }
+  html[data-skin='danqing'] .dq-anim .dq-rise {
+    animation: dq-rise var(--t, 4200ms) ease-out var(--d, 0ms) 1 both;
+  }
+  @keyframes dq-rise {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    15% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0px), -230px);
+    }
+  }
+
+  /* Flying ribbons in the scene draw themselves once from left to right. */
+  html[data-skin='danqing'] .dq-anim .dq-cel-art svg .dq-ribbon path {
+    stroke-dasharray: 1 1;
+    animation: dq-draw 1.8s ease-out var(--rd, 0s) 1 both;
+  }
+  @keyframes dq-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* A new gate lights up, the seal is pressed, the sun rises, the lantern glows and sways. */
+  html[data-skin='danqing'] .dq-anim .dq-lit {
+    animation: dq-fade 0.9s ease-out 0.5s 1 both;
+  }
+  @keyframes dq-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  html[data-skin='danqing'] .dq-anim .dq-glow {
+    animation: dq-fade 1.2s ease-in-out 2 alternate both;
+  }
+  html[data-skin='danqing'] .dq-anim .dq-stamp {
+    transform-origin: center;
+    animation: dq-stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.1s 1 both;
+  }
+  @keyframes dq-stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.9) rotate(-8deg);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(0.92) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+  html[data-skin='danqing'] .dq-anim .dq-sun {
+    animation: dq-sun 2.2s ease-out 1 both;
+  }
+  @keyframes dq-sun {
+    from {
+      transform: translateY(60px);
+      opacity: 0.4;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  html[data-skin='danqing'] .dq-anim .dq-sway {
+    transform-origin: 50% 0;
+    animation: dq-sway 1.6s ease-in-out 2 alternate both;
+  }
+  @keyframes dq-sway {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(4deg);
+    }
+  }
+
+  /* Light beats: a small coin (round, tier 1) or seal (square, tier 2 up). Decorative; the beat's text carries the meaning. */
+  html[data-skin='danqing'] .dq-light {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 3px;
+    box-sizing: border-box;
+    color: var(--gilt-light);
+    background: var(--lacquer-panel2);
+    border: 2px solid var(--gilt);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 2px var(--lacquer-deep),
+      0 1px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-light[data-size='24'] {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 5px;
+  }
+  html[data-skin='danqing'] .dq-light[data-shape='square'] {
+    border-radius: 4px;
+    color: var(--moon);
+    background: var(--cinnabar-fill);
+  }
+  /* Tier 3 and 4 seals keep the dark face (any glyph colour reads) and gain a double gilt rim. */
+  html[data-skin='danqing'] .dq-light[data-shape='square'][data-tier='3'],
+  html[data-skin='danqing'] .dq-light[data-shape='square'][data-tier='4'] {
+    border-color: var(--gilt-light);
+    box-shadow:
+      inset 0 0 0 2px var(--cinnabar-fill),
+      inset 0 0 0 3px var(--gilt),
+      0 0 0 1px var(--gilt-deep),
+      0 1px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-light-num {
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+  html[data-skin='danqing'] .dq-light[data-size='24'] .dq-light-num {
+    font-size: 1.15rem;
+  }
+  html[data-skin='danqing'] .dq-light > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  html[data-hidden] .dq-anim,
+  html[data-hidden] .dq-anim * {
+    animation-play-state: paused !important;
+  }
+  /* The OS setting also gives the final frame (the part draws it without .dq-anim under the app's own setting). */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='danqing'] .dq-anim,
+    html[data-skin='danqing'] .dq-anim * {
+      animation: none !important;
+    }
+  }
+  html[data-skin='danqing'] .pq-cel-stagebox {
+    width: min(100%, 360px);
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  html[data-skin='danqing'] .pq-cel-confetti canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

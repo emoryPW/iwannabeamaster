@@ -6,13 +6,14 @@
     "logs": "Open logs folder",
     "honest": "Read the honest page",
     "creditsHeading": "Credits",
-    "creditsIntro": "No third-party art, music or samples ship with the game. These fonts, icons and libraries do.",
+    "creditsIntro": "The pictures are drawn in code, apart from the icons from game-icons.net, which were redrawn to suit each skin. No third-party music or samples ship with the game. These fonts, icons and libraries do.",
     "license": "License: {{license}}",
     "role": {
       "font": "Font",
       "icons": "Icons",
       "library": "Library",
       "runtime": "Runtime"
-    }
+    },
+    "artCredit": "Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors, game-icons.net, CC BY 3.0, redrawn to suit each skin."
   }
 }

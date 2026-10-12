@@ -1,0 +1,125 @@
+/* Tabletop base: walnut table page, parchment-coloured text on it, a two-tone focus ring, buttons and disabled
+   controls. The standard tokens (--ink, --paper*) describe the parchment windows; text that sits directly on the
+   walnut (HUD, frame) uses --parchment. Part CSS (shell, panel, ...) comes with the parts. */
+html[data-skin='tabletop'] {
+  background: var(--walnut);
+}
+html[data-skin='tabletop'] body {
+  background-color: var(--walnut);
+  /* Table planks (vertical seams every 320 px), a faint wood grain and a warm lamp glow, all static. */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 318px,
+      rgb(0 0 0 / 0.45) 318px 321px,
+      rgb(255 190 120 / 0.05) 321px 322px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      rgb(0 0 0 / 0.16) 0 2px,
+      transparent 2px 9px,
+      rgb(255 200 140 / 0.035) 9px 12px,
+      transparent 12px 21px
+    ),
+    radial-gradient(ellipse at 50% 30%, rgb(120 70 30 / 0.28), transparent 70%);
+  background-attachment: fixed;
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-skin='tabletop'] ::selection {
+  background: var(--brass);
+  color: var(--walnut-2);
+}
+/* The ring is two bands: an ink one (visible on parchment) and a brass one outside it (visible on the walnut). */
+html[data-skin='tabletop'] :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--brass-lt);
+}
+html[data-skin='tabletop'] h1,
+html[data-skin='tabletop'] h2,
+html[data-skin='tabletop'] h3 {
+  font-family: var(--font-head);
+}
+
+/* Buttons: a leather-rimmed parchment tab with a hard ink shadow (a raised tile); primary is polished brass, ghost
+   keeps a thinner rim so it never reads as plain text, danger is oxblood. */
+@layer skin {
+  html[data-skin='tabletop'] [data-ui='button'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: linear-gradient(var(--parchment-lt), var(--paper-mute));
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1.2;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 2px 0 var(--ink);
+    transition: none;
+    cursor: pointer;
+  }
+  html[data-skin='tabletop'] [data-ui='button']:hover:not(:disabled) {
+    background: linear-gradient(#fff6dc, var(--parchment));
+    border-color: var(--leather);
+    opacity: 1;
+  }
+  html[data-skin='tabletop'] [data-ui='button']:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='primary'] {
+    background: linear-gradient(var(--brass-lt), var(--brass));
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='primary']:hover:not(:disabled) {
+    background: linear-gradient(#f2d386, var(--brass-lt));
+    border-color: var(--ink);
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='ghost'] {
+    background: transparent;
+    border-width: 1.5px;
+    border-color: var(--line-strong);
+    box-shadow: none;
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='ghost']:hover:not(:disabled) {
+    background: var(--paper-mute);
+    border-color: var(--ink);
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='danger'] {
+    background: var(--oxblood);
+    border-color: var(--ink);
+    color: var(--parchment-lt);
+  }
+  html[data-skin='tabletop'] [data-ui='button'][data-variant='danger']:hover:not(:disabled) {
+    background: var(--wax);
+  }
+  html[data-skin='tabletop'] [data-ui='button'][aria-pressed='true'] {
+    background: var(--leather-dk);
+    border-color: var(--ink);
+    color: var(--brass-lt);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.5);
+  }
+  /* Fields and selects: a sunken parchment well with a leather rim (the Tailwind classes only set the surface). */
+  html[data-skin='tabletop'] :is(input, textarea, select):not([type='checkbox'], [type='radio']),
+  html[data-skin='tabletop'] [data-ui='select'] {
+    border-color: var(--line-strong);
+    background-color: var(--parchment-lt);
+    color: var(--ink);
+  }
+  /* Disabled controls: faded ink on flat parchment and a dotted rim, never opacity (text stays >= 4.5:1 on the well). */
+  html[data-skin='tabletop'] [data-ui='button']:disabled,
+  html[data-skin='tabletop'] [data-ui='select']:disabled,
+  html[data-skin='tabletop'] :is(input, textarea, select):disabled {
+    color: #5c4733;
+    background: var(--paper-sunken);
+    border: 1.5px dotted var(--line-strong);
+    box-shadow: none;
+    opacity: 1;
+    cursor: not-allowed;
+  }
+}

@@ -45,5 +45,7 @@
     "date": "Target date (optional)",
     "dateHint": "Leave it empty for no date.",
     "steamHint": "For Steam it counts when you set it at least 1 h above your hours at the time."
-  }
+  },
+  "list": "Your benchmarks",
+  "readonly": "This save is read-only, so benchmarks cannot change."
 }

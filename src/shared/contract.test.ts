@@ -318,6 +318,14 @@ describe('PLAN 5.9 type-level shapes', () => {
       quiet: boolean
       resultsMode: 'events' | 'always' | 'never'
       lastNodeId: string | null
+      skin: import('./skins').Skin
+      readableText: boolean
+      flashyOutline: boolean
+      avatarFace: import('./cosmetics').FaceId
+      avatarHair: import('./cosmetics').HairId
+      avatarSkin: import('./cosmetics').SkinId
+      avatarAccessory: import('./cosmetics').AccessoryId
+      avatarHeadwear: import('./cosmetics').HeadwearId
     }>()
     expectTypeOf<UnlockRecord>().toEqualTypeOf<{
       key: string
@@ -418,6 +426,13 @@ describe('PLAN 5.9 type-level shapes', () => {
       | { t: 'PracticeDayCompleted'; day: string; chain: number }
       | { t: 'RestToken'; kind: 'earned' | 'used'; tokens: number }
       | { t: 'AchievementUnlocked'; key: string }
+      | {
+          t: 'materialUp'
+          badge: 'practice-day' | 'long-day' | 'focus' | 'plan-day' | 'benchmark' | 'cleared'
+          from: number
+          to: number
+          count: number
+        }
     >()
     expectTypeOf<ChangeSummary>().toEqualTypeOf<{
       sessionId: string | null
@@ -549,6 +564,7 @@ describe('PLAN 5.9 type-level shapes', () => {
       | 'PracticeDayCompleted'
       | 'RestToken'
       | 'AchievementUnlocked'
+      | 'materialUp'
     >()
     expectTypeOf<keyof DocPatch>().toEqualTypeOf<
       | 'nodes'

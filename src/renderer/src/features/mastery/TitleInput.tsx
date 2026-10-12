@@ -44,13 +44,14 @@ export function TitleInput({
     sent.current = null
   }
   return (
-    <div className="flex flex-col gap-1">
+    <div className="pq-edit-title flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <input
         id={id}
         ref={inputRef}
+        data-ui="field"
         data-testid="node-title"
         value={draft}
         maxLength={maxLength}

@@ -17,6 +17,8 @@ export interface LaunchOptions {
   /** Reuse this user-data directory (a relaunch); it is not removed by `close`. */
   userData?: string
   env?: Record<string, string>
+  /** The device scale factor the window starts with (Chromium `--force-device-scale-factor`), so a DPR test boots at its DPR. */
+  dpr?: number
 }
 
 /** Dismisses every app notice dialog (recovered / slept / missing time) until none is left. */
@@ -46,16 +48,6 @@ export function tempUserData(): string {
 /** Writes a seed (scripts/seed-save.mjs) into `userData`. */
 export function seed(userData: string, ...args: string[]): void {
   const full = [...args]
-  if (args.includes('near100') && !args.includes('--now')) {
-    // KNOWN PRODUCT BUG (escalated; remove this pin once fixed): splitByDay (src/core/time/days.ts) yields
-    // fractional seconds when a session starts at a non-whole second and crosses dayStartHour, so
-    // UnlockRecord.value is non-integer, SaveDataSchema fails and the save is quarantined (app starts empty).
-    // Pin "now" to a whole-second 04:00 local, over an hour past, to avoid it.
-    const d = new Date(Date.now() - 3_600_000)
-    if (d.getHours() < 4) d.setDate(d.getDate() - 1)
-    d.setHours(4, 0, 0, 0)
-    full.push('--now', String(d.getTime()))
-  }
   execFileSync(process.execPath, [resolve('scripts/seed-save.mjs'), '--out', userData, ...full], {
     stdio: 'pipe',
     timeout: 60_000
@@ -78,7 +70,7 @@ export async function launchApp(opts: LaunchOptions = {}): Promise<Launched> {
   let app: ElectronApplication | undefined
   try {
     app = await electron.launch({
-      args: [appDir],
+      args: [...(opts.dpr ? [`--force-device-scale-factor=${opts.dpr}`] : []), appDir],
       env: {
         ...env,
         IWBAM_USER_DATA: userData,

@@ -1,8 +1,10 @@
 // STA-UI: the Stats page (T20).
 import { describe, expect, it } from 'vitest'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Id } from '@shared/types'
+import type { StatsView } from '@shared/views'
+import { SkinProvider } from '@renderer/skins'
 import {
   createTestCore,
   expectNoAxeViolations,
@@ -11,6 +13,7 @@ import {
   type TestCore
 } from '@renderer/data/testing'
 import StatsPage from './index'
+import { Road } from './Road'
 
 const DAY = 24 * 3600_000
 
@@ -40,7 +43,7 @@ const mount = (core: TestCore) =>
   )
 
 describe('STA-UI-01 charts', () => {
-  it('draws 371 heatmap cells whose levels follow the minutes', async () => {
+  it('draws 371 heatmap cells whose continuous heat follows the minutes', async () => {
     const core = await practice([5, 30, 90, 240, 0])
     mount(core)
     const cells = screen.getAllByTestId('heat-cell')
@@ -48,15 +51,15 @@ describe('STA-UI-01 charts', () => {
     const level = (ago: number): number => {
       const day = new Date(TEST_NOW - ago * DAY).toISOString().slice(0, 10)
       return Number(
-        cells.find((c) => c.getAttribute('data-day') === day)?.getAttribute('data-level')
+        cells.find((c) => c.getAttribute('data-day') === day)?.getAttribute('data-heat')
       )
     }
     expect(level(5)).toBe(0)
-    expect(level(1)).toBeGreaterThanOrEqual(1)
+    expect(level(1)).toBeGreaterThan(0)
     expect(level(1)).toBeLessThanOrEqual(level(2))
     expect(level(2)).toBeLessThanOrEqual(level(3))
     expect(level(3)).toBeLessThanOrEqual(level(4))
-    expect(level(4)).toBe(4)
+    expect(level(4)).toBe(1)
   })
 
   it('draws 28 bars and lists them in a table', async () => {
@@ -129,6 +132,27 @@ describe('STA-UI-02 road to 10,000', () => {
 })
 
 describe('STA-UI-03 cleanup', () => {
+  it('the bars scroller and the breakdown list are focusable named regions', async () => {
+    const core = await practice([30, 20])
+    const root = [...core.store.toSaveData().nodes].find((n) => n.parentId === null)?.id as Id
+    await core.dispatch({ t: 'node.create', parentId: root, title: 'Scales', targetMin: 600 })
+    const child = [...core.store.toSaveData().nodes].find((n) => n.title === 'Scales')?.id as Id
+    await core.dispatch({
+      t: 'session.addManual',
+      nodeId: child,
+      startedAt: TEST_NOW - DAY,
+      durationSec: 600
+    })
+    mount(core)
+    for (const sel of ['.pq-st-scroll', '.pq-st-break-wrap']) {
+      const el = document.querySelector<HTMLElement>(sel)
+      expect(el, sel).toBeTruthy()
+      expect(el?.tabIndex).toBe(0)
+      expect(el?.getAttribute('role')).toBe('region')
+      expect(el?.getAttribute('aria-label')).toBeTruthy()
+    }
+  })
+
   it('lets keyboard users scroll an open table', async () => {
     const core = await practice([60, 30])
     mount(core)
@@ -143,5 +167,91 @@ describe('STA-UI-03 cleanup', () => {
     await core.dispatch({ t: 'mastery.create', title: 'Go', lang: 'en' })
     mount(core)
     expect(screen.getByTestId('stats-road-card').textContent).toContain('Road to 10,000: Piano')
+  })
+})
+
+describe('STA-UI-04 time equivalents', () => {
+  it('prints hours as days nonstop and forty-hour weeks', async () => {
+    const core = await practice([...Array<number>(34).fill(480), 60])
+    mount(core)
+    expect(screen.getByTestId('stats-equiv').textContent).toBe(
+      '273.0 h is 11.4 days nonstop, or 6.8 forty-hour work weeks.'
+    )
+    expect(screen.getByTestId('stats-here').textContent).toContain('You are in:')
+  })
+})
+
+describe('STA-UI-05 projection states', () => {
+  const base: StatsView['road'] = {
+    rolledSec: 600 * 3600,
+    masterSec: 10000 * 3600,
+    pct: 0.06,
+    rank: {
+      index: 5,
+      name: { en: 'Adept', 'zh-CN': '熟手' },
+      fraction: 0.2,
+      nextName: { en: 'Expert', 'zh-CN': '专家' },
+      remainingSec: 1,
+      gold: false
+    },
+    ready: true,
+    nextRankEtaDays: 40,
+    masterEtaDays: 900,
+    masterHidden: false,
+    whatIfs: [1, 2, 3, 4, 6].map((h) => ({ hoursPerDay: h, etaDays: 4000 / h }))
+  }
+  const show = (road: StatsView['road']) =>
+    renderWithCore(<Road road={road} today="2026-10-05" showTable={false} />, {
+      core: createTestCore()
+    })
+
+  it('hides the projection until it is ready', () => {
+    show({ ...base, ready: false, nextRankEtaDays: null, masterEtaDays: null, whatIfs: [] })
+    expect(screen.getByTestId('projection-hidden')).toBeTruthy()
+    expect(screen.queryByTestId('what-ifs')).toBeNull()
+  })
+
+  it('shows both lines when ready and a far-Master notice above 50 years', () => {
+    const view = show(base)
+    expect(screen.getByTestId('eta-next')).toBeTruthy()
+    expect(screen.getByTestId('eta-master')).toBeTruthy()
+    expect(screen.getByTestId('what-ifs').querySelectorAll('li')).toHaveLength(5)
+    view.unmount()
+    show({ ...base, masterEtaDays: null, masterHidden: true })
+    expect(screen.getByTestId('eta-master-hidden')).toBeTruthy()
+    expect(screen.queryByTestId('eta-master')).toBeNull()
+  })
+
+  it('shows no next-rank line and no what-ifs once Master is reached', () => {
+    show({
+      ...base,
+      rolledSec: base.masterSec,
+      pct: 1,
+      rank: { ...base.rank, index: 11, nextName: null, fraction: 1, gold: true },
+      nextRankEtaDays: null,
+      masterEtaDays: null,
+      whatIfs: []
+    })
+    expect(screen.queryByTestId('eta-next')).toBeNull()
+    expect(screen.queryByTestId('eta-master')).toBeNull()
+    expect(screen.queryByTestId('what-ifs')).toBeNull()
+  })
+})
+
+describe('STA-UI-06 garden readout', () => {
+  it('writes the hovered day into the readout in the pixel skin', async () => {
+    const core = await practice([45])
+    renderWithCore(
+      <SkinProvider skin="pixel">
+        <main>
+          <StatsPage />
+        </main>
+      </SkinProvider>,
+      { core }
+    )
+    const day = new Date(TEST_NOW - DAY).toISOString().slice(0, 10)
+    const cell = screen.getAllByTestId('heat-cell').find((c) => c.getAttribute('data-day') === day)
+    fireEvent.mouseEnter(cell as Element)
+    expect(screen.getByTestId('stats-garden-readout').textContent).toContain('45 min')
   })
 })

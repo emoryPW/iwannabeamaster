@@ -4,11 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { TEST_NOW, expectNoAxeViolations, settle } from '@renderer/data/testing'
 import { renderWithCore, createTestCore } from '@renderer/data/testing'
 import { createRouter } from '@renderer/app/router'
+import { SkinProvider } from '@renderer/skins'
 import MasteryPage from './index'
 import { MasteryWorkspace } from './Workspace'
 import { createAi, setupWorkspace } from './testkit'
 
-describe('MST-07 header, graph and mosaic', () => {
+describe('MST-07b header, graph and mosaic', () => {
   it('shows the header and a not-found state', async () => {
     const h = await setupWorkspace()
     expect(screen.getByTestId('mastery-title')).toHaveTextContent('AI')
@@ -35,13 +36,31 @@ describe('MST-07 header, graph and mosaic', () => {
     await expectNoAxeViolations(h.container)
   })
 
-  it('mosaic tab is empty without hours and tabulates credited hours', async () => {
+  it('pixel graph opens one level of rooms (a third column would be cut), the pixel tabs carry icons', async () => {
+    const user = userEvent.setup()
+    const h = await setupWorkspace((_c, id) => (
+      <SkinProvider skin="pixel">
+        <MasteryWorkspace id={id} />
+      </SkinProvider>
+    ))
+    for (const name of ['Outline', 'Graph', 'Mosaic'])
+      expect(screen.getByRole('tab', { name }).querySelector('[data-ui="tab-icon"]')).not.toBeNull()
+    await user.click(screen.getByRole('tab', { name: 'Graph' }))
+    const items = within(screen.getByRole('tree', { name: 'Goal graph' })).getAllByRole('treeitem')
+    expect(items.length).toBeLessThan(h.nodes().length)
+    expect(items.some((i) => /^Computer Science/.test(i.getAttribute('aria-label') ?? ''))).toBe(
+      true
+    )
+  })
+
+  it('mosaic tab is empty without hours and tabulates hours (MST-08)', async () => {
     const user = userEvent.setup()
     const core = createTestCore()
     const rootId = await createAi(core)
     renderWithCore(<MasteryWorkspace id={rootId} />, { core })
     await user.click(screen.getByRole('tab', { name: 'Mosaic' }))
     expect(screen.getByTestId('mosaic-empty')).toBeInTheDocument()
+    expect(screen.getByTestId('mosaic-empty').querySelector('[data-empty-icon]')).not.toBeNull()
     const math = core.store.toSaveData().nodes.find((n) => n.title === 'Math')
     await core.dispatch({
       t: 'session.addManual',
@@ -51,10 +70,8 @@ describe('MST-07 header, graph and mosaic', () => {
     })
     await core.dispatch({ t: 'session.addBaseline', nodeId: rootId, durationSec: 2 * 3600 })
     await settle()
-    expect(
-      screen.getByRole('table', { name: 'Credited hours by top-level goal' })
-    ).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /Hour mosaic, 5 credited hours/ })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: /Hour mosaic, 5 hours/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Hour mosaic, 5 hours/ })).toBeInTheDocument()
     expect(screen.getByText('Prior experience: 2 h')).toBeInTheDocument()
   })
 

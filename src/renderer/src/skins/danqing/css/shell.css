@@ -1,0 +1,902 @@
+/* Danqing shell (shell/ShellGrid.tsx; SKINS.md section 6): HUD row of lacquer plaques on top, the menu column on the
+   left, `main` in the middle, the timer bar with the three goal plaques below, and a meander (回纹) band along the bottom
+   edge. Sizes are CSS px (Electron zoom already carries the UI scale). The grid sizes come from shell/useFrameVars.ts
+   (--hud-h, --bar-h, --dq-menu-w), so the numbers live in one place with the --frame-* insets.
+   Layouts: full (>= 1180 wide, the 1280 x 800 mockup), medium (960 to 1179: narrower menu, one More chip, bare goals)
+   and short (under 720 high: lower rows, no Today window). */
+@layer skin {
+  html[data-skin='danqing'] .dq-shell {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    display: grid;
+    grid-template-columns: var(--dq-menu-w, 196px) minmax(0, 1fr);
+    grid-template-rows: var(--hud-h, 74px) minmax(0, 1fr) var(--bar-h, 78px);
+    gap: 10px;
+    padding: 10px 10px 18px;
+    overflow: hidden;
+    color: var(--ink);
+  }
+  /* The meander band: one gilt-brown key-fret line along the bottom edge, decorative. It is a background layer of the
+     shell (not a pseudo-element: axe cannot decide the contrast of any text over an ancestor pseudo-element). */
+  html[data-skin='danqing'] .dq-shell {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 6.5H3V1.5H13V5H6.5V3.3H9.8' fill='none' stroke='%238a6a22' stroke-width='1.1' stroke-linejoin='miter'/%3E%3Cpath d='M13 1.5V6.5H16' fill='none' stroke='%238a6a22' stroke-width='1.1'/%3E%3C/svg%3E")
+      bottom left / 16px 8px repeat-x;
+  }
+  html[data-skin='danqing'] .dq-header {
+    display: contents;
+  }
+  html[data-skin='danqing'] .dq-figs {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Skip button: visible only while focused ------------------------------------------------------ */
+  html[data-skin='danqing'] .dq-skip {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 70;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 2px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--moon);
+    background: var(--cinnabar-fill);
+    border: 2px solid var(--gilt);
+    cursor: pointer;
+  }
+  html[data-skin='danqing'] .dq-skip:not(:focus) {
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  /* ---- Main: the one page scroller ------------------------------------------------------------------ */
+  html[data-skin='danqing'] .dq-main {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 6px 8px 8px 6px;
+  }
+  html[data-skin='danqing'] .dq-main:focus {
+    outline: none;
+  }
+
+  /* ---- Menu column ----------------------------------------------------------------------------------- */
+  html[data-skin='danqing'] .dq-side {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  html[data-skin='danqing'] .dq-side > .dq-menu {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+  }
+  html[data-skin='danqing'] .dq-menu > .dq-window-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 6px 4px 6px;
+  }
+  html[data-skin='danqing'] .dq-menu-nav {
+    height: 100%;
+  }
+  html[data-skin='danqing'] .dq-menu-nav nav {
+    display: grid;
+    grid-auto-rows: minmax(33px, 1fr);
+    align-content: start;
+    gap: 1px;
+    height: 100%;
+  }
+  /* Menu items: gilt line icon and a WenKai label; the current page is a cinnabar plate with a gilt bar on its left. */
+  html[data-skin='danqing'] .dq-menu-nav nav a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    align-self: start;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 33px;
+    max-height: 48px;
+    height: 100%;
+    padding: 0 12px;
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    background: transparent;
+  }
+  html[data-skin='danqing']:lang(en) .dq-menu-nav nav a,
+  html[data-skin='danqing'][data-readable] .dq-menu-nav nav a {
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+  }
+  html[data-skin='danqing'] .dq-menu-nav nav a .dq-icon {
+    width: 26px;
+    height: 26px;
+  }
+  html[data-skin='danqing'] .dq-menu-nav nav a:hover {
+    background: rgb(194 65 45 / 0.22);
+  }
+  html[data-skin='danqing'] .dq-menu-nav nav a[aria-current='page'] {
+    color: var(--moon);
+    background: linear-gradient(90deg, #8a2a1a, #6e2216);
+    box-shadow: inset 3px 0 0 var(--gilt);
+  }
+  html[data-skin='danqing'] .dq-menu-nav nav a[aria-current='page'] .dq-icon {
+    color: var(--gilt-light);
+  }
+
+  /* ---- HUD row ---------------------------------------------------------------------------------------- */
+  html[data-skin='danqing'] .dq-hud {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  html[data-skin='danqing'] .dq-hud-portrait {
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--hud-h, 74px) - 10px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 3px;
+    background: var(--lacquer-deep);
+    border: 2px solid var(--cinnabar);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 1px var(--gilt),
+      0 2px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-hudwin {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: visible;
+  }
+  html[data-skin='danqing'] .dq-hudwin > .dq-window-body {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    padding: 4px 10px;
+  }
+  html[data-skin='danqing'] .dq-hud-lines {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  html[data-skin='danqing'] .dq-hud-hero {
+    flex: 1 1 360px;
+  }
+  html[data-skin='danqing'] .dq-hud-practice {
+    flex: 0 0 150px;
+  }
+  html[data-skin='danqing'] .dq-hud-slot {
+    flex: 1 1 170px;
+    max-width: 210px;
+  }
+  html[data-skin='danqing'] .dq-hud-slot .dq-hud-big {
+    font-size: 15px;
+  }
+  html[data-skin='danqing'] .dq-hud-slot:has([data-archived]) {
+    background-color: #1c1210;
+    background-image: none;
+  }
+  html[data-skin='danqing'] .dq-hud-nm {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .dq-hud-name {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-head);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing']:lang(en) .dq-hud-name,
+  html[data-skin='danqing'][data-readable] .dq-hud-name {
+    font-size: 19px;
+    letter-spacing: 0.01em;
+  }
+  html[data-skin='danqing'] .dq-hud-lv {
+    flex: none;
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gilt);
+  }
+  html[data-skin='danqing'] .dq-hud-rank {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mineral-text);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing'] .dq-hud-pipsrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-skin='danqing'] .dq-hud-pips {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .dq-hud-cap {
+    flex: none;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .dq-hud-small {
+    margin: 0;
+    overflow: hidden;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing'] .dq-hud-head {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  html[data-skin='danqing'] .dq-hud-big {
+    margin: 0;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing'] .dq-hud-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .dq-hud-sname {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  html[data-skin='danqing'] .dq-hud-lvn {
+    flex: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gilt);
+  }
+  html[data-skin='danqing'] .dq-hud-slot [data-archived] {
+    color: var(--ink-soft);
+  }
+  /* Practice time: the exact duration keeps its width while the one-decimal form shows (see Hud.tsx). */
+  html[data-skin='danqing'] .dq-hud-time {
+    position: relative;
+  }
+  html[data-skin='danqing'] .dq-hud-compact {
+    display: none;
+  }
+  html[data-skin='danqing'] .dq-hud-time[data-fit='compact'] .dq-hud-exact {
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  html[data-skin='danqing'] .dq-hud-time[data-fit='compact'] .dq-hud-compact {
+    display: inline;
+  }
+  html[data-skin='danqing'] .dq-hud-rings {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+  }
+  html[data-skin='danqing'] .dq-hud-rings i {
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    background: var(--ochre);
+    border: 1.5px solid var(--gilt);
+    border-radius: 50%;
+  }
+
+  /* Header slots (streak, rest tokens, Steam light): one cell at the end of the row. The parts inside
+     (StreakEmblem, RestTokens) draw themselves. */
+  html[data-skin='danqing'] .dq-hud [data-testid='header-slots'] {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: auto;
+    padding: 0 12px;
+    background-color: var(--lacquer-panel);
+    background-image: linear-gradient(165deg, #2e1e19 0%, var(--lacquer-panel) 38%, #1f1411 100%);
+    border: 2px solid var(--cinnabar);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 3px #1f1411,
+      inset 0 0 0 4px rgb(217 180 90 / 0.5),
+      0 2px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-hud [data-testid='steam-dot'] {
+    flex: none;
+  }
+
+  /* The More chip and its popover. */
+  html[data-skin='danqing'] .dq-hud-more {
+    position: relative;
+    flex: none;
+    align-self: center;
+  }
+  html[data-skin='danqing'] .dq-hud-morebtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: var(--target);
+    min-height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--gilt-light);
+    background: #3a2a12;
+    border: 1px solid var(--gilt);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  html[data-skin='danqing'] .dq-hud-morebtn:hover {
+    background: #4a3618;
+  }
+  html[data-skin='danqing'] .dq-hud-morepanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    gap: 2px;
+    min-width: 280px;
+    padding: 6px;
+    background: var(--lacquer-panel);
+    border: 2px solid var(--cinnabar);
+    box-shadow:
+      inset 0 0 0 1px rgb(217 180 90 / 0.5),
+      0 3px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-hud-morerow {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  html[data-skin='danqing'] .dq-hud-morerow:hover {
+    background: var(--lacquer-deep);
+  }
+  html[data-skin='danqing'] .dq-hud-morerow[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .dq-hud-swatch {
+    width: 12px;
+    height: 12px;
+    background: var(--swatch, var(--ochre));
+    border: 1.5px solid var(--gilt-deep);
+  }
+
+  /* Today window (menu column): date, amount, meter, status. */
+  html[data-skin='danqing'] .dq-hud-today > .dq-window-body {
+    padding: 8px 10px 7px;
+  }
+  html[data-skin='danqing'] .dq-hud-today .dq-hud-big {
+    font-size: 17px;
+  }
+  html[data-skin='danqing'] .dq-hud-status {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  /* Meters inside the HUD: the pips bar and the ten blocks, square ink cells instead of round fills. */
+  html[data-skin='danqing'] .dq-hud [role='progressbar'],
+  html[data-skin='danqing'] .dq-hud-today [role='progressbar'] {
+    position: relative;
+    height: 9px;
+    margin: 2px 0;
+    border: 1.5px solid #5a3a2c;
+    border-radius: 0;
+    background: #120b09;
+  }
+  html[data-skin='danqing'] .dq-hud [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: linear-gradient(180deg, #f0cf7c, #c99a3b);
+  }
+  html[data-skin='danqing'] .dq-hud-today [role='progressbar'] > [data-testid='progress-fill'] {
+    height: 100%;
+    border-radius: 0;
+    background: linear-gradient(180deg, #7adbb5, var(--mineral));
+  }
+  /* Cell dividers: a 1 CSS px line every 1/n of the bar. */
+  html[data-skin='danqing'] .dq-hud [role='progressbar'][data-variant]::after,
+  html[data-skin='danqing'] .dq-hud-today [role='progressbar'][data-variant]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      #120b09 calc(100% / var(--pips, var(--segments, 10)) - 1px),
+      #120b09 calc(100% / var(--pips, var(--segments, 10)))
+    );
+  }
+
+  /* ---- Bottom bar: the timer on the left, the three goal cells on the right ---------------------------- */
+  html[data-skin='danqing'] .dq-bar {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 7px 10px;
+    color: var(--ink);
+    border: 2px solid var(--cinnabar);
+    border-radius: 3px;
+    background-color: var(--lacquer-panel);
+    background-image: linear-gradient(165deg, #2e1e19 0%, var(--lacquer-panel) 38%, #1f1411 100%);
+    box-shadow:
+      inset 0 0 0 3px #1f1411,
+      inset 0 0 0 4px rgb(217 180 90 / 0.5),
+      0 2px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-bar [data-testid='timer-bar'] {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+  html[data-skin='danqing'] .dq-bar [data-testid='timer-bar'] [hidden] {
+    display: none;
+  }
+
+  /* Start: the big cinnabar plate with a gilt rim and the hourglass. */
+  html[data-skin='danqing'] .dq-bar .pq-bar-start {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    align-self: stretch;
+    width: 196px;
+    min-width: var(--target);
+    min-height: var(--target);
+    gap: 12px;
+    padding: 0 8px;
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #fff3de;
+    background: linear-gradient(180deg, #b8402a, #8e2616);
+    border: 2px solid #e3b769;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 2px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-start[data-variant='secondary'] {
+    color: var(--ink);
+    background: linear-gradient(180deg, #3a2a12, #2a1d0c);
+    border-color: var(--gilt);
+    box-shadow: 0 2px 0 #000000;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-start:disabled {
+    color: #c9b9a3;
+    background: var(--lacquer-deep);
+    border: 2px dotted var(--line-strong);
+    box-shadow: none;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-start .dq-icon {
+    width: 26px;
+    height: 30px;
+  }
+  /* The trailing play arrow and the sub line are decoration (aria-hidden or a bare icon). */
+  html[data-skin='danqing'] .dq-bar .pq-bar-start > .dq-icon:last-child,
+  html[data-skin='danqing'] .dq-bar .pq-bar-start-sub {
+    display: none;
+  }
+  html[data-skin='danqing']:lang(en) .dq-bar .pq-bar-start,
+  html[data-skin='danqing'][data-readable] .dq-bar .pq-bar-start {
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    gap: 8px;
+  }
+  html[data-skin='danqing'] .pq-bar-start-text {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  /* What are you practising: the node field. */
+  html[data-skin='danqing'] .dq-bar .pq-node {
+    flex: 1 1 220px;
+    min-width: 120px;
+    max-width: 480px;
+    align-self: center;
+  }
+  html[data-skin='danqing'] .pq-node label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-node input[role='combobox'] {
+    box-sizing: border-box;
+    min-height: var(--target);
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--lacquer-deep);
+    border: 1px solid #6b4a38;
+    border-radius: 3px;
+  }
+
+  /* Elapsed clock. */
+  html[data-skin='danqing'] .pq-elapsed {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    align-content: center;
+    width: 84px;
+    text-align: center;
+  }
+  html[data-skin='danqing'] .pq-elapsed-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-elapsed-clock {
+    font-family: var(--font-num);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-elapsed-clock[data-state='running'] {
+    color: var(--gilt);
+  }
+  html[data-skin='danqing'] .pq-elapsed-clock[data-state='paused'] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-bar-strip {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+
+  /* Mode: the native select covers an azurite face (the stopwatch plate of the mockup). */
+  html[data-skin='danqing'] .pq-mode {
+    position: relative;
+    flex: 0 0 140px;
+    align-self: stretch;
+    min-width: var(--target);
+    min-height: var(--target);
+    color: #f2ebda;
+    background: var(--azurite-fill);
+    border: 1px solid var(--azurite-text);
+    border-radius: 3px;
+  }
+  html[data-skin='danqing'] .pq-mode > div:not(.pq-custom) {
+    position: absolute;
+    inset: 0;
+  }
+  html[data-skin='danqing'] .pq-mode label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html[data-skin='danqing'] .pq-mode select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    color: transparent;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  html[data-skin='danqing'] .pq-mode select option {
+    color: var(--ink);
+    background: var(--lacquer-panel);
+  }
+  html[data-skin='danqing'] .pq-mode-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    color: #f2ebda;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  html[data-skin='danqing'] .pq-mode:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  html[data-skin='danqing'] .pq-custom {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: calc(100% + 6px);
+    z-index: 30;
+    box-sizing: border-box;
+    width: 190px;
+    padding: 8px;
+    color: var(--ink);
+    background: var(--lacquer-panel);
+    border: 2px solid var(--cinnabar);
+    box-shadow:
+      inset 0 0 0 1px rgb(217 180 90 / 0.5),
+      0 3px 0 #000000;
+  }
+
+  /* Pause, Resume and Stop: lacquer squares with a bronze rim (dotted while disabled); Resume is the cinnabar one. */
+  html[data-skin='danqing'] .dq-bar .pq-bar-slot {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    align-self: center;
+    flex-direction: column;
+    gap: 2px;
+    width: 52px;
+    height: 50px;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--lacquer);
+    border: 1px solid #6b5a44;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-slot[data-variant='primary'] {
+    color: #fff3de;
+    background: var(--cinnabar-fill);
+    border: 1px solid #e3b769;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-slot:disabled {
+    color: #928672;
+    border: 1.5px dotted var(--line-strong);
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-slot:not(:disabled):hover {
+    color: var(--ink);
+    background: #3a251e;
+  }
+  html[data-skin='danqing'] .dq-bar .pq-bar-slot .dq-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Goal cells: next level, next rank, next item. */
+  html[data-skin='danqing'] .dq-goals {
+    flex: none;
+    display: flex;
+    gap: 8px;
+  }
+  html[data-skin='danqing'] .dq-goal {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    width: 104px;
+    padding: 0 4px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    background-color: var(--lacquer-panel2);
+    border: 2px solid #7a5a2a;
+    border-radius: 3px;
+  }
+  html[data-skin='danqing'] .dq-goal-value {
+    font-family: var(--font-num);
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--gilt);
+  }
+  html[data-skin='danqing'] .dq-goal-value[data-kind='text'],
+  html[data-skin='danqing'] .dq-goal-value[data-kind='empty'] {
+    font-size: 15px;
+  }
+
+  /* ---- Medium layout (960 to 1179 wide) ---------------------------------------------------------------- */
+  html[data-skin='danqing'] .dq-shell--medium .dq-hud-hero {
+    flex-basis: 240px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-hud-name {
+    font-size: 18px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-hud-practice {
+    flex-basis: 132px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-hud-big {
+    font-size: 17px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-menu-nav nav a {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px;
+    padding: 0 8px;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-menu-nav nav a .dq-icon {
+    width: 22px;
+    height: 22px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar,
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar [data-testid='timer-bar'] {
+    gap: 8px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar .pq-bar-start {
+    width: 150px;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar .pq-bar-start .dq-icon {
+    width: 22px;
+    height: 22px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar .pq-node {
+    flex-basis: 110px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .pq-elapsed {
+    width: 70px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .pq-mode {
+    flex-basis: 108px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .pq-mode-face {
+    gap: 4px;
+    font-size: 13px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-bar .pq-bar-slot {
+    width: 50px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-goal {
+    width: 76px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-goal-label {
+    font-size: 10.5px;
+  }
+  html[data-skin='danqing'] .dq-shell--medium .dq-goal-value {
+    font-size: 18px;
+  }
+
+  /* ---- Short layout (under 720 high): lower rows, tighter windows ------------------------------------- */
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hudwin > .dq-window-body {
+    padding-block: 2px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-cap {
+    display: none;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-name {
+    font-size: 17px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-lines {
+    gap: 1px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud [role='progressbar'] {
+    margin: 1px 0;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-big {
+    font-size: 15px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-rings i {
+    width: 9px;
+    height: 9px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-bar {
+    padding-block: 4px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-bar .pq-bar-slot {
+    height: 44px;
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-menu-nav nav a {
+    min-height: var(--target);
+  }
+  html[data-skin='danqing'] .dq-shell[data-short] .dq-main {
+    padding-top: 6px;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='danqing'] :where(.dq-hud, .dq-bar, .dq-menu-nav) :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='danqing'] .dq-hud,
+html[data-skin='danqing'] .dq-bar,
+html[data-skin='danqing'] .dq-menu-nav {
+  line-height: 1.25;
+}
+html[data-skin='danqing'] .dq-hud-lines {
+  line-height: 1.2;
+}
+html[data-skin='danqing'] .dq-hud-small {
+  line-height: 1.25;
+}
+html[data-skin='danqing'] .dq-hud-big {
+  line-height: 1.1;
+}
+html[data-skin='danqing'] .pq-bar-start-text {
+  line-height: 1.1;
+}
+html[data-skin='danqing'] .pq-elapsed {
+  line-height: 1.1;
+}
+html[data-skin='danqing'] .dq-goal {
+  line-height: 1.2;
+}
+html[data-skin='danqing'] .dq-goal-value {
+  line-height: 1.1;
+}
+html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-name {
+  line-height: 1.15;
+}
+html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-lines {
+  line-height: 1.15;
+}
+html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-small {
+  line-height: 1.15;
+}
+html[data-skin='danqing'] .dq-shell[data-short] .dq-hud-big {
+  line-height: 1.05;
+}

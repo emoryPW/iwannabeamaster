@@ -8,10 +8,10 @@
     "label": "视图",
     "outline": "大纲",
     "graph": "导图",
-    "mosaic": "小时方格"
+    "mosaic": "小时方格",
+    "title": "目标树"
   },
   "header": {
-    "bonsai": "{{title}}的盆景",
     "hours": "{{done}} / {{target}} 小时",
     "progress": "距离一万小时的进度",
     "eta_other": "按你最近 30 天的节奏，约 {{count}} 天到一万小时",
@@ -37,6 +37,16 @@
     "newTitle": "新子目标"
   },
   "panel": {
+    "shape": {
+      "circle": "圆形",
+      "square": "方形",
+      "triangle": "三角形",
+      "diamond": "菱形",
+      "plus": "加号",
+      "star": "星形",
+      "cross": "叉形",
+      "bars": "条纹"
+    },
     "label": "所选目标",
     "mastery": "目标名称",
     "title": "标题",
@@ -54,7 +64,9 @@
     "addBenchmark": "添加里程碑",
     "archive": "归档",
     "unarchive": "取消归档",
-    "delete": "删除"
+    "delete": "删除",
+    "windowTitle": "编辑目标",
+    "colorShape": "{{color}}，{{shape}}"
   },
   "move": {
     "label": "移到下面",
@@ -69,7 +81,8 @@
     "over": "子目标合计比这个目标多 {{over}}",
     "fill": "填满未规划",
     "distribute": "平均分配",
-    "distributed": "子目标的时间已平均分配。"
+    "distributed": "子目标的时间已平均分配。",
+    "block": "1 格 = {{time}}"
   },
   "flags": {
     "title": "里程碑",
@@ -112,7 +125,10 @@
     "less": "收起{{title}}下的目标",
     "reset": "重置视图",
     "more_other": "展开{{title}}下的另外 {{count}} 个目标",
-    "table": "各目标的练习与时间目标"
+    "table": "各目标的练习与时间目标",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "zoom": "缩放 {{level}} 倍"
   },
   "table": {
     "goal": "目标",
@@ -122,11 +138,56 @@
   },
   "mosaic": {
     "baseline": "已有经验",
-    "empty": "还没有计入的小时。你记下的每一小时都会变成一格。",
-    "label": "小时方格，已计入 {{hours}} 小时",
-    "table": "按一级目标统计的计入小时",
+    "empty": "还没有小时记录。你记下的每一小时都会揭开一块地图。",
+    "label": "小时方格，共 {{hours}} 小时",
+    "table": "各一级目标的小时数",
     "legend": "图例",
     "legendItem": "{{label}}：{{hours}} 小时",
     "overflow": "还有 {{hours}} 小时超出了方格能显示的范围。"
+  },
+  "sheet": {
+    "title": "角色面板",
+    "since": "{{rank}}，自 {{hours}} 起",
+    "rolled": "段位和等级按全部小时计算。",
+    "credited": "其中 {{hours}} 计入成就。",
+    "barLevel": "等级 {{from}} 到 {{to}}",
+    "barRank": "段位到{{rank}}",
+    "barMaster": "大师",
+    "barLabel": "{{scale}}：{{pct}}（{{detail}}）",
+    "outfit": "{{name}}",
+    "outfitNext": "下一套：{{name}}，{{hours}}起",
+    "outfitTop": "已是最好的装备",
+    "slot": {
+      "head": "头部",
+      "body": "身体",
+      "hand": "手持"
+    },
+    "slotLabel": "{{slot}}：{{item}}。下一件：{{next}}",
+    "slotLast": "{{slot}}：{{item}}。已是最好的一件。",
+    "slotEmpty": "空着",
+    "equivalent_other": "相当于不间断练习 {{count}} 天",
+    "why": "为什么：{{why}}",
+    "pctLess": "不到 0.1%",
+    "collapse": "把角色面板和技能折成一行",
+    "expand": "展开角色面板和技能",
+    "folded": "{{name}}：{{rank}}，Lv {{level}}，{{progress}}。技能合计 {{skills}}。"
+  },
+  "skills": {
+    "title": "技能",
+    "formula": "等级是小时数的平方根，向下取整。",
+    "toLevel": "距 Lv {{next}} 还差 {{time}}",
+    "total": "技能合计",
+    "totalHelp": "各个一级目标的等级相加。",
+    "unsorted": "直接记在目标上的",
+    "row": "在目标树里选中“{{title}}”",
+    "empty": "添加一个子目标，它就会作为技能出现在这里。",
+    "label": "技能",
+    "bar": "{{title}}到 Lv {{next}}的进度"
+  },
+  "fog": {
+    "caption": "已探索 {{done}} / {{total}} 块地图（{{pct}}）",
+    "level": "描边的方块就是你的等级：{{level}} × {{level}}",
+    "next": "黄色的那块，会在你再练一小时后揭开。",
+    "empty": "还没有小时记录。你记下的每一小时都会揭开一块地图。"
   }
 }

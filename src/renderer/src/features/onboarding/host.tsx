@@ -24,6 +24,7 @@ export default function NewMasteryHost(): React.JSX.Element | null {
       onClose={() => setOpen(false)}
       title={t('onboarding.title')}
       testId="new-mastery-dialog"
+      variant="flat"
     >
       <Wizard key={round} mode="dialog" onCreated={onCreated} />
     </Dialog>

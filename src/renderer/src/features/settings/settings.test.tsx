@@ -68,17 +68,19 @@ describe('SET-01 general prefs', () => {
     expect(view.core.transport.prefs().language).toBe('zh-CN')
   })
 
-  it('theme, motion, results mode, quiet and sound go through prefs.update', async () => {
+  it('pixel locks the theme select with its hint (SET-01 b); the rest go through prefs.update', async () => {
     const view = page()
     const user = userEvent.setup()
-    await user.selectOptions(screen.getByTestId('settings-theme'), 'dark')
+    expect(screen.getByTestId('settings-theme')).toBeDisabled()
+    expect(screen.getByTestId('settings-theme')).toHaveAccessibleDescription(
+      /Pixel Quest has a single theme, so the theme stays fixed/
+    )
     await user.selectOptions(screen.getByTestId('settings-motion'), 'on')
     await user.selectOptions(screen.getByTestId('settings-results-mode'), 'never')
     await user.click(screen.getByTestId('settings-quiet'))
     await user.click(screen.getByTestId('settings-sound'))
     const p = view.core.transport.prefs()
-    expect([p.theme, p.reduceMotion, p.resultsMode, p.quiet, p.sound]).toEqual([
-      'dark',
+    expect([p.reduceMotion, p.resultsMode, p.quiet, p.sound]).toEqual([
       'on',
       'never',
       true,
@@ -86,11 +88,12 @@ describe('SET-01 general prefs', () => {
     ])
   })
 
-  it('the scale goes to system:setZoom and prefs', async () => {
+  it('the scale goes to system:setZoom and prefs (SET-01 c: pixel skin sends factor 1)', async () => {
     const view = page()
     const spy = vi.spyOn(view.core.transport, 'invoke')
     await userEvent.setup().selectOptions(screen.getByTestId('settings-scale'), '150')
-    expect(spy).toHaveBeenCalledWith('system:setZoom', { factor: 1.5 })
+    // Under the default pixel prefs, zoomFor('pixel', 1.5) === 1: the grain engine is the only scaler.
+    expect(spy).toHaveBeenCalledWith('system:setZoom', { factor: 1 })
     expect(view.core.transport.prefs().uiScale).toBe(1.5)
   })
 })

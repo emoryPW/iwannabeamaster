@@ -1,4 +1,5 @@
 export * from './Button'
+export * from './Chip'
 export * from './ComboBox'
 export * from './ConfirmDialog'
 export * from './Dialog'

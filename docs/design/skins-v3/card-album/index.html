@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>卡册 · Card Album skin mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- shared hand-drawn symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-tent" viewBox="0 0 40 40"><path d="M4 34 L20 7 L36 34 Z" fill="currentColor"/><path d="M20 14 L28 34 H12 Z" fill="#fff" opacity=".35"/><path d="M2 34h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="g-sign" viewBox="0 0 40 40"><rect x="18" y="10" width="4" height="26" fill="currentColor"/><path d="M6 8h22l6 5-6 5H6z" fill="currentColor"/><path d="M10 24h18l-4 4 4 4H10z" fill="currentColor" opacity=".6"/></symbol>
+    <symbol id="g-paw" viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="10" ry="8" fill="currentColor"/><circle cx="8" cy="16" r="4" fill="currentColor"/><circle cx="15" cy="9" r="4" fill="currentColor"/><circle cx="25" cy="9" r="4" fill="currentColor"/><circle cx="32" cy="16" r="4" fill="currentColor"/></symbol>
+    <symbol id="g-anvil" viewBox="0 0 40 40"><path d="M3 10h30c0 6-4 9-10 9v6h6v8H11v-8h6v-6C10 19 6 17 3 10z" fill="currentColor"/></symbol>
+    <symbol id="g-hero" viewBox="0 0 40 40"><path d="M7 38c0-10 6-14 13-14s13 4 13 14z" fill="currentColor"/><circle cx="20" cy="14" r="8" fill="currentColor"/><path d="M11 13a9 9 0 0 1 18 0z" fill="#fff" opacity=".45"/></symbol>
+    <symbol id="g-sun" viewBox="0 0 40 40"><circle cx="26" cy="13" r="7" fill="currentColor"/><path d="M2 36 L16 16 L26 28 L31 22 L38 36z" fill="currentColor"/></symbol>
+    <symbol id="g-boat" viewBox="0 0 40 40"><path d="M19 4v24H6z" fill="currentColor"/><path d="M22 10v18h12z" fill="currentColor" opacity=".6"/><path d="M3 31h34l-6 7H9z" fill="currentColor"/></symbol>
+    <symbol id="g-tree" viewBox="0 0 40 40"><path d="M20 3l10 14h-5l8 11H7l8-11h-5z" fill="currentColor"/><rect x="18" y="28" width="4" height="9" fill="currentColor"/></symbol>
+    <symbol id="g-castle" viewBox="0 0 40 40"><path d="M4 36V10h6v4h4v-4h4v4h4v-4h4v4h4v-4h6v26H24v-9a4 4 0 0 0-8 0v9z" fill="currentColor"/></symbol>
+    <symbol id="g-gem" viewBox="0 0 40 40"><path d="M8 6h24l6 10-18 22L2 16z" fill="currentColor"/><path d="M2 16h36M14 6l-4 10 10 22M26 6l4 10-10 22" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="g-star" viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="currentColor"/></symbol>
+    <symbol id="g-crown" viewBox="0 0 40 40"><path d="M4 30L6 10l8 9 6-12 6 12 8-9 2 20z" fill="currentColor"/><rect x="4" y="31" width="32" height="5" fill="currentColor"/></symbol>
+    <symbol id="g-lock" viewBox="0 0 40 40"><rect x="8" y="17" width="24" height="18" rx="3" fill="currentColor"/><path d="M13 17v-5a7 7 0 0 1 14 0v5" stroke="currentColor" stroke-width="4" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- sample controls (not part of the game) -->
+  <div class="strip">
+    <span class="strip-title" data-i18n="strip">卡册 · 皮肤样稿 · 首页</span>
+    <span class="strip-gap"></span>
+    <label class="switch" title="">
+      <input type="checkbox" id="flashy">
+      <span class="sw-track"><span class="sw-knob"></span></span>
+      <span class="sw-text" data-i18n="flashy">炫彩模式</span>
+    </label>
+    <button class="lang" id="lang" type="button" aria-label="language">EN</button>
+  </div>
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="card portrait win" data-sweep>
+      <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+        <rect width="64" height="64" fill="#F06A5A"/>
+        <circle cx="52" cy="10" r="14" fill="#F3C53A" opacity=".8"/>
+        <path d="M6 64c0-14 10-20 26-20s26 6 26 20z" fill="#8E96A3"/>
+        <path d="M24 44h16l-3 8h-10z" fill="#E6B38C"/>
+        <circle cx="32" cy="28" r="14" fill="#EBBB93"/>
+        <path d="M17 26c0-12 7-17 15-17s15 5 15 17c-4-5-9-6-15-6s-11 1-15 6z" fill="#7C8794"/>
+        <path d="M17 27c1 8 3 11 3 11-3-3-4-8-3-11zM47 27c-1 8-3 11-3 11 3-3 4-8 3-11z" fill="#5B3A22"/>
+        <circle cx="26.500" cy="30" r="2" fill="#25201A"/><circle cx="37.500" cy="30" r="2" fill="#25201A"/>
+        <path d="M27 37q5 4 10 0" stroke="#25201A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="card cell mastery win" data-sweep>
+      <div class="m-top">
+        <span class="m-name" data-i18n="m_ai">人工智能</span>
+        <span class="gem lv">Lv 16</span>
+        <span class="chip mint" data-i18n="rank_cur">登堂入室</span>
+      </div>
+      <div class="seg" style="--p:51.5%;--c:var(--coral)" role="img" aria-label="17/33"><i></i></div>
+      <div class="m-bot" data-i18n="m_xp">17 / 33 小时，距 Lv 17 还差 16 小时</div>
+    </div>
+
+    <div class="card cell plv">
+      <span class="tiny" data-i18n="plv">练习等级</span>
+      <span class="plv-row"><b class="num big">22</b></span>
+      <span class="small"><b>492</b> <span data-i18n="h">小时</span> <b>17</b> <span data-i18n="min">分钟</span></span>
+    </div>
+
+    <div class="card cell sub">
+      <span class="sub-top"><span class="sub-name" data-i18n="guitar">吉他</span><span class="gem lv sm">Lv 14</span></span>
+      <span class="small"><b>206.7</b> <span data-i18n="h">小时</span> · <span data-i18n="r_xc">小有所成</span></span>
+      <span class="tiny" data-i18n="guitar_gap">距登堂入室还差 43.3 小时</span>
+    </div>
+
+    <div class="card cell sub archived">
+      <span class="sub-top"><span class="sub-name" data-i18n="jp">日语</span><span class="gem lv sm gray">Lv 3</span></span>
+      <span class="small"><b>12.5</b> <span data-i18n="h">小时</span> · <span data-i18n="r_cx">初窥门径</span></span>
+      <span class="tiny" data-i18n="archived">已归档</span>
+    </div>
+
+    <div class="card cell streak win" data-sweep>
+      <svg class="flame" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2c2 8 11 12 11 24a11 11 0 0 1-22 0c0-6 3-9 5-12 0 4 2 6 4 6C12 14 14 8 16 2z" fill="#F06A5A"/><path d="M16 18c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#F3C53A"/></svg>
+      <span class="streak-t"><b class="num big">7</b> <span data-i18n="days">天</span></span>
+      <span class="tiny" data-i18n="best">最长：24 天</span>
+    </div>
+
+    <div class="card cell rest">
+      <span class="tiny" data-i18n="rest">休息券</span>
+      <span class="tokens" role="img" aria-label="1/3">
+        <svg viewBox="0 0 24 24"><use href="#g-gem" style="color:#3FB68B"/></svg>
+        <svg viewBox="0 0 24 24" class="off"><use href="#g-gem"/></svg>
+        <svg viewBox="0 0 24 24" class="off"><use href="#g-gem"/></svg>
+      </span>
+      <span class="tiny">1 / 3</span>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <nav class="card menu win" data-sweep aria-label="menu">
+    <div class="win-title"><span data-i18n="menu">菜单</span></div>
+    <a class="mi on" href="#"><span class="mg c-lemon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 10v10h12V10" /></svg></span><span data-i18n="n_home">首页</span></a>
+    <a class="mi" href="#"><span class="mg c-mint"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span data-i18n="n_plan">计划</span></a>
+    <a class="mi" href="#"><span class="mg c-coral"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500"/><path d="M12 2v4M12 18v4"/></svg></span><span data-i18n="n_goal">目标</span></a>
+    <a class="mi" href="#"><span class="mg c-lav"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg></span><span data-i18n="n_ach">成就</span></a>
+    <a class="mi" href="#"><span class="mg c-orange"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 3 3 6-8"/></svg></span><span data-i18n="n_stats">统计</span></a>
+    <a class="mi" href="#"><span class="mg c-mint"><svg viewBox="0 0 24 24"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg></span><span data-i18n="n_ms">里程碑</span></a>
+    <a class="mi" href="#"><span class="mg c-coral"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM9 8h7M9 12h7M9 16h4"/></svg></span><span data-i18n="n_log">练习记录</span></a>
+    <a class="mi" href="#"><span class="mg c-lav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span data-i18n="n_set">设置</span></a>
+  </nav>
+
+  <!-- CAMP -->
+  <section class="card scene win" data-sweep aria-label="camp">
+    <div class="win-title"><span data-i18n="camp">营地</span><span class="win-sub" data-i18n="camp_sub">连续练习第 7 天</span></div>
+    <div class="art">
+      <svg viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5A3F8C"/><stop offset=".45" stop-color="#C45A7A"/><stop offset=".78" stop-color="#F08A4C"/><stop offset="1" stop-color="#F8CE6A"/>
+          </linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD66B" stop-opacity=".75"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="700" height="300" fill="url(#sky)"/>
+        <g fill="#FFF4D2"><circle cx="60" cy="30" r="1.600"/><circle cx="150" cy="58" r="1.200"/><circle cx="260" cy="22" r="1.800"/><circle cx="420" cy="40" r="1.300"/><circle cx="520" cy="20" r="1.700"/><circle cx="640" cy="52" r="1.300"/><circle cx="590" cy="88" r="1.100"/><circle cx="90" cy="96" r="1.100"/></g>
+        <circle cx="560" cy="170" r="46" fill="#FFE59A"/>
+        <path d="M0 190 Q90 130 190 170 T380 160 T560 175 T700 150 V300 H0z" fill="#8E6CC0"/>
+        <path d="M0 215 Q120 170 240 205 T470 195 T700 190 V300 H0z" fill="#3FA58A"/>
+        <path d="M0 245 Q160 215 330 240 T700 230 V300 H0z" fill="#2E8A5E"/>
+        <rect y="262" width="700" height="38" fill="#145744"/>
+        <g fill="#0F3D35"><path d="M60 235l14-34 14 34z"/><path d="M72 218l12-28 12 28z" transform="translate(-4 4)"/><path d="M620 232l16-38 16 38z"/><path d="M634 214l13-30 13 30z" transform="translate(-2 6)"/></g>
+        <g fill="#5B3A22"><rect x="72" y="235" width="4" height="10"/><rect x="636" y="232" width="4" height="12"/></g>
+        <ellipse cx="190" cy="244" rx="90" ry="40" fill="url(#glow)"/>
+        <!-- fire -->
+        <g transform="translate(190 232)">
+          <path d="M-30 12l60-8M-28 6l58 10" stroke="#5B3A22" stroke-width="7" stroke-linecap="round"/>
+          <path d="M0-48c5 18 24 24 24 46a24 24 0 0 1-48 0c0-12 6-18 11-26 1 8 5 12 9 12C-4-26 -2-38 0-48z" fill="#F06A5A"/>
+          <path d="M0-24c3 11 15 14 15 28a15 15 0 0 1-30 0c0-8 4-11 7-16 0 5 2 7 5 7 0-7 1-12 3-19z" fill="#F8A83C"/>
+          <path d="M0-4c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4z" fill="#FFE59A"/>
+        </g>
+        <!-- tent -->
+        <g transform="translate(470 238)">
+          <path d="M-62 0L0-92 62 0z" fill="#F08A2C"/>
+          <path d="M0-92L62 0H20z" fill="#C96A14"/>
+          <path d="M0-60L22 0H-22z" fill="#25201A"/>
+          <path d="M-62 0L0-92 62 0" stroke="#F3C53A" stroke-width="5" fill="none" stroke-linejoin="round"/>
+          <path d="M-8-92l8-12 8 12" fill="#F3C53A"/>
+        </g>
+        <!-- hero -->
+        <g transform="translate(330 240)">
+          <ellipse cx="0" cy="4" rx="30" ry="6" fill="#0F3D35" opacity=".45"/>
+          <rect x="-12" y="-30" width="9" height="30" fill="#5B3A22"/><rect x="3" y="-30" width="9" height="30" fill="#5B3A22"/>
+          <rect x="-15" y="-84" width="30" height="58" rx="8" fill="#9CA6B3"/>
+          <path d="M-15-60h30v8h-30z" fill="#7C8794"/>
+          <rect x="-15" y="-46" width="30" height="5" fill="#F3C53A"/>
+          <circle cx="0" cy="-102" r="17" fill="#EBBB93"/>
+          <path d="M-18-104a18 18 0 0 1 36 0c-5-5-11-7-18-7s-13 2-18 7z" fill="#7C8794"/>
+          <path d="M-18-103c0 10 2 14 2 14-4-4-5-9-2-14zM18-103c0 10-2 14-2 14 4-4 5-9 2-14z" fill="#5B3A22"/>
+          <circle cx="-6" cy="-100" r="2" fill="#25201A"/><circle cx="7" cy="-100" r="2" fill="#25201A"/>
+          <path d="M-5-93q5 3 10 0" stroke="#25201A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="-32" cy="-52" r="19" fill="#F06A5A" stroke="#25201A" stroke-width="3"/>
+          <path d="M-32-66v28M-46-52h28" stroke="#F3C53A" stroke-width="4"/>
+          <rect x="14" y="-80" width="6" height="40" rx="3" fill="#9CA6B3" transform="rotate(14 17 -60)"/>
+        </g>
+      </svg>
+      <span class="plus13">+13</span>
+      <span class="sign" data-i18n="sign">下一段位：驾轻就熟<br>还差 227 小时</span>
+    </div>
+    <div class="scene-foot">
+      <span data-i18n="fire1">营火：点燃了 7 根木柴，再点 17 根就追平最佳（24）</span>
+      <span class="ok" data-i18n="fire2">今天已经算数，火焰亮着。</span>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="card plan win" data-sweep aria-label="plan">
+    <div class="win-title"><span data-i18n="plan">今日计划</span><button class="btn mini c-lemon" type="button" data-i18n="addblock">＋ 添加计划块</button></div>
+    <div class="prow done">
+      <div class="prow-top"><span class="chip mint" data-i18n="s_done">已完成</span><b class="num">08:00</b><span class="small" data-i18n="plan30">计划 30 分钟</span><span class="grow"></span><button class="btn mini c-ghost" type="button" data-i18n="start">开始</button></div>
+      <div class="path" data-i18n="path1">人工智能 › 数学 › 数学: 基础 › 练习 4</div>
+      <div class="prow-bot"><div class="seg thin" style="--p:100%;--c:var(--mint)"><i></i></div><span class="small" data-i18n="p30">30 分钟 / 30 分钟</span></div>
+    </div>
+    <div class="prow doing">
+      <div class="prow-top"><span class="chip orange" data-i18n="s_doing">进行中</span><b class="num">14:00</b><span class="small" data-i18n="plan30">计划 30 分钟</span><span class="grow"></span><button class="btn mini c-ghost" type="button" data-i18n="start">开始</button></div>
+      <div class="path" data-i18n="path2">人工智能 › 数学 › 数学: 复习 › 练习 3</div>
+      <div class="prow-bot"><div class="seg thin" style="--p:50%;--c:var(--orange)"><i></i></div><span class="small" data-i18n="p15">15 分钟 / 30 分钟</span></div>
+    </div>
+    <div class="prow todo">
+      <div class="prow-top"><span class="chip lav" data-i18n="s_todo">已计划</span><b class="num">20:00</b><span class="small" data-i18n="plan30">计划 30 分钟</span><span class="grow"></span><button class="btn mini c-ghost" type="button" data-i18n="start">开始</button></div>
+      <div class="path" data-i18n="path3">人工智能 › 数学 › 数学: 复习 › 练习 3</div>
+      <div class="prow-bot"><div class="seg thin" style="--p:0%;--c:var(--lav)"><i></i></div><span class="small" data-i18n="p0">0 分钟 / 30 分钟</span></div>
+    </div>
+    <div class="plan-sum">
+      <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#123C34" stroke-width="7"/><circle cx="24" cy="24" r="19" fill="none" stroke="#46B890" stroke-width="7" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 24 24)"/><path d="M15 25l6 6 12-13" fill="none" stroke="#25201A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <div class="sum1"><span data-i18n="today">今天</span> <b class="num">45</b> <span data-i18n="min">分钟</span> / <b class="num">30</b> <span data-i18n="min">分钟</span></div>
+        <div class="small" data-i18n="goalmet">今日目标达成。多练的都是额外收获。</div>
+        <div class="small"><span data-i18n="extra">额外 +15 分钟</span> · <span data-i18n="blocks">已完成 1 / 3 个计划块</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANK ROUTE -->
+  <section class="card route win" data-sweep aria-label="ranks">
+    <div class="win-title"><span data-i18n="route">段位路线</span><span class="win-sub" data-i18n="route_sub">你在：登堂入室。按最近 30 天的节奏，约 18 个月后到达驾轻就熟（约 2028 年 4 月 19 日）。</span></div>
+    <div class="rk-row" id="ranks"></div>
+    <div class="prog3">
+      <div class="pg"><span class="small"><b data-i18n="pg_lv">等级 16 到 17</b></span><div class="seg thin" style="--p:51.6%;--c:var(--coral)"><i></i></div><span class="small" data-i18n="pg_lv_v">17 / 33 小时，51.6 %</span></div>
+      <div class="pg"><span class="small"><b data-i18n="pg_rk">段位：登堂入室到驾轻就熟</b></span><div class="seg thin" style="--p:9.2%;--c:var(--lemon)"><i></i></div><span class="small" data-i18n="pg_rk_v">23 / 250 小时，9.2 %</span></div>
+      <div class="pg"><span class="small"><b data-i18n="pg_ms">大师</b></span><div class="seg thin" style="--p:2.7%;--c:var(--lav)"><i></i></div><span class="small" data-i18n="pg_ms_v">273 / 10,000 小时，2.7 %</span></div>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <footer class="card timer win" data-sweep aria-label="timer">
+    <button class="startbtn" type="button">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h18v4c0 5-5 7-5 9s5 4 5 9v4H7v-4c0-5 5-7 5-9S7 12 7 7z" fill="#25201A"/><path d="M10 6h12v1c0 3-3 5-6 7-3-2-6-4-6-7zM16 19c3 2 6 4 6 8H10c0-4 3-6 6-8z" fill="#F4ECDA"/></svg>
+      <span data-i18n="startpr">开始练习</span>
+      <svg viewBox="0 0 16 16" class="tri" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#25201A"/></svg>
+    </button>
+    <div class="what">
+      <span class="tiny" data-i18n="what">你在练习什么？</span>
+      <span class="field" data-i18n="path4">人工智能 › 数学 › 数学: 复习 › 练习 3</span>
+    </div>
+    <div class="elapsed"><span class="tiny" data-i18n="used">已用</span><b class="num clock">00:00</b></div>
+    <button class="btn mode" type="button" data-i18n="fwd">正向计时</button>
+    <button class="btn sq" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.500" height="12" fill="currentColor"/><rect x="9.500" y="2" width="3.500" height="12" fill="currentColor"/></svg><span data-i18n="pause">暂停</span></button>
+    <button class="btn sq" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></svg><span data-i18n="stop">停止</span></button>
+    <div class="nx c-coral"><span class="tiny" data-i18n="nx_lv">下一等级</span><b class="num">16</b><span class="tiny" data-i18n="h">小时</span></div>
+    <div class="nx c-lemon"><span class="tiny" data-i18n="nx_rk">下一段位</span><b class="num">227</b><span class="tiny" data-i18n="h">小时</span></div>
+    <div class="nx c-mint"><span class="tiny" data-i18n="nx_ach">下一件成就</span><b class="num">66</b><span class="tiny" data-i18n="h">小时</span></div>
+  </footer>
+</div>
+
+<!-- ============ BELOW THE FOLD: achievements excerpt ============ -->
+<main class="below">
+  <section class="card page win-static" aria-label="badges">
+    <div class="win-title"><span data-i18n="pb">练习徽章</span><span class="win-sub" data-i18n="pb_sub">六枚徽章，拿得越多，材质越高。</span></div>
+    <div class="ladder" id="ladder" aria-label="materials"></div>
+    <div class="badges">
+
+      <article class="badge" style="--frame:var(--m-master);--frame-s:#B8323F">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="#B8323F" stroke="#25201A" stroke-width="3"/><path d="M40 12l22 8v18c0 14-9 24-22 30z" fill="#D14452"/><path d="M40 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#F3C53A"/></svg>
+            <span class="b-ico c-lemon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span></div>
+          <h3 data-i18n="b1">练习日</h3>
+          <p class="rule" data-i18n="b1r">某一天累计练习至少 15 分钟。</p>
+          <p class="cnt"><b class="num">351</b> <span data-i18n="times">次</span> <span class="chip tier" data-i18n="mat_master">大师</span></p>
+          <div class="seg thin" style="--p:70.2%;--c:var(--coral)"><i></i></div>
+          <p class="more" data-i18n="b1m">再 149 次升级为宗师</p>
+        </div>
+      </article>
+
+      <article class="badge" style="--frame:var(--m-master);--frame-s:#B8323F">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="#B8323F" stroke="#25201A" stroke-width="3"/><path d="M40 12l22 8v18c0 14-9 24-22 30z" fill="#D14452"/><path d="M40 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#F3C53A"/></svg>
+            <span class="b-ico c-orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span></div>
+          <h3 data-i18n="b2">长练日</h3>
+          <p class="rule" data-i18n="b2r">某一天累计练习至少 1 小时。</p>
+          <p class="cnt"><b class="num">201</b> <span data-i18n="times">次</span> <span class="chip tier" data-i18n="mat_master">大师</span></p>
+          <div class="seg thin" style="--p:40.2%;--c:var(--orange)"><i></i></div>
+          <p class="more" data-i18n="b2m">再 299 次升级为宗师</p>
+        </div>
+      </article>
+
+      <article class="badge" style="--frame:var(--m-master);--frame-s:#B8323F">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="#B8323F" stroke="#25201A" stroke-width="3"/><path d="M40 12l22 8v18c0 14-9 24-22 30z" fill="#D14452"/><path d="M40 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#F3C53A"/></svg>
+            <span class="b-ico c-lav"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 6 5 7 5 9s-5 3-5 9M17 3c0 6-5 7-5 9s5 3 5 9"/></svg></span></div>
+          <h3 data-i18n="b3">专注时段</h3>
+          <p class="rule" data-i18n="b3r">一次计时连续练满至少 25 分钟，暂停和恢复算同一次。</p>
+          <p class="cnt"><b class="num">438</b> <span data-i18n="times">次</span> <span class="chip tier" data-i18n="mat_master">大师</span></p>
+          <div class="seg thin" style="--p:87.6%;--c:var(--lav)"><i></i></div>
+          <p class="more" data-i18n="b3m">再 62 次升级为宗师</p>
+        </div>
+      </article>
+
+      <article class="badge locked">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="none" stroke="#5B5240" stroke-width="3" stroke-dasharray="5 5"/></svg>
+            <span class="b-ico ghost"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></div>
+          <h3 data-i18n="b4">守约日</h3>
+          <p class="rule" data-i18n="b4r">某个计划日里，按计划完成了练习。</p>
+          <p class="cnt" data-i18n="not_yet">尚未获得</p>
+          <div class="seg thin" style="--p:0%;--c:var(--mint)"><i></i></div>
+          <p class="more" data-i18n="silver1">再 1 次升级为银</p>
+        </div>
+      </article>
+
+      <article class="badge locked">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="none" stroke="#5B5240" stroke-width="3" stroke-dasharray="5 5"/></svg>
+            <span class="b-ico ghost"><svg viewBox="0 0 24 24"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg></span></div>
+          <h3 data-i18n="b5">突破</h3>
+          <p class="rule" data-i18n="b5r">超过了一个里程碑。</p>
+          <p class="cnt" data-i18n="not_yet">尚未获得</p>
+          <div class="seg thin" style="--p:0%;--c:var(--mint)"><i></i></div>
+          <p class="more" data-i18n="silver1">再 1 次升级为银</p>
+        </div>
+      </article>
+
+      <article class="badge locked">
+        <div class="face">
+          <div class="b-art"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="none" stroke="#5B5240" stroke-width="3" stroke-dasharray="5 5"/></svg>
+            <span class="b-ico ghost"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8"/></svg></span></div>
+          <h3 data-i18n="b6">攻克</h3>
+          <p class="rule" data-i18n="b6r">完成了一个 10 小时以上的目标。</p>
+          <p class="cnt" data-i18n="not_yet">尚未获得</p>
+          <div class="seg thin" style="--p:0%;--c:var(--mint)"><i></i></div>
+          <p class="more" data-i18n="silver1">再 1 次升级为银</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card page win-static" aria-label="achievements">
+    <div class="win-title"><span data-i18n="ach">成就</span><span class="win-sub"><span data-i18n="ach_sum">已获得 34 / 111</span> · <b class="num">30.6 %</b></span></div>
+    <div class="tabs"><span class="tab on" data-i18n="t_h">小时 5/12</span><span class="tab" data-i18n="t_f">流水 6/12</span><span class="tab" data-i18n="t_fl">火焰 12/65</span><span class="tab" data-i18n="t_d">日常与特别 11/22</span></div>
+    <div class="items">
+      <article class="item g-copper"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="var(--gc)" stroke="#25201A" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="none" stroke="#25201A" stroke-opacity=".5" stroke-width="2"/><path d="M32 18v15l9 5" stroke="#25201A" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3 data-i18n="a1">第一个小时</h3><span class="chip grade" data-i18n="gr_cu">铜</span><span class="small" data-i18n="got">已获得</span></article>
+      <article class="item g-silver"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 14v28L32 60 8 46V18z" fill="var(--gc)" stroke="#25201A" stroke-width="3"/><circle cx="32" cy="33" r="14" fill="none" stroke="#25201A" stroke-width="3"/><path d="M32 24v10l6 3" stroke="#25201A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3 data-i18n="a2">热身完毕</h3><span class="chip grade" data-i18n="gr_ag">银</span><span class="small" data-i18n="got">已获得</span></article>
+      <article class="item g-silver"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 14v28L32 60 8 46V18z" fill="var(--gc)" stroke="#25201A" stroke-width="3"/><path d="M32 18l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z" fill="#25201A"/></svg><h3 data-i18n="a3">动真格了</h3><span class="chip grade" data-i18n="gr_ag">银</span><span class="small" data-i18n="got">已获得</span></article>
+      <article class="item g-gold"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h24l14 18-26 38L6 22z" fill="var(--gc)" stroke="#25201A" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="29" r="12" fill="none" stroke="#25201A" stroke-width="3"/><path d="M32 22v8l5 2" stroke="#25201A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3 data-i18n="a4">百分之一</h3><span class="chip grade" data-i18n="gr_au">金</span><span class="small" data-i18n="got">已获得</span></article>
+      <article class="item g-gold"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h24l14 18-26 38L6 22z" fill="var(--gc)" stroke="#25201A" stroke-width="3" stroke-linejoin="round"/><path d="M32 14c3 8 11 9 11 18a11 11 0 0 1-22 0c0-5 3-7 5-10 0 3 2 4 3 4 0-4 1-8 3-12z" fill="#25201A"/></svg><h3 data-i18n="a5">风雨无阻</h3><span class="chip grade" data-i18n="gr_au">金</span><span class="small" data-i18n="a5r">在同一个目标上累计练习 200 小时</span></article>
+      <article class="item g-diamond locked"><svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32l14 18-30 36L2 24z" fill="none" stroke="#5B5240" stroke-width="3" stroke-dasharray="5 4"/><path d="M2 24h60M24 6l-6 18 14 36M40 6l6 18-14 36" stroke="#5B5240" stroke-opacity=".6" stroke-width="2" fill="none"/></svg><h3 data-i18n="a6">三百壮士</h3><span class="chip grade" data-i18n="gr_di">钻石</span><span class="small" data-i18n="notgot">尚未获得</span></article>
+    </div>
+  </section>
+  <p class="foot" data-i18n="foot">样稿：静态页面，数值与像素主皮肤一致。</p>
+</main>
+
+<script src="art.js"></script>
+</body>
+</html>

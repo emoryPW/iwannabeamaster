@@ -22,7 +22,16 @@
     "paused": "Paused",
     "pausedSleep": "Paused (sleep)",
     "pausedGap": "Paused (the clock jumped)",
-    "running": "Practicing"
+    "running": "Practicing",
+    "startSub": "practice",
+    "elapsedShort": "Elapsed",
+    "remainingShort": "Time left",
+    "overShort": "Past goal",
+    "pausedShort": "Paused",
+    "modeMinutesShort": "{{count}} min",
+    "modeCustomShort": "Custom",
+    "customOpen": "Set the countdown length",
+    "optionsShort": "Options"
   },
   "announce": {
     "elapsed_one": "{{count}} minute of practice",

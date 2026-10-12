@@ -176,6 +176,8 @@ describe('CEL-03 ceremony', () => {
     await fire(core, [{ t: 'RankUp', masteryId: 'm', from: 10, to: 11 }])
     const dialog = screen.getByTestId('rank-up-dialog')
     expect(dialog.querySelector('[data-tier="4"]')).toHaveAttribute('data-gold', 'true')
+    // The default (pixel) skin declares celebration.heroLabel: the grand art reads "hero", not "bonsai".
+    expect(within(dialog).queryByRole('img', { name: /bonsai/i })).toBeNull()
   })
 
   it('toasts leave after their duration', () => {

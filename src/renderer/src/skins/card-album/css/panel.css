@@ -1,0 +1,113 @@
+/* Card Album Panel (parts/Panel.tsx): a cream card on the felt, an ink edge, rounded corners and a soft drop shadow
+   (the card-printer's lift: a hard 3 px under-edge plus a wide blur). The title is a strip across the top of the card
+   (cream-dim over an ink line, Cinzel); the actions sit at the strip's right end. Tones: raised is the card face, sunken
+   the dimmer card stock, plain a bare area. Buttons, fields and the disabled look are in base.css. */
+@layer skin {
+  html[data-skin='card-album'] [data-ui='panel'] {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 8px 14px rgb(0 0 0 / 0.25);
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-window-body {
+    padding: 10px;
+  }
+
+  /* Title strip: in flow, so the page layouts keep working; the top corners follow the card. */
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 30px;
+    box-sizing: border-box;
+    padding: 3px 10px;
+    color: var(--ink);
+    background: var(--cream-dim);
+    border-bottom: 2px solid var(--ink);
+    border-radius: 8px 8px 0 0;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title > .ca-title-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title > .ca-title-actions {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-inline-start: auto;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+  /* Compact controls so the strip never grows (the target size stays 24 px). */
+  html[data-skin='card-album']
+    [data-ui='panel']
+    > .ca-title
+    > .ca-title-actions
+    :is(button, a, select, input) {
+    min-height: var(--target);
+    height: 26px;
+    padding-block: 0;
+    font-size: 13px;
+  }
+  html[data-skin='card-album']:lang(en) [data-ui='panel'] > .ca-title > .ca-title-text,
+  html[data-skin='card-album'][data-readable] [data-ui='panel'] > .ca-title > .ca-title-text {
+    letter-spacing: 0.02em;
+  }
+  /* A panel with actions only (no title): the strip is bare. */
+  html[data-skin='card-album'] [data-ui='panel'] > .ca-title[data-bare] {
+    background: transparent;
+    border-bottom: 0;
+    min-height: 0;
+    padding: 6px 8px 0;
+  }
+
+  /* Tones */
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='sunken'] {
+    background: var(--paper-sunken);
+    border-color: var(--line-strong);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.12);
+  }
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='sunken'] > .ca-title {
+    background: var(--cream-low);
+    border-bottom-color: var(--line-strong);
+  }
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='plain'] {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='plain'] > .ca-window-body {
+    padding: 0;
+  }
+  html[data-skin='card-album'] [data-ui='panel'][data-tone='plain'] > .ca-title {
+    border-radius: 0;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='card-album'] [data-ui='panel'] > .ca-title :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='card-album'] [data-ui='panel'] > .ca-title > .ca-title-text {
+  line-height: 1.3;
+}

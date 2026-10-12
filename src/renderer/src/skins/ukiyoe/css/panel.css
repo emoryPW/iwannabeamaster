@@ -1,0 +1,183 @@
+/* Ukiyo-e Panel (parts/Panel.tsx): a washi window with an ink key line (outer line, paper, fine inner line, like a
+   block-print border). The title is a cartouche tab on the top-left edge, the actions a tab on the top-right edge. */
+@layer skin {
+  html[data-skin='ukiyoe'] [data-ui='panel'] {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--ink);
+    background: var(--washi-window);
+    border: 2px solid var(--sumi);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 3px var(--washi-window),
+      inset 0 0 0 4px var(--sumi-soft);
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-window-body {
+    padding: 16px;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-titled] > .uk-window-body {
+    padding-top: 28px;
+  }
+
+  /* Title tabs: absolute, so the page layout is unchanged; they overhang the top edge by 11 CSS px. */
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    right: 12px;
+    z-index: 8;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > * {
+    pointer-events: auto;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > .uk-title-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 1px 12px 2px;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--ochre);
+    border: 2px solid var(--sumi);
+    overflow-wrap: anywhere;
+    /* The cut lower-left corner of a block-print title plate. */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] > .uk-title > .uk-title-text {
+    color: #fff;
+    background: var(--shu-deep);
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > .uk-title-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+  }
+  /* The actions tab: a washi label on the top-right edge that hides the key line behind it; its controls are
+     compact (28 px) so the tab never grows into the body. */
+  html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > .uk-title-actions {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 6px 2px;
+    background: var(--washi-window);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] > .uk-title > .uk-title-actions {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe']
+    [data-ui='panel']
+    > .uk-title
+    > .uk-title-actions
+    :is(button, a, select, input) {
+    min-height: var(--target);
+    height: 28px;
+    padding-block: 0;
+    font-size: 13px;
+  }
+  html[data-skin='ukiyoe']:lang(en) [data-ui='panel'] > .uk-title > .uk-title-text,
+  html[data-skin='ukiyoe'][data-readable] [data-ui='panel'] > .uk-title > .uk-title-text {
+    letter-spacing: 0.04em;
+  }
+
+  /* Tones: raised is the window face, sunken the inset paper, plain a bare area. */
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='sunken'] {
+    background: var(--washi-inset);
+    box-shadow:
+      inset 0 0 0 3px var(--washi-inset),
+      inset 0 0 0 4px var(--sumi-soft);
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='plain'] {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='plain'] > .uk-window-body {
+    padding: 0;
+  }
+  html[data-skin='ukiyoe'] [data-ui='panel'][data-tone='plain'][data-titled] > .uk-window-body {
+    padding-top: 28px;
+  }
+}
+
+/* Buttons: a washi block with an ink key line and a hard ink shadow (a pressed seal); primary is vermilion, ghost keeps a
+   thinner line so it never reads as plain text. */
+@layer skin {
+  html[data-skin='ukiyoe'] [data-ui='button'] {
+    min-width: var(--target);
+    min-height: var(--target);
+    box-sizing: border-box;
+    border: 2px solid var(--sumi);
+    border-radius: 3px;
+    background: var(--washi-window);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 2px 0 var(--sumi);
+    transition: none;
+    cursor: pointer;
+  }
+  html[data-skin='ukiyoe'] [data-ui='button']:hover:not(:disabled) {
+    background: var(--sand);
+    opacity: 1;
+  }
+  html[data-skin='ukiyoe'] [data-ui='button']:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][data-variant='primary'] {
+    background: var(--shu);
+    border-color: var(--sumi);
+    color: #fff;
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][data-variant='primary']:hover:not(:disabled) {
+    background: var(--shu-deep);
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][data-variant='ghost'] {
+    background: transparent;
+    border-width: 1.5px;
+    border-color: var(--sumi-soft);
+    box-shadow: 0 1.5px 0 var(--sumi-soft);
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][data-variant='ghost']:hover:not(:disabled) {
+    background: var(--washi-inset);
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][data-variant='danger'] {
+    background: var(--danger);
+    color: #fff;
+  }
+  html[data-skin='ukiyoe'] [data-ui='button'][aria-pressed='true'] {
+    background: var(--sand);
+    box-shadow: inset 0 2px 0 var(--sumi-soft);
+  }
+  /* Disabled controls: dimmer ink on the inset paper and a dotted key line, never opacity (text stays >= 4:1). */
+  html[data-skin='ukiyoe'] [data-ui='button']:disabled,
+  html[data-skin='ukiyoe'] [data-ui='select']:disabled,
+  html[data-skin='ukiyoe'] :is(input, textarea, select):disabled {
+    color: #6e6256;
+    background: var(--washi-inset);
+    border: 1.5px dotted var(--line-strong);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+/* Line heights are unlayered on purpose: styles/base.css sets `line-height: 1.65` on every :lang(zh-CN) element
+   (unlayered), which would beat anything in @layer skin. The reset first, then one rule per element (later wins on ties). */
+html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title :lang(zh-CN) {
+  line-height: inherit;
+}
+html[data-skin='ukiyoe'] [data-ui='panel'] > .uk-title > .uk-title-text {
+  line-height: 1.35;
+}

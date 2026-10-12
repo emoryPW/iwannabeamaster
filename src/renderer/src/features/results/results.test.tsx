@@ -49,7 +49,8 @@ describe('RES-01 content', () => {
   it('says progress only for an uncredited session', () => {
     show({ creditedSec: 0 })
     renderWithCore(<ResultsPage />)
-    expect(screen.getByText(/Progress only/)).toBeInTheDocument()
+    expect(screen.getByText(/Progress only:/)).toBeInTheDocument()
+    expect(screen.getByText('Progress only')).toBeInTheDocument()
   })
 })
 
@@ -90,6 +91,7 @@ describe('RES-03 queued beats and empty state', () => {
   it('shows an empty state before any session', () => {
     renderWithCore(<ResultsPage />)
     expect(screen.getByTestId('results-screen')).toHaveTextContent('Nothing to show yet')
+    expect(screen.getByTestId('results-screen').querySelector('[data-empty-icon]')).not.toBeNull()
   })
 })
 

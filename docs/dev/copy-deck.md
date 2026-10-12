@@ -8,6 +8,25 @@ Rules: PLAN 8.2 (tone, ban lists), PLAN 9 (glossary), `tests/copy-lint.test.ts` 
 - Numbers and durations go through `src/shared/i18n/format.ts`, never string concatenation. `{{x}}` marks a placeholder.
 - An unmet plan block reads "Not done" / 未完成, never anything harsher. A broken chain is a fresh start, not a loss.
 
+## Glossary (Pixel Quest additions)
+
+| EN                    | ZH       |
+| --------------------- | -------- |
+| Level                 | 等级     |
+| XP                    | 点经验   |
+| Region                | 区域     |
+| Outfit                | 装备     |
+| Camp                  | 营地     |
+| Overworld             | 大地图   |
+| Skills                | 技能     |
+| Items                 | 物品     |
+| Quest board           | 任务板   |
+| Signpost              | 路牌     |
+| Practice level        | 练习等级 |
+| Rank                  | 段位     |
+| Practice badge        | 练习徽章 |
+| Material (badge tier) | 材质     |
+
 ## Identity
 
 | Moment          | EN                                               | ZH                             |
@@ -19,15 +38,26 @@ Rules: PLAN 8.2 (tone, ban lists), PLAN 9 (glossary), `tests/copy-lint.test.ts` 
 
 ## Onboarding
 
-| Moment                 | EN                                                          | ZH                                             |
-| ---------------------- | ----------------------------------------------------------- | ---------------------------------------------- |
-| The sentence           | I wanna be a master of ____                                 | 我想成为____大师                               |
-| Placeholder examples   | piano, Go, watercolour, Rust                                | 钢琴、围棋、水彩、Rust                         |
-| Trailing word stripped | Typed "piano master"? We'll keep "piano".                   | 输入“钢琴大师”？我们只留“钢琴”。               |
-| More options           | More options                                                | 更多选项                                       |
-| Prior experience       | Hours you already have. They raise your rank, nothing else. | 你已有的练习小时数。只会提高段位，不影响别的。 |
-| First action           | Start your first 15 minutes                                 | 开始你的第一个 15 分钟                         |
-| Planting               | Planting your bonsai                                        | 正在种下你的盆景                               |
+| Moment                 | EN                                                                    | ZH                                                   |
+| ---------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| The sentence           | I wanna be a master of ____                                           | 我想成为____大师                                     |
+| Placeholder examples   | piano, Go, watercolour, Rust                                          | 钢琴、围棋、水彩、Rust                               |
+| Trailing word stripped | Typed "piano master"? We'll keep "piano".                             | 输入“钢琴大师”？我们只留“钢琴”。                     |
+| More options           | More options                                                          | 更多选项                                             |
+| Prior experience       | Hours you already have. They raise your rank and level, nothing else. | 你已有的练习小时数。只会提高段位和等级，不影响别的。 |
+| First action           | Start your first 15 minutes                                           | 开始你的第一个 15 分钟                               |
+| Starting               | Setting up camp                                                       | 正在搭建营地                                         |
+
+Notes on the Pixel Quest vocabulary:
+
+- **Level** counts every logged hour, prior experience included (`等级`, `Lv`); **rank** (`段位`) is the 12-step title. The onboarding and log hints say "rank and level" / 段位和等级.
+- **XP** is 1 minute of practice (`点经验`). Never write it as 经验值.
+- **Region** (`区域`) is the Overworld area that belongs to a rank; the **Overworld** page is 大地图. The **signpost** is the small board in the Camp that names the next rank and the time to it.
+- **Outfit** is the character's gear (`装备`) shown in the Character sheet; **Items** (`物品`) is the achievements wall, **Skills** (`技能`) the sub-goal list.
+- **Quest board** (`任务板`) is the week strip on the Plan page. The page heading stays "Plan" / 计划.
+- Bonsai and 盆景 survive only in classic-only keys (`celebrations.grand.bonsai`, `mastery.header.bonsai`); no pixel-visible string uses them.
+- Percent is written without a space before the sign in both languages (`51.6%`, `2.7%`, `不到 0.1%`), as normal typography does (lead decision on G-31, 2026-10-11). `formatPercentSpaced(lang, fraction, 1)` keeps its name but no longer inserts a space; the earlier space was only a consistency choice.
+- Practice badge materials: Silver 银, Gold 金, Diamond 钻石, Obsidian 黑曜, Crystal 晶钻, Starlight 星耀, Master 大师, Grand Master 宗师, Legend 传奇, Myth 神话, Eternal 永恒 (see `materials.json`). Open: the material 大师 shares a word with the rank 大师 (see findings R8a).
 
 ## Empty states
 

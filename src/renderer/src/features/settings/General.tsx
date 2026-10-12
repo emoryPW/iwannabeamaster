@@ -1,8 +1,12 @@
 import { useTranslation } from 'react-i18next'
+import { SKIN_META, resolveSkin, themeSelectable, zoomFor } from '@shared/skins'
 import type { DevicePrefs } from '@shared/types'
 import { Select, Switch } from '@renderer/ui'
 import { useCore, usePrefs } from '@renderer/data'
-import { scaleOptions } from './model'
+import { Panel } from '@renderer/skins/parts'
+import { CharacterSection } from './newCharacter'
+import { scaleOptions, showReadableHint } from './model'
+import { SkinPicker, SKIN_NAME_KEY } from './Skins'
 
 export function GeneralSection(): React.JSX.Element {
   const { t } = useTranslation('settings')
@@ -12,18 +16,21 @@ export function GeneralSection(): React.JSX.Element {
   const setScale = (value: string): void => {
     const factor = Number(value) / 100
     void update({ uiScale: factor })
-    void core.transport.invoke('system:setZoom', { factor })
+    void core.transport.invoke('system:setZoom', { factor: zoomFor(prefs.skin, factor) })
   }
+  const skin = resolveSkin(prefs.skin)
+  const themeLocked = !themeSelectable(skin)
+  const grainPixel = SKIN_META[skin].grain === 'pixel'
+  const smallText = showReadableHint(skin, window.devicePixelRatio, prefs.uiScale)
   return (
-    <section
-      aria-labelledby="settings-general-h"
-      data-testid="settings-general"
-      className="space-y-4"
+    <Panel
+      level={3}
+      title={t('settings.general.heading')}
+      testId="settings-general"
+      win="settings-general"
     >
-      <h3 id="settings-general-h" className="text-lg font-semibold">
-        {t('settings.general.heading')}
-      </h3>
-      <div className="grid gap-4 md:grid-cols-2">
+      <SkinPicker />
+      <div className="pq-set-grid">
         <Select
           label={t('settings.general.language')}
           testId="settings-language"
@@ -35,27 +42,59 @@ export function GeneralSection(): React.JSX.Element {
             { value: 'zh-CN', label: t('settings.general.languageZh') }
           ]}
         />
-        <Select
-          label={t('settings.general.theme')}
-          testId="settings-theme"
-          value={prefs.theme}
-          onChange={(v) => set({ theme: v as DevicePrefs['theme'] })}
-          options={[
-            { value: 'system', label: t('settings.general.themeSystem') },
-            { value: 'light', label: t('settings.general.themeLight') },
-            { value: 'dark', label: t('settings.general.themeDark') }
-          ]}
-        />
-        <Select
-          label={t('settings.general.scale')}
-          testId="settings-scale"
-          value={String(Math.round(prefs.uiScale * 100))}
-          onChange={setScale}
-          options={scaleOptions(prefs.uiScale).map((p) => ({
-            value: String(p),
-            label: t('settings.general.scaleOption', { percent: p })
-          }))}
-        />
+        <div className="pq-set-field">
+          <Select
+            label={t('settings.general.theme')}
+            testId="settings-theme"
+            disabled={themeLocked}
+            {...(themeLocked ? { 'aria-describedby': 'settings-theme-hint' } : {})}
+            value={prefs.theme}
+            onChange={(v) => set({ theme: v as DevicePrefs['theme'] })}
+            options={[
+              { value: 'system', label: t('settings.general.themeSystem') },
+              { value: 'light', label: t('settings.general.themeLight') },
+              { value: 'dark', label: t('settings.general.themeDark') }
+            ]}
+          />
+          {themeLocked ? (
+            <p
+              id="settings-theme-hint"
+              data-testid="settings-theme-hint"
+              className="pq-set-hint pq-read"
+            >
+              {t('settings.general.themeLocked', {
+                skin: t(`settings.general.${SKIN_NAME_KEY[skin]}`)
+              })}
+            </p>
+          ) : null}
+        </div>
+        <div className="pq-set-field">
+          <Select
+            label={t('settings.general.scale')}
+            testId="settings-scale"
+            value={String(Math.round(prefs.uiScale * 100))}
+            onChange={setScale}
+            options={scaleOptions(prefs.uiScale).map((p) => ({
+              value: String(p),
+              label: t('settings.general.scaleOption', { percent: p })
+            }))}
+          />
+          <p data-testid="settings-scale-hint" className="pq-set-hint pq-read">
+            {t(grainPixel ? 'settings.general.scaleHint' : 'settings.general.scaleHintSmooth')}{' '}
+            {t('settings.general.scaleCompact')}
+          </p>
+          {smallText ? (
+            <div data-testid="settings-scale-small" className="pq-set-small">
+              <p className="pq-set-hint pq-read">{t('settings.general.scaleSmall')}</p>
+              <Switch
+                label={t('settings.general.readable')}
+                testId="settings-readable-scale"
+                checked={prefs.readableText}
+                onChange={(v) => set({ readableText: v })}
+              />
+            </div>
+          ) : null}
+        </div>
         <Select
           label={t('settings.general.reduceMotion')}
           testId="settings-motion"
@@ -79,8 +118,8 @@ export function GeneralSection(): React.JSX.Element {
           ]}
         />
       </div>
-      <div className="flex flex-wrap gap-6">
-        <label className="flex items-center gap-3 text-sm">
+      <div className="pq-set-switches">
+        <label className="pq-set-switch">
           <Switch
             label={t('settings.general.quiet')}
             testId="settings-quiet"
@@ -89,7 +128,7 @@ export function GeneralSection(): React.JSX.Element {
           />
           <span aria-hidden="true">{t('settings.general.quiet')}</span>
         </label>
-        <label className="flex items-center gap-3 text-sm">
+        <label className="pq-set-switch">
           <Switch
             label={t('settings.general.sound')}
             testId="settings-sound"
@@ -98,7 +137,28 @@ export function GeneralSection(): React.JSX.Element {
           />
           <span aria-hidden="true">{t('settings.general.sound')}</span>
         </label>
+        <label className="pq-set-switch">
+          <Switch
+            label={t('settings.general.readable')}
+            testId="settings-readable"
+            checked={prefs.readableText}
+            onChange={(v) => set({ readableText: v })}
+          />
+          <span aria-hidden="true">{t('settings.general.readable')}</span>
+        </label>
+        <p className="pq-set-hint pq-read">{t('settings.general.readableHint')}</p>
+        <label className="pq-set-switch">
+          <Switch
+            label={t('settings.general.flashy')}
+            testId="settings-flashy"
+            checked={prefs.flashyOutline}
+            onChange={(v) => set({ flashyOutline: v })}
+          />
+          <span aria-hidden="true">{t('settings.general.flashy')}</span>
+        </label>
+        <p className="pq-set-hint pq-read">{t('settings.general.flashyHint')}</p>
       </div>
-    </section>
+      <CharacterSection />
+    </Panel>
   )
 }

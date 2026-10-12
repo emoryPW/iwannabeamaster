@@ -127,3 +127,61 @@ describe('SHL-06 loading and empty states', () => {
     window.location.hash = ''
   })
 })
+
+describe('SHL-07 digits 1 to 8 navigate', () => {
+  const mount = (): void => {
+    window.location.hash = '#/home'
+    renderWithCore(<Shell router={createRouter({ routes: defaultRoutes })} />)
+  }
+  it('goes to the Nth entry', async () => {
+    mount()
+    await settle(() => fireEvent.keyDown(document.body, { key: '2' }))
+    expect(window.location.hash).toBe('#/plan')
+    await settle(() => fireEvent.keyDown(document.body, { key: '8' }))
+    expect(window.location.hash).toBe('#/settings')
+    await settle(() => fireEvent.keyDown(document.body, { key: '9' }))
+    expect(window.location.hash).toBe('#/settings')
+  })
+  it('is ignored in inputs, selects, while composing and with a modal open', async () => {
+    mount()
+    await settle()
+    const start = window.location.hash
+    const input = document.createElement('input')
+    const select = document.createElement('select')
+    document.body.append(input, select)
+    await settle(() => fireEvent.keyDown(input, { key: '3' }))
+    await settle(() => fireEvent.keyDown(select, { key: '3' }))
+    await settle(() => fireEvent.keyDown(document.body, { key: '3', isComposing: true }))
+    await settle(() => fireEvent.keyDown(document.body, { key: '3', ctrlKey: true }))
+    expect(window.location.hash).toBe(start)
+    const modal = document.createElement('div')
+    modal.setAttribute('aria-modal', 'true')
+    document.body.append(modal)
+    await settle(() => fireEvent.keyDown(document.body, { key: '3' }))
+    expect(window.location.hash).toBe(start)
+    modal.remove()
+    input.remove()
+    select.remove()
+  })
+})
+
+describe('SHL-08 the menu rove and one Tab stop', () => {
+  it('arrows move focus and only one link is tabbable', async () => {
+    window.location.hash = '#/plan'
+    renderWithCore(<Shell router={createRouter({ routes: defaultRoutes })} />)
+    const links = screen
+      .getAllByRole('link', { hidden: false })
+      .filter((a) => a.getAttribute('data-testid')?.startsWith('nav-'))
+    await waitFor(() => expect(links.filter((a) => a.tabIndex === 0)).toHaveLength(1))
+    expect(screen.getByTestId('nav-plan').tabIndex).toBe(0)
+    screen.getByTestId('nav-plan').focus()
+    await settle(() => fireEvent.keyDown(screen.getByTestId('nav-plan'), { key: 'ArrowDown' }))
+    expect(screen.getByTestId('nav-masteries')).toHaveFocus()
+    expect(links.filter((a) => a.tabIndex === 0)).toEqual([screen.getByTestId('nav-masteries')])
+    await settle(() => fireEvent.keyDown(document.activeElement as Element, { key: 'End' }))
+    expect(screen.getByTestId('nav-settings')).toHaveFocus()
+    await settle(() => fireEvent.keyDown(document.activeElement as Element, { key: 'Home' }))
+    expect(screen.getByTestId('nav-home')).toHaveFocus()
+    window.location.hash = ''
+  })
+})

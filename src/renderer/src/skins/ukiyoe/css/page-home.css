@@ -1,0 +1,236 @@
+/* Ukiyo-e (ported from pixel layout): Home page placement (scr/home 1.1 to 1.3). Sizes are art px; per-tier rules key on data-tier. */
+@layer skin {
+  html[data-skin='ukiyoe'] .pq-home {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home [data-slot] {
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home p {
+    margin: 0;
+  }
+
+  /* ---- upper row: camp (print) and plan side by side, overworld full width ---- */
+  html[data-skin='ukiyoe'] .pq-home-upper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 25rem);
+    grid-template-areas:
+      'camp plan'
+      'road road';
+    gap: 14px 10px;
+    padding-top: 6px;
+  }
+  html[data-skin='ukiyoe'] [data-slot='home-camp'] {
+    grid-area: camp;
+  }
+  html[data-skin='ukiyoe'] [data-slot='home-plan'] {
+    grid-area: plan;
+    position: relative;
+    min-height: 20rem;
+  }
+  /* The plan window takes the height of the camp row and scrolls inside (the row height comes from the print). */
+  html[data-skin='ukiyoe'] [data-slot='home-plan'] > .uk-window {
+    position: absolute;
+    inset: 0;
+  }
+  html[data-skin='ukiyoe'] [data-slot='home-overworld'] {
+    grid-area: road;
+  }
+  html[data-skin='ukiyoe'] [data-slot='home-camp'] > .uk-window {
+    height: 100%;
+    box-sizing: border-box;
+  }
+  html[data-skin='ukiyoe'] .pq-home-camp > .uk-window-body {
+    padding: 22px 6px 6px;
+  }
+
+  /* ---- plan window ---- */
+  html[data-skin='ukiyoe'] .pq-home-plan {
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-skin='ukiyoe'] .pq-home-plan > .uk-window-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home-plan-rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  html[data-skin='ukiyoe'] .pq-home-quests {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='ukiyoe'] .pq-home-quests .pq-quest-row {
+    padding: calc(2 * var(--px));
+    font-size: 0.8125rem;
+  }
+  html[data-skin='ukiyoe'] .pq-home-quests .pq-quest-row :is(.text-sm, .text-xs) {
+    font-size: inherit;
+  }
+  /* The day ring and its words stay compact so the plan rows keep the height. */
+  html[data-skin='ukiyoe'] .pq-home-ring .uk-ring {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  html[data-skin='ukiyoe'] .pq-home-ring-text {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  html[data-skin='ukiyoe'] .pq-home-ring {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--px));
+    flex: none;
+  }
+  html[data-skin='ukiyoe'] .pq-home-ring-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ---- overworld ---- */
+  html[data-skin='ukiyoe'] .pq-home-overworld > .uk-window-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(1 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home-here {
+    color: var(--pq-white);
+  }
+  html[data-skin='ukiyoe'] .uk-title-actions > .pq-home-here,
+  html[data-skin='ukiyoe'] .uk-title-actions > .pq-home-pace {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='ukiyoe'] .pq-home-overworld > .uk-title > .uk-title-actions {
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: calc(6 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-home-pace {
+    color: var(--pq-white);
+  }
+  html[data-skin='ukiyoe'] .pq-home-extra {
+    color: var(--cyan);
+  }
+  html[data-skin='ukiyoe'] .pq-home-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(13 * var(--px));
+    margin-top: calc(2 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-home-bar {
+    display: flex;
+    flex-direction: column;
+    gap: calc(1 * var(--px));
+    min-width: 0;
+  }
+
+  /* ---- continue, masteries, next up ---- */
+  html[data-skin='ukiyoe'] .pq-home-continue-row,
+  html[data-skin='ukiyoe'] .pq-home-first-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home-continue-row > p {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='ukiyoe'] .pq-home-cards,
+  html[data-skin='ukiyoe'] .pq-home-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='ukiyoe'] .pq-home-card {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--px));
+    width: 100%;
+    padding: calc(2 * var(--px));
+    text-align: left;
+    color: var(--ink);
+    background: var(--deep);
+    border: var(--px) solid var(--ink-soft);
+    cursor: pointer;
+  }
+  html[data-skin='ukiyoe'] .pq-home-card[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='ukiyoe'] .pq-home-card-text,
+  html[data-skin='ukiyoe'] .pq-home-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(1 * var(--px));
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] .pq-home-card-line {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='ukiyoe'] .pq-home-card-line b {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='ukiyoe'] .pq-home-card-line .pq-figs {
+    color: var(--accent);
+  }
+  html[data-skin='ukiyoe'] .pq-home-item {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='ukiyoe'] [data-slot='home-lower'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(4 * var(--px));
+  }
+
+  /* ---- Medium, Compact, Tight: one column ---- */
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-home-upper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'camp'
+      'plan'
+      'road';
+  }
+
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-home-cards,
+  html[data-skin='ukiyoe'] .uk-shell--medium .pq-home-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Wide (stage 800, content 678 art px): Your masteries and Next up side by side (data-wide is set by the page). */
+  html[data-skin='ukiyoe'] .uk-shell--full .pq-home[data-wide] [data-slot='home-lower'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

@@ -15,7 +15,8 @@
       "hint": "模板只是建议的结构，之后每个分支都能改。",
       "branches_other": "{{count}} 个分支",
       "blank": "空白",
-      "blankHint": "只从目标开始"
+      "blankHint": "只从目标开始",
+      "pick": "选择“{{name}}”"
     },
     "preview": {
       "heading": "目标树的样子",
@@ -27,18 +28,21 @@
       "color": "颜色",
       "colorOption": "颜色 {{n}}",
       "prior": "已有经验（小时）",
-      "priorHelp": "你已有的练习小时数。只会提高段位，不影响别的。",
+      "priorHelp": "你已有的练习小时数。只会提高段位和等级，不影响别的。",
       "priorInvalid": "请填 0 到 10,000 之间的小时数。",
       "why": "为什么这对你重要",
       "whyHint": "可不填。升到新段位时会再给你看到它。",
       "pace": "每日节奏",
       "paceOption": "每天 {{count}} 分钟",
-      "paceHelp": "每日进度环按这个节奏填满。随时可以在设置里修改。"
+      "paceHelp": "每日进度环按这个节奏填满。随时可以在设置里修改。",
+      "priorStart": "这会让你从 {{level}}（{{rank}}）开始。"
     },
-    "plant": "种下我的盆景",
-    "planting": "正在种下你的盆景",
+    "plant": "开始这个目标",
+    "planting": "正在搭建营地",
     "skip": "跳过",
-    "creating": "正在种下",
-    "failed": "暂时没能创建。你的练习时间是安全的，再试一次。"
+    "failed": "暂时没能创建。你的练习时间是安全的，再试一次。",
+    "scene": {
+      "label": "你的营地正在搭建"
+    }
   }
 }

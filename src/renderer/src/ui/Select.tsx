@@ -1,11 +1,11 @@
-import { useId } from 'react'
+import { useId, type AriaAttributes } from 'react'
 
 export interface SelectOption {
   value: string
   label: string
 }
 
-export interface SelectProps {
+export interface SelectProps extends AriaAttributes {
   label: string
   value: string
   options: SelectOption[]
@@ -20,16 +20,20 @@ export function Select({
   options,
   onChange,
   disabled,
-  testId
+  testId,
+  ...rest
 }: SelectProps): React.JSX.Element {
   const id = useId()
+  const aria = Object.fromEntries(Object.entries(rest).filter(([k]) => k.startsWith('aria-')))
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <select
+        {...aria}
         id={id}
+        data-ui="select"
         data-testid={testId}
         value={value}
         disabled={disabled}

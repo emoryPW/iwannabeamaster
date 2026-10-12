@@ -48,7 +48,7 @@ export const EXERCISE: Pair = ['Exercise', '练习']
 export const BENCHMARK_LABELS: readonly Pair[] = [
   ['First milestone', '第一个里程碑'],
   ['Next checkpoint', '下一个检查点'],
-  ['Missed deadline', '错过的期限'],
+  ['Earlier target', '更早的目标'],
   ['Open ended', '没有期限'],
   ['Beaten early', '提前完成'],
   ['Stretch goal', '挑战目标']

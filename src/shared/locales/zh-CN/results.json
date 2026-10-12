@@ -37,5 +37,29 @@
     "title": "暂时没有内容",
     "body": "下一次练习的结果会出现在这里。"
   },
-  "home": "回到首页"
+  "home": "回到首页",
+  "level": {
+    "heading": "等级",
+    "bar": "{{title}}，{{level}} 级：{{done}} / {{total}}",
+    "into": "本级已完成 {{done}} / {{total}}",
+    "toGo": "距离 {{next}} 级还差 {{left}}",
+    "xp": "{{done}} / {{total}} {{unit}}",
+    "gained": "+{{count}} {{unit}}",
+    "reached": "你升到了 {{level}} 级。",
+    "reachedMany": "你从 {{from}} 级升到了 {{to}} 级。",
+    "new": "新等级"
+  },
+  "zoom": {
+    "heading": "这次推进了多少",
+    "level": "等级",
+    "rank": "段位",
+    "master": "大师",
+    "bar": "{{scale}}：{{after}}",
+    "delta": "+{{delta}}",
+    "deltaTiny": "不到 {{min}}",
+    "deltaHint": "百分点的变化"
+  },
+  "chip": {
+    "progress": "仅计进度"
+  }
 }

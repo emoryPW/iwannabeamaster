@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { PROMPT_AFTER_HOURS_MAX, PROMPT_AFTER_HOURS_MIN } from '@shared/constants'
 import type { Settings } from '@shared/types'
 import { DurationField, Field } from '@renderer/ui'
-import { useDispatch, useDoc } from '@renderer/data'
+import { useDispatch, useDoc, useReadonly } from '@renderer/data'
+import { Panel } from '@renderer/skins/parts'
 import { parseWhole } from './model'
 
 type DayStart = Settings['dayStartHour']
@@ -57,6 +58,7 @@ export function PracticeSection(): React.JSX.Element {
   const { t } = useTranslation('settings')
   const { settings } = useDoc()
   const dispatch = useDispatch()
+  const readonly = useReadonly()
   const [target, setTarget] = useState<number | null>(settings.dailyTargetMin)
   const [seededTarget, setSeededTarget] = useState(settings.dailyTargetMin)
   if (seededTarget !== settings.dailyTargetMin) {
@@ -69,15 +71,13 @@ export function PracticeSection(): React.JSX.Element {
     promptAfterHours?: number
   }): void => void dispatch({ t: 'settings.update', ...cmd }, { noUndo: true })
   return (
-    <section
-      aria-labelledby="settings-practice-h"
-      data-testid="settings-practice"
-      className="space-y-4"
+    <Panel
+      level={3}
+      title={t('settings.practice.heading')}
+      testId="settings-practice"
+      win="settings-practice"
     >
-      <h3 id="settings-practice-h" className="text-lg font-semibold">
-        {t('settings.practice.heading')}
-      </h3>
-      <div className="grid gap-4 md:grid-cols-2">
+      <fieldset className="pq-set-grid pq-set-fieldset" disabled={readonly}>
         <WholeField
           label={t('settings.practice.dayStart')}
           hint={t('settings.practice.dayStartHint')}
@@ -114,7 +114,7 @@ export function PracticeSection(): React.JSX.Element {
           max={PROMPT_AFTER_HOURS_MAX}
           onValid={(n) => save({ promptAfterHours: n })}
         />
-      </div>
-    </section>
+      </fieldset>
+    </Panel>
   )
 }

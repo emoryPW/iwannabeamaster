@@ -157,7 +157,13 @@ function Form({
           }}
           testId="manual-entry-duration"
         />
-        <Field label={t('log:manual.note')} value={note} onChange={setNote} maxLength={500} />
+        <Field
+          label={t('log:manual.note')}
+          value={note}
+          onChange={setNote}
+          maxLength={500}
+          testId="manual-entry-note"
+        />
         {hours !== null ? (
           <p data-testid="manual-entry-warning" className="text-sm text-ink">
             {hours > 0 ? t('log:manual.warnOld', { count: hours }) : t('log:manual.warnTimerOnly')}

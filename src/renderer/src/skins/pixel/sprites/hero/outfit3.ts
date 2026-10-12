@@ -1,0 +1,212 @@
+// Hero outfit 3: sparse layers in stack order (cloak is drawn behind the body by compose).
+// Letters: h l b s = ramp tones of the tier, K outline, other letters fixed colours.
+import type { Grid } from '../../../_kit/sprite'
+import { blank, place } from './base'
+
+export const layers: { name: string; grid: Grid }[] = [
+  {
+    name: 'cloak',
+    grid: place(
+      [
+        '....KRRRRRRRRRRRRRRRRRRRK.....',
+        '....KRRRRRRRRRRRRRRRRRRRK.....',
+        '....KRRRRRRRRRRRRRRRRRRRK.....',
+        '....KRRRRRRRRRRRRRRRRRRRRK....',
+        '...KRRRRRRRRRRRRRRRRRRRRRK....',
+        '...KPRRRRRRRRRRRRRRRRRRRRK....',
+        '...KRRRRRRRRRRRRRRRRRRRRRK....',
+        '...KPRRRRRRRRRRRRRRRRRRRRK....',
+        '...KRRRRRRRRRRRRRRRRRRRRRK....',
+        '...KPRRRRRRRRRRRRRRRRRRRRRK...',
+        '...KRRRRRRRRRRRRRRRRRRRRRRK...',
+        '..KRPRRRRRRRRRRRRRRRRRRRRRK...',
+        '..KPRRRRRRRRRRRRRRRRRRRRRRK...',
+        '..KRPRRRRRRRRRRRRRRRRRRRRRK...',
+        '..KPRRRRRRRRRRRRRRRRRRRRRRK...',
+        '..KRPRRRRRRRRRRRRRRRRRRRRRPK..',
+        '..KPRRRRRRRRRRRRRRRRRRRRRRRK..',
+        '..KRPRRRRRRRRRRRRRRRRRRRRRPK..',
+        '..KPRRRRRRRRRRRRRRRRRRRRRRRK..',
+        '.KPRPRRRRRRRRRRRRRRRRRRRRRPK..',
+        '.KRPRRRRRRRRRRRRRRRRRRRRRRRK..',
+        '.KPRPRPRPRPRPRPRPRPRPRPRPRPRK.',
+        '.KRPRPRPRPRPRPRPRPRPRPRPRPRPK.',
+        '.KPRPRPRPRPRPRPRPRPRPRPRPRPRK.',
+        '.KRPRPRPRPRPRPRPRPRPRPRPRPRPK.',
+        '.KPRPRPRPRPRPRPRPRPRPRPRPRPRK.',
+        'KPRPRPRPRPRPRPRPRPRPRPRPRPRPK.',
+        'KRPRPRPRPRPRPRPRPRPRPRPRPRPRPK',
+        'KPRPRPRPRPRPRPRPRPRPRPRPRPRPRK',
+        'KRPRPRPRPRPRPRPRPRPRPRPRPRPRPK',
+        '.KKPRPRPRPRPRPRPRPRPRPRPRPRKK.',
+        '...KKKPRPRPRPRPRPRPRPRPRKKK...',
+        '......KKKKRPRPRPRPRPKKKK......',
+        '..........KKKRPRPKKK..........',
+        '.............KKKK.............'
+      ],
+      9,
+      30
+    )
+  },
+  {
+    name: 'armour',
+    grid: place(
+      [
+        '....................................',
+        '....KKKKKK.KKKKKKKKKKKKKK.KKKKKK....',
+        '..KKKhhlllKhhhhhhllllllllKhhlllKKK..',
+        '.KlhlbbbbhlbbbbbbbbbbbbbllbbbblsK...',
+        '.KlbbbbbbbbbbbbbbbbbbbbbbbbbbbbsK...',
+        'KhlbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbK..',
+        'KlbbbbbbbbbbbbbbbCCbbbbbbbbbbbbbsK..',
+        'KlbbbbbbbbbbbbbbCCCCbbbbbbbbbbbbsK..',
+        '.KlbbbbbbbbbbbbbCWCCbbbbbbbbbbbsK...',
+        '.KlsbbbbbbbbbbbbCCCCbbbbbbbbbbssK...',
+        '..KKbsbbbbbbbbbbCCCCbbbbbbbbssKK....',
+        '....KKlbbbbbbbbbbCCbbbbbbbbsKK......',
+        '.....KlbbbbbbbbbbbbbbbbbbbKlbsK.....',
+        '.....KlbbbbbbbbbbbbbbbbbbbKlbsK.....',
+        '.....KlbbbbbbbbbbbbbbbbbbbKlbsK.....',
+        '.....KlbbbbbbbbbbbbbbbbbbbKlbsK.....',
+        '.....KlbbbbbbbbhhhhhhbbbbbKlbsK.....',
+        '.....KlbbbbbbbbbbbbbbbbbbbKsssK.....',
+        '.....KlsssbbbbbbbbbbbbbbbsK.........',
+        '......KKKKlbbbbbbbbbbbbbbsK.........',
+        '.........KlbbbbbbbbbbbbbbsK.........',
+        '.........KlbbbbbbbbbbbbbbsK.........',
+        '.........KlbbssssssssssbbsK.........',
+        '.........KlbbbbbbbbbbbbbbsK.........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbbbbbbbbsK..........',
+        '..........KlbbbbbsssbbbbsK..........',
+        '..........KlbbbbsKKKlbbbsK..........',
+        '..........KlbbbbsK.KlbbbsK..........',
+        '..........KlbbbbsK.KlbbbsK..........',
+        '..........KlsssssK.KlssssK..........',
+        '...........KKKKKK...KKKKK...........'
+      ],
+      6,
+      27
+    )
+  },
+  {
+    name: 'belt',
+    grid: place(['hhhhhhCCCChhhhhh', 'llllllCCCCllllll', 'ssssssCCCCssssss'], 16, 45)
+  },
+  {
+    name: 'shield',
+    grid: place(
+      [
+        '.KKKKKKKKKKKKK.',
+        'KhhhhhllllllllK',
+        'KlbbbbbbbbbbbsK',
+        'KlbbbbbbbbbbbsK',
+        'KlbbbbbbbbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbCCCbbbbsK',
+        'KlbhhhCCChhhhsK',
+        'KlbhhhCCChhhhsK',
+        'KlbhhhCCChhhhsK',
+        'KlbbbbCCCbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        'KlbbbbhhhbbbbsK',
+        '.KlbbbhhhbbbsK.',
+        '.KlbbbhhhbbsK..',
+        '..KbbbhhhbbsK..',
+        '...KlbhhhbsK...',
+        '...KlbbbbsK....',
+        '....KlbbsK.....',
+        '....KlbbsK.....',
+        '.....KbsK......',
+        '......KK.......'
+      ],
+      1,
+      30
+    )
+  },
+  {
+    name: 'helm',
+    grid: place(
+      [
+        '..K...K...K...K..K..',
+        '.KbK.KbK.KbK.KbKKbK.',
+        '.KhK.KhK.KhK.KhKKhK.',
+        'KbbbKbbbKbbbKbbbbbbK',
+        'KbbbKbbbhbbblbbbbbbK',
+        'KbbbKbbbbbbbbbbbbbbK',
+        'KbbbhbbbbbbbbbbbbbbK',
+        'KssssssssssssssssssK',
+        '.KhlbbbbCCCCbbbbbbbK',
+        '.KlbbbbbCCCCbbbbbbsK',
+        '.KlbbbbbCCCCbbbbbbsK',
+        '.KlbbbbbbbbbbbbbbbsK',
+        'KhlbbbbbbbbbbbbbbbsK',
+        'KlbbsKKKKKKKKKKKsbsK',
+        'KlbsKKKKKKKKKKKKKlsK',
+        'KlbsK...........KlsK',
+        'KlbsK...........KlsK',
+        'KlssK...........KlsK',
+        '.KKK............KKK.'
+      ],
+      14,
+      2
+    )
+  },
+  {
+    name: 'plume',
+    grid: blank()
+  },
+  {
+    name: 'halo',
+    grid: place(
+      [
+        '............C.C.C............',
+        '.........C.C.....C.C.........',
+        '......C.C...........C.C......',
+        '.....C.................C.....',
+        '....C...................C....',
+        '...C.....................C...',
+        '..C.......................C..',
+        '.............................',
+        '..C.......................C..',
+        '.C.........................C.',
+        '.............................',
+        '.C.........................C.',
+        'C...........................C',
+        '.............................',
+        'C...........................C',
+        '.............................',
+        'C...........................C',
+        '.C.........................C.',
+        '.............................',
+        '.C.........................C.',
+        '..C.......................C..',
+        '.............................',
+        '..C.......................C..',
+        '...C.....................C...',
+        '....C...................C....',
+        '.....C.................C.....',
+        '......C.C...........C.C......',
+        '.........C.C.....C.C.........',
+        '............C.C.C............'
+      ],
+      10,
+      4
+    )
+  }
+]

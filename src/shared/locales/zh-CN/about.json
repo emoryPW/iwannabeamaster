@@ -6,13 +6,14 @@
     "logs": "打开日志文件夹",
     "honest": "读读实话实说",
     "creditsHeading": "致谢",
-    "creditsIntro": "游戏里没有任何第三方的美术、音乐或采样。下面这些字体、图标和库是用到了的。",
+    "creditsIntro": "图片都是用代码画的，只有来自 game-icons.net 的图标例外，它们按各套外观的风格重绘过。游戏里没有任何第三方的音乐或采样。下面这些字体、图标和库是用到了的。",
     "license": "许可证：{{license}}",
     "role": {
       "font": "字体",
       "icons": "图标",
       "library": "库",
       "runtime": "运行环境"
-    }
+    },
+    "artCredit": "图标作者：Lorc、Delapouite、Carl Olsen、Skoll、Lord Berandas 及其他贡献者，来自 game-icons.net，CC BY 3.0，已按各套外观的风格重绘。"
   }
 }

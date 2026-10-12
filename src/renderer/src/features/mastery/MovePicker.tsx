@@ -37,7 +37,7 @@ export function MovePicker({
     ]
   }, [doc, rows, row.id, t])
   return (
-    <div className="flex flex-col gap-2">
+    <div className="pq-edit-move flex items-end gap-1">
       <Select
         label={t('move.label')}
         testId="node-move"
@@ -45,7 +45,7 @@ export function MovePicker({
         options={options}
         onChange={setChosen}
       />
-      <div>
+      <div className="pq-edit-move-go">
         <Button
           size="sm"
           data-testid="node-move-go"

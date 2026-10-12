@@ -1,0 +1,73 @@
+/* Pixel Quest HD: THE production font block (single source: DESIGN-SYSTEM.md 3.3 describes it, R1a vendors it).
+   Revised after the review of 2026-10-07; the evidence pages 02, 03, 04, 07 and 08 render with exactly this file.
+
+   Files: the subsets written by ../tools/subset-fonts.py (restore: ../tools/fetch-assets.sh, see IMPLEMENTATION rule 8).
+   When vendored into the app: url() points at src/renderer/src/skins/pixel/assets/fonts/ (relative path, Vite hashes it),
+   and every selector below starts with html[data-skin='pixel'] instead of :root.
+
+   Grid rule. font-size is written in the grid of the face that anchors the role, multiplied by the tier
+   (calc(12px * var(--ui-scale)) and so on). size-adjust then puts the Jersey face on ITS OWN pixel grid, so one font-size
+   gives crisp pixels for both scripts: 1 font pixel is exactly 1 CSS px at tier 1 (m device px at tier m).
+     Text    Jersey 10 = 18.667 px per em (cap 10)   at font-size 12 px  ->  size-adjust 155.5556 %   (CJK: Fusion Pixel 12, 1 px per pixel)
+     Num     Jersey 15 = 27 px per em     (cap 15)   at font-size 12 px  ->  size-adjust 225 %        (digits and numeric punctuation ONLY)
+     Head    Jersey 20 = 34 px per em     (cap 20)   at font-size 20 px  ->  size-adjust 170 %        (CJK: the bundled Noto Sans SC, weight 600)
+     Display Jersey 25 = 41 px per em     (cap 25)   at font-size 28 px  ->  size-adjust 146.4286 %   (CJK: the bundled Noto Sans SC, weight 600)
+   Why the CJK of Head and Display is a smooth sans: there is no pixel CJK face above 12 px, and Fusion Pixel 12 at x2 and x3
+   (2 and 3 CSS px per font pixel) is exactly the coarse grain the owner rejected; see font-tests/08-chinese-display.png.
+   The pixel alternative (families 'PQ Head Pixel' and 'PQ Display Pixel' below) is kept for the owner's choice at checkpoint 1
+   and is NOT shipped unless the owner picks it.
+
+   Only digits, numeric punctuation and the letters of a role ever come from Jersey; everything else is Fusion Pixel (Text),
+   or the sans (Head, Display); anything neither has (the infinity sign) falls to Noto Sans SC per glyph. */
+
+/* ---- PQ Text -------------------------------------------------------------------------------------------------------- */
+@font-face { font-family: 'PQ Text'; src: url('file:///tmp/iwbam-assets/fonts/subset/fusion-pixel-12-zh_hans-gb2312.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'PQ Text'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-10-latin.woff2') format('woff2'); font-display: block; size-adjust: 155.5556%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+203A; }
+
+/* ---- PQ Num: digits only. The range deliberately has no space and no letter: the primary font of an element stays PQ Text,
+        so units, spaces and words keep their small size and only the figures grow. (Measured: font-tests/07-figs.png.) ------ */
+@font-face { font-family: 'PQ Num'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-15-latin.woff2') format('woff2'); font-display: block; size-adjust: 225%;
+  unicode-range: U+0025, U+002B-002C, U+002E-003A; }
+
+/* ---- PQ Head and PQ Display: the Latin face only; CJK falls to the next family of the role stack (the sans) ------------- */
+@font-face { font-family: 'PQ Head'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-20-latin.woff2') format('woff2'); font-display: block; size-adjust: 170%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+203A; }
+@font-face { font-family: 'PQ Display'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-25-latin.woff2') format('woff2'); font-display: block; size-adjust: 146.4286%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+203A; }
+
+/* ---- PQ Punct: Fusion's full-width quotation marks, dash and ellipsis. Listed BEFORE PQ Text in the zh-CN stacks only, because
+        Jersey's range contains these code points and would draw the narrow Latin forms (see 02-chinese.png). U+00B7 stays Jersey. */
+@font-face { font-family: 'PQ Punct'; src: url('file:///tmp/iwbam-assets/fonts/subset/fusion-pixel-12-zh_hans-gb2312.woff2') format('woff2'); font-display: block;
+  unicode-range: U+2014, U+2018-201D, U+2026; }
+
+/* ---- The alternative for owner choice (NOT shipped by default): pixel Chinese in Head and Display at x2 and x3 ------------ */
+@font-face { font-family: 'PQ Head Pixel'; src: url('file:///tmp/iwbam-assets/fonts/subset/fusion-pixel-12-zh_hans-gb2312.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'PQ Head Pixel'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-20-latin.woff2') format('woff2'); font-display: block; size-adjust: 141.6667%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+203A; }
+@font-face { font-family: 'PQ Display Pixel'; src: url('file:///tmp/iwbam-assets/fonts/subset/fusion-pixel-12-zh_hans-gb2312.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'PQ Display Pixel'; src: url('file:///tmp/iwbam-assets/fonts/subset/jersey-25-latin.woff2') format('woff2'); font-display: block; size-adjust: 113.8889%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+203A; }
+
+/* ---- Role variables and the .pq-figs rule (the production type.css reads exactly these names) ---------------------------
+   --font-figs and --lh-figs are redeclared by every role, so .pq-figs is a no-op inside Head and Display (their digits are
+   already Jersey 20 and 25) and works only on 12 px elements. The Num line height is 20 px (10 art px) because Jersey 15 digits
+   are 15 px tall and the 16 px Text line cannot hold them: they overhang the line by 2 px (4 px at tier 2) and are clipped. */
+:root {
+  --ui-scale: 1;
+  --font-text: 'PQ Text', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-num: 'PQ Num', 'PQ Text', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-head: 'PQ Head', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-display: 'PQ Display', 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+:root:lang(zh-CN) {
+  --font-text: 'PQ Punct', 'PQ Text', 'Noto Sans SC Variable', system-ui, sans-serif;
+  --font-num: 'PQ Num', 'PQ Punct', 'PQ Text', 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+.pq-text    { font-family: var(--font-text);    font-size: calc(12px * var(--ui-scale)); line-height: calc(16px * var(--ui-scale));
+              --font-figs: var(--font-num);     --lh-figs: calc(20px * var(--ui-scale)); }
+.pq-head    { font-family: var(--font-head);    font-size: calc(20px * var(--ui-scale)); line-height: calc(32px * var(--ui-scale)); font-weight: 600;
+              --font-figs: var(--font-head);    --lh-figs: calc(32px * var(--ui-scale)); }
+.pq-display { font-family: var(--font-display); font-size: calc(28px * var(--ui-scale)); line-height: calc(40px * var(--ui-scale)); font-weight: 600;
+              --font-figs: var(--font-display); --lh-figs: calc(40px * var(--ui-scale)); }
+.pq-figs    { font-family: var(--font-figs, var(--font-num)); line-height: var(--lh-figs, calc(20px * var(--ui-scale))); font-feature-settings: 'tnum' 1; }

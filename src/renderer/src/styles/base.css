@@ -10,14 +10,21 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-:lang(zh-CN) {
+html:not([data-skin='pixel']) body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+html:not([data-skin='pixel']):lang(zh-CN),
+html:not([data-skin='pixel']) :lang(zh-CN) {
   line-height: 1.65;
 }
-:focus-visible {
+html[data-skin='pixel'] :focus-visible {
+  outline: calc(2 * var(--px, 2px)) solid var(--focus);
+  outline-offset: var(--px, 2px);
+}
+html:not([data-skin='pixel']) :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -47,6 +54,11 @@ body {
     opacity: 1;
   }
 }
-.fade-in {
+html:not([data-skin='pixel']) .fade-in {
   animation: iwbam-fade var(--motion-base) ease-out;
+}
+
+/* Classic overlay shadow (Dialog, Toast, ComboBox listbox). Pixel skins draw their own frame. */
+html:not([data-skin='pixel']) .overlay-shadow {
+  box-shadow: var(--shadow);
 }

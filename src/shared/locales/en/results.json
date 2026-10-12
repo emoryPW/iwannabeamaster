@@ -38,5 +38,29 @@
     "title": "Nothing to show yet",
     "body": "Your next session will show up here."
   },
-  "home": "Back to Home"
+  "home": "Back to Home",
+  "level": {
+    "heading": "Level",
+    "bar": "{{title}}, level {{level}}: {{done}} of {{total}}",
+    "into": "{{done}} of {{total}} into this level",
+    "toGo": "{{left}} to level {{next}}",
+    "xp": "{{done}} of {{total}} {{unit}}",
+    "gained": "+{{count}} {{unit}}",
+    "reached": "You reached level {{level}}.",
+    "reachedMany": "You moved from level {{from}} to level {{to}}.",
+    "new": "New level"
+  },
+  "zoom": {
+    "heading": "How far it moved",
+    "level": "Level",
+    "rank": "Rank",
+    "master": "Master",
+    "bar": "{{scale}}: {{after}}",
+    "delta": "+{{delta}}",
+    "deltaTiny": "under {{min}}",
+    "deltaHint": "Change in percentage points"
+  },
+  "chip": {
+    "progress": "Progress only"
+  }
 }

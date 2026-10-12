@@ -34,7 +34,7 @@
     "manualOld_other": "在结束 {{count}} 小时之后才补记的。",
     "manualTimerOnly": "只有计时器的记录才计入成就。",
     "manualTooLong_other": "超过了 {{count}} 小时。",
-    "baseline": "已有经验只会提高段位。",
+    "baseline": "已有经验只会提高段位和等级。",
     "import": "导入的时间不会计入成就。",
     "clockSkew": "保存时系统时钟看起来不对。",
     "overlap": "和已记下的时间重叠了。",
@@ -59,7 +59,7 @@
   },
   "baseline": {
     "title": "已有经验",
-    "caption": "你已有的练习小时数。只会提高段位，不影响别的。",
+    "caption": "你已有的练习小时数。只会提高段位和等级，不影响别的。",
     "goal": "目标",
     "duration": "数量",
     "note": "备注",
@@ -68,5 +68,15 @@
     "added": "已添加已有经验。",
     "edited": "已更新已有经验。",
     "editTitle": "编辑已有经验"
-  }
+  },
+  "paging": {
+    "showing_other": "显示 {{shown}} / {{count}} 条记录"
+  },
+  "source": {
+    "timer": "计时器",
+    "manual": "手动补记",
+    "baseline": "已有经验",
+    "import": "导入"
+  },
+  "readonly": "这份存档是只读的，所以不能修改记录。"
 }

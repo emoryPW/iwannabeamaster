@@ -6,7 +6,9 @@ import { buildIso, removeIso } from './lib/build-iso.mjs'
 import { electronBinary, run } from './lib/electron-env.mjs'
 import { parseSelftest } from './lib/selftest-parse.mjs'
 
-const BUDGET_MS = 5000
+// Local default 5000 ms; CI sets IWBAM_SELFTEST_BUDGET_MS higher so cold runners do not fail on timing alone.
+const envBudget = Number(process.env.IWBAM_SELFTEST_BUDGET_MS)
+const BUDGET_MS = Number.isFinite(envBudget) && envBudget > 0 ? envBudget : 5000
 let dir
 const userData = mkdtempSync(join(tmpdir(), 'iwbam-selftest-'))
 try {

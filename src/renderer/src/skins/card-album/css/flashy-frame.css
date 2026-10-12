@@ -1,0 +1,103 @@
+/* Card Album flashy outlines for frames, windows and the HUD (html[data-flashy], SKINS.md section 11): the holographic
+   foil rim, the most visible of the four skins. Static: the card edge turns into a rainbow foil ring (padding-box fill
+   over a border-box gradient, no mask and no extra layer), and the title strip catches a soft rainbow tint. The sweep
+   runs only under [data-sheen], one window at a time: a holo band crossing the top edge of the card, transform only,
+   once, 1.0 s, inside the card. Nothing moves under Reduce Motion or html[data-hidden]. `will-change` only under
+   [data-sheen]. Pseudo-elements only, pointer-events: none, never over text. */
+@layer skin {
+  /* The rim: the ink edge gives way to foil on cards, the portrait, the Start button, the goal cards and the bar. */
+  html[data-skin='card-album'][data-flashy] [data-ui='panel']:not([data-tone='plain']),
+  html[data-skin='card-album'][data-flashy] .ca-hud-portrait,
+  html[data-skin='card-album'][data-flashy] .ca-goal,
+  html[data-skin='card-album'][data-flashy] .ca-bar .pq-bar-start:not(:disabled),
+  html[data-skin='card-album'][data-flashy] .ca-menu-nav nav a[aria-current='page'] {
+    border-color: transparent;
+    background-clip: padding-box, border-box;
+    background-origin: border-box;
+  }
+  html[data-skin='card-album'][data-flashy] [data-ui='panel'][data-tone='raised'] {
+    background-image: linear-gradient(var(--paper), var(--paper)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] [data-ui='panel'][data-tone='sunken'] {
+    background-image: linear-gradient(var(--paper-sunken), var(--paper-sunken)), var(--holo);
+  }
+  /* The menu album page and the HUD slots keep their own face colour under the foil. */
+  html[data-skin='card-album'][data-flashy] .ca-side > .ca-menu {
+    background-image: linear-gradient(var(--felt-page), var(--felt-page)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-hud-slot:has([data-archived]) {
+    background-image: linear-gradient(var(--cream-low), var(--cream-low)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-hud-portrait {
+    background-image: linear-gradient(var(--coral), var(--coral)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-goal {
+    background-image: linear-gradient(var(--coral), var(--coral)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-goal[data-goal='b'] {
+    background-image: linear-gradient(var(--lemon), var(--lemon)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-goal[data-goal='c'] {
+    background-image: linear-gradient(var(--mint), var(--mint)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-bar .pq-bar-start:not(:disabled) {
+    background-image: linear-gradient(var(--lemon), var(--lemon)), var(--holo);
+  }
+  html[data-skin='card-album'][data-flashy] .ca-menu-nav nav a[aria-current='page'] {
+    background-image: linear-gradient(var(--lemon), var(--lemon)), var(--holo);
+  }
+  /* The bar keeps its gold edge but glows; cards get a faint violet glow like the mockup. */
+  html[data-skin='card-album'][data-flashy] [data-ui='panel']:not([data-tone='plain']) {
+    box-shadow:
+      0 3px 0 rgb(0 0 0 / 0.35),
+      0 0 16px rgb(180 140 255 / 0.28);
+  }
+  /* The title strip catches a pastel rainbow. */
+  html[data-skin='card-album'][data-flashy] [data-ui='panel'] > .ca-title:not([data-bare]) {
+    background: linear-gradient(100deg, #f4ecda, #ffe9f2 30%, #e6f7ec 55%, #e8e6ff 80%, #f4ecda);
+  }
+
+  /* The sweep: the scheduler marks one panel with data-sheen for 1.0 s. The band is 45% of the card wide, 6 px tall on the
+     top edge (so it never crosses text) and travels 122% of its own width, inside the card edge. Its
+     gradient ends are transparent. */
+  html[data-skin='card-album'][data-flashy]
+    [data-ui='panel'][data-sheen]:not([data-tone='plain'])::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: 45%;
+    height: 6px;
+    border-radius: 8px 0 0 0;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgb(255 214 236 / 0.55) 30%,
+      rgb(255 255 255 / 0.8) 50%,
+      rgb(190 240 255 / 0.55) 70%,
+      transparent
+    );
+    transform: translateX(0);
+    will-change: transform;
+    animation: ca-sheen 1s ease-in-out 1 forwards;
+  }
+  @keyframes ca-sheen {
+    to {
+      transform: translateX(122%);
+    }
+  }
+
+  /* Reduce Motion and a hidden window: the static rim only. */
+  html[data-skin='card-album'][data-reduce-motion='on'] [data-ui='panel'][data-sheen]::after,
+  html[data-skin='card-album'][data-hidden] [data-ui='panel'][data-sheen]::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-skin='card-album']:not([data-reduce-motion='off'])
+      [data-ui='panel'][data-sheen]::after {
+      display: none;
+    }
+  }
+}

@@ -17,6 +17,8 @@ import type { SteamStatus } from '@shared/steam'
 import type { AppNotice } from '@shared/contract'
 import type { Ctx, DevicePrefs } from '@shared/types'
 import { DEFAULT_PROMPT_AFTER_HOURS } from '@shared/constants'
+import { DEFAULT_COSMETICS } from '@shared/cosmetics'
+import { DEFAULT_SKIN } from '@shared/skins'
 import { createTimerDriver, type TimerDriver } from './memoryTimer'
 
 /** Release builds must not contain this string: `check:bundle` greps for it. */
@@ -37,7 +39,15 @@ export function defaultMemoryPrefs(deviceId: string): DevicePrefs {
     volume: 0.8,
     quiet: false,
     resultsMode: 'events',
-    lastNodeId: null
+    lastNodeId: null,
+    skin: DEFAULT_SKIN,
+    readableText: false,
+    flashyOutline: false,
+    avatarFace: DEFAULT_COSMETICS.face,
+    avatarHair: DEFAULT_COSMETICS.hair,
+    avatarSkin: DEFAULT_COSMETICS.skin,
+    avatarAccessory: DEFAULT_COSMETICS.accessory,
+    avatarHeadwear: 'rank'
   }
 }
 

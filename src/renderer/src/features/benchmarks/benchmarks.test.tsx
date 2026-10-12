@@ -1,4 +1,5 @@
 // BEN-UI: the Benchmarks page and editor (T20).
+import { useEffect } from 'react'
 import { describe, expect, it } from 'vitest'
 import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -134,6 +135,7 @@ describe('BEN-UI-02 list', () => {
     const { core } = await world()
     mount(core)
     expect(screen.getByTestId('benchmarks-empty')).toBeTruthy()
+    expect(screen.getByTestId('benchmarks-empty').querySelector('[data-empty-icon]')).not.toBeNull()
     await userEvent.setup().click(screen.getAllByTestId('benchmark-add')[0])
     expect(screen.getByTestId('benchmark-editor')).toBeTruthy()
   })
@@ -279,5 +281,68 @@ describe('BEN-UI-03 cleanup', () => {
     await userEvent.setup().click(within(editor).getAllByRole('combobox')[0])
     expect(screen.queryByText('Scales')).toBeNull()
     expect(screen.queryByText('Piano')).toBeNull()
+  })
+})
+
+describe('BEN-UI-04 read-only', () => {
+  it('disables add, edit and delete and shows the read-only line', async () => {
+    const { core, root } = await world()
+    await bench(core, root, 120)
+    const Flip = (): null => {
+      const base = useCore()
+      useEffect(() => {
+        base.mirror.setState({ readonly: true })
+      }, [base])
+      return null
+    }
+    renderWithCore(
+      <main>
+        <BenchmarksPage />
+        <Flip />
+      </main>,
+      { core }
+    )
+    await settle()
+    expect(screen.getByText('This save is read-only, so benchmarks cannot change.')).toBeTruthy()
+    expect(screen.getByTestId<HTMLButtonElement>('benchmark-add').disabled).toBe(true)
+    const row = rowOf('B120')
+    expect(within(row).getByRole<HTMLButtonElement>('button', { name: 'Edit' }).disabled).toBe(true)
+    expect(within(row).getByRole<HTMLButtonElement>('button', { name: 'Delete' }).disabled).toBe(
+      true
+    )
+  })
+})
+
+describe('BEN-UI-05 status chips and sprites', () => {
+  it('words and draws each status', async () => {
+    const { core, root } = await world()
+    await core.dispatch({ t: 'session.addBaseline', nodeId: root, durationSec: 3600 })
+    await core.dispatch({ t: 'benchmark.create', nodeId: root, label: 'Done', thresholdMin: 30 })
+    await bench(core, root, 6000)
+    await core.dispatch({
+      t: 'benchmark.create',
+      nodeId: root,
+      label: 'Late',
+      thresholdMin: 12000,
+      targetDate: '2026-03-01'
+    })
+    mount(core)
+    const list = screen.getByTestId('benchmark-list')
+    expect(list.getAttribute('aria-label')).toBe('Your benchmarks')
+    const expected: Record<string, [string, string]> = {
+      Done: ['reached', 'Reached'],
+      B6000: ['upcoming', 'Upcoming'],
+      Late: ['overdue', 'Past target date']
+    }
+    for (const [label, [status, text]] of Object.entries(expected)) {
+      const row = rowOf(label)
+      expect(row.dataset.status).toBe(status)
+      const chip = within(row).getByTestId('benchmark-status')
+      expect(chip.textContent).toBe(text)
+      expect(chip.querySelector('svg, [data-icon]')).toBeNull()
+      expect(row.querySelector('.pq-bm-sprite')?.getAttribute('aria-hidden')).toBe('true')
+      expect(row.querySelector('.pq-bm-sprite')?.getAttribute('data-status')).toBe(status)
+    }
+    expect(list.textContent).not.toMatch(/overdue/i)
   })
 })

@@ -1,74 +1,93 @@
-import { useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDuration } from '@shared/i18n/format'
 import type { Lang } from '@shared/types'
 import type { StatsView } from '@shared/views'
+import { Button } from '@renderer/ui'
+import { heatPercent } from '@renderer/skins'
+import { HeatmapPainter } from '@renderer/skins/parts'
 import { dayLabel } from '../benchmarks/dates'
+import { gardenLayout } from './garden'
 import { TableToggle } from './TableToggle'
 
-const CELL = 11
-const GAP = 2
-const STEP = CELL + GAP
-const MIX = [0, 28, 52, 76, 100]
+const weekdayNames = (lang: Lang): string[] => {
+  const fmt = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' })
+  // 2024-01-01 was a Monday.
+  return Array.from({ length: 7 }, (_, i) => fmt.format(Date.UTC(2024, 0, 1 + i)))
+}
 
-export const levelFill = (level: number): string =>
-  level <= 0
-    ? 'var(--paper-sunken)'
-    : `color-mix(in srgb, var(--jade) ${MIX[level] ?? 100}%, var(--paper-sunken))`
+const tierSnapshot = (): string => document.documentElement.dataset.tier ?? ''
+function subscribeTier(cb: () => void): () => void {
+  const mo = new MutationObserver(cb)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tier'] })
+  return () => mo.disconnect()
+}
 
-export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.Element {
+/** Tight shows the last 26 weeks until "Show the full year" (the table always has every day). */
+const TIGHT_WEEKS = 26
+
+export const HEATMAP_TABLE_REGION = 'stats-heatmap-table-region'
+
+/**
+ * With `table` and `onTableChange` the table state is controlled and the toggle
+ * button is the caller's (the Garden window title bar); otherwise the heatmap
+ * keeps its own toggle below the picture.
+ */
+export function Heatmap({
+  cells,
+  table: tableProp,
+  onTableChange
+}: {
+  cells: StatsView['heatmap']
+  table?: boolean
+  onTableChange?: (open: boolean) => void
+}): React.JSX.Element {
   const { t, i18n } = useTranslation('stats')
   const lang: Lang = i18n.language === 'zh-CN' ? 'zh-CN' : 'en'
   const units = { h: t('unit.h'), min: t('unit.min') }
-  const [table, setTable] = useState(false)
-  const offset = (cells[0]?.weekday ?? 1) - 1
-  const cols = Math.ceil((cells.length + offset) / 7)
+  const [own, setOwn] = useState(false)
+  const controlled = tableProp !== undefined
+  const table = controlled ? tableProp : own
+  const setTable = onTableChange ?? setOwn
+  const tight = useSyncExternalStore(subscribeTier, tierSnapshot, () => '') === 'tight'
+  const [fullYear, setFullYear] = useState(false)
+  // Leaving Tight resets "Show the full year", so coming back starts from 26 weeks again.
+  if (!tight && fullYear) setFullYear(false)
+  const layout = useMemo(() => gardenLayout(cells, lang), [cells, lang])
+  const trimmed = tight && !fullYear && cells.length > TIGHT_WEEKS * 7
+  const plot = useMemo(
+    () => (trimmed ? gardenLayout(cells.slice(-TIGHT_WEEKS * 7), lang) : layout),
+    [trimmed, cells, lang, layout]
+  )
+  const weekdays = useMemo(() => weekdayNames(lang), [lang])
   const active = cells.filter((c) => c.sec > 0).length
   return (
     <div className="flex flex-col gap-2">
-      <div className="overflow-x-auto">
-        <svg
-          role="img"
-          data-testid="stats-heatmap"
-          aria-label={t('heatmap.label', { days: active })}
-          width={cols * STEP}
-          height={7 * STEP}
-          viewBox={`0 0 ${cols * STEP} ${7 * STEP}`}
+      <HeatmapPainter
+        cells={plot.cells}
+        cols={plot.cols}
+        months={plot.months}
+        weekdays={weekdays}
+        label={t('heatmap.label', { days: active })}
+        labels={{ less: t('heatmap.less'), more: t('heatmap.more'), rule: t('garden.rule'), units }}
+      />
+      {trimmed ? (
+        <Button
+          size="sm"
+          variant="ghost"
+          data-testid="heatmap-full-year"
+          onClick={() => setFullYear(true)}
         >
-          {cells.map((c, i) => (
-            <rect
-              key={c.day}
-              data-testid="heat-cell"
-              data-day={c.day}
-              data-level={c.level}
-              x={Math.floor((i + offset) / 7) * STEP}
-              y={(c.weekday - 1) * STEP}
-              width={CELL}
-              height={CELL}
-              rx={2}
-              fill={levelFill(c.level)}
-            >
-              <title>
-                {`${dayLabel(lang, c.day)}: ${formatDuration(lang, c.sec / 60, units)}`}
-              </title>
-            </rect>
-          ))}
-        </svg>
-      </div>
-      <div className="flex items-center gap-1 text-sm text-ink-soft" aria-hidden="true">
-        {t('heatmap.less')}
-        {[0, 1, 2, 3, 4].map((l) => (
-          <svg key={l} width={CELL} height={CELL}>
-            <rect width={CELL} height={CELL} rx={2} fill={levelFill(l)} />
-          </svg>
-        ))}
-        {t('heatmap.more')}
-      </div>
+          {t('heatmap.fullYear')}
+        </Button>
+      ) : null}
       <TableToggle
         open={table}
         onToggle={setTable}
         testId="heatmap-table-toggle"
         label={t('heatmap.caption')}
+        hideButton={controlled}
+        regionId={controlled ? HEATMAP_TABLE_REGION : undefined}
       >
         <table data-testid="heatmap-table" className="w-full text-left text-sm">
           <caption className="sr-only">{t('heatmap.caption')}</caption>
@@ -76,16 +95,20 @@ export function Heatmap({ cells }: { cells: StatsView['heatmap'] }): React.JSX.E
             <tr>
               <th scope="col">{t('table.day')}</th>
               <th scope="col">{t('table.time')}</th>
+              <th scope="col">{t('heat.column')}</th>
             </tr>
           </thead>
           <tbody>
-            {[...cells]
+            {[...layout.cells]
               .reverse()
               .filter((c) => c.sec > 0)
               .map((c) => (
                 <tr key={c.day}>
                   <td>{dayLabel(lang, c.day)}</td>
                   <td>{formatDuration(lang, c.sec / 60, units)}</td>
+                  <td>
+                    {heatPercent(c.intensity)}%{c.clipped ? ` · ${t('heat.capped')}` : ''}
+                  </td>
                 </tr>
               ))}
           </tbody>

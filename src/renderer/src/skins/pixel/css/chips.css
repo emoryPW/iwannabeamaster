@@ -1,0 +1,67 @@
+/* Pixel Quest HD: Chip (DS 5.9): 8 art px high, ink text on lime, cyan, silver, yellow; rose text on the sunken fill. */
+@layer skin {
+  html[data-skin='pixel'] [data-ui='chip'] {
+    height: calc(8 * var(--px));
+    line-height: calc(8 * var(--px));
+    white-space: nowrap;
+    gap: calc(2 * var(--px));
+    padding-inline: calc(2 * var(--px));
+    color: var(--accent-ink);
+    background: var(--ink-soft);
+  }
+  html[data-skin='pixel'] [data-ui='chip'][data-tone='lime'] {
+    background: var(--lime);
+  }
+  html[data-skin='pixel'] [data-ui='chip'][data-tone='cyan'] {
+    background: var(--cyan);
+  }
+  html[data-skin='pixel'] [data-ui='chip'][data-tone='silver'] {
+    background: var(--ink-soft);
+  }
+  html[data-skin='pixel'] [data-ui='chip'][data-tone='yellow'] {
+    background: var(--accent);
+  }
+  html[data-skin='pixel'] [data-ui='chip'][data-tone='rose'] {
+    background: var(--deep);
+    color: var(--rose);
+    box-shadow: inset 0 0 0 var(--px) var(--rose);
+  }
+  /* Shapes are 5 x 5 art px pictures made of one-pixel box shadows: they never carry colour alone. */
+  html[data-skin='pixel'] [data-ui='chip'] > [data-chip-shape] {
+    display: inline-block;
+    flex: none;
+    position: relative;
+    width: calc(5 * var(--px));
+    height: calc(5 * var(--px));
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] [data-ui='chip'] > [data-chip-shape]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--px);
+    height: var(--px);
+    background: currentColor;
+  }
+  html[data-skin='pixel'] [data-ui='chip'] > [data-chip-shape='check']::before {
+    left: 0;
+    top: calc(2 * var(--px));
+    box-shadow:
+      var(--px) var(--px) 0 0 currentColor,
+      calc(2 * var(--px)) calc(2 * var(--px)) 0 0 currentColor,
+      calc(2 * var(--px)) var(--px) 0 0 currentColor,
+      calc(3 * var(--px)) 0 0 0 currentColor,
+      calc(4 * var(--px)) calc(-1 * var(--px)) 0 0 currentColor;
+  }
+  html[data-skin='pixel'] [data-ui='chip'] > [data-chip-shape='dash']::before {
+    top: calc(2 * var(--px));
+    width: calc(5 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='chip'] > [data-chip-shape='dot']::before {
+    left: var(--px);
+    top: var(--px);
+    width: calc(3 * var(--px));
+    height: calc(3 * var(--px));
+  }
+}

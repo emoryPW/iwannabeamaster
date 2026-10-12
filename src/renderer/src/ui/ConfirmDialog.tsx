@@ -47,6 +47,7 @@ export function ConfirmDialog({
 
   return (
     <Dialog
+      size="sm"
       open={open}
       onClose={close}
       title={title}

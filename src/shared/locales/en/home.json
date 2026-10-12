@@ -7,9 +7,9 @@
       "days_other": "{{count}} days",
       "none": "No chain yet",
       "best": "Best: {{count}}",
-      "flame_one": "Chain flame, {{count}} day",
-      "flame_other": "Chain flame, {{count}} days",
-      "secured": "Today counts. The flame is lit."
+      "flame_one": "Chain, {{count}} day",
+      "flame_other": "Chain, {{count}} days",
+      "secured": "Today counts. Your chain is secure."
     },
     "tokens": {
       "label": "Rest Tokens",
@@ -17,12 +17,14 @@
       "pipFull": "Rest Token ready",
       "pipEmpty": "Rest Token slot, empty"
     },
-    "atRisk": "Practise {{minutes}} minutes today and the flame stays lit",
+    "atRisk": "Practise {{minutes}} minutes today and your chain stays secure",
     "ring": {
       "label": "{{done}} of {{target}} today",
       "title": "Today",
       "met": "Daily target met. Anything more is a bonus.",
-      "left": "{{left}} to your daily target"
+      "left": "{{left}} to your daily target",
+      "extra": "+{{extra}} extra",
+      "legend": "Inner dots: your daily target. Outer dots: bonus time."
     },
     "continue": {
       "title": "Continue",
@@ -46,7 +48,7 @@
       "barLabel": "{{name}}: {{pct}} of the way"
     },
     "first": {
-      "title": "Your bonsai is planted",
+      "title": "Your camp is ready",
       "body": "Fifteen minutes is enough for a first step.",
       "start": "Start your first 15 minutes"
     },
@@ -57,6 +59,7 @@
       "allDone": "Today's plan is done. Nice.",
       "add": "Add a block",
       "planned": "{{count}} min planned",
+      "plannedShort": "{{count}} min",
       "start": "Start timer",
       "startShort": "Start",
       "archived": "This goal is archived. Restore it to start a timer.",
@@ -70,6 +73,49 @@
         "inProgress": "In progress",
         "planned": "Planned",
         "notDone": "Not done"
+      },
+      "listLabel": "Plan blocks for today"
+    },
+    "camp": {
+      "title": "Camp",
+      "day_one": "Day {{count}} of your chain",
+      "day_other": "Day {{count}} of your chain",
+      "fire_one": "Campfire: {{count}} log lit, {{more}} more to match your best ({{best}})",
+      "fire_other": "Campfire: {{count}} logs lit, {{more}} more to match your best ({{best}})",
+      "fireBest_one": "Campfire: {{count}} log lit, your best so far",
+      "fireBest_other": "Campfire: {{count}} logs lit, your best so far",
+      "fireNone": "Campfire: no logs lit yet",
+      "perLog_one": "1 log = {{count}} day",
+      "perLog_other": "1 log = {{count}} days",
+      "signNext": "Next: {{rank}}",
+      "signLeft": "{{time}} to go"
+    },
+    "road": {
+      "title": "Overworld",
+      "here": "You are in: {{region}} ({{rank}})",
+      "none": "Start a mastery to walk the road.",
+      "list": "Ranks on the road",
+      "tile": "{{rank}}, {{region}}, from {{hours}}",
+      "current": "You are here",
+      "table": {
+        "caption": "The 12 ranks and their regions",
+        "region": "Region",
+        "rank": "Rank",
+        "from": "From",
+        "state": "State"
+      },
+      "state": {
+        "reached": "Reached",
+        "current": "You are here",
+        "ahead": "Ahead"
+      },
+      "scale": "The whole road at true scale",
+      "bar": {
+        "level": "Level {{from}} to {{to}}",
+        "rank": "Rank: {{from}} to {{to}}",
+        "master": "Master",
+        "caption": "{{into}} / {{span}} {{unit}}, {{pct}}",
+        "tiny": "less than 0.1%"
       }
     }
   }

@@ -41,7 +41,12 @@ export const settingsHandlers: Pick<Handlers, 'settings.update' | 'meta.mark'> =
     })
   },
   'meta.mark': (c, h) => {
-    if (c.key.length < 1 || c.key.length > 100 || c.key.startsWith('rankCelebrated:'))
+    if (
+      c.key.length < 1 ||
+      c.key.length > 100 ||
+      c.key.startsWith('rankCelebrated:') ||
+      c.key.startsWith('material:')
+    )
       return err('INVALID_INPUT', { field: 'key' })
     if ((h.state.marks[c.key] ?? 0) > 0) return ok({ patch: {} })
     return ok({ patch: { marks: { [c.key]: Math.max(1, h.ctx.now()) } } })

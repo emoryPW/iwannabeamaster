@@ -1,0 +1,39 @@
+/* Danqing icons: gilt line icons (parts/Icon.tsx). Gilt by default; the tier tints, never the only cue. */
+@layer skin {
+  html[data-skin='danqing'] .dq-icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+    pointer-events: none;
+    color: var(--gilt);
+  }
+  html[data-skin='danqing'] .dq-icon[data-tier='done'] {
+    color: var(--mineral-text);
+  }
+  html[data-skin='danqing'] .dq-icon[data-tier='1'] {
+    color: var(--ochre-text);
+  }
+  html[data-skin='danqing'] .dq-icon[data-tier='2'] {
+    color: var(--mute);
+  }
+  html[data-skin='danqing'] .dq-icon[data-tier='3'] {
+    color: var(--gilt-light);
+  }
+  html[data-skin='danqing'] .dq-icon[data-tier='4'] {
+    color: var(--azurite-text);
+  }
+  /* Status lights: colour plus a different shape (filled disc, half disc, crossed ring). */
+  html[data-skin='danqing'] .dq-icon[data-icon='ui.led.ok'] {
+    color: var(--mineral-text);
+  }
+  html[data-skin='danqing'] .dq-icon[data-icon='ui.led.mock'] {
+    color: var(--ochre-text);
+  }
+  html[data-skin='danqing'] .dq-icon[data-icon='ui.led.down'] {
+    color: var(--danger);
+  }
+  /* Icons inside buttons and other coloured plates follow the text colour of their host. */
+  html[data-skin='danqing'] :is([data-ui='button'], .pq-bar-start, .pq-mode-face) .dq-icon {
+    color: currentColor;
+  }
+}

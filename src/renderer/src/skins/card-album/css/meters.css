@@ -1,0 +1,54 @@
+/* Card Album: segmented candy meters for every shared ProgressBar variant (blocks, pips, strip, alloc). The DOM is unchanged
+   (the fill keeps its inline width): the track is a sunken cream slot with an ink rim, the fill is the caller's --meter-color
+   (mint by default) and thin cream lines cut it into cells. Wrapped in :where() so the window-specific rules (HUD, wall,
+   results) keep winning. */
+@layer skin {
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant]) {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 0.8rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-sunken);
+    overflow: hidden;
+  }
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant][data-size='S']) {
+    height: 0.6rem;
+  }
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant][data-size='L']) {
+    height: 1rem;
+  }
+  html[data-skin='card-album'] .pq-qr-meter > [role='progressbar'] {
+    flex: 1 1 0;
+    min-width: calc(40 * var(--px));
+  }
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant='strip']) {
+    height: 0.45rem;
+    width: calc(39 * var(--px));
+    border-width: 1px;
+    border-radius: 4px;
+  }
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant='alloc']) {
+    --segments: 40;
+  }
+  html[data-skin='card-album']
+    :where([role='progressbar'][data-variant] > [data-testid='progress-fill']) {
+    height: 100%;
+    border-radius: 0;
+    background: var(--meter-color, var(--mint));
+  }
+  html[data-skin='card-album'] :where([role='progressbar'][data-variant])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(100% / var(--pips, var(--segments, 10)) - 1.5px),
+      var(--paper-raised) calc(100% / var(--pips, var(--segments, 10)) - 1.5px)
+        calc(100% / var(--pips, var(--segments, 10)))
+    );
+  }
+}

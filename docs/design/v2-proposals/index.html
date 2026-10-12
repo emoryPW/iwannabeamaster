@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I Wanna Be A Master - v2 proposals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1e1f22;--panel:#2a2c30;--panel2:#33363b;--line:#42464d;--tx:#e8e9eb;--mut:#aeb2b9;--acc:#8ab4f8;--bar:#9aa3b2;--barbg:#17181a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,"Noto Sans SC",system-ui,sans-serif}
+header,main{max-width:1360px;margin:0 auto;padding:0 24px}
+header{padding-top:28px}
+h1{margin:0 0 4px;font-size:26px;font-weight:700}
+.sub{margin:0 0 20px;color:var(--mut)}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.th{margin:0}
+.th button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--barbg);cursor:zoom-in;overflow:hidden}
+.th img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.th button:hover{border-color:var(--acc)}
+.th figcaption{font-size:12.5px;margin-top:4px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.v1{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:28px;display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+.v1 h2{margin:0;font-size:16px}.v1 p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.v1 .thumbs{grid-template-columns:repeat(3,minmax(0,300px))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:22px;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:22px}
+.letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#e8e9eb;color:#1e1f22;font-weight:700;margin-right:8px}
+h2.n{margin:0;font-size:21px;display:flex;align-items:center;flex-wrap:wrap}
+h2.n small{font-size:16px;color:var(--mut);font-weight:500;margin-left:8px}
+.tags{margin:8px 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--tx)}
+.zh{margin:0 0 8px;font-size:14px;line-height:1.65}
+.en{margin:0 0 12px;font-size:13px;color:var(--mut)}
+.scores{display:grid;grid-template-columns:auto 1fr 22px;gap:3px 8px;font-size:12px;align-items:center;margin:0}
+.scores .b{height:7px;background:var(--barbg);border-radius:4px;overflow:hidden}
+.scores .b i{display:block;height:100%;background:var(--bar)}
+.scores>span:nth-child(3n+1){color:var(--mut)}.scores>span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+#lb{position:fixed;inset:0;background:rgba(10,10,11,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:calc(100vh - 80px);object-fit:contain}
+#lb .bar{color:var(--tx);margin-top:10px;font-size:14px;display:flex;gap:14px;align-items:center}
+#lb button{background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font:inherit;cursor:pointer}
+@media(max-width:1180px){.card{grid-template-columns:1fr}.v1{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.th button{transition:border-color .15s}}
+</style></head><body>
+<header>
+<h1>I Wanna Be A Master: six UI redesign samples</h1>
+<p class="sub">Static samples at 1280x800, built from docs/design/v2-proposals/specs. Click a thumbnail for full size (arrow keys step, Esc closes).</p>
+<section class="v1" aria-label="Current design"><div><h2>Current design (v1, backed up)</h2><p>Paper-ink, for comparison.</p></div><div class="thumbs" id="v1"></div></section>
+</header>
+<main id="main"></main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><div class="bar"><button id="pv">Prev</button><span id="cap"></span><button id="nx">Next</button><button id="cl">Close</button></div></div>
+<script>
+var L={gameFeel:"Game feel",picturesSymbols:"Pictures & symbols",progressClarity:"Progress clarity",feelStrong:"Feel strong",polish:"Polish",specFidelity:"Spec fidelity"};
+var D=[
+["A","ink-garden","Ink Garden","墨园","light (dark variant planned)","S","The safe evolution: same paper, sidebar and header, but every page opens on a big illustrated plate: a bonsai in a moon gate with a gold ghost of the 10,000 h tree, a 96 px vermilion rank seal, 12 hanko seals on a rail, brush-stroke Level bars, an enso daily ring and a cedar curio shelf of medals.","最稳妥的升级：保留熟悉的纸墨风格、侧边栏和顶栏，但每一页都先给你一幅大画。月洞门里是 332 像素高的盆景，身后叠着一万小时之后的金色影子；左上角是一枚 96 像素的朱红段位大印；十二个段位变成十二枚印章，一枚一枚盖上；等级、经验和今日目标变成毛笔画的进度条；成就陈列在雪松博古架上。改动最小，却已经明显像一款游戏。",[8,8,8,7,8,9]],
+["B","summit","Summit","登顶","twilight scene, dark glass panels","L","Every mastery is a mountain: 12 camps for the 12 ranks along a switchback route, five lit camps behind you, the cloud sea and snow line ahead, the summit at 10,000 h. Altitude is 0.8849 m per hour, so 10,000 h is exactly Everest's 8,849 m.","每个目标都是一座山：十二个营地对应十二个段位，旅人沿着盘山路向上，身后是五个已经点亮的营地，前方是云海和雪线，山顶就是一万小时。海拔按 1 小时 = 0.8849 米计算，一万小时正好是珠穆朗玛峰的 8,849 米。一眼就能看出：我在哪、走了多远、下一个营地还有多少小时。",[8,8,8,7,8,9]],
+["C","hour-isle","Hour Isle","时光岛","light","XL","Every hour adds one tile: AI is an island of 273 hex tiles in six districts for the six branches, a keep at the centre that grows with rank and a landmark per district. Achievements are monuments on the island.","每练一小时，岛上就多一块地砖：AI 现在是一座由 273 块六边形地砖组成的小岛，分成六个区域对应六个分支，中心的城堡随段位升级，每个区域有自己的地标。你亲手造出了看得见、数得清的东西，成就则是岛上的纪念碑。适合喜欢休闲建造和模拟经营的玩家。",[8,8,8,7,8,8]],
+["D","pixel-quest","Pixel Quest","像素远征","dark","L","A 16-bit JRPG: you are a pixel hero, level = square root of hours (AI is level 16, 16 h to level 17), the XP bar has 33 pips of one hour each, the 12 ranks are 12 places on the overworld map, gear upgrades with rank and achievements are 111 inventory slots.","16 位 JRPG 风格：你是一名像素英雄，等级 = 小时数的平方根（AI 现在是 16 级，距离 17 级还差 16 小时），经验条由 33 个小格组成，每格就是 1 小时。十二个段位是大地图上的十二个地点，装备随段位升级，成就是背包里的 111 个格子。Steam 玩家一眼就能认出这是游戏。",[8,8,8,7,7,8]],
+["E","card-album","Card Album","卡册","dark","M","Achievements become collectible cards: all 111 sit in the binder as silhouettes from day one and flip face up when earned; each mastery is a hero card with six attribute gems, the 12 ranks are a fan of cards turning over, today's plan is a hand of three cards. No packs, no randomness.","把成就变成可收集的卡牌：111 张卡片从第一天起就以剪影的形式摆在卡册里，练到哪一档，哪一张就翻面点亮；每个目标是一张带六颗属性宝石的英雄卡，十二个段位是一排渐渐翻开的卡牌，今天的计划是手里的三张牌。没有抽卡、没有随机，一切都由小时和天数决定。适合收集控和成就猎人。",[9,8,8,8,8,9]],
+["F","guild-forge","Guild Forge","锻造行会","dark","L","You are a smith in a guild: each mastery is a masterwork on the anvil, the 12 ranks are 12 forging stages (AI is at the blank stage) with the finished piece glowing behind it, 273 h shown as 2 ingots + 7 bars + 3 nuggets, the streak is the forge fire and achievements are medals in four metals on the guild hall wall.","你是行会里的铁匠：每个目标是铁砧上一件正在锻造的作品，十二个段位对应十二个锻造阶段，AI 现在是“刀坯”，成品的虚影悬在后面；273 小时被换算成 2 锭 + 7 条 + 3 块，一眼数得清；连续练习是炉火，成就是行会大厅墙上用四种金属打出来的勋章。厚重、温暖、很有力量感。",[8,8,8,8,7,8]]
+];
+var keys=Object.keys(L),shots=[["home","Home"],["mastery","Mastery"],["achievements","Achievements"]];
+var imgs=[],main=document.getElementById("main");
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function thumb(src,label,live,alt){
+  var f=el("figure","th"),b=el("button");b.type="button";b.setAttribute("aria-label","Enlarge: "+alt);
+  var i=new Image();i.src=src;i.alt=alt;i.loading="lazy";b.appendChild(i);
+  var idx=imgs.push({src:src,cap:alt})-1;b.onclick=function(){open(idx)};
+  f.appendChild(b);var c=el("figcaption");c.appendChild(el("span",null,label));
+  if(live){var a=el("a",null,"Open live HTML");a.href=live;a.target="_blank";a.rel="noopener";c.appendChild(a)}
+  f.appendChild(c);return f}
+var v1=document.getElementById("v1");
+[["en-01-home.png","Home"],["en-03-outline.png","Outline"],["en-08-achievements.png","Achievements"]].forEach(function(s){v1.appendChild(thumb("../v1-paper-ink/screenshots/"+s[0],s[1],null,"v1 current design - "+s[1]))});
+D.forEach(function(d){
+  var dir=d[0]+"-"+d[1]+"/",c=el("section","card"),L1=el("div"),R=el("div");
+  c.setAttribute("aria-label",d[2]);
+  var h=el("h2","n");h.appendChild(el("span","letter",d[0]));h.appendChild(document.createTextNode(d[2]));h.appendChild(el("small",null,d[3]));
+  L1.appendChild(h);
+  var t=el("div","tags");t.appendChild(el("span","tag","Cost "+d[5]));t.appendChild(el("span","tag","Theme: "+d[4]));L1.appendChild(t);
+  var z=el("p","zh",d[7]);z.lang="zh-CN";L1.appendChild(z);L1.appendChild(el("p","en",d[6]));
+  var s=el("div","scores");s.setAttribute("role","list");
+  keys.forEach(function(k,i){var v=d[8][i];s.appendChild(el("span",null,L[k]));var b=el("span","b");b.setAttribute("role","img");b.setAttribute("aria-label",L[k]+" "+v+" of 10");var f=el("i");f.style.width=v*10+"%";b.appendChild(f);s.appendChild(b);s.appendChild(el("span",null,v))});
+  L1.appendChild(s);
+  var th=el("div","thumbs");th.style.gridTemplateColumns="1fr";th.style.alignContent="start";
+  th.style.gridTemplateColumns="repeat(auto-fit,minmax(0,1fr))";
+  shots.forEach(function(x){th.appendChild(thumb(dir+x[0]+".png",x[1],dir+x[0]+".html",d[0]+" "+d[2]+" - "+x[1]))});
+  R.appendChild(th);c.appendChild(L1);c.appendChild(R);main.appendChild(c)});
+var lb=document.getElementById("lb"),li=lb.querySelector("img"),cur=0,last=null;
+function show(i){cur=(i+imgs.length)%imgs.length;li.src=imgs[cur].src;li.alt=imgs[cur].cap;document.getElementById("cap").textContent=imgs[cur].cap+"  ("+(cur+1)+"/"+imgs.length+")"}
+function open(i){last=document.activeElement;lb.classList.add("on");show(i);document.getElementById("cl").focus()}
+function close(){lb.classList.remove("on");if(last)last.focus()}
+document.getElementById("pv").onclick=function(){show(cur-1)};document.getElementById("nx").onclick=function(){show(cur+1)};document.getElementById("cl").onclick=close;
+lb.onclick=function(e){if(e.target===lb)close()};
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;
+ if(e.key==="Escape")close();else if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1);
+ else if(e.key==="Tab"){var f=lb.querySelectorAll("button"),a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+</script></body></html>

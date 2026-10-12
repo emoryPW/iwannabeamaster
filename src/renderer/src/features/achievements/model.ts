@@ -14,6 +14,8 @@ export interface MedalEntry extends AchievementEntryView {
   sync: SteamSync | null
   /** Earned, and the metric has since fallen below the threshold (the player edited their history). */
   edited: boolean
+  /** Zone offset (minutes east of UTC) at the unlock instant, for the numeric earned date. */
+  tzOffsetMin: number
 }
 
 export type LadderFamily = 'HOURS' | 'TOTAL_HOURS' | 'STREAK'
@@ -32,6 +34,8 @@ export interface AchievementsModel {
   singles: { family: SingleFamily; entries: MedalEntry[] }[]
   earnedCount: number
   total: number
+  /** The instant the model was built at (the "New" window counts back from it). */
+  now: number
 }
 
 const SINGLE_FAMILIES: SingleFamily[] = ['DAYS', 'PLAN', 'OTHER']
@@ -54,7 +58,8 @@ export function buildAchievementsModel(state: DocState, ctx: Ctx): AchievementsM
     const edited = Boolean(
       record && record.origin === 'local' && def && metrics[def.metric] < def.threshold
     )
-    return { ...e, sync, edited }
+    const tzOffsetMin = e.unlockedAt === null ? 0 : ctx.tzOffsetMin(e.unlockedAt)
+    return { ...e, sync, edited, tzOffsetMin }
   })
   const ladders = LADDER_FAMILIES.map((family) => {
     const all = entries.filter((e) => e.family === family)
@@ -73,6 +78,7 @@ export function buildAchievementsModel(state: DocState, ctx: Ctx): AchievementsM
     ladders,
     singles,
     earnedCount: entries.filter((e) => e.earned).length,
-    total: entries.length
+    total: entries.length,
+    now: ctx.now()
   }
 }

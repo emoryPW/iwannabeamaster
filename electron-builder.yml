@@ -13,6 +13,80 @@ asar: true
 # The .node addon and the Valve redistributable must be on the real filesystem, side by side.
 asarUnpack:
   - node_modules/steamworks.js/dist/**
+# Licence texts travel next to the app (SIL OFL fonts, the Fusion Pixel notices, CC BY icons and their authors):
+# Resources/licenses/ on macOS, resources/licenses/ on Windows. pack-verify asserts every file.
+extraResources:
+  - from: src/renderer/src/skins/pixel/assets/fonts
+    to: licenses/fonts
+    filter:
+      - OFL-*.txt
+      - LICENSES/**/*
+  # The fontsource fonts of the plain text (Readable text, the credits) are bundled too: their licence files travel along.
+  - from: node_modules/@fontsource-variable/inter
+    to: licenses/fonts/inter
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource-variable/noto-sans-sc
+    to: licenses/fonts/noto-sans-sc
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource-variable/jetbrains-mono
+    to: licenses/fonts/jetbrains-mono
+    filter:
+      - LICENSE
+  # The ukiyoe skin: its Noto Serif SC subset (licence next to the files) and the fontsource Mincho faces.
+  - from: src/renderer/src/skins/ukiyoe/assets/fonts
+    to: licenses/fonts/noto-serif-sc
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/shippori-mincho
+    to: licenses/fonts/shippori-mincho
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource/zen-old-mincho
+    to: licenses/fonts/zen-old-mincho
+    filter:
+      - LICENSE
+  # The danqing skin: its LXGW WenKai and Noto Serif SC subsets (licences next to the files) and the fontsource Noto Serif.
+  - from: src/renderer/src/skins/danqing/assets/fonts
+    to: licenses/fonts/danqing
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/noto-serif
+    to: licenses/fonts/noto-serif
+    filter:
+      - LICENSE
+  # The tabletop skin: its Noto Serif SC subset (licence next to the files) and the fontsource Cinzel and Alegreya.
+  - from: src/renderer/src/skins/tabletop/assets/fonts
+    to: licenses/fonts/tabletop
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/cinzel
+    to: licenses/fonts/cinzel
+    filter:
+      - LICENSE
+  - from: node_modules/@fontsource/alegreya
+    to: licenses/fonts/alegreya
+    filter:
+      - LICENSE
+  # The card-album skin: its Noto Sans SC subset (licence next to the files) and the fontsource Alegreya Sans (Cinzel is shared).
+  - from: src/renderer/src/skins/card-album/assets/fonts
+    to: licenses/fonts/card-album
+    filter:
+      - OFL-*.txt
+  - from: node_modules/@fontsource/alegreya-sans
+    to: licenses/fonts/alegreya-sans
+    filter:
+      - LICENSE
+  - from: src/renderer/src/skins/pixel/assets/game-icons
+    to: licenses/game-icons
+    filter:
+      - LICENSE.txt
+      - LICENSE-upstream.txt
+      - AUTHORS.json
+  # Licence texts of the bundled libraries (generated: node scripts/gen-third-party-notices.mjs).
+  - from: THIRD-PARTY-NOTICES.txt
+    to: licenses/THIRD-PARTY-NOTICES.txt
 npmRebuild: false # prebuilt N-API only, never compile at package time
 # No steam_appid.txt and no electron-updater anywhere (check:bundle and pack-verify assert it).
 # Electron fuses (PLAN 4.6): no node-mode escape hatches, the app loads only from an integrity-checked asar.

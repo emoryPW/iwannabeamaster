@@ -1,0 +1,16 @@
+/* Danqing: Achievements page regions (scr/achievements 1), hand-tuned from the ported pixel layout. The wall and the
+   practice badges (.pq-bdg) are styled in achievements.css; do not re-run the port tool over this file. */
+@layer skin {
+  html[data-skin='danqing'] [data-testid='page-achievements'] > h2 {
+    font-family: var(--font-head);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  /* Reserved for the practice badges; takes no space while empty. */
+  html[data-skin='danqing'] [data-slot='achievements-badges']:empty {
+    display: none;
+  }
+  html[data-skin='danqing'] [data-slot='achievements-wall'] {
+    min-width: 0;
+  }
+}

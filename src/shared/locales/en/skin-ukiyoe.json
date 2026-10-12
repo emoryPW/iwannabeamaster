@@ -1,0 +1,36 @@
+{
+  "name": "Ukiyo-e",
+  "tagline": "A journey along the Tokaido, one station at a time.",
+  "station": {
+    "label": "Station {{n}} of {{total}}",
+    "name": {
+      "0": "Teahouse",
+      "1": "Crossroads",
+      "2": "Rivermouth",
+      "3": "Shrine Gate",
+      "4": "Shinagawa",
+      "5": "Yoshiwara",
+      "6": "Ferry Landing",
+      "7": "Wave Shore",
+      "8": "The Barrier",
+      "9": "Lantern Row",
+      "10": "Cloud Pass",
+      "11": "Summit"
+    }
+  },
+  "teahouse": {
+    "title": "Teahouse",
+    "lit": "{{count}} lanterns lit",
+    "fire_one": "Teahouse: {{count}} lantern lit, {{more}} more to match your best ({{best}})",
+    "fire_other": "Teahouse: {{count}} lanterns lit, {{more}} more to match your best ({{best}})",
+    "fireBest_one": "Teahouse: {{count}} lantern lit, your best so far",
+    "fireBest_other": "Teahouse: {{count}} lanterns lit, your best so far",
+    "fireNone": "Teahouse: no lanterns lit yet",
+    "perLog_one": "1 lantern = {{count}} day",
+    "perLog_other": "1 lantern = {{count}} days"
+  },
+  "road": {
+    "hoursShort": "h",
+    "station": "Station"
+  }
+}

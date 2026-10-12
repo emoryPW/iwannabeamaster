@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixel Quest HD font test 05: grain tiers at fractional display scale</title>
+<link rel="stylesheet" href="pixel-fonts.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  * { box-sizing:border-box }
+  body { margin:0; width:640px; background:var(--navy); color:var(--white); font:11px monospace; -webkit-font-smoothing:none; font-synthesis:none; }
+  .info { padding:6px 8px; background:var(--void); color:var(--silver); }
+  .blk { padding:8px; border-top:1px solid #3B5DC9; }
+  .blk h2 { font:11px monospace; color:var(--yellow); margin:0 0 6px; font-weight:400 }
+  .t { font-family:'PQ Text'; font-feature-settings:'tnum' 1; }
+  .t .n { font-family:'PQ Num','PQ Text'; color:var(--yellow); line-height:calc(20px * var(--s)) }   /* the figures of .pq-figs: 20 px Num line */
+  .art { display:flex; gap:12px; align-items:flex-start; margin-top:6px; }
+  svg.sp, canvas.sp { display:block; }
+  .cap { color:var(--silver); font:10px monospace }
+</style></head>
+<body>
+<div class="info" id="info"></div>
+<div class="blk" id="naive"><h2>NAIVE: font-size 12px, art pixel 2 CSS px (what the sample scheme gives at this display scale)</h2></div>
+<div class="blk" id="engine"><h2>ENGINE: m = max(1, round(S x R)); ui-scale = m / R; font-size = 12px x ui-scale; art pixel = 2px x ui-scale</h2></div>
+<script>
+const R = window.devicePixelRatio, S = 1
+const m = Math.max(1, Math.round(S * R)), ui = m / R
+document.getElementById('info').textContent = `devicePixelRatio R=${R}  UI scale S=${S}  E=S*R=${(S*R).toFixed(2)}  tier m=${m}  --ui-scale=${ui.toFixed(4)}  device px per font px=${m}  device px per art px=${2*m}`
+// a 16x8 test sprite: checker + staircase + 1px outline (palette: 0 none, 1 void, 2 yellow, 3 cyan)
+const rows = []
+for (let y = 0; y < 8; y++) { let r = ''; for (let x = 0; x < 16; x++) { const edge = x === 0 || y === 0 || x === 15 || y === 7; r += edge ? '1' : (x - 1 > y * 2 ? '3' : ((x + y) % 2 ? '2' : '0')) } rows.push(r) }
+function pathFor(idx) { let d = ''; rows.forEach((r, y) => { let x = 0; while (x < r.length) { if (r[x] === idx) { let x2 = x; while (x2 < r.length && r[x2] === idx) x2++; d += `M${x} ${y}h${x2 - x}v1h-${x2 - x}z`; x = x2 } else x++ } }); return d }
+const COL = { 1: '#1A1C2C', 2: '#FFCD75', 3: '#73EFF7' }
+function block(host, scaleVar, fs) {
+  const px = `calc(2px * ${scaleVar})`
+  const t = document.createElement('div'); t.className = 't'
+  t.style.cssText = `--s:${scaleVar};font-size:calc(12px * ${scaleVar});line-height:calc(16px * ${scaleVar})`
+  t.innerHTML = `Practitioner Lv 16 <span class="n">273.0</span> h<br>17/33 h to Lv 17: <span class="n">16</span> h (<span class="n">1,022 / 1,980</span> XP)<br>首页 计划 成就 · 连续练习 7 天 · 休息券 1 / 3 张`
+  host.appendChild(t)
+  const art = document.createElement('div'); art.className = 'art'
+  // SVG path-run sprite
+  const svg = `<svg class="sp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 8" shape-rendering="crispEdges" style="width:calc(16 * ${px});height:calc(8 * ${px})">${[1,2,3].map(i => `<path fill="${COL[i]}" d="${pathFor(String(i))}"/>`).join('')}</svg>`
+  // canvas sprite (drawn at logical resolution, pixelated)
+  const cv = document.createElement('canvas'); cv.width = 16; cv.height = 8; cv.className = 'sp'
+  cv.style.cssText = `width:calc(16 * ${px});height:calc(8 * ${px});image-rendering:pixelated`
+  const g = cv.getContext('2d'); rows.forEach((r, y) => { for (let x = 0; x < 16; x++) { const c = COL[r[x]]; if (c) { g.fillStyle = c; g.fillRect(x, y, 1, 1) } } })
+  // XP pips as CSS (each pip 4x6 art px, gap 1)
+  const pips = document.createElement('div'); pips.style.cssText = `display:flex;gap:calc(1 * ${px})`
+  for (let i = 0; i < 12; i++) { const p = document.createElement('i'); p.style.cssText = `display:block;width:calc(4 * ${px});height:calc(6 * ${px});background:${i < 7 ? '#FFCD75' : '#333C57'};box-shadow:${i<7?'none':`inset 0 0 0 ${px} #94B0C2`}`; pips.appendChild(p) }
+  art.insertAdjacentHTML('beforeend', svg); art.appendChild(cv); art.appendChild(pips)
+  host.appendChild(art)
+  const c = document.createElement('div'); c.className = 'cap'; c.textContent = 'left: SVG path runs, middle: canvas pixelated, right: CSS pips'; host.appendChild(c)
+}
+block(document.getElementById('naive'), '1', 12)
+block(document.getElementById('engine'), String(ui), 12)
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

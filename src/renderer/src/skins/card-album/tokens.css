@@ -1,0 +1,196 @@
+/* Card Album skin tokens (SKN-12: unlayered, the three prescribed selectors, 6-digit hex).
+   Dark only (SKIN_META['card-album'].themes = ['dark']): all three blocks are identical and data-theme stays set.
+   The page is green felt while the windows are cream cards: --paper* and --ink* are the cream surface and its text;
+   --felt* and --cream/--mist are the table and the text on it. Palette: docs/design/skins-v3/card-album/BRIEF.md.
+   The per-material tokens live in materials.css. */
+html:root[data-skin='card-album'] {
+  /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
+     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
+  --paper: #f4ecda;
+  --paper-raised: #fbf6e9;
+  --paper-sunken: #e4d9bc;
+  --ink: #25201a;
+  --ink-soft: #5b5240;
+  --line: #cbbf9f;
+  --line-strong: #7a6e52;
+  --vermilion: #d2402f;
+  --accent: #a63023;
+  --accent-ink: #fff8ea;
+  --jade: #1f8a67;
+  --jade-ink: #0f5c42;
+  --gold: #c79a3a;
+  --focus: #25201a;
+  --danger: #a8281f;
+  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
+  --scrim: rgba(6, 24, 20, 0.7);
+
+  /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
+  --goal-1: #f06a5a;
+  --goal-2: #f3c53a;
+  --goal-3: #46b890;
+  --goal-4: #b09dee;
+  --goal-5: #f08a2c;
+  --goal-6: #3f9fc4;
+  --goal-7: #d9739c;
+  --goal-8: #8a7a4a;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --felt: #0f3d35;
+  --felt-deep: #0a2b26;
+  --felt-page: #124a3f;
+  --cream: #f4ecda;
+  --cream-dim: #e4d9bc;
+  --cream-low: #d8cdb0;
+  --ink-2: #5b5240;
+  --mist: #bfd8cb;
+  --coral: #f06a5a;
+  --lemon: #f3c53a;
+  --mint: #46b890;
+  --lav: #b09dee;
+  --orange: #f08a2c;
+  --gold-edge: #c79a3a;
+  --gold-ink: #6f5210;
+  --holo: linear-gradient(
+    115deg,
+    #ff5f9e 0%,
+    #ffc83d 18%,
+    #4dffa6 36%,
+    #3fc9ff 54%,
+    #9a6bff 72%,
+    #ff5f9e 90%,
+    #ffc83d 100%
+  );
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 8px;
+  color-scheme: dark;
+}
+
+html:root[data-skin='card-album'][data-theme='dark'] {
+  /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
+     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
+  --paper: #f4ecda;
+  --paper-raised: #fbf6e9;
+  --paper-sunken: #e4d9bc;
+  --ink: #25201a;
+  --ink-soft: #5b5240;
+  --line: #cbbf9f;
+  --line-strong: #7a6e52;
+  --vermilion: #d2402f;
+  --accent: #a63023;
+  --accent-ink: #fff8ea;
+  --jade: #1f8a67;
+  --jade-ink: #0f5c42;
+  --gold: #c79a3a;
+  --focus: #25201a;
+  --danger: #a8281f;
+  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
+  --scrim: rgba(6, 24, 20, 0.7);
+
+  /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
+  --goal-1: #f06a5a;
+  --goal-2: #f3c53a;
+  --goal-3: #46b890;
+  --goal-4: #b09dee;
+  --goal-5: #f08a2c;
+  --goal-6: #3f9fc4;
+  --goal-7: #d9739c;
+  --goal-8: #8a7a4a;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --felt: #0f3d35;
+  --felt-deep: #0a2b26;
+  --felt-page: #124a3f;
+  --cream: #f4ecda;
+  --cream-dim: #e4d9bc;
+  --cream-low: #d8cdb0;
+  --ink-2: #5b5240;
+  --mist: #bfd8cb;
+  --coral: #f06a5a;
+  --lemon: #f3c53a;
+  --mint: #46b890;
+  --lav: #b09dee;
+  --orange: #f08a2c;
+  --gold-edge: #c79a3a;
+  --gold-ink: #6f5210;
+  --holo: linear-gradient(
+    115deg,
+    #ff5f9e 0%,
+    #ffc83d 18%,
+    #4dffa6 36%,
+    #3fc9ff 54%,
+    #9a6bff 72%,
+    #ff5f9e 90%,
+    #ffc83d 100%
+  );
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 8px;
+  color-scheme: dark;
+}
+
+html:root[data-skin='card-album']:not([data-theme='light']) {
+  /* Standard tokens (SKN-12 gated). They describe the cream cards (the surfaces text sits on): ink on cream.
+     The green felt is the page background (css/base.css); text on felt uses --cream and --mist. */
+  --paper: #f4ecda;
+  --paper-raised: #fbf6e9;
+  --paper-sunken: #e4d9bc;
+  --ink: #25201a;
+  --ink-soft: #5b5240;
+  --line: #cbbf9f;
+  --line-strong: #7a6e52;
+  --vermilion: #d2402f;
+  --accent: #a63023;
+  --accent-ink: #fff8ea;
+  --jade: #1f8a67;
+  --jade-ink: #0f5c42;
+  --gold: #c79a3a;
+  --focus: #25201a;
+  --danger: #a8281f;
+  --shadow: 0 3px 0 rgb(0 0 0 / 0.35), 0 8px 14px rgb(0 0 0 / 0.25);
+  --scrim: rgba(6, 24, 20, 0.7);
+
+  /* Goal colours: the candy accents (blue is never dominant; one cool lavender-blue at most). */
+  --goal-1: #f06a5a;
+  --goal-2: #f3c53a;
+  --goal-3: #46b890;
+  --goal-4: #b09dee;
+  --goal-5: #f08a2c;
+  --goal-6: #3f9fc4;
+  --goal-7: #d9739c;
+  --goal-8: #8a7a4a;
+
+  /* Skin palette (non-gated: graphics and fills; the text colours above pass the gates). */
+  --felt: #0f3d35;
+  --felt-deep: #0a2b26;
+  --felt-page: #124a3f;
+  --cream: #f4ecda;
+  --cream-dim: #e4d9bc;
+  --cream-low: #d8cdb0;
+  --ink-2: #5b5240;
+  --mist: #bfd8cb;
+  --coral: #f06a5a;
+  --lemon: #f3c53a;
+  --mint: #46b890;
+  --lav: #b09dee;
+  --orange: #f08a2c;
+  --gold-edge: #c79a3a;
+  --gold-ink: #6f5210;
+  --holo: linear-gradient(
+    115deg,
+    #ff5f9e 0%,
+    #ffc83d 18%,
+    #4dffa6 36%,
+    #3fc9ff 54%,
+    #9a6bff 72%,
+    #ff5f9e 90%,
+    #ffc83d 100%
+  );
+
+  /* Smooth grain: targets are 24 CSS px, rem follows --ui-scale. */
+  --target: 24px;
+  --radius: 8px;
+  color-scheme: dark;
+}

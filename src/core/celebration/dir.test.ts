@@ -253,3 +253,68 @@ describe('DIR-09 ladders, ranks and singles', () => {
     expect(events).toEqual(copy)
   })
 })
+
+describe('DIR-10 level beats', () => {
+  const up = (level: number, masteryId = 'm1'): { masteryId: string; level: number } => ({
+    masteryId,
+    level
+  })
+  it('plans T2 for an ordinary level and T3 at multiples of 10', () => {
+    const [a] = planCelebration([], ctx, { levelUps: [up(17)] })
+    expect(a).toMatchObject({ kind: 'levelUp', tier: 2, level: 17, presentation: 'banner' })
+    const [b] = planCelebration([], ctx, { levelUps: [up(20)] })
+    expect(b).toMatchObject({ kind: 'levelUp', tier: 3, cue: 'rankUp' })
+  })
+  it('absorbs levels 10, 50 and 100', () => {
+    for (const l of [10, 50, 100])
+      expect(planCelebration([], ctx, { levelUps: [up(l)] })).toEqual([])
+  })
+  it('lets a RankUp in the same change absorb the level beat and record it', () => {
+    const beats = planCelebration([rank(3)], ctx, { levelUps: [up(7), up(8)] })
+    expect(beats.map((b) => b.kind)).toEqual(['rankUp'])
+    expect(beats[0]?.levelAlso).toBe(8)
+    const other = planCelebration([rank(3)], ctx, { levelUps: [up(7, 'm2')] })
+    expect(other.map((b) => b.kind).sort()).toEqual(['levelUp', 'rankUp'])
+  })
+  it('gives no ceremony to levels past 100', () => {
+    const [a] = planCelebration([], ctx, { levelUps: [up(110)] })
+    expect(a).toMatchObject({ kind: 'levelUp', tier: 2 })
+  })
+  it('keeps rank-up T3 ceremonies ahead of level ceremonies over the cap', () => {
+    const beats = planCelebration([rank(4)], ctx, {
+      levelUps: [up(20, 'm2'), up(30, 'm2'), up(40, 'm2'), up(60, 'm2')]
+    })
+    const heavy = beats.filter((b) => b.tier >= 3)
+    expect(heavy).toHaveLength(3)
+    expect(heavy.some((b) => b.kind === 'rankUp')).toBe(true)
+  })
+  it('folds many level beats into a digest and pins its count', () => {
+    const beats = planCelebration([], ctx, { levelUps: [up(11), up(12), up(13), up(14)] })
+    expect(beats).toHaveLength(1)
+    expect(beats[0]).toMatchObject({ kind: 'digest', count: 4 })
+  })
+  it('keeps the heavy cap of 3', () => {
+    const beats = planCelebration([], ctx, { levelUps: [up(20), up(30), up(40), up(60)] })
+    expect(beats.filter((b) => b.tier >= 3)).toHaveLength(3)
+    expect(beats).toHaveLength(4)
+  })
+})
+
+describe('DIR-L1 material beats', () => {
+  const up = (to: number): DomainEvent => ({
+    t: 'materialUp',
+    badge: 'focus',
+    from: to - 1,
+    to,
+    count: 1
+  })
+  it('maps material index 0..3 to tier 2, 4..7 to tier 3 and 8..10 to tier 4', () => {
+    const tiers = Array.from({ length: 11 }, (_, i) => planCelebration([up(i)], ctx)[0]?.tier)
+    expect(tiers).toEqual([2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4])
+  })
+  it('names the badge and material index and dedupes the same upgrade', () => {
+    const beats = planCelebration([up(2), up(2)], ctx)
+    expect(beats).toHaveLength(1)
+    expect(beats[0]).toMatchObject({ kind: 'material', keys: ['focus'], rank: 2 })
+  })
+})

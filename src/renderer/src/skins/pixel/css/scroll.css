@@ -1,0 +1,39 @@
+/* Pixel Quest HD: scrollbars (DS 5.13). 6 art px wide, sunken track with a silver 1 art px line,
+   --ink-soft thumb with a --band bevel and a 2 art px grip, no arrows. Rules inside @layer skin. */
+
+@layer skin {
+  html[data-skin='pixel'] main {
+    scrollbar-gutter: stable;
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar {
+    width: calc(6 * var(--px));
+    height: calc(6 * var(--px));
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar-track {
+    background: var(--paper-sunken);
+    border: calc(1 * var(--px)) solid var(--line-strong);
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar-thumb {
+    background: var(--ink-soft)
+      linear-gradient(
+        to right,
+        transparent calc(1 * var(--px)),
+        var(--band-hi) calc(1 * var(--px)),
+        var(--band-hi) calc(3 * var(--px)),
+        transparent calc(3 * var(--px))
+      )
+      no-repeat center / 100% calc(8 * var(--px));
+    border: calc(1 * var(--px)) solid var(--band);
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink);
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  html[data-skin='pixel'] *::-webkit-scrollbar-corner {
+    background: var(--paper-sunken);
+  }
+}

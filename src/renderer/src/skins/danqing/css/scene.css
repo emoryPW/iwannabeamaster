@@ -1,0 +1,439 @@
+/* Danqing scene parts: the mountain-pavilion HomeScene, the mountain-gate RankTrack, the lantern, rest tokens, the lotus
+   day ring and the scholar portrait. Static pictures: no animation, so Reduce Motion, Quiet and html[data-hidden] have
+   nothing to stop. Colours come from the tokens; the art's own inks are literals in scene/palette.ts. */
+
+/* ---------- HomeScene ---------- */
+/* A window body: a title row, then the art stage. The art box keeps the 704 : 346 art aspect and covers the stage (the
+   sky is cropped first); every overlay sits in percent of the art box. */
+html[data-skin='danqing'] .dq-scene {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 18rem;
+}
+html[data-skin='danqing'] .dq-scene-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
+  margin: 3px 3px 0;
+  padding: 0 0.6rem 0 0.75rem;
+  border-bottom: 1px solid rgb(217 180 90 / 0.35);
+  background: linear-gradient(90deg, rgb(194 65 45 / 0.28), rgb(194 65 45 / 0.06) 70%);
+}
+html[data-skin='danqing'] .dq-scene-head::before {
+  content: '';
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--vermilion);
+  outline: 1px solid var(--gilt);
+  outline-offset: 1px;
+  transform: rotate(45deg);
+}
+html[data-skin='danqing'] .dq-scene-title {
+  margin: 0;
+  color: var(--gilt);
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+html[data-skin='danqing'] .dq-scene-day {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mute);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-skin='danqing'] .dq-scene-tokens {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+}
+html[data-skin='danqing'] .dq-scene-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 14rem;
+  margin: 6px;
+  container-type: size;
+  overflow: hidden;
+  border: 1px solid rgb(217 180 90 / 0.5);
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing'] .dq-scene-box {
+  position: absolute;
+  left: 50%;
+  /* Cover the stage at the art aspect; show the lower 75 percent of what is cropped (the sky loses more). */
+  width: max(100cqw, 203.47cqh);
+  aspect-ratio: 704 / 346;
+  top: calc((100cqh - max(49.15cqw, 100cqh)) * 0.75);
+  transform: translateX(-50%);
+}
+html[data-skin='danqing'] .dq-scene-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-scene-lamp {
+  position: absolute;
+  display: block;
+}
+html[data-skin='danqing'] .dq-scene-hero {
+  position: absolute;
+  display: block;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+html[data-skin='danqing'] .dq-scene-hero .dq-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-scene-sign {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: 36%;
+  padding: 0.25rem 0.65rem 0.3rem;
+  border: 2px solid #6b4420;
+  border-radius: 3px;
+  background: linear-gradient(#e3c27a, #c99a3b);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.5);
+  color: #241713;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transform: translate(-50%, -100%);
+}
+html[data-skin='danqing'] .dq-scene-sign span:last-child {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+html[data-skin='danqing'] .dq-scene-caption {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  max-width: min(32rem, 56%);
+  padding: 0.3rem 0.65rem;
+  border-left: 3px solid var(--vermilion);
+  background: rgb(21 14 12 / 0.92);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+html[data-skin='danqing'] .dq-scene-caption p {
+  margin: 0;
+}
+html[data-skin='danqing'] .dq-scene-invite {
+  color: var(--jade-ink);
+  font-weight: 600;
+}
+/* The stage takes the art's own aspect so the whole picture shows (pavilion and signpost are never cropped); the window
+   grows to fit in one column, and in two columns a taller plan window leaves spare lacquer under the picture. */
+html[data-skin='danqing'] .dq-scene {
+  justify-content: flex-start;
+}
+html[data-skin='danqing'] .dq-scene-head {
+  flex: none;
+}
+html[data-skin='danqing'] .dq-scene-stage {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 704 / 346;
+}
+html[data-skin='danqing'] .dq-shell--medium .dq-scene {
+  min-height: 0;
+}
+
+/* ---------- MasteryPortrait ---------- */
+html[data-skin='danqing'] .dq-portrait {
+  display: inline-block;
+  line-height: 0;
+}
+html[data-skin='danqing'] .dq-portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-portrait[data-size='hud'] {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+html[data-skin='danqing'] .dq-portrait[data-size='token'] {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+html[data-skin='danqing'] .dq-portrait[data-size='hero'] {
+  width: 3.5rem;
+  height: 5.6rem;
+}
+html[data-skin='danqing'] .dq-portrait[data-size='sheet'] {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+}
+html[data-skin='danqing'] .dq-portrait[data-size='sheet'] svg {
+  height: auto;
+}
+html[data-skin='danqing'] .dq-portrait[data-silhouette] svg {
+  filter: grayscale(1) brightness(0.5);
+}
+html[data-skin='danqing'] .dq-portrait[data-archived] svg {
+  filter: grayscale(0.9) contrast(0.9);
+}
+
+/* ---------- StreakEmblem: the lantern ---------- */
+html[data-skin='danqing'] .dq-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+html[data-skin='danqing'] .dq-streak-lantern {
+  flex: none;
+  width: 1.9rem;
+  height: 2.1rem;
+  overflow: visible;
+}
+html[data-skin='danqing'] .dq-streak[data-size='scene'] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-streak[data-size='scene'] .dq-streak-lantern {
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-streak[data-size='celebration'] .dq-streak-lantern {
+  width: 4.2rem;
+  height: 4.6rem;
+}
+html[data-skin='danqing'] .dq-streak-text {
+  display: grid;
+  line-height: 1.1;
+}
+html[data-skin='danqing'] .dq-streak-days {
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+html[data-skin='danqing'] .dq-streak-best {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+html[data-skin='danqing'] .dq-streak-dim .dq-streak-days {
+  color: var(--ink-soft);
+}
+
+/* ---------- RestTokens ---------- */
+html[data-skin='danqing'] .dq-rest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+html[data-skin='danqing'] .dq-rest-pip {
+  display: inline-block;
+  line-height: 0;
+}
+html[data-skin='danqing'] .dq-token {
+  width: 1.2rem;
+  height: 1.55rem;
+}
+html[data-skin='danqing'] .dq-rest[data-size='scene'] .dq-token {
+  width: 1rem;
+  height: 1.3rem;
+}
+
+/* ---------- DayRing: the lotus ---------- */
+html[data-skin='danqing'] .dq-ring {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: visible;
+}
+
+/* ---------- RankTrack: the mountain road ---------- */
+html[data-skin='danqing'] .dq-road-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+html[data-skin='danqing'] .dq-road-pic {
+  --dq-col: 4.5rem;
+  --dq-ridge-h: 3.5rem;
+  position: relative;
+  min-width: calc(var(--dq-n, 12) * var(--dq-col));
+  padding-top: 1.1rem;
+}
+html[data-skin='danqing'] .dq-road-pic[data-lang='en'] {
+  --dq-col: 5.2rem;
+}
+html[data-skin='danqing'] .dq-road-scenery {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  width: 100%;
+  height: var(--dq-ridge-h);
+  pointer-events: none;
+}
+html[data-skin='danqing'] .dq-road-gates {
+  position: relative;
+  height: var(--dq-ridge-h);
+}
+html[data-skin='danqing'] .dq-gate-spot {
+  position: absolute;
+  width: 2rem;
+  height: 1.5rem;
+  opacity: var(--dq-tint, 1);
+  transform: translate(-50%, -80%);
+}
+html[data-skin='danqing'] .dq-gate-spot .dq-gate {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-skin='danqing'] .dq-gate-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(217 180 90 / 0.3), rgb(217 180 90 / 0) 70%);
+  transform: translate(-50%, -50%);
+}
+html[data-skin='danqing'] .dq-road-marker {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.15rem;
+  color: var(--gilt);
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+html[data-skin='danqing'] .dq-road-marker::before {
+  content: '';
+  display: inline-block;
+  margin-right: 0.3rem;
+  border: 4px solid transparent;
+  border-top: 6px solid var(--gilt);
+  border-bottom: 0;
+  vertical-align: 0.1em;
+}
+html[data-skin='danqing'] .dq-road-names {
+  display: grid;
+  grid-template-columns: repeat(var(--dq-n, 12), 1fr);
+  border-top: 1px solid rgb(217 180 90 / 0.25);
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing'] .dq-st {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  padding: 0.15rem 0 0.2rem;
+  line-height: 1.3;
+  text-align: center;
+}
+html[data-skin='danqing'] .dq-st-rank {
+  padding: 0 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html[data-skin='danqing'] .dq-road-pic[data-lang='en'] .dq-st-rank {
+  padding: 0 0.2rem;
+  font-size: 0.75rem;
+}
+html[data-skin='danqing'] .dq-st[data-state='current'] .dq-st-rank {
+  border-color: var(--gilt);
+  background: #3a2a12;
+  color: var(--gilt);
+}
+html[data-skin='danqing'] .dq-st[data-state='ahead'] .dq-st-rank,
+html[data-skin='danqing'] .dq-st[data-state='next'] .dq-st-rank {
+  color: var(--ink-soft);
+}
+html[data-skin='danqing'] .dq-st-hours {
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+  font-size: 0.78rem;
+}
+html[data-skin='danqing'] .dq-st[data-state='current'] .dq-st-hours {
+  color: var(--ink);
+}
+html[data-skin='danqing'] .dq-st-hours small {
+  margin-left: 0.15rem;
+  font-size: inherit;
+}
+html[data-skin='danqing'] .dq-road-scale {
+  position: relative;
+  height: 0.3rem;
+  margin: 0.05rem 0.35rem 0.25rem;
+  border: 1px solid #5a3a2c;
+  background: #120b09;
+}
+html[data-skin='danqing'] .dq-road-scale span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--gilt);
+}
+html[data-skin='danqing'] .dq-road-table {
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid rgb(217 180 90 / 0.4);
+  background: var(--lacquer-deep);
+}
+html[data-skin='danqing'] .dq-road-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='danqing'] .dq-road-table th,
+html[data-skin='danqing'] .dq-road-table td {
+  padding: 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+html[data-skin='danqing'] .dq-road-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--lacquer-panel2);
+  color: var(--gilt);
+  font-family: var(--font-head);
+}
+html[data-skin='danqing'] .dq-road-table tr[data-state='current'] > * {
+  background: #3a2a12;
+  color: var(--gilt);
+}
+html[data-skin='danqing'] .dq-road-table tr[data-state='ahead'] > * {
+  color: var(--ink-soft);
+}

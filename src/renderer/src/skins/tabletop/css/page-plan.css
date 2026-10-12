@@ -1,0 +1,147 @@
+/* Tabletop (ported from pixel layout): Plan page (scr/plan 1, 1.2, 1.3; R6h): header, Quest board with week pins, day windows. */
+@layer skin {
+  html[data-skin='tabletop'] .pq-plan {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-plan-intro,
+  html[data-skin='tabletop'] .pq-plan-note {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  html[data-skin='tabletop'] .pq-plan-group {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-plan-group-h {
+    margin: 0;
+    padding-inline: calc(4 * var(--px));
+    min-height: calc(10 * var(--px));
+    display: flex;
+    align-items: center;
+    /* Sits on the walnut table, between windows: parchment lettering over a brass rule. */
+    background: transparent;
+    border-bottom: calc(var(--px)) solid var(--brass);
+    font-family: var(--font-head);
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--parchment);
+  }
+  html[data-skin='tabletop'] .pq-plan-day-h {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    display: inline;
+  }
+  html[data-skin='tabletop'] .pq-plan-day-h:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--cyan);
+    outline-offset: var(--px);
+  }
+  html[data-skin='tabletop'] [data-win='plan-day'] > .tt-title > .tt-title-text {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-plan-totals,
+  html[data-skin='tabletop'] .pq-plan-summary {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  html[data-skin='tabletop'] .pq-plan-nav {
+    display: flex;
+    gap: calc(2 * var(--px));
+  }
+  /* This week while already on it: legible, not the checker dither. */
+  html[data-skin='tabletop'] .pq-plan-nav [data-testid='plan-today']:disabled {
+    background-image: none;
+    background-color: var(--track);
+    color: var(--ink);
+  }
+  html[data-skin='tabletop'] .pq-plan-rows {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- week pins ---------------------------------------------------------------------------------- */
+  html[data-skin='tabletop'] .pq-plan-pins {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-plan-pin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--px);
+    min-height: max(calc(34 * var(--px)), var(--target));
+    padding: calc(2 * var(--px));
+    background: var(--deep);
+    border: var(--px) solid var(--track);
+    color: var(--ink);
+    font-family: var(--font-text);
+    cursor: pointer;
+  }
+  html[data-skin='tabletop'] .pq-plan-pin:hover {
+    background: var(--band-pressed);
+  }
+  html[data-skin='tabletop'] .pq-plan-pin:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--cyan);
+    outline-offset: var(--px);
+  }
+  html[data-skin='tabletop'] .pq-plan-pin[data-today='true'] {
+    border: calc(2 * var(--px)) solid var(--accent);
+  }
+  html[data-skin='tabletop'] .pq-plan-shapes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(2 * var(--px));
+    min-height: calc(3 * var(--px));
+  }
+  html[data-skin='tabletop'] .pq-plan-shape {
+    display: inline-block;
+    width: calc(3 * var(--px));
+    height: calc(3 * var(--px));
+    box-sizing: border-box;
+    border: var(--px) solid var(--ink);
+  }
+  html[data-skin='tabletop'] .pq-plan-shape[data-status='done'] {
+    background: var(--lime);
+    border-color: var(--lime);
+  }
+  html[data-skin='tabletop'] .pq-plan-shape[data-status='inProgress'] {
+    background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
+    border-color: var(--accent);
+  }
+  html[data-skin='tabletop'] .pq-plan-shape[data-status='planned'] {
+    background: transparent;
+  }
+  html[data-skin='tabletop'] .pq-plan-shape[data-status='notDone'] {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--ink-soft);
+  }
+
+  /* ---- editor: pressed weekday chips carry a 3 x 3 tick pixel at the left (scr/plan 2.8) ---------- */
+  html[data-skin='tabletop'] .pq-plan-weekdays [aria-pressed='true']::before {
+    content: '';
+    display: inline-block;
+    flex: none;
+    width: calc(3 * var(--px));
+    height: calc(3 * var(--px));
+    margin-right: calc(2 * var(--px));
+    background: currentColor;
+  }
+
+  /* ---- Medium and narrower: the week buttons wrap under the title; pins keep one row -------------- */
+  html[data-skin='tabletop'] .tt-shell--medium [data-win='plan-board'] > .tt-title {
+    flex-wrap: wrap;
+  }
+}

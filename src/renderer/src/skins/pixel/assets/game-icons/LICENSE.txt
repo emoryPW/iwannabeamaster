@@ -1,0 +1,14 @@
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Icons by Lorc, Delapouite, Carl Olsen, Skoll, Lord Berandas and contributors,
+game-icons.net, CC BY 3.0, rasterised to pixel art.
+
+The icons in this directory are vendored from https://game-icons.net and are
+used under the terms of the Creative Commons Attribution 3.0 Unported license.
+They have been rasterised to pixel art by a build-time script
+(scripts/gen-pixel-icons.mjs) and the rasterised output is an adaptation of
+the original work.
+
+The upstream license.txt of the game-icons.net archive, with the full contributor
+list, is vendored verbatim next to this file as LICENSE-upstream.txt.

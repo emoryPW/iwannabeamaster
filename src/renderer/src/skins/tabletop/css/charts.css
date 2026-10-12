@@ -1,0 +1,277 @@
+/* Tabletop data pictures: dungeon floor mosaic, room-and-corridor map, parchment heat grid and ink tally bars (task S5).
+   Sizes are CSS px (smooth grain; Electron zoom follows --ui-scale). Colours come from tokens. */
+@layer skin {
+  /* ---- Mosaic ---- */
+  html[data-skin='tabletop'] .ttc-mosaic {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+  }
+  html[data-skin='tabletop'] .ttc-mosaic-canvas {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--paper-sunken);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  html[data-skin='tabletop'] .ttc-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  html[data-skin='tabletop'] .ttc-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--target);
+    padding: 2px 8px 2px 4px;
+    background: var(--parchment-lt);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    font-size: 0.8125rem;
+  }
+  html[data-skin='tabletop'] .ttc-swatch {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    box-sizing: content-box;
+  }
+
+  /* ---- BranchMark ---- */
+  html[data-skin='tabletop'] .ttc-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-skin='tabletop'] .ttc-branch-swatch,
+  html[data-skin='tabletop'] .ttc-branch-none {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    box-sizing: content-box;
+    display: inline-block;
+  }
+  html[data-skin='tabletop'] .ttc-branch-none {
+    background:
+      linear-gradient(var(--ink-soft), var(--ink-soft)) 0 50% / 100% 1.5px no-repeat,
+      linear-gradient(var(--ink-soft), var(--ink-soft)) 50% 0 / 1.5px 100% no-repeat,
+      var(--paper-sunken);
+  }
+  html[data-skin='tabletop'] .ttc-branch-row .ttc-branch-swatch,
+  html[data-skin='tabletop'] .ttc-branch-row .ttc-branch-none {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---- Graph: corridors and rooms ---- */
+  html[data-skin='tabletop'] svg[role='tree'] > g > path {
+    stroke: var(--ink-soft);
+    stroke-width: 3;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  html[data-skin='tabletop'] .ttg-archived {
+    opacity: 0.6;
+  }
+  html[data-skin='tabletop'] .ttg-room {
+    fill: var(--parchment-lt);
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  html[data-skin='tabletop'] .ttg-door {
+    fill: var(--brass);
+    stroke: var(--ink);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .ttg-room-on {
+    fill: var(--brass);
+    stroke-width: 4;
+  }
+  html[data-skin='tabletop'] .ttg-pour {
+    fill: var(--forest);
+    opacity: 0.9;
+  }
+  html[data-skin='tabletop'] .ttg-ribbon {
+    fill: var(--oxblood);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='tabletop'] .ttg-plate {
+    fill: var(--parchment-lt);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='tabletop'] .ttg-plate-on {
+    fill: var(--accent);
+  }
+  html[data-skin='tabletop'] .ttg-text {
+    fill: var(--ink);
+    font-family: var(--font-head, serif);
+  }
+  html[data-skin='tabletop'] .ttg-text-on {
+    fill: var(--accent-ink);
+    font-weight: 700;
+  }
+  html[data-skin='tabletop'] .ttg-badge {
+    fill: var(--paper-mute);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  html[data-skin='tabletop'] .ttg-focus {
+    fill: none;
+    stroke: var(--focus);
+    stroke-width: 3;
+    stroke-dasharray: 6 3;
+  }
+
+  /* ---- Chart labels ---- */
+  html[data-skin='tabletop'] .ttc-label {
+    fill: var(--ink-soft);
+    font-family: var(--font-num, serif);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .ttc-label-mid {
+    text-anchor: middle;
+  }
+  html[data-skin='tabletop'] .ttc-label-html {
+    color: var(--ink-soft);
+    font-family: var(--font-num, serif);
+    font-size: 0.75rem;
+  }
+
+  /* ---- Wash grid (heatmap) ---- */
+  html[data-skin='tabletop'] .ttc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  html[data-skin='tabletop'] .ttc-grid-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 4px 4px 6px;
+  }
+  html[data-skin='tabletop'] .ttc-grid-plot {
+    position: relative;
+    flex: none;
+  }
+  html[data-skin='tabletop'] .ttc-grid-plot:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  html[data-skin='tabletop'] .tth-cell {
+    cursor: pointer;
+  }
+  html[data-skin='tabletop'] .tth-zero {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  html[data-skin='tabletop'] .tth-cap {
+    fill: var(--wax);
+    stroke: var(--parchment-lt);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .tth-frame {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .ttc-grid-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-width: 0;
+  }
+  html[data-skin='tabletop'] .ttc-grid-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  html[data-skin='tabletop'] .ttc-grid-gradient {
+    display: inline-block;
+    width: 110px;
+    height: 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 15%, var(--paper-sunken)),
+      var(--ink)
+    );
+  }
+  html[data-skin='tabletop'] .ttc-grid-rule {
+    flex: 1 1 100%;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  html[data-skin='tabletop'] .ttc-grid-readout {
+    margin: 0;
+    padding: 2px 10px;
+    min-height: var(--target);
+    display: inline-flex;
+    align-items: center;
+    background: var(--parchment-lt);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: var(--font-num, serif);
+    font-size: 0.8125rem;
+  }
+
+  /* ---- Ink bars ---- */
+  html[data-skin='tabletop'] .ttc-bars {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  html[data-skin='tabletop'] .ttc-bars-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  html[data-skin='tabletop'] .ttb-base {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  html[data-skin='tabletop'] .ttb-bar {
+    fill: var(--ink);
+  }
+  html[data-skin='tabletop'] .ttb-today {
+    fill: var(--forest);
+  }
+  html[data-skin='tabletop'] .ttb-streak {
+    stroke: var(--parchment-lt);
+    stroke-opacity: 0.22;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  html[data-skin='tabletop'] .ttb-target {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+  }
+}

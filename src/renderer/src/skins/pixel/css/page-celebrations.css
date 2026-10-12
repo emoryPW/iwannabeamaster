@@ -1,0 +1,172 @@
+/* Pixel Quest HD: Celebrations (scr/celebrations 2, 3, 4): the light region, toast and banner windows, ceremony card.
+   Sizes are art px (var(--px)). The region follows the shell variables, never a fixed offset. */
+
+@layer skin {
+  html[data-skin='pixel'] .pq-cel-region {
+    top: calc(var(--frame-top) + 4 * var(--px));
+    right: calc(var(--frame-right) + 4 * var(--px));
+    width: calc(192 * var(--px));
+    max-width: calc(192 * var(--px));
+    gap: calc(4 * var(--px));
+    z-index: 55;
+  }
+  html[data-skin='pixel'] .pq-cel-region > * {
+    max-width: 100%;
+  }
+
+  /* ---- windows ---- */
+  html[data-skin='pixel'] .pq-cel-toast {
+    width: calc(168 * var(--px));
+    margin-left: auto;
+  }
+  html[data-skin='pixel'] .pq-cel-banner {
+    width: calc(192 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-beat {
+    box-shadow: calc(2 * var(--px)) calc(2 * var(--px)) 0 var(--pq-void);
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-cel-win {
+    position: relative;
+  }
+  html[data-skin='pixel'] .pq-cel-banner .pq-cel-win {
+    box-shadow: inset 0 0 0 var(--px) var(--pq-yellow);
+  }
+  /* The kind icon: an item frame (16 in a toast, 24 in a banner) holding a 16 art px glyph or the level number. */
+  html[data-skin='pixel'] .pq-cel-icon {
+    --ic-n: 16;
+    position: relative;
+    flex: none;
+    display: block;
+    width: calc(var(--ic-n) * var(--px));
+    height: calc(var(--ic-n) * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-size='24'] {
+    --ic-n: 24;
+  }
+  html[data-skin='pixel'] .pq-cel-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  html[data-skin='pixel'] .pq-cel-frame > svg {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-cel-glyph {
+    position: absolute;
+    left: calc(var(--off) * var(--px));
+    top: calc(var(--off) * var(--px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--box) * var(--px));
+    height: calc(var(--box) * var(--px));
+    line-height: 0;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-cel-glyph > svg {
+    display: block;
+  }
+  html[data-skin='pixel'] .pq-cel-icon .pq-icon {
+    position: relative;
+  }
+  html[data-skin='pixel'] .pq-cel-icon-num {
+    font-family: var(--font-num);
+    font-size: calc(8 * var(--px));
+    line-height: 1;
+    color: var(--pq-ui-hi);
+  }
+  html[data-skin='pixel'] .pq-cel-icon[data-size='24'] .pq-cel-icon-num {
+    font-size: calc(10 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-row {
+    align-items: flex-start;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-text {
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-cel-title {
+    margin: 0;
+    font-weight: 400;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-cel-banner .pq-cel-title {
+    font-family: var(--font-head);
+  }
+  html[data-skin='pixel'] .pq-cel-detail {
+    margin: 0;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-cel-dismiss {
+    flex: none;
+    min-width: var(--target);
+    min-height: var(--target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-cel-dismiss:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--focus);
+    outline-offset: calc(-2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-cel-confetti {
+    opacity: 1;
+    image-rendering: pixelated;
+  }
+  html[data-skin='pixel'] .pq-cel-confetti canvas {
+    width: 100%;
+    image-rendering: pixelated;
+  }
+
+  /* ---- ceremony ---- */
+  html[data-skin='pixel'] .pq-cel-card.pq-cel-gold {
+    border: 0;
+    box-shadow: inset 0 0 0 calc(3 * var(--px)) var(--pq-yellow);
+  }
+  html[data-skin='pixel'] .pq-cel-card > p {
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-cel-card > p:first-of-type {
+    font-family: var(--font-head);
+  }
+  html[data-skin='pixel'] .pq-cel-why {
+    font-style: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-cel-stagebox {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+  }
+  html[data-skin='pixel'] .pq-cel-material {
+    display: flex;
+    justify-content: center;
+    padding-block: calc(4 * var(--px));
+    width: calc(210 * var(--px));
+    max-width: 100%;
+  }
+  html[data-skin='pixel'] .pq-cel-material .pq-mat {
+    position: relative;
+  }
+
+  /* Below the Full tier a ceremony would cover the light region's close buttons: hide it while one is open. */
+  html[data-skin='pixel']:not([data-tier='full'])
+    body:has([aria-modal='true'])
+    [data-testid='celebration-host'] {
+    visibility: hidden;
+  }
+}

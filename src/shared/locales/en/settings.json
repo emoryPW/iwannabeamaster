@@ -22,7 +22,29 @@
       "resultsMode": "Results screen",
       "resultsEvents": "When something happened",
       "resultsAlways": "Always",
-      "resultsNever": "Never"
+      "resultsNever": "Never",
+      "skin": "Skin",
+      "skinList": "Skins",
+      "skinHint": "More looks are on the way. They show up here when they are ready.",
+      "skinPixel": "Pixel Quest",
+      "skinUkiyoe": "Ukiyo-e",
+      "skinDanqing": "Danqing",
+      "skinTabletop": "Adventurer's Handbook",
+      "skinSummit": "Summit",
+      "skinCardAlbum": "Card Album",
+      "skinGuildForge": "Guild Forge",
+      "skinClassic": "Classic (paper and ink)",
+      "skinInUse": "In use",
+      "skinSoon": "Not available yet",
+      "readable": "Readable text",
+      "readableHint": "Swap the decorative lettering for a plain, easy-to-read font.",
+      "flashy": "Flashy outlines",
+      "flashyHint": "Window and badge outlines get a metallic shine, with an occasional highlight sweeping across. With reduced motion, only the static outline stays.",
+      "themeLocked": "{{skin}} has a single theme, so the theme stays fixed while it is in use.",
+      "scaleHint": "Pixel skins draw at 1x, 2x or 3x pixel size, so this picks the closest size.",
+      "scaleHintSmooth": "This scales the whole interface smoothly.",
+      "scaleCompact": "80% and 90% use a compact layout.",
+      "scaleSmall": "Pixel text is drawn smaller than your system asks. Readable text sizes it smoothly."
     },
     "practice": {
       "heading": "Practice",
@@ -99,6 +121,77 @@
         "mock": "Steam: practice mode",
         "down": "Steam: not connected"
       }
+    },
+    "nav": {
+      "label": "Settings sections",
+      "title": "Sections"
+    },
+    "character": {
+      "heading": "Character",
+      "intro": "Pick a face, hair and skin tone for your character. Accessories unlock as you practice.",
+      "previewNow": "Your character now",
+      "previewTry": "Trying on: {{name}}",
+      "face": {
+        "label": "Face",
+        "soft": "Soft",
+        "bright": "Bright",
+        "calm": "Calm",
+        "focused": "Focused",
+        "playful": "Playful",
+        "masked": "Masked"
+      },
+      "hair": {
+        "label": "Hair",
+        "side": "Side part",
+        "short": "Short",
+        "curly": "Curly",
+        "tied": "Tied up"
+      },
+      "skin": {
+        "label": "Skin tone",
+        "warm": "Warm",
+        "light": "Light",
+        "deep": "Deep"
+      },
+      "headwear": {
+        "label": "Headwear",
+        "rank": "Outfit headwear",
+        "none": "No headwear"
+      },
+      "accessory": {
+        "label": "Accessories",
+        "none": "None",
+        "cloth-knot": "Cloth knot",
+        "leaf-pin": "Leaf pin",
+        "bell-tassel": "Bell tassel",
+        "sky-tassel": "Sky tassel",
+        "silver-moon": "Silver moon",
+        "crystal-star": "Crystal star",
+        "amethyst-orbit": "Amethyst orbit"
+      },
+      "removeAll": "Remove all",
+      "removeAllHint": "Takes off the headwear and the accessory. Face, hair and skin stay.",
+      "free": "Free",
+      "cost_one": "Unlocks at {{count}} practice day",
+      "cost_other": "Unlocks at {{count}} practice days",
+      "equipped": "Equipped",
+      "owned": "Unlocked",
+      "locked": "Locked",
+      "preview": "Preview",
+      "previewAria": "Preview {{name}}",
+      "equip": "Equip",
+      "equipAria": "Equip {{name}}",
+      "credits_one": "{{count}} practice day counted so far",
+      "credits_other": "{{count}} practice days counted so far",
+      "next_one": "Next: {{name}}, {{count}} more practice day",
+      "next_other": "Next: {{name}}, {{count}} more practice days",
+      "nextBar": "Progress to the next accessory",
+      "allUnlocked": "Every accessory is unlocked.",
+      "rule": "A practice day counts when your saved, credited practice adds up to at least 15 minutes within that practice day (across all masteries, so several shorter sessions can add up), one per day. Unlocks are cumulative and nothing is spent. Credits are counted from the records you have now, so deleting, importing or recounting records can change them. Your look is stored on this device only.",
+      "lockedKept": "Your chosen accessory is locked right now, so none is shown. The choice is kept and returns when it unlocks again.",
+      "saved": "Saved on this device.",
+      "saveFailed": "Could not save the change. Your look was not changed.",
+      "readonly": "The save is read-only right now, so the look cannot be changed."
     }
   }
 }

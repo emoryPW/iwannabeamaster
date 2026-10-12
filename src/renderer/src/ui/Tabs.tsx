@@ -3,6 +3,12 @@ import { useId, useRef } from 'react'
 export interface TabItem {
   id: string
   label: string
+  /** Optional data-testid for the tab button (e.g. `inv-tab-<id>`). */
+  testId?: string
+  /** Optional icon drawn before the label. */
+  icon?: React.ReactNode
+  /** With an icon: show the icon alone (the label becomes the aria-label). Default false. */
+  iconOnly?: boolean
   content: React.ReactNode
 }
 
@@ -40,7 +46,12 @@ export function Tabs({ tabs, value, onChange, label }: TabsProps): React.JSX.Ele
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className="flex gap-1 border-b border-line">
+      <div
+        role="tablist"
+        data-ui="tablist"
+        aria-label={label}
+        className="flex gap-1 border-b border-line"
+      >
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -50,6 +61,10 @@ export function Tabs({ tabs, value, onChange, label }: TabsProps): React.JSX.Ele
             }}
             type="button"
             role="tab"
+            data-ui="tab"
+            data-testid={tab.testId}
+            aria-label={tab.icon && tab.iconOnly ? tab.label : undefined}
+            data-active={tab.id === active?.id ? 'true' : 'false'}
             id={`${base}-tab-${tab.id}`}
             aria-selected={tab.id === active?.id}
             aria-controls={`${base}-panel`}
@@ -58,7 +73,8 @@ export function Tabs({ tabs, value, onChange, label }: TabsProps): React.JSX.Ele
             onKeyDown={(e) => onKeyDown(e, i)}
             className={`-mb-px border-b-2 px-3 py-2 ${tab.id === active?.id ? 'border-accent font-semibold text-ink' : 'border-transparent text-ink-soft hover:text-ink'}`}
           >
-            {tab.label}
+            {tab.icon ? <span data-ui="tab-icon">{tab.icon}</span> : null}
+            {tab.icon && tab.iconOnly ? null : tab.label}
           </button>
         ))}
       </div>

@@ -1,0 +1,67 @@
+/* Tabletop material tokens (MaterialBadge, task S4): coins, gems and wax, --mat-<material>-<n>.
+   Kept out of tokens.css so that file holds exactly the three SKN-12 blocks. Non-gated: decoration only. */
+html[data-skin='tabletop'] {
+  /* silver coin */
+  --mat-silver-1: #5e636b;
+  --mat-silver-2: #a4a9b1;
+  --mat-silver-3: #d8dce2;
+  --mat-silver-4: #f6f7f9;
+  /* gold coin */
+  --mat-gold-1: #7a5212;
+  --mat-gold-2: #c79a3a;
+  --mat-gold-3: #f3d98a;
+  --mat-gold-4: #fff3b8;
+  /* cut gem (diamond) */
+  --mat-diamond-1: #6fa0b4;
+  --mat-diamond-2: #a8d6e4;
+  --mat-diamond-3: #e2f5fa;
+  --mat-diamond-4: #ffffff;
+  --mat-diamond-5: #c9b8f0;
+  /* obsidian shard with ember cracks */
+  --mat-obsidian-1: #0e0b0c;
+  --mat-obsidian-2: #1d1819;
+  --mat-obsidian-3: #3a3033;
+  --mat-obsidian-crack-1: #b3261a;
+  --mat-obsidian-crack-2: #f08a2a;
+  /* crystal geode */
+  --mat-crystal-1: #3a2358;
+  --mat-crystal-2: #6a4a9e;
+  --mat-crystal-3: #a384d6;
+  --mat-crystal-4: #e2d4f6;
+  /* star chart (starlight) */
+  --mat-starlight-1: #1b1530;
+  --mat-starlight-2: #3b2440;
+  --mat-starlight-3: #6a4a7e;
+  --mat-starlight-4: #f3d98a;
+  --mat-starlight-5: #ffffff;
+  /* red-gold master seal */
+  --mat-master-1: #5e1212;
+  --mat-master-2: #a3242a;
+  --mat-master-3: #c9383a;
+  --mat-master-4: #e3bf68;
+  --mat-master-5: #f7e3a1;
+  /* winged grand-master crest */
+  --mat-grandmaster-1: #8a5f16;
+  --mat-grandmaster-2: #e8dcb8;
+  --mat-grandmaster-3: #f6ecd2;
+  --mat-grandmaster-4: #c79a3a;
+  --mat-grandmaster-5: #fff6d0;
+  /* phoenix feather (legend) */
+  --mat-legend-1: #5a1208;
+  --mat-legend-2: #b3261a;
+  --mat-legend-3: #e8552a;
+  --mat-legend-4: #f7a23b;
+  --mat-legend-5: #ffe08a;
+  /* jade dragon figurine (myth) */
+  --mat-myth-1: #12392c;
+  --mat-myth-2: #2f7a5c;
+  --mat-myth-3: #6fb897;
+  --mat-myth-4: #cdeedd;
+  --mat-myth-5: #c79a3a;
+  /* prismatic astrolabe (eternal) */
+  --mat-eternal-1: #7d6a96;
+  --mat-eternal-2: #e3a0a6;
+  --mat-eternal-3: #a8d6d0;
+  --mat-eternal-4: #f3d98a;
+  --mat-eternal-5: #ffffff;
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Practice badges",
+  "badge": {
+    "practice-day": {
+      "name": "Practice day",
+      "rule": "A day with at least 15 minutes of credited practice."
+    },
+    "long-day": {
+      "name": "Long day",
+      "rule": "A day with at least an hour of credited practice."
+    },
+    "focus": {
+      "name": "Focus session",
+      "rule": "One timer run of at least 25 minutes, pauses included."
+    },
+    "plan-day": {
+      "name": "Plan kept",
+      "rule": "A planned day where the blocks were practiced as planned."
+    },
+    "benchmark": {
+      "name": "Breakthrough",
+      "rule": "A benchmark you have beaten."
+    },
+    "cleared": {
+      "name": "Conquest",
+      "rule": "A goal of 10 hours or more that you have completed."
+    }
+  },
+  "material": {
+    "silver": "Silver",
+    "gold": "Gold",
+    "diamond": "Diamond",
+    "obsidian": "Obsidian",
+    "crystal": "Crystal",
+    "starlight": "Starlight",
+    "master": "Master",
+    "grandmaster": "Grand Master",
+    "legend": "Legend",
+    "myth": "Myth",
+    "eternal": "Eternal"
+  },
+  "count": "Earned {{count}} times",
+  "remaining": "{{remaining}} more for {{material}}",
+  "top": "Top material reached",
+  "over": "{{count}} times, past the top",
+  "none": "Not earned yet",
+  "section": "Six badges, each one grows a material the more often you earn it.",
+  "times": "{{count}}x",
+  "ladder": {
+    "title": "Material ladder",
+    "show": "Show ladder",
+    "hide": "Hide ladder",
+    "current": "Current",
+    "for": "Ladder for {{badge}}"
+  },
+  "table": {
+    "show": "Show as table",
+    "hide": "Hide table",
+    "label": "Practice badges as a table",
+    "badge": "Badge",
+    "count": "Count",
+    "material": "Material",
+    "next": "Next",
+    "remaining": "Remaining"
+  },
+  "progress": "{{badge}}: progress to the next material"
+}

@@ -1,0 +1,27 @@
+/* Ukiyo-e base: washi page, ink text, focus ring. Part CSS (shell, panel, ...) comes with the parts. */
+html[data-skin='ukiyoe'] {
+  background: var(--paper);
+}
+html[data-skin='ukiyoe'] body {
+  background-color: var(--paper);
+  /* A faint paper-fibre grain, two dot layers of different pitch (static, no motion). */
+  background-image:
+    radial-gradient(rgb(90 78 67 / 0.06) 1px, transparent 1.2px),
+    radial-gradient(rgb(90 78 67 / 0.05) 1px, transparent 1.2px);
+  background-size:
+    7px 7px,
+    13px 13px;
+  background-position:
+    0 0,
+    3px 5px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+html[data-skin='ukiyoe'] ::selection {
+  background: var(--sand);
+  color: var(--ink);
+}
+html[data-skin='ukiyoe'] :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

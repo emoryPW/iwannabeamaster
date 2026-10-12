@@ -1,0 +1,907 @@
+/* Card Album achievements (task S4): the card wall (AchievementItem, AchievementWall) and the practice-badge section
+   of the Achievements page. Layout tiers come from data-tier on .ca-wall (measured in script, CSS px), not from
+   media queries. Items are cream cards with a foil frame by grade (bronze, silver, gold, red-gold: a frame colour only); a locked item shows a card back. */
+
+/* ---- medals (shared by all item sizes) ---- */
+html[data-skin='card-album'] .ca-medal {
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  min-width: 4rem;
+  max-width: none;
+  overflow: visible;
+}
+html[data-skin='card-album'] .ca-ach[data-size='detail'] .ca-medal {
+  width: 5.5rem;
+  height: 5.5rem;
+  min-width: 5.5rem;
+}
+html[data-skin='card-album'] .ca-ach[data-size='mini'] .ca-medal {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+}
+html[data-skin='card-album'] .ca-medal {
+  --gc: #d9824a;
+  --gc-2: #8a4a22;
+}
+html[data-skin='card-album'] .ca-medal[data-grade='silver'] {
+  --gc: #c9d0d9;
+  --gc-2: #6c7480;
+}
+html[data-skin='card-album'] .ca-medal[data-grade='gold'] {
+  --gc: #f0c040;
+  --gc-2: #8a6410;
+}
+html[data-skin='card-album'] .ca-medal[data-grade='redgold'] {
+  --gc: #e8606e;
+  --gc-2: #8f1f2e;
+}
+html[data-skin='card-album'] .ca-medal-body {
+  fill: var(--gc);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+html[data-skin='card-album'] .ca-medal-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+}
+html[data-skin='card-album'] .ca-medal-glyph {
+  stroke: var(--ink);
+}
+/* the card back of a locked, next or hidden item: a felt lattice inside a gold edge */
+html[data-skin='card-album'] .ca-back-body {
+  fill: var(--felt-deep);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+html[data-skin='card-album'] .ca-back-line {
+  fill: none;
+  stroke: var(--mist);
+  stroke-opacity: 0.22;
+  stroke-width: 0.8;
+}
+html[data-skin='card-album'] .ca-back-edge {
+  fill: none;
+  stroke: var(--gold-edge);
+  stroke-opacity: 0.8;
+  stroke-width: 1.6;
+}
+html[data-skin='card-album'] .ca-medal[data-face='back'] .ca-medal-glyph {
+  stroke: var(--mist);
+  stroke-opacity: 0.85;
+}
+/* next: the same back with a lemon edge and glyph, so it reads as the one to reach */
+html[data-skin='card-album'] .ca-medal[data-state='next'] .ca-back-edge,
+html[data-skin='card-album'] .ca-medal[data-state='next'] .ca-medal-glyph {
+  stroke: var(--lemon);
+  stroke-opacity: 1;
+}
+
+/* ---- item cards ---- */
+html[data-skin='card-album'] .ca-ach {
+  position: relative;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+html[data-skin='card-album'] .ca-ach[data-size='slot'] {
+  --frame: var(--cream-low);
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 9.25rem;
+  padding: 4px;
+  background: var(--frame);
+  border: 2px solid var(--ink);
+  border-radius: 0.8rem;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+  text-align: center;
+}
+html[data-skin='card-album'] .ca-ach[data-tier='1'] {
+  --frame: linear-gradient(135deg, #f0b58a, #c26a32 50%, #e8a06a);
+  --frame-s: #c26a32;
+}
+html[data-skin='card-album'] .ca-ach[data-tier='2'] {
+  --frame: linear-gradient(135deg, #f3f5f8, #a9b1bc 50%, #e4e8ee);
+  --frame-s: #7c8590;
+}
+html[data-skin='card-album'] .ca-ach[data-tier='3'] {
+  --frame: linear-gradient(135deg, #ffe9a0, #d9a528 50%, #f6d571);
+  --frame-s: #b8861a;
+}
+html[data-skin='card-album'] .ca-ach[data-tier='4'] {
+  --frame: linear-gradient(135deg, #e8606e, #8f1f2e 50%, #f08a6a);
+  --frame-s: #b8323f;
+}
+html[data-skin='card-album'] .ca-ach-face {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+  min-height: 8.1rem;
+  padding: 0.45rem 0.3rem 0.4rem;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.55rem;
+}
+/* locked, next and hidden: the card has no foil, a dashed plain card with a card back on it */
+html[data-skin='card-album'] .ca-ach[data-state='locked'],
+html[data-skin='card-album'] .ca-ach[data-state='next'],
+html[data-skin='card-album'] .ca-ach[data-state='hidden'] {
+  --frame: var(--cream-low);
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  box-shadow: none;
+}
+html[data-skin='card-album'] .ca-ach[data-state='locked'] .ca-ach-face,
+html[data-skin='card-album'] .ca-ach[data-state='next'] .ca-ach-face,
+html[data-skin='card-album'] .ca-ach[data-state='hidden'] .ca-ach-face {
+  background: var(--cream-dim);
+  border-color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-ach[data-state='next'] {
+  border-color: var(--ink);
+}
+html[data-skin='card-album'] .ca-ach[data-state='locked'] .ca-ach-name,
+html[data-skin='card-album'] .ca-ach[data-state='hidden'] .ca-ach-name {
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-ach-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-skin='card-album'] .ca-ach[data-size='slot'] .ca-ach-art {
+  height: 4rem;
+}
+html[data-skin='card-album'] .ca-ach-name {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+html[data-skin='card-album'] .ca-ach-line {
+  margin: 0;
+  min-height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-ach-meter {
+  width: 100%;
+}
+html[data-skin='card-album'] .ca-ach[data-size='mini'] {
+  display: inline-flex;
+  vertical-align: top;
+}
+html[data-skin='card-album'] .ca-ach[data-in-game-only] .ca-ach-line {
+  text-decoration: underline dotted var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+/* detail: a large medal beside the text */
+html[data-skin='card-album'] .ca-ach[data-size='detail'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='card-album'] .ca-ach-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-ach-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+html[data-skin='card-album'] .ca-ach-body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-skin='card-album'] .ca-ach-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-ach-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+html[data-skin='card-album'] .ca-ach-pips i {
+  width: 0.55rem;
+  height: 0.55rem;
+  box-sizing: border-box;
+  background: var(--coral);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+html[data-skin='card-album'] .ca-ach-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the tier stays a column of the narrow detail window: medal above the text under Full */
+html[data-skin='card-album'] .ca-wall-side .ca-ach[data-size='detail'] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+/* ---- chips and meters inside the wall ---- */
+html[data-skin='card-album'] :is(.ca-wall, .pq-bdg) [data-ui='chip'] {
+  box-sizing: border-box;
+  min-height: 1.25rem;
+  padding: 0 0.4rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html[data-skin='card-album'] :is(.ca-wall, .pq-bdg) [data-ui='chip'][data-tone='lime'] {
+  background: #dfe8d2;
+}
+html[data-skin='card-album'] :is(.ca-wall, .pq-bdg) [data-ui='chip'][data-tone='cyan'] {
+  background: #d3dbe8;
+}
+html[data-skin='card-album'] :is(.ca-wall, .pq-bdg) [data-ui='chip'][data-tone='yellow'] {
+  background: var(--cream-dim);
+}
+html[data-skin='card-album'] :is(.ca-wall, .pq-bdg) [data-ui='chip'][data-tone='rose'] {
+  background: #f6c9c2;
+}
+
+/* ProgressBar variant blocks: ten ink-lined cells filled in coral */
+html[data-skin='card-album'] :is(.ca-wall, .ca-ach, .pq-bdg) [role='progressbar'][data-variant] {
+  position: relative;
+  box-sizing: border-box;
+  height: 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+html[data-skin='card-album'] :is(.ca-wall, .ca-ach, .pq-bdg) [role='progressbar'][data-size='S'] {
+  height: 0.5rem;
+}
+html[data-skin='card-album']
+  :is(.ca-wall, .ca-ach, .pq-bdg)
+  [role='progressbar'][data-variant]
+  > [data-testid='progress-fill'] {
+  height: 100%;
+  border-radius: 0;
+  background: var(--accent);
+}
+html[data-skin='card-album']
+  :is(.ca-wall, .ca-ach, .pq-bdg)
+  [role='progressbar'][data-variant]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / var(--segments, 10) - 1px),
+    rgb(37 32 26 / 0.55) calc(100% / var(--segments, 10) - 1px) calc(100% / var(--segments, 10))
+  );
+}
+
+/* ---- the wall: Items window beside the Detail and Next windows ---- */
+html[data-skin='card-album'] .ca-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+html[data-skin='card-album'] .ca-wall > [data-win='items'] {
+  flex: 1 1 30rem;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-wall-side {
+  flex: 1 1 14rem;
+  min-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+html[data-skin='card-album'] .ca-wall[data-tier='full'] .ca-wall-side {
+  flex: 0 0 14rem;
+}
+/* below Full the side windows go under the items window, side by side (the columns are measured for that width) */
+html[data-skin='card-album'] .ca-wall:not([data-tier='full']) > [data-win='items'] {
+  flex-basis: 100%;
+}
+html[data-skin='card-album'] .ca-wall:not([data-tier='full']) .ca-wall-side {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+html[data-skin='card-album'] .ca-wall:not([data-tier='full']) .ca-wall-side > * {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+html[data-skin='card-album']
+  .ca-wall:not([data-tier='full'])
+  .ca-wall-side
+  .ca-ach[data-size='detail'] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+html[data-skin='card-album'] .ca-wall-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+html[data-skin='card-album'] .ca-wall-meter {
+  width: 9rem;
+}
+html[data-skin='card-album'] .ca-wall[data-tier='tight'] .ca-wall-meter {
+  display: none;
+}
+html[data-skin='card-album'] .ca-wall-view {
+  display: flex;
+  gap: 0.25rem;
+}
+html[data-skin='card-album'] .ca-wall :is([data-ui='button']) {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0.1rem 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+html[data-skin='card-album'] .ca-wall [data-ui='button']:hover:not(:disabled) {
+  background: var(--cream-dim);
+}
+html[data-skin='card-album'] .ca-wall [data-ui='button'][aria-pressed='true'],
+html[data-skin='card-album'] .ca-wall [data-ui='button'][aria-pressed='true']:hover:not(:disabled) {
+  background: var(--lemon);
+}
+html[data-skin='card-album'] .ca-wall [data-ui='button']:disabled {
+  opacity: 1;
+  color: var(--ink-soft);
+  background: var(--cream-dim);
+  border-style: dashed;
+}
+
+/* tabs: ink-lined plates, the active one in ochre */
+html[data-skin='card-album'] .ca-wall [data-ui='tablist'] {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border: 0;
+}
+html[data-skin='card-album'] .ca-wall [data-ui='tab'] {
+  box-sizing: border-box;
+  min-height: var(--target);
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--cream-dim);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+html[data-skin='card-album'] .ca-wall [data-ui='tab'][data-active='true'] {
+  background: var(--lemon);
+  font-weight: 800;
+}
+html[data-skin='card-album'] .ca-wall [role='tabpanel'] {
+  padding-top: 0.6rem;
+}
+
+/* ---- slot grid: 7 rem cards, gaps 0.5 rem ---- */
+html[data-skin='card-album'] .ca-wall-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+html[data-skin='card-album'] .ca-wall-row {
+  display: flex;
+  gap: 0.5rem;
+}
+html[data-skin='card-album'] .ca-wall-slot {
+  box-sizing: border-box;
+  flex: none;
+  width: 7rem;
+  cursor: pointer;
+}
+html[data-skin='card-album'] .ca-wall-slot[aria-selected='true'] {
+  outline: 3px solid var(--lemon);
+  outline-offset: 1px;
+}
+html[data-skin='card-album'] .ca-wall-slot[aria-selected='true'] .ca-ach {
+  background: var(--paper-raised);
+}
+html[data-skin='card-album'] .ca-wall-slot:focus-visible,
+html[data-skin='card-album'] .ca-wall-tile:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- set line and pager ---- */
+html[data-skin='card-album'] .ca-wall-setline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  min-height: var(--target);
+}
+html[data-skin='card-album'] .ca-wall-families,
+html[data-skin='card-album'] .ca-wall-hidden,
+html[data-skin='card-album'] .ca-wall-legend,
+html[data-skin='card-album'] .ca-wall-setlabels {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-wall-family + .ca-wall-family::before {
+  content: ' / ';
+}
+html[data-skin='card-album'] .ca-wall-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+/* ---- list mode ---- */
+html[data-skin='card-album'] .ca-wall-table {
+  margin-top: 0.4rem;
+  max-height: 20rem;
+  overflow: auto;
+}
+html[data-skin='card-album'] .ca-wall-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='card-album'] .ca-wall-table th {
+  background: var(--cream-dim);
+  font-weight: 800;
+}
+html[data-skin='card-album'] .ca-wall-table th,
+html[data-skin='card-album'] .ca-wall-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+html[data-skin='card-album'] .ca-wall-table h4 {
+  margin: 0;
+  font: inherit;
+}
+html[data-skin='card-album'] .ca-wall-table tr[aria-current='true'] {
+  background: var(--cream-dim);
+}
+html[data-skin='card-album'] .ca-wall-link {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #1f5f86;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---- collection map: 24 px hit areas around a small medal-shaped pip ---- */
+html[data-skin='card-album'] .ca-wall-map {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.6rem;
+  overflow-x: auto;
+}
+html[data-skin='card-album'] .ca-wall-maprow {
+  display: grid;
+  grid-template-columns: repeat(20, var(--target));
+  width: max-content;
+}
+html[data-skin='card-album'] .ca-wall-tile {
+  box-sizing: border-box;
+  width: var(--target);
+  height: var(--target);
+  min-width: var(--target);
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+html[data-skin='card-album'] .ca-wall-tile[aria-selected='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  background: var(--cream-dim);
+}
+html[data-skin='card-album'] .ca-wall-pickwrap {
+  position: relative;
+  display: inline-flex;
+}
+html[data-skin='card-album'] .ca-wall-pickover {
+  position: absolute;
+  inset: 0;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+html[data-skin='card-album'] .ca-wall-pickover:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+html[data-skin='card-album'] .ca-wall-pip {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-raised);
+  pointer-events: none;
+}
+/* grade by foil colour: a small portrait card, bronze, silver, gold, red-gold */
+html[data-skin='card-album'] .ca-wall-pip {
+  width: 0.65rem;
+  height: 0.85rem;
+  border-radius: 3px;
+}
+html[data-skin='card-album']
+  :is(
+    .ca-wall-pip[data-state='earned'][data-tier='1'],
+    .ca-wall-tile[data-state='earned'][data-tier='1'] .ca-wall-pip
+  ) {
+  background: #d9824a;
+}
+html[data-skin='card-album']
+  :is(
+    .ca-wall-pip[data-state='earned'][data-tier='2'],
+    .ca-wall-tile[data-state='earned'][data-tier='2'] .ca-wall-pip
+  ) {
+  background: #c9d0d9;
+}
+html[data-skin='card-album']
+  :is(
+    .ca-wall-pip[data-state='earned'][data-tier='3'],
+    .ca-wall-tile[data-state='earned'][data-tier='3'] .ca-wall-pip
+  ) {
+  background: #f0c040;
+}
+html[data-skin='card-album']
+  :is(
+    .ca-wall-pip[data-state='earned'][data-tier='4'],
+    .ca-wall-tile[data-state='earned'][data-tier='4'] .ca-wall-pip
+  ) {
+  background: #e8606e;
+}
+/* next a lemon-edged ring, locked a dashed back, hidden a hatched back */
+html[data-skin='card-album']
+  :is(.ca-wall-pip[data-state='next'], .ca-wall-tile[data-state='next'] .ca-wall-pip) {
+  border: 2.5px solid var(--accent);
+  background: var(--paper-raised);
+}
+html[data-skin='card-album']
+  :is(.ca-wall-pip[data-state='locked'], .ca-wall-tile[data-state='locked'] .ca-wall-pip) {
+  border: 1.5px dashed var(--ink-soft);
+  background: var(--cream-dim);
+}
+html[data-skin='card-album']
+  :is(.ca-wall-pip[data-state='hidden'], .ca-wall-tile[data-state='hidden'] .ca-wall-pip) {
+  border: 1.5px dashed var(--ink-soft);
+  background: repeating-linear-gradient(45deg, var(--ink-soft) 0 1px, var(--cream-dim) 1px 3px);
+}
+
+/* ---- labels, legend, strip ---- */
+html[data-skin='card-album'] .ca-wall-setlabels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='card-album'] .ca-wall-mapwrap {
+  display: block;
+}
+html[data-skin='card-album'] .ca-wall[data-tier='full'] .ca-wall-mapwrap {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+html[data-skin='card-album'] .ca-wall[data-tier='full'] .ca-wall-setlabels {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.6rem;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-wall[data-tier='full'] .ca-wall-setlabels li {
+  min-height: calc(var(--rows, 1) * var(--target));
+  overflow: hidden;
+}
+html[data-skin='card-album']
+  .ca-wall[data-tier='full']
+  .ca-wall-setlabels
+  li
+  > :where([role='progressbar'], [data-testid*='progress'], div) {
+  display: none;
+}
+html[data-skin='card-album'] .ca-wall-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='card-album'] .ca-wall-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+html[data-skin='card-album'] .ca-wall-legend .ca-wall-pip {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+html[data-skin='card-album'] .ca-wall-strip {
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+/* ---- side windows ---- */
+html[data-skin='card-album'] .ca-wall-detail,
+html[data-skin='card-album'] .ca-wall-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+html[data-skin='card-album'] .ca-wall-detail {
+  min-height: 0;
+}
+html[data-skin='card-album'] .ca-wall-togo {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+html[data-skin='card-album'] .ca-wall-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .ca-wall-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-skin='card-album'] .ca-wall-recent li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- flashy: a holographic foil frame on earned cards, the grade stays as a ring on the face ---- */
+html[data-skin='card-album'][data-flashy] .ca-ach[data-size='slot'][data-state='earned'] {
+  background: var(--holo);
+  box-shadow:
+    0 3px 0 rgb(0 0 0 / 0.35),
+    0 0 12px rgb(255 220 140 / 0.35);
+}
+html[data-skin='card-album'][data-flashy]
+  .ca-ach[data-size='slot'][data-state='earned']
+  .ca-ach-face {
+  box-shadow: 0 0 0 3px var(--frame-s);
+}
+
+/* ---- practice badges (Achievements page): cards, ladder and table ---- */
+html[data-skin='card-album'] .pq-bdg {
+  min-width: 0;
+}
+html[data-skin='card-album'] .pq-bdg-lead {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .pq-bdg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html[data-skin='card-album'] .pq-bdg-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.55rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  font-size: 0.8125rem;
+}
+html[data-skin='card-album'] .pq-bdg-card[data-focus] {
+  outline: 3px solid var(--lemon);
+  outline-offset: 1px;
+  background: var(--paper-raised);
+}
+html[data-skin='card-album'] .pq-bdg .pq-bdg-card .pq-bdg-name {
+  min-height: var(--target);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+  cursor: pointer;
+}
+html[data-skin='card-album'] .pq-bdg-rule {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-skin='card-album'] .pq-bdg-count {
+  font-family: var(--font-num);
+  font-weight: 800;
+}
+html[data-skin='card-album'] .pq-bdg-mat {
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--ink);
+  background: var(--cream-dim);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+html[data-skin='card-album'] .pq-bdg-next {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .pq-bdg-card > [role='progressbar'] {
+  width: 100%;
+  margin-top: auto;
+}
+/* Medium and below: art on the left, text on the right */
+html[data-skin='card-album']:not([data-tier='full']) .pq-bdg-grid {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+html[data-skin='card-album']:not([data-tier='full']) .pq-bdg-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  text-align: start;
+}
+html[data-skin='card-album']:not([data-tier='full']) .pq-bdg-card > .ca-mat {
+  grid-column: 1;
+  grid-row: 1 / span 7;
+}
+html[data-skin='card-album']:not([data-tier='full']) .pq-bdg-card > :not(.ca-mat) {
+  grid-column: 2;
+  justify-self: start;
+  max-width: 100%;
+}
+html[data-skin='card-album']:not([data-tier='full']) .pq-bdg-card > [role='progressbar'] {
+  justify-self: stretch;
+}
+html[data-skin='card-album'] .pq-bdg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+html[data-skin='card-album'] .pq-bdg-ladder,
+html[data-skin='card-album'] .pq-bdg-table {
+  margin-top: 0.6rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+html[data-skin='card-album'] .pq-bdg-ladder ol {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+html[data-skin='card-album'] .pq-bdg-ladder li {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 6.5rem;
+  align-items: center;
+  text-align: center;
+  padding: 0.4rem;
+  border: 1.5px solid var(--ink);
+  background: var(--cream);
+  font-size: 0.75rem;
+}
+html[data-skin='card-album'] .pq-bdg-ladder li[data-state='current'] {
+  outline: 3px solid var(--lemon);
+  outline-offset: 1px;
+  background: var(--paper-raised);
+}
+html[data-skin='card-album'] .pq-bdg-ladder li[data-state='todo'] {
+  color: var(--ink-soft);
+}
+html[data-skin='card-album'] .pq-bdg-ladder li em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--accent);
+}
+html[data-skin='card-album'] .pq-bdg-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+html[data-skin='card-album'] .pq-bdg-table th {
+  background: var(--cream-dim);
+}
+html[data-skin='card-album'] .pq-bdg-table th,
+html[data-skin='card-album'] .pq-bdg-table td {
+  padding: 0.2rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+/* items fill the slot so a row of cards is one height; the side windows never squeeze their children */
+html[data-skin='card-album'] .ca-wall-slot {
+  display: flex;
+}
+html[data-skin='card-album'] .ca-wall-slot > .ca-ach {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html[data-skin='card-album'] :is(.ca-wall-detail, .ca-wall-next) > * {
+  flex: none;
+}

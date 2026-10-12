@@ -12,7 +12,8 @@ const NAMES: CueName[] = [
   'rankUp',
   'dailyTarget',
   'prompt',
-  'error'
+  'error',
+  'tick'
 ]
 
 interface Fake extends AudioContextLike {

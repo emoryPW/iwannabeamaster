@@ -106,7 +106,7 @@ describe('I18N-LINT the copy linter', () => {
     expect(
       lintString('home', 'en', "Don't break the chain, hurry!", 'w').map((v) => v.term)
     ).toEqual(["don't break", 'hurry'])
-    expect(lintString('settings', 'en', 'hurry', 'w')).toEqual([])
+    expect(lintString('timer', 'en', 'hurry', 'w')).toEqual([])
     expect(lintString('celebrations', 'zh-CN', '内卷与断签', 'w')).toHaveLength(2)
   })
   it('bans missed and overdue only in home, results and plan', () => {

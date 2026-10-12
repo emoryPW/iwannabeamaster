@@ -34,7 +34,8 @@
     "deleteLabel": "Delete the block on {{path}}",
     "moveToToday": "Move to today",
     "moveLabel": "Move the block on {{path}} to today",
-    "logged": "{{logged}} of {{planned}}"
+    "logged": "{{logged}} of {{planned}}",
+    "series": "Part of a repeating series"
   },
   "status": {
     "done": "Done",
@@ -97,5 +98,16 @@
     "5": "Friday",
     "6": "Saturday",
     "7": "Sunday"
-  }
+  },
+  "board": {
+    "title": "Quest board",
+    "week": "Days of this week",
+    "summary_one": "{{done}} of {{count}} block done this week",
+    "summary_other": "{{done}} of {{count}} blocks done this week",
+    "pin_one": "{{date}}: {{count}} block, {{done}} done",
+    "pin_other": "{{date}}: {{count}} blocks, {{done}} done",
+    "pinEmpty": "{{date}}: nothing planned",
+    "empty": "No blocks yet. Add one and it will show up on the board."
+  },
+  "readonly": "This save is read-only, so the plan cannot change."
 }

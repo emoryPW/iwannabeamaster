@@ -3,9 +3,28 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { GLOSSARY_ZH_FORBIDDEN, lintLocales, lintString, narrowedNamespaces } from './i18n/copyLint'
+import {
+  BAN_NAMESPACES,
+  GLOSSARY_ZH_FORBIDDEN,
+  STRICT_NAMESPACES,
+  lintLocales,
+  lintString,
+  narrowedNamespaces
+} from './i18n/copyLint'
 
 describe('COPY-LINT locale files', () => {
+  it('pins namespace list membership', () => {
+    const ban = BAN_NAMESPACES as readonly string[]
+    for (const ns of ['hud', 'stats', 'benchmarks', 'log', 'settings', 'honest', 'about']) {
+      expect(ban).toContain(ns)
+    }
+    expect([...STRICT_NAMESPACES]).toEqual(['home', 'results', 'plan', 'hud'])
+    for (const ns of ['mastery', 'masteries', 'timer', 'common']) {
+      expect(ban).not.toContain(ns)
+      expect(STRICT_NAMESPACES as readonly string[]).not.toContain(ns)
+    }
+  })
+
   it('no locale string breaks the ban lists or the glossary', () => {
     const violations = lintLocales(undefined, narrowedNamespaces(process.env.COPY_LINT_NS))
     expect(violations).toEqual([])

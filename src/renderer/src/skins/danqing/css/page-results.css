@@ -1,0 +1,248 @@
+/* Danqing (ported from pixel layout): Results page (scr/results 1, 7): seven windows on a four column grid, the XP pips that fill.
+   Sizes are art px (var(--px)); per-tier placement keys on html[data-tier]. */
+@layer skin {
+  html[data-skin='danqing'] .pq-res {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(4 * var(--px));
+    align-items: start;
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-res > * {
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-res-head,
+  html[data-skin='danqing'] .pq-res-notes,
+  html[data-skin='danqing'] .pq-res-back {
+    grid-column: 1 / -1;
+  }
+  html[data-skin='danqing'] .pq-res-level,
+  html[data-skin='danqing'] .pq-res-zoom,
+  html[data-skin='danqing'] .pq-res-pathwin {
+    grid-column: span 2;
+  }
+  html[data-skin='danqing'] .pq-res-empty {
+    display: flex;
+    justify-content: center;
+  }
+  html[data-skin='danqing'] .pq-res-empty > [data-ui='empty'] {
+    width: calc(150 * var(--px));
+  }
+
+  /* ---- header ---- */
+  html[data-skin='danqing'] .pq-res-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='danqing'] .pq-res-head-text p {
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-res-stamp {
+    flex: none;
+    padding-inline: calc(3 * var(--px));
+    background: var(--deep);
+    color: var(--pq-yellow);
+    box-shadow: inset 0 0 0 var(--px) var(--band-hi);
+    white-space: nowrap;
+  }
+
+  /* ---- level window ---- */
+  html[data-skin='danqing'] .pq-res-level-body {
+    display: flex;
+    gap: calc(4 * var(--px));
+    align-items: flex-start;
+  }
+  html[data-skin='danqing'] .pq-res-portrait {
+    flex: none;
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    line-height: 0;
+  }
+  html[data-skin='danqing'] .pq-res-level-main {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  html[data-skin='danqing'] .pq-res-level-main p {
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-res-level-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-level-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='danqing'] .pq-res-rank {
+    color: var(--cyan);
+  }
+  html[data-skin='danqing'] .pq-res-lv {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: calc(25px * var(--ui-scale));
+    line-height: calc(20 * var(--px));
+    color: var(--pq-yellow);
+  }
+  html[data-skin='danqing'] .pq-res-xp {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  html[data-skin='danqing'] .pq-res-xp [role='progressbar'] {
+    height: calc(6 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-caption,
+  html[data-skin='danqing'] .pq-res-pip {
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-res-xp-caption {
+    color: var(--ink);
+  }
+  html[data-skin='danqing'] .pq-res-gain {
+    color: var(--lime);
+  }
+  html[data-skin='danqing'] .pq-res-banner {
+    color: var(--cyan);
+  }
+  html[data-skin='danqing'] [data-levelup='true'] {
+    box-shadow:
+      0 0 0 var(--px) var(--pq-yellow),
+      0 0 calc(8 * var(--px)) rgba(217, 180, 90, 0.28);
+  }
+
+  /* XP fill: the inline width is the final percent; the keyframe starts at --from and glides to the end,
+     so tests and screenshots without animation see the end state. Reduce Motion never sets data-anim. */
+  html[data-skin='danqing'] .pq-res-xp[data-anim] [data-testid='progress-fill'] {
+    animation: pq-res-fill var(--fill-ms) cubic-bezier(0.22, 0.8, 0.3, 1) 250ms both;
+  }
+  @keyframes pq-res-fill {
+    from {
+      width: var(--from);
+    }
+  }
+  html[data-skin='danqing'] .pq-res-banner[data-anim] {
+    animation: pq-res-banner 260ms ease-out calc(250ms + var(--fill-ms)) both;
+  }
+  @keyframes pq-res-banner {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* ---- how far it moved ---- */
+  html[data-skin='danqing'] .pq-res-zlist {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='danqing'] .pq-res-zrow {
+    display: grid;
+    grid-template-columns: calc(40 * var(--px)) auto minmax(calc(30 * var(--px)), auto) auto;
+    align-items: center;
+    gap: calc(3 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-zafter {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---- where it went ---- */
+  html[data-skin='danqing'] .pq-res-paths {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    max-height: calc(66 * var(--px));
+    overflow-y: auto;
+  }
+  html[data-skin='danqing'] .pq-res-paths:focus-visible {
+    outline: calc(2 * var(--px)) solid var(--focus);
+    outline-offset: calc(-2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-path-row {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-path-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='danqing'] .pq-res-path-change {
+    flex: none;
+    color: var(--ink-soft);
+  }
+
+  /* ---- today and chain ---- */
+  html[data-skin='danqing'] .pq-res-day-body,
+  html[data-skin='danqing'] .pq-res-chain-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-day-text p,
+  html[data-skin='danqing'] .pq-res-chain-body p {
+    margin: 0;
+  }
+
+  /* ---- plan and moments ---- */
+  html[data-skin='danqing'] .pq-res-notes > .dq-window-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='danqing'] .pq-res-plan {
+    margin: 0;
+  }
+  html[data-skin='danqing'] .pq-res-moments-h {
+    margin: 0 0 calc(2 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='danqing'] .pq-res-moment-list,
+  html[data-skin='danqing'] .pq-res-digest {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  html[data-skin='danqing'] .pq-res-digest {
+    margin-top: calc(2 * var(--px));
+    padding-left: calc(4 * var(--px));
+    color: var(--ink-soft);
+  }
+
+  /* ---- reflow ---- */
+  html[data-skin='danqing'] .dq-shell--medium .pq-res {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-skin='danqing'] .dq-shell--medium .pq-res-level,
+  html[data-skin='danqing'] .dq-shell--medium .pq-res-zoom,
+  html[data-skin='danqing'] .dq-shell--medium .pq-res-pathwin {
+    grid-column: 1 / -1;
+  }
+}

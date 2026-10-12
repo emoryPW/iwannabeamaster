@@ -1,36 +1,33 @@
 // npm run shot -- <route[?query]> <name> [--size WxH] [--lang en|zh-CN] [--theme light|dark]
-// Isolated build, launch Electron through Playwright, wait for html[data-ready], write .shots/<task>/<name>.png.
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+//   [--skin <id>] [--grain 1|2|3] [--readable] [--now <ISO>] [--tz <minutes>]
+//   [--results always|events|never] [--dpr 1|1.25|1.5|2]
+//   [--click <selector>] [--fill <selector>=<text>] [--press <key>] [--wait <ms>]
+// Isolated build, launch Electron through Playwright, wait for html[data-ready],
+// execute scripted steps, write .shots/<task>/<name>.png.
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { _electron as electron } from '@playwright/test'
 import { root } from './lib/aliases.mjs'
 import { buildIso, removeIso } from './lib/build-iso.mjs'
 import { electronBinary, scrubbedEnv, taskId } from './lib/electron-env.mjs'
+import { loadTs } from './lib/load-ts.mjs'
+import { parseShotArgs } from './lib/shot-args.mjs'
 
-const positional = []
-const opts = { size: '1280x800', lang: undefined, theme: undefined }
-const argv = process.argv.slice(2).filter((a) => a !== '--')
-for (let i = 0; i < argv.length; i++) {
-  const a = argv[i]
-  if (a === '--size' || a === '--lang' || a === '--theme') opts[a.slice(2)] = argv[++i]
-  else positional.push(a)
-}
-const [route, name] = positional
-const size = /^(\d+)x(\d+)$/.exec(opts.size ?? '')
-if (!route || !name || !size) {
-  console.error(
-    'usage: npm run shot -- <route[?query]> <name> [--size WxH] [--lang en|zh-CN] [--theme light|dark]'
-  )
+// The skin list comes from @shared/skins, loaded with the repo's TypeScript loader.
+const { SKINS } = await loadTs('src/shared/skins.ts')
+
+let args
+try {
+  args = parseShotArgs(process.argv.slice(2), SKINS)
+} catch (err) {
+  console.error(err instanceof Error ? err.message : err)
   process.exit(2)
 }
-const width = Number(size[1])
-const height = Number(size[2])
-let hash = `#/${route.replace(/^[#/]+/, '')}`
-// PLAN 4.7: the renderer reads lang= and theme= from the hash query.
-for (const key of ['lang', 'theme']) {
-  if (opts[key]) hash += `${hash.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(opts[key])}`
-}
+
+const { width, height, hash, dpr, theme, steps, name } = args
+/** @type {import('@playwright/test').CDPSession | undefined} */
+let cdp
 
 let dir
 let app
@@ -42,7 +39,13 @@ try {
     IWBAM_STEAM: 'mock',
     IWBAM_START_HASH: hash
   })
-  app = await electron.launch({ executablePath: electronBinary(), args: [dir], env, cwd: root })
+  const launchOpts = {
+    executablePath: electronBinary(),
+    args: [dir],
+    env,
+    cwd: root
+  }
+  app = await electron.launch(launchOpts)
   const page = await app.firstWindow()
   // Size the content area before the page is captured.
   const bw = await app.browserWindow(page)
@@ -54,11 +57,48 @@ try {
     [width, height]
   )
   await page.setViewportSize({ width, height })
-  if (opts.theme) await page.emulateMedia({ colorScheme: opts.theme })
+  if (theme) await page.emulateMedia({ colorScheme: theme })
+
+  // Apply device scale factor via CDP if --dpr was given
+  if (dpr !== undefined) {
+    cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: dpr,
+      mobile: false
+    })
+  }
+
   await page.waitForSelector('html[data-ready]', { timeout: 10_000, state: 'attached' })
+
+  // Execute scripted steps in order
+  for (const step of steps) {
+    switch (step.type) {
+      case 'click':
+        await page.click(step.selector, { timeout: 5_000 })
+        break
+      case 'fill':
+        await page.fill(step.selector, step.text, { timeout: 5_000 })
+        break
+      case 'press':
+        await page.keyboard.press(step.key)
+        break
+      case 'wait':
+        await page.waitForTimeout(step.ms)
+        break
+    }
+  }
+
   const out = join(root, '.shots', taskId(), `${name}.png`)
   mkdirSync(join(root, '.shots', taskId()), { recursive: true })
-  await page.screenshot({ path: out, scale: 'css' })
+  if (cdp) {
+    // Playwright resets the emulation while capturing, so ask CDP for physical pixels directly.
+    const shot = await cdp.send('Page.captureScreenshot', { format: 'png' })
+    writeFileSync(out, Buffer.from(shot.data, 'base64'))
+  } else {
+    await page.screenshot({ path: out, scale: 'css' })
+  }
   console.log(out)
 } catch (err) {
   console.error(err instanceof Error ? err.message : err)

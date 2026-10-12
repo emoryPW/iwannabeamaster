@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Pixel Quest HD font test 02: Simplified Chinese</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pixel-fonts.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/noto-sans-sc/wght.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource-variable/inter/wght.css">
+<style>
+  :root { --void:#1A1C2C; --navy:#29366F; --silver:#94B0C2; --yellow:#FFCD75; --white:#F4F4F4; --cyan:#73EFF7; }
+  body { margin:0; width:1280px; background:var(--navy); color:var(--white); font:12px/1.2 monospace; -webkit-font-smoothing:none; }
+  h1 { font:13px monospace; margin:8px 12px 4px; color:var(--silver); font-weight:400; }
+  .row { display:grid; grid-template-columns: 210px 1fr; align-items:start; border-top:1px solid #3B5DC9; padding:5px 12px; }
+  .lab { color:var(--silver); font:11px/1.3 monospace; padding-top:2px }
+  .lab b { color:var(--yellow); font-weight:400; }
+  .s { font-synthesis:none; font-feature-settings:'tnum' 1; }
+  .s div { margin:0 0 3px; }
+  .y { color:var(--yellow) } .g { color:var(--silver) }
+</style></head>
+<body>
+<h1>Simplified Chinese: candidate CJK pixel fonts with real zh-CN UI strings and numbers. Latin and digits come from the first family in each stack. The first four rows are the PRODUCTION stacks of pixel-fonts.css (review pass): PQ Text as it was, the zh stack with PQ Punct (Fusion quotes, dash and ellipsis), and the figures stack of .pq-figs. Compare the quotes and the ellipsis in the last two lines of each row.</h1>
+<div id="root"></div>
+<script>
+const LINES = [
+  ['', '首页 计划 目标 成就 统计 里程碑 练习记录 设置'],
+  ['y', '连续练习 7 天 · 最长：24 天 · 休息券 1 / 3 张'],
+  ['', '今日目标达成。多练的都是额外收获。45 / 30 分钟'],
+  ['g', '大约 562 天后升到下一段位（驾轻就熟，500 小时）。273.0 小时，等级 16，1,022 / 1,980 经验'],
+  ['', '输入“钢琴”以确认。已完成 1 / 3 个计划块。2026 年 10 月 5 日 14:20 券即徽热然紧']
+]
+const stacks = [
+  ['PRODUCTION PQ Text 12 px (before the review fix: Jersey draws the quotes and the ellipsis)', "'PQ Text','Noto Sans SC Variable'", 12, 'Fusion 12 + Jersey 10'],
+  ['PRODUCTION zh stack 12 px: PQ Punct first, then PQ Text', "'PQ Punct','PQ Text','Noto Sans SC Variable'", 12, 'full-width quotes and ellipsis from Fusion'],
+  ['PRODUCTION zh stack 24 px (2:1, only for review: the real Head uses the sans)', "'PQ Punct','PQ Text','Noto Sans SC Variable'", 24, ''],
+  ['PRODUCTION figures stack 12 px (.pq-figs: Jersey 15 digits, 20 px line)', "'PQ Num','PQ Punct','PQ Text','Noto Sans SC Variable'", 12, 'digits cap 15; the units stay 12 px'],
+  ['Fusion Pixel 12, 12px (1:1)', "'PQ Jersey10','PQ Fusion12'", 12, 'Latin: Jersey 10 at 18.67px'],
+  ['Fusion Pixel 12, 24px (2:1)', "'PQ Jersey10','PQ Fusion12'", 24, 'Latin: Jersey 10 at 37.33px'],
+  ['Fusion Pixel 12, 18px (1.5:1, soft)', "'PQ Jersey10','PQ Fusion12'", 18, 'non-integer on purpose'],
+  ['Fusion Pixel 10, 10px (1:1)', "'PQ Jersey10','PQ Fusion10'", 10, ''],
+  ['Fusion Pixel 10, 20px (2:1)', "'PQ Jersey10','PQ Fusion10'", 20, ''],
+  ['Ark Pixel 12, 12px (missing glyphs show fallback)', "'PQ Ark12','Noto Sans SC Variable'", 12, ''],
+  ['Ark Pixel 12, 24px', "'PQ Ark12','Noto Sans SC Variable'", 24, ''],
+  ['DotGothic16, 16px (Japanese forms)', "'PQ DotGothic','Noto Sans SC Variable'", 16, ''],
+  ['Noto Sans SC 500, 12px', "'Inter Variable','Noto Sans SC Variable'", 12, 'v1 stack'],
+  ['Noto Sans SC 500, 14px (v1 body)', "'Inter Variable','Noto Sans SC Variable'", 14, 'v1 stack'],
+  ['Noto Sans SC 500, 16px', "'Inter Variable','Noto Sans SC Variable'", 16, 'v1 stack']
+]
+const root = document.getElementById('root')
+for (const [name, fam, px, note] of stacks) {
+  const latinScale = name.indexOf('Jersey') > -1 || fam.indexOf('Jersey') > -1
+  const row = document.createElement('div'); row.className = 'row'
+  const jersey = fam.indexOf('Jersey') > -1
+  // Jersey 10 sits at 1:1 when the CJK font is 1:1. Scale it with the same ratio.
+  const jerseyPx = jersey ? (1400/75) * (px / (fam.indexOf('Fusion10') > -1 ? 10 : 12)) : px
+  const html = LINES.map(([c, t]) => `<div class="${c}">${t}</div>`).join('')
+  row.innerHTML = `<div class="lab"><b>${name}</b><br>${note}</div><div class="s" style="font-family:${fam};font-size:${px}px;line-height:${Math.round(px*1.5)}px;font-weight:${name.indexOf('Noto')>-1?500:400}">${html}</div>`
+  root.appendChild(row)
+}
+document.fonts.ready.then(() => { window.__ready = true })
+</script>
+</body></html>

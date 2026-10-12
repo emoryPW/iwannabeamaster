@@ -1,0 +1,287 @@
+/* Pixel Quest HD: Mastery workspace (scr/mastery 1, R6c). Four windows: sheet and skills over goal tree and
+   edit window. Regions carry data-slot; placement per tier lives here, never in the page. */
+@layer skin {
+  html[data-skin='pixel'] .pq-mastery {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-mastery-top,
+  html[data-skin='pixel'] .pq-mastery-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(4 * var(--px));
+    align-items: start;
+  }
+  html[data-skin='pixel'] .pq-mastery-slot {
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-mastery-slot > .pq-window {
+    height: 100%;
+  }
+
+  /* ---- Full: row 1 sheet 210 and skills; row 2 tree 284 and edit window ------------------------------ */
+  html[data-skin='pixel'][data-tier='full'] .pq-mastery-top {
+    grid-template-columns: calc(210 * var(--px)) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  html[data-skin='pixel'][data-tier='full'] .pq-mastery-work {
+    grid-template-columns: calc(284 * var(--px)) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  html[data-skin='pixel'][data-tier='full'] .pq-mastery-top > .pq-mastery-slot {
+    height: calc(184 * var(--px));
+  }
+  html[data-skin='pixel'][data-tier='medium'] .pq-mastery-top > .pq-mastery-slot {
+    min-height: calc(184 * var(--px));
+  }
+
+  /* Wide (content about 678 art px; data-wide is set by the page): goal tree 400, edit goal the rest. */
+  html[data-skin='pixel'][data-tier='full'] .pq-mastery[data-wide] .pq-mastery-work {
+    grid-template-columns: calc(400 * var(--px)) minmax(0, 1fr);
+  }
+
+  /* ---- Folded (G-19): the sheet is one line and Skills goes away, so the goal tree gets the screen ---- */
+  html[data-skin='pixel'] .pq-mastery-top[data-folded],
+  html[data-skin='pixel'][data-tier] .pq-mastery-top[data-folded] {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  html[data-skin='pixel'] .pq-mastery-top[data-folded] > .pq-mastery-slot {
+    height: auto;
+    min-height: 0;
+  }
+  html[data-skin='pixel'] .pq-mastery-top[data-folded] > [hidden] {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-sheet-summary {
+    margin: 0;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel']:is([data-tier='compact'], [data-tier='tight']) .pq-sheet-summary {
+    white-space: normal;
+    overflow: visible;
+  }
+  html[data-skin='pixel'] .pq-sheet-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: max(var(--target), calc(11 * var(--px)));
+    min-height: max(var(--target), calc(11 * var(--px)));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pq-white);
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-sheet-toggle:hover {
+    background: var(--band-hi);
+  }
+  html[data-skin='pixel'] .pq-sheet-toggle:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 calc(2 * var(--px)) var(--pq-cyan, var(--accent));
+  }
+
+  /* ---- Character sheet ------------------------------------------------------------------------------- */
+  html[data-skin='pixel'] .pq-sheet-grid {
+    display: grid;
+    grid-template-columns: calc(92 * var(--px)) minmax(0, 1fr);
+    gap: calc(4 * var(--px));
+    align-items: start;
+  }
+  html[data-skin='pixel'] .pq-sheet-left,
+  html[data-skin='pixel'] .pq-sheet-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-soft {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-sheet-outfit {
+    display: flex;
+    flex-direction: column;
+    margin: calc(2 * var(--px)) 0 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-eq,
+  html[data-skin='pixel'] .pq-sheet-note {
+    margin: calc(2 * var(--px)) 0 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-why {
+    margin: calc(2 * var(--px)) 0 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-sheet-name {
+    margin: 0;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  html[data-skin='pixel'] .pq-sheet-rank {
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-rankname {
+    color: var(--accent);
+  }
+  html[data-skin='pixel'] .pq-sheet-lv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-sheet-level {
+    color: var(--gold, var(--accent));
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-sheet-hours {
+    margin: 0;
+    text-align: end;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-count {
+    margin: 0;
+  }
+  html[data-skin='pixel'] .pq-sheet-bar {
+    margin-top: calc(2 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-sheet-bar-line {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+  }
+
+  /* ---- Skills window --------------------------------------------------------------------------------- */
+  html[data-skin='pixel'] .pq-skills-formula {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--pq-white);
+  }
+  html[data-skin='pixel'] .pq-skills-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    min-height: 0;
+  }
+  html[data-skin='pixel'] .pq-skills-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--px));
+    max-height: calc(145 * var(--px));
+    overflow-y: auto;
+  }
+  html[data-skin='pixel'] .pq-skill-row {
+    display: grid;
+    grid-template-columns:
+      calc(20 * var(--px)) minmax(0, 1fr) calc(28 * var(--px)) calc(36 * var(--px))
+      calc(88 * var(--px)) calc(39 * var(--px));
+    align-items: center;
+    gap: calc(2 * var(--px));
+    width: 100%;
+    min-height: max(var(--target), calc(22 * var(--px)));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+  }
+  html[data-skin='pixel'] .pq-skill-row[data-selected] {
+    background: var(--band);
+  }
+  html[data-skin='pixel'] .pq-skill-row[data-archived] {
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-skill-row:hover {
+    box-shadow: inset 0 var(--px) 0 var(--band-hi);
+  }
+  html[data-skin='pixel'] .pq-skill-name {
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-skill-lv {
+    color: var(--gold, var(--accent));
+  }
+  html[data-skin='pixel'] .pq-skill-pct {
+    color: var(--accent);
+    text-align: end;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-skill-bar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-skill-togo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-skill-unsorted {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+    color: var(--ink-soft);
+  }
+  html[data-skin='pixel'] .pq-skills-total {
+    display: flex;
+    align-items: baseline;
+    gap: calc(2 * var(--px));
+    margin: 0;
+    min-height: calc(12 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-skills-total > .pq-head {
+    color: var(--gold, var(--accent));
+  }
+  html[data-skin='pixel'] .pq-skills-help {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'] .pq-skills-empty {
+    margin: 0;
+  }
+
+  /* ---- Compact: skills rows drop the percent, then the to-go line; Tight: icon, name, Lv, bar ------ */
+  html[data-skin='pixel'][data-tier='tight'] .pq-sheet-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-skin='pixel'][data-tier='compact'] .pq-sheet-eq,
+  html[data-skin='pixel'][data-tier='compact'] .pq-sheet-why,
+  html[data-skin='pixel'][data-tier='tight'] .pq-sheet-eq,
+  html[data-skin='pixel'][data-tier='tight'] .pq-sheet-why,
+  html[data-skin='pixel'][data-tier='tight'] .pq-sheet-outfit {
+    display: none;
+  }
+  html[data-skin='pixel'][data-tier='compact'] .pq-skill-row,
+  html[data-skin='pixel'][data-tier='tight'] .pq-skill-row {
+    grid-template-columns: calc(20 * var(--px)) minmax(0, 1fr) calc(28 * var(--px)) calc(
+        64 * var(--px)
+      );
+  }
+  html[data-skin='pixel'][data-tier='compact'] .pq-skill-hours,
+  html[data-skin='pixel'][data-tier='compact'] .pq-skill-pct,
+  html[data-skin='pixel'][data-tier='tight'] .pq-skill-hours,
+  html[data-skin='pixel'][data-tier='tight'] .pq-skill-pct,
+  html[data-skin='pixel'][data-tier='tight'] .pq-skill-togo {
+    display: none;
+  }
+}

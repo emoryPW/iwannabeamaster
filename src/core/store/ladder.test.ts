@@ -135,7 +135,9 @@ describe('RankUp and silent baseline marks (PLAN 5.6)', () => {
     const math = findNode(r, 'Math')
     for (let i = 0; i < 5; i++) logDay(r, math, 12 * 3600)
     const marks = r.store.state().marks
-    expect(Object.keys(marks)).toEqual([`rankCelebrated:${root}`])
+    expect(Object.keys(marks).filter((k) => !k.startsWith('material:'))).toEqual([
+      `rankCelebrated:${root}`
+    ])
     const ups = r.events.filter((e) => e.t === 'RankUp')
     expect(ups).toEqual([
       { t: 'RankUp', masteryId: root, from: 0, to: 1 },

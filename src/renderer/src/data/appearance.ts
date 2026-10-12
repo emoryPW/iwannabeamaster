@@ -1,4 +1,5 @@
 import { resolveLanguage } from '@shared/i18n/resolveLanguage'
+import { resolveSkin } from '@shared/skins'
 import type { DevicePrefs } from '@shared/types'
 import type { Appearance } from '@renderer/app/appearance'
 
@@ -12,6 +13,9 @@ export function appearanceFromPrefs(
     lang: resolveLanguage(prefs.language, steamLanguage, systemLocale),
     theme: prefs.theme,
     reduceMotion: prefs.reduceMotion,
-    uiScale: prefs.uiScale
+    uiScale: prefs.uiScale,
+    skin: resolveSkin(prefs.skin),
+    readableText: prefs.readableText,
+    flashyOutline: prefs.flashyOutline
   }
 }

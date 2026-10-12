@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { TreeGraph } from './index'
 import type { TreeNodeIn } from './treeLayout'
+import { CLASSIC_GRAPH_METRICS } from './graphModel'
 
 const n = (id: string, parentId: string | null, title = id): TreeNodeIn => ({
   id,
@@ -102,6 +103,17 @@ describe('GRAPH tree graph', () => {
     expect(tf()).not.toBe(first)
     fireEvent.click(screen.getByRole('button', { name: 'Reset view' }))
     expect(tf()).toBe(first)
+  })
+
+  it('steps zoom shows the label Zoom 1x then Zoom 2x in a control row outside the svg', () => {
+    const metrics = { ...CLASSIC_GRAPH_METRICS, zoom: 'steps' as const }
+    render(ui({ metrics, zoomLabel: (k) => `Zoom ${k}x` }))
+    const label = screen.getByTestId('graph-zoom-label')
+    expect(label).toHaveTextContent('Zoom 1x')
+    expect(screen.getByRole('tree').contains(label)).toBe(false)
+    expect(label.parentElement).not.toHaveClass('absolute')
+    fireEvent.click(screen.getByTestId('graph-zoom-in'))
+    expect(label).toHaveTextContent('Zoom 2x')
   })
 
   it('pinch with two pointers zooms', () => {

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useLayoutEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FIELD_CLASS } from './Field'
 import { isComposing } from './ime'
@@ -18,6 +18,8 @@ export interface ComboBoxProps {
   onChange: (value: string) => void
   placeholder?: string
   testId?: string
+  /** Where the list opens; `auto` flips up when it would leave the viewport. */
+  placement?: 'down' | 'up' | 'auto'
 }
 
 /** Searchable listbox (ARIA 1.2 combobox). Enter picks the highlighted option, never while composing. */
@@ -27,7 +29,8 @@ export function ComboBox({
   value,
   onChange,
   placeholder,
-  testId
+  testId,
+  placement = 'down'
 }: ComboBoxProps): React.JSX.Element {
   const { t } = useTranslation('common')
   const id = useId()
@@ -35,6 +38,10 @@ export function ComboBox({
   const [query, setQuery] = useState<string | null>(null) // null: show the selected label
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const up = placement === 'up' || (placement === 'auto' && flipped)
 
   const shown = query ?? selected?.label ?? ''
   const matches = useMemo(() => {
@@ -44,6 +51,18 @@ export function ComboBox({
       `${o.label} ${o.hint ?? ''}`.normalize('NFKC').toLowerCase().includes(q)
     )
   }, [options, query])
+
+  useLayoutEffect(() => {
+    if (!open || placement !== 'auto') return
+    const wrap = wrapRef.current
+    const list = listRef.current
+    if (!wrap || !list) return
+    const viewport = window.innerHeight || document.documentElement.clientHeight
+    const a = wrap.getBoundingClientRect()
+    const l = list.getBoundingClientRect()
+    const wouldLeave = a.bottom + l.height > viewport || (!flipped && l.bottom > viewport)
+    setFlipped(wouldLeave && a.top >= l.height)
+  }, [open, placement, matches.length, flipped])
 
   const pick = (o: ComboOption): void => {
     onChange(o.value)
@@ -57,7 +76,7 @@ export function ComboBox({
   const optionId = (i: number): string => `${id}-opt-${i}`
 
   return (
-    <div className="relative flex flex-col gap-1">
+    <div ref={wrapRef} className="relative flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
@@ -107,11 +126,13 @@ export function ComboBox({
       />
       {open ? (
         <ul
+          ref={listRef}
           id={`${id}-list`}
+          data-ui="listbox"
+          data-placement={up ? 'up' : 'down'}
           role="listbox"
           aria-label={label}
-          className="absolute top-full z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line-strong bg-paper-raised py-1"
-          style={{ boxShadow: 'var(--shadow)' }}
+          className={`overlay-shadow absolute z-40 max-h-60 w-full overflow-auto rounded-lg border border-line-strong bg-paper-raised py-1 ${up ? 'bottom-full mb-1' : 'top-full mt-1'}`}
         >
           {matches.length === 0 ? (
             <li role="presentation" className="px-3 py-2 text-ink-soft">

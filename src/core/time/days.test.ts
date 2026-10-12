@@ -61,6 +61,32 @@ describe('DAY-02 splitting', () => {
       { numRuns: 2000 }
     )
   })
+  it('fractional start seconds never give fractional piece seconds (R8d 1)', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 946_684_800_000, max: 4_000_000_000_000 }),
+        fc.integer({ min: 1, max: 43_200 * 3 }),
+        fc.integer({ min: -720, max: 840 }),
+        fc.integer({ min: 0, max: 6 }),
+        (startMs, durationSec, off, dsh) => {
+          const s = sess(startMs, durationSec, off)
+          let sum = 0
+          for (const p of dayPieces(s, dsh)) {
+            if (!Number.isInteger(p.sec) || p.sec < 0) return false
+            sum += p.sec
+          }
+          for (const v of splitByDay(s, dsh).values()) if (!Number.isInteger(v)) return false
+          return sum === durationSec
+        }
+      ),
+      { numRuns: 2000 }
+    )
+  })
+  it('a session crossing the day start at .5 s splits into whole seconds', () => {
+    const m = splitByDay(sess(at('2026-03-02T03:59:30') + 500, 100), 4)
+    expect([...m.values()].every(Number.isInteger)).toBe(true)
+    expect([...m.values()].reduce((a, b) => a + b, 0)).toBe(100)
+  })
   it('pieces are contiguous and each lies inside one day', () => {
     const s = sess(at('2026-03-02T22:00'), 30 * 3600)
     const p = dayPieces(s, 4)

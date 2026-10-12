@@ -1,0 +1,71 @@
+/* Pixel Quest HD: Panel window (DS 5.1): 9-slice frame, 11 art px title bar, three tones. */
+@layer skin {
+  html[data-skin='pixel'] [data-ui='panel'] {
+    position: relative;
+    min-width: 0;
+    background: var(--paper-raised);
+    background-clip: padding-box;
+    border-style: solid;
+    border-width: calc(3 * var(--px));
+    border-image: var(--pq-frame-window) 5 / calc(5 * var(--px)) stretch;
+    box-shadow: var(--shadow);
+  }
+  html[data-skin='pixel'] [data-ui='panel'] > .pq-window-body {
+    padding: calc(4 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='panel'] > .pq-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(2 * var(--px));
+    min-height: calc(11 * var(--px));
+    padding-inline: calc(4 * var(--px));
+    background: var(--band);
+    box-shadow: inset 0 var(--px) 0 var(--band-hi);
+    color: var(--ink);
+    font-family: var(--font-text);
+  }
+  html[data-skin='pixel'] [data-ui='panel'] > .pq-title > .pq-title-text {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] [data-ui='panel'] > .pq-title > .pq-title-actions {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--px));
+    flex: none;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='sunken'] {
+    background-color: var(--deep);
+    background-clip: padding-box;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='sunken'] > .pq-window-body {
+    position: relative;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='sunken'] > .pq-window-body::before {
+    content: '';
+    position: absolute;
+    inset: calc(3 * var(--px));
+    border: var(--px) dotted var(--ink-soft);
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='sunken'] > .pq-window-body {
+    padding: calc(6 * var(--px));
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='plain'] {
+    background-color: transparent;
+    border: 0;
+    border-image: none;
+    box-shadow: none;
+  }
+  html[data-skin='pixel'] [data-ui='panel'][data-tone='plain'] > .pq-window-body {
+    padding: 0;
+  }
+  html[data-skin='pixel'] .pq-icon {
+    display: inline-block;
+    flex: none;
+    pointer-events: none;
+  }
+}

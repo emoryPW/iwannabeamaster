@@ -44,7 +44,7 @@ export function blockDaySupply(state: DocState, opts: SupplyOptions & { dsh: num
     if (s.deletedAt !== null) continue
     if (s.source !== 'timer' && s.source !== 'manual') continue
     if (opts.creditedOnly && s.credit !== 'full') continue
-    for (const p of dayPieces(s, opts.dsh)) add(supply, p.key, s.nodeId, (p.end - p.start) / 1000)
+    for (const p of dayPieces(s, opts.dsh)) add(supply, p.key, s.nodeId, p.sec)
   }
   const live = opts.live
   if (live && !opts.creditedOnly && live.elapsedSec > 0) {
@@ -53,8 +53,7 @@ export function blockDaySupply(state: DocState, opts: SupplyOptions & { dsh: num
       durationSec: Math.floor(live.elapsedSec),
       tzOffsetMin: live.tzOffsetMin
     }
-    for (const p of dayPieces(seg, opts.dsh))
-      add(supply, p.key, live.nodeId, (p.end - p.start) / 1000)
+    for (const p of dayPieces(seg, opts.dsh)) add(supply, p.key, live.nodeId, p.sec)
   }
   return supply
 }

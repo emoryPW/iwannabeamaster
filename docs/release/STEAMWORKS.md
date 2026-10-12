@@ -18,6 +18,12 @@ writes `dist-steam/achievements.csv` and `.json` (93 rows by default: API name, 
 2. Create the achievements (there is no bulk import: plan most of a day). Upload `steam/art/achievements/<icon>` and `<icon_locked>` from the sheet (256x256); bind each progress stat; mark the hidden rows hidden.
 3. **Publish.** Unpublished definitions make every call return false.
 
+### Pixel Quest changes nothing here
+
+The Pixel Quest redesign leaves the Steam numbers as they were: **93 achievements** (18 further long-streak rungs stay in-game only, 111 rungs in all) and **5 stats**; `npm run steam:export` prints `93 achievements, 18 in-game only, cap 100; 5 stats` (checked at R10, 2026-10-11). The six **practice badges** and their eleven materials (Practice day, Long day, Focus session, Plan kept, Breakthrough, Conquest) are **in-game only**: they have no achievement entries, no stats and nothing to enter in Steamworks, and the store text must not count them as Steam achievements.
+
+**Text freeze check (D14, 2026-10-11).** Achievement names and descriptions are final once published. The exported sheet (`dist-steam/achievements.csv`) was read for the D14 hazards: the streak description reads "A Rest Token can cover one day off, but covered days do not count." (zh `休息券能补上休息的那一天，但被补上的那天不计入天数。`), no row says "missed day" (case-insensitive search: 0 hits), and no row mentions the old bonsai. Enter the sheet only after the native zh read (HANDOFF.md step 6; CHECKLIST.md row H8).
+
 ## 3. Cloud, redistributables, depots
 
 - Cloud: enable Steam Cloud, then Auto-Cloud: Root `WinAppDataRoaming`, subdirectory `IWannaBeAMaster/saves`, pattern `save-*.json`, not recursive; Root Override for macOS: `MacAppSupport`, same subdirectory. Quota 100 MB and 50 files. Verify with `testappcloudpaths <AppId>` and `cloud_log.txt`.
@@ -36,5 +42,5 @@ Do this once Valve's Profile Features threshold allows more than 100 achievement
    npm run steam:export -- --streak-max 10000 --cap <n>
    ```
    `--streak-max` makes it a rehearsal: it writes only under `dist-steam/rehearsal/`, exits 0, and prints `REHEARSAL: 111 rows exceed cap 100` (with `--cap 200`: `REHEARSAL: 111 rows within cap 200`). Compare `dist-steam/rehearsal/achievements.csv` with the live sheet.
-3. **Enter.** After the code change `npm run steam:export` lists 111 rows. Enter the 18 new ones (`STREAK_1500` to `STREAK_10000`), upload their icons, bind `STAT_BEST_STREAK_DAYS`, and **Publish**.
+3. **Enter.** After the code change `npm run steam:export` lists 111 rows. Enter the 18 new ones (`STREAK_1500` to `STREAK_10000`), generate and upload their icons (steam/art/achievements holds only the 93 live pairs, so create the 18 pairs first), bind `STAT_BEST_STREAK_DAYS`, and **Publish**.
 4. **Ship** the update only after publishing (an earlier build merely logs "not published?" and retries every 5 minutes). The ledger already holds the in-game unlocks with `steamSyncedAt = null`, so SteamService queues them (throttled) and the high-water stat lets Steam confirm them; players who earned a rung should get it with no action [unverified on a real client].

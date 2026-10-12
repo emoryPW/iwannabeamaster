@@ -50,7 +50,7 @@ export function creditedDays(state: DocState, opts: CreditedDaysOptions): Map<Da
       continue
     for (const p of dayPieces(s, opts.dsh)) {
       const d = days.get(p.key)
-      const sec = (p.end - p.start) / 1000
+      const sec = p.sec
       if (d) {
         d.sec += sec
         d.firstStart = Math.min(d.firstStart, p.start)

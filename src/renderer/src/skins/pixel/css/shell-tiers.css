@@ -1,0 +1,319 @@
+/* Pixel Quest HD: shell tiers (scr/shell 1.3, 1.4, 4; R5a). Compact rail, Tight and data-short overrides of
+   shell.css; the selectors here are not repeated there, so load order does not matter. */
+
+@layer skin {
+  html[data-skin='pixel'] .pq-menu-nav {
+    display: contents;
+  }
+  html[data-skin='pixel'] .pq-menu-status {
+    display: none;
+  }
+
+  /* ---- Compact (300 to 439 art px): 32 art px icon rail, HUD = portrait, hero, streak -------------- */
+  html[data-skin='pixel'] .pq-shell--compact .pq-side {
+    width: calc(32 * var(--px));
+  }
+  /* A short window scrolls the column inside itself instead of running under the bar. Tight has no column:
+     its horizontal nav must not inherit the bottom inset, or it would stretch over the main content. */
+  html[data-skin='pixel'] .pq-shell--medium .pq-side,
+  html[data-skin='pixel'] .pq-shell--compact .pq-side,
+  html[data-skin='pixel'] .pq-shell[data-short]:not(.pq-shell--tight) .pq-side {
+    bottom: var(--frame-bottom);
+    overflow-y: auto;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu nav > a,
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav > a {
+    height: calc(20 * var(--px));
+    min-height: max(var(--target), calc(20 * var(--px)));
+    justify-content: center;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu nav > a {
+    flex: none;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu nav > a > .pq-icon,
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav > a > .pq-icon {
+    width: calc(20 * var(--px));
+    height: calc(20 * var(--px));
+    margin-inline: 0;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    flex: none;
+    height: max(var(--target), calc(12 * var(--px)));
+  }
+  /* Compact bounds the column: the nav is the one scroller, so the outer frame and the status LED (the last
+     cell) always stay inside the visible column. Medium keeps whole-column scrolling; Tight has no column. */
+  html[data-skin='pixel'] .pq-shell--compact .pq-side {
+    overflow: hidden;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 100%;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu > .pq-window-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu-nav {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu-nav::-webkit-scrollbar {
+    display: none;
+  }
+  /* G-06 scroll cue: a sticky 4 art px dashed bar on the bottom edge of the rail, shown only while there
+     is more below (scroll-driven; it stays hidden where the rail does not scroll or the browser lacks it). */
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu-nav::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: calc(4 * var(--px));
+    margin-top: calc(-4 * var(--px));
+    pointer-events: none;
+    visibility: hidden;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--pq-yellow) 0 calc(2 * var(--px)),
+        transparent calc(2 * var(--px)) calc(4 * var(--px))
+      ),
+      var(--deep);
+    animation: pq-rail-cue linear both;
+    animation-timeline: scroll(nearest);
+  }
+  @keyframes pq-rail-cue {
+    0% {
+      visibility: visible;
+    }
+    92% {
+      visibility: visible;
+    }
+    100% {
+      visibility: hidden;
+    }
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-side {
+    scrollbar-width: none;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-side::-webkit-scrollbar {
+    display: none;
+  }
+  /* Portaled hover/focus tooltip for the Compact/Tight rail (rendered outside .pq-side so it never clips). */
+  html[data-skin='pixel'] [data-ui='tooltip'].pq-nav-tooltip {
+    position: fixed;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  html[data-skin='pixel'] [data-ui='tooltip'].pq-nav-tooltip[data-placement='right']::after {
+    left: auto;
+    right: 100%;
+    top: 50%;
+    width: var(--px);
+    height: calc(2 * var(--px));
+    margin-left: 0;
+    margin-top: calc(-1 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu nav > a[aria-current='page']::before,
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav > a[aria-current='page']::before {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu > .pq-title,
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu > .pq-title {
+    display: none;
+  }
+  /* Labels stay in the DOM as sr-only text (the rail needs them; SK 6). */
+  html[data-skin='pixel'] .pq-shell--compact .pq-menu nav > a > span,
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav > a > span {
+    position: absolute;
+    flex: none;
+    width: 1px; /* px-ok */
+    height: 1px; /* px-ok */
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud-practice,
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud-slot,
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud-more,
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud .pq-rest,
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud [data-testid='steam-dot'],
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud-hero p.pq-hud-l10,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-portrait,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-practice,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-slot,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-more,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-rest,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud [data-testid='steam-dot'] {
+    display: none;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud .pq-hud-hero {
+    flex: 1 1 0;
+    width: auto;
+    max-width: calc(188 * var(--px));
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-shell--compact .pq-hud .pq-emblem {
+    width: auto;
+    min-width: calc(64 * var(--px));
+  }
+
+  /* ---- Tight (under 300 art px): single column, one HUD row of 24, icon row under it --------------- */
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud {
+    height: calc(24 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-hudwin,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem {
+    height: calc(24 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-hud-hero {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem {
+    flex: none;
+    width: auto;
+    min-width: calc(56 * var(--px));
+    max-width: calc(74 * var(--px));
+    padding: 0 calc(3 * var(--px));
+  }
+  /* The flame is the StreakEmblem's direct SVG (9 x 12 cells), kept at 1 art px per cell. */
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem-flame > svg {
+    display: block;
+    width: calc(9 * var(--px)) !important;
+    height: calc(12 * var(--px)) !important;
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem-text {
+    font-size: calc(12 * var(--tpx));
+    line-height: calc(10 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem-days,
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem-best {
+    line-height: calc(10 * var(--px));
+    white-space: nowrap;
+  }
+  /* Tight cannot fit a second line: Best stays in the DOM as standard screen-reader-only text. */
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud .pq-emblem-best {
+    position: absolute;
+    width: 1px; /* px-ok */
+    height: 1px; /* px-ok */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-l14 {
+    height: calc(11 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-l14 > .pq-hud-name {
+    font-size: calc(16px * var(--ui-scale));
+    line-height: calc(11 * var(--px));
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-l6 {
+    margin-top: var(--px);
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-hero p.pq-hud-l10 {
+    display: none;
+  }
+  /* The visible "1 pip = N h" caption has a 32 px text box in the 24 px (6 art) pip line, so it pushes the
+     hero window 8 px past its inner height. Tight keeps it as standard screen-reader-only text; the exact
+     hours per pip also stay in the pips' label and the window title. */
+  html[data-skin='pixel'] .pq-shell--tight .pq-hud-hero .pq-hud-cap {
+    position: absolute;
+    width: 1px; /* px-ok */
+    height: 1px; /* px-ok */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-side {
+    top: calc(32 * var(--px));
+    right: calc(4 * var(--px));
+    width: auto;
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu {
+    border-width: 0;
+    border-image: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav {
+    flex-direction: row;
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-menu nav > a {
+    flex: 1 1 0;
+    min-width: var(--target);
+  }
+  html[data-skin='pixel'] .pq-shell--tight .pq-main {
+    left: calc(4 * var(--px));
+  }
+
+  /* ---- data-short (under 280 art px high): one HUD row of 28, no Today, no Practice ---------------- */
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud {
+    height: calc(28 * var(--px));
+  }
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-hudwin,
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-emblem,
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-rest {
+    height: calc(28 * var(--px));
+  }
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud-portrait {
+    width: calc(28 * var(--px));
+    height: calc(28 * var(--px));
+    overflow: hidden;
+  }
+  html[data-skin='pixel'][data-short]
+    .pq-shell:not(.pq-shell--tight)
+    .pq-hud-portrait
+    .pq-portrait[data-size='hud'] {
+    box-sizing: border-box;
+    width: calc(28 * var(--px));
+    height: calc(28 * var(--px));
+    padding: calc(2 * var(--px));
+    overflow: hidden;
+  }
+  html[data-skin='pixel'][data-short]
+    .pq-shell:not(.pq-shell--tight)
+    .pq-hud-portrait
+    .pq-portrait-art
+    > span {
+    width: calc(24 * var(--px)) !important;
+    height: calc(24 * var(--px)) !important;
+  }
+  html[data-skin='pixel'][data-short]
+    .pq-shell:not(.pq-shell--tight)
+    .pq-hud
+    .pq-emblem-flame
+    > svg {
+    display: block;
+    width: calc(9 * var(--px)) !important;
+    height: calc(12 * var(--px)) !important;
+  }
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-emblem-text,
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-emblem-days,
+  html[data-skin='pixel'][data-short] .pq-shell:not(.pq-shell--tight) .pq-hud .pq-emblem-best {
+    line-height: calc(10 * var(--px));
+    white-space: nowrap;
+  }
+  html[data-skin='pixel'][data-short] .pq-hud-practice,
+  html[data-skin='pixel'][data-short] .pq-hud-hero p.pq-hud-l10 {
+    display: none;
+  }
+}

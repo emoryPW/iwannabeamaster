@@ -50,6 +50,8 @@ export interface WindowOptions extends WindowUrlOptions {
   isAppUrl(url: string): boolean
   openExternal(url: string): void
   zoom?: number
+  /** BrowserWindow background colour until the first paint (from SKIN_META). */
+  background?: string
   /** Called on the window's `close`; may call `preventDefault` to keep it open. */
   onClose?(preventDefault: () => void): void
 }
@@ -69,6 +71,7 @@ export function createMainWindow(o: WindowOptions): MainWindow {
     minHeight: 640,
     show: false,
     title: APP_TITLE,
+    ...(o.background ? { backgroundColor: o.background } : {}),
     webPreferences: {
       preload: o.preloadPath,
       contextIsolation: true,
